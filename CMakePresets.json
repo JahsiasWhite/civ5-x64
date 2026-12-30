@@ -1,0 +1,19 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "win64",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
+        "CMAKE_CXX_COMPILER": "x86_64-w64-mingw32-g++"
+      }
+    }
+  ],
+  "buildPresets": [{ "name": "win64", "configurePreset": "win64" }],
+  "testPresets": [
+    { "name": "win64", "configurePreset": "win64", "output": { "outputOnFailure": true } }
+  ]
+}

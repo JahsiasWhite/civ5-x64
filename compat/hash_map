@@ -1,0 +1,39 @@
+// Stand-in for Visual C++ 2008's <hash_map>, over std::unordered_map.
+// Iteration order differs from the original container.
+#pragma once
+#include <functional>
+#include <string>
+#include <unordered_map>
+
+namespace stdext {
+
+template <class Key, class Less = std::less<Key>>
+struct hash_compare {
+    size_t operator()(const Key& key) const { return std::hash<Key>()(key); }
+    bool operator()(const Key& left, const Key& right) const { return Less()(left, right); }
+};
+
+namespace detail {
+
+template <class Key, class Traits>
+struct Hash {
+    size_t operator()(const Key& key) const { return Traits()(key); }
+};
+
+template <class Key, class Traits>
+struct Equal {
+    bool operator()(const Key& left, const Key& right) const
+    {
+        Traits traits;
+        return !traits(left, right) && !traits(right, left);
+    }
+};
+
+}  // namespace detail
+
+template <class Key, class Value, class Traits = hash_compare<Key>>
+class hash_map
+    : public std::unordered_map<Key, Value, detail::Hash<Key, Traits>, detail::Equal<Key, Traits>> {
+};
+
+}  // namespace stdext

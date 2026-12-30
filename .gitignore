@@ -1,0 +1,14 @@
+build/
+.venv/
+.dl/
+
+# Never commit game files
+*.exe
+*.dll
+*.pdb
+*.fpk
+*.dds
+*.gr2
+*.Civ5Save
+*.Civ5Map
+*.db
