@@ -87,6 +87,7 @@ void ClosePackages();
 std::vector<Package>& GetPackages();
 // Switches the gameplay of these packages on and the others' off, and picks the interface that goes with them.
 void SetActivePackages(const std::vector<std::string>& ids);
+const std::vector<std::string>& GetActivePackages();
 
 void SetSpokenLanguage(const char* language, bool force);
 // The files that active mods import; the database is the mods' own.

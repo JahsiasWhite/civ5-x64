@@ -9,6 +9,9 @@
   body { font: 16px system-ui, sans-serif; margin: 2rem; }
   td { padding: 0 1.5rem .4rem 0; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .running::after { content: '...'; display: inline-block; clip-path: inset(0 100% 0 0); animation: dots 1.6s steps(1) infinite; }
+  @keyframes dots { 25% { clip-path: inset(0 66% 0 0); } 50% { clip-path: inset(0 33% 0 0); } 75% { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { .running::after { animation: none; clip-path: none; } }
 </style>
 <h1>civ5-port</h1>
 <table id="results"></table>
@@ -20,13 +23,14 @@
   const lists = [
     [{ name: 'db_query', title: 'Database' }],
     [{ name: 'gamecore_load', title: 'Load the gameplay DLL' }],
-    [{ name: 'packages', title: 'Expansions and DLC', args: [game, 'C:/packages'], needsGame: true }],
+    [{ name: 'packages', title: 'Read the expansions and DLC', args: [game, 'C:/packages'], needsGame: true }],
     [
       { name: 'build_databases', title: "Build the game's databases from its XML", args: [game, databases], needsGame: true },
       { name: 'lua_host', title: "Run the game's Lua scripts", args: [game, databases], needsGame: true },
       { name: 'gamecore_start', title: "Start the gameplay DLL with the game's rules", args: [game, databases], needsGame: true },
       { name: 'gamecore_game', title: 'Start a new game', args: [game, databases], needsGame: true },
       { name: 'gamecore_turns', title: 'Play 100 turns', args: [game, databases], needsGame: true },
+      { name: 'gamecore_saves', title: 'Save and load a game', args: [game, databases], needsGame: true },
     ],
   ];
   const states = {};
@@ -47,14 +51,21 @@
     const worker = new Worker('worker.js', { type: 'module' });
     worker.onmessage = ({ data }) => {
       if (data.done) return worker.terminate();
-      if (data.state) states[data.name].textContent = data.state;
+      if (data.state) {
+        states[data.name].textContent = data.state;
+        states[data.name].className = data.state === 'running' ? 'running' : '';
+      }
       if ('line' in data) {
         outputs[data.name].previousSibling.hidden = false;
         outputs[data.name].append(data.line, '\n');
       }
     };
     worker.onerror = () => {
-      for (const { name } of list) if (!states[name].textContent.startsWith('passed')) states[name].textContent = 'failed';
+      for (const { name } of list) {
+        if (states[name].textContent.startsWith('passed')) continue;
+        states[name].textContent = 'failed';
+        states[name].className = '';
+      }
     };
     worker.postMessage(list);
   }

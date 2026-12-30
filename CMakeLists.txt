@@ -6,6 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(cmake/DecompSources.cmake)
 enable_testing()
+if(WASI)
+  # 1 MB, as the original has; running out of it stops the program.
+  add_link_options("-Wl,-z,stack-size=1048576,--stack-first")
+endif()
 
 add_library(sqlite STATIC third_party/sqlite/sqlite3.c)
 target_include_directories(sqlite SYSTEM PUBLIC third_party/sqlite)
@@ -16,6 +20,12 @@ if(WASI)
   target_compile_definitions(sqlite PRIVATE
     SQLITE_OS_OTHER=1 SQLITE_THREADSAFE=0 SQLITE_OMIT_LOAD_EXTENSION)
 endif()
+
+# zlib 1.2.3, the game's version. Its own code uses K&R functions.
+file(GLOB zlib_sources third_party/zlib/*.c)
+add_library(zlib STATIC ${zlib_sources})
+target_include_directories(zlib SYSTEM PUBLIC third_party/zlib)
+target_compile_options(zlib PRIVATE -std=gnu89 -w)
 
 # Lua 5.1.5
 file(GLOB lua_sources third_party/lua/*.c)

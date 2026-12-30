@@ -19,6 +19,7 @@ struct File {
     int shared = 0;                  // handles holding any lock
     const void* reserved = nullptr;  // handle holding RESERVED or higher
     bool pending = false;            // no new SHARED locks
+    bool onHost = false;             // the host has it too, so others can change or delete it there
 };
 
 struct Handle {
@@ -42,7 +43,8 @@ std::shared_ptr<File> ReadIn(const char* name)
     if (!in)
         return nullptr;
     auto file = std::make_shared<File>();
-    unsigned char part[4096];  // the stack is small
+    file->onHost = true;
+    unsigned char part[4096];
     while (const size_t count = std::fread(part, 1, sizeof(part), in))
         file->data.insert(file->data.end(), part, part + count);
     const bool ok = !std::ferror(in);
@@ -153,6 +155,7 @@ int Sync(sqlite3_file* file, int)
         return SQLITE_OK;
     const auto& data = F(file).data;
     const bool ok = std::fwrite(data.data(), 1, data.size(), out) == data.size();
+    F(file).onHost = true;
     return std::fclose(out) == 0 && ok ? SQLITE_OK : SQLITE_IOERR_FSYNC;
 }
 
@@ -178,6 +181,10 @@ int Open(sqlite3_vfs*, const char* name, sqlite3_file* file, int flags, int* out
     std::shared_ptr<File> found;
     if (name) {
         auto it = Files().find(name);
+        if (it != Files().end() && it->second->onHost && it->second.use_count() == 1) {
+            Files().erase(it);  // nobody has it open: the host's counts
+            it = Files().end();
+        }
         if (it != Files().end()) {
             if ((flags & SQLITE_OPEN_CREATE) && (flags & SQLITE_OPEN_EXCLUSIVE))
                 return SQLITE_CANTOPEN;

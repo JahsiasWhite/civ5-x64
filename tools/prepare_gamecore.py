@@ -64,6 +64,9 @@ FIXES = [
     (CORE + "CvPreGame.h", r"\bstatic (TeamTypes\s+teamType\()", r"inline \1"),
     # x86 assembly nothing here needs.
     (FIREWORKS + "FTimer.h", r"!defined\(_WIN64\)", "defined(_M_IX86)"),
+    # The string's buffer was gone before the string, which then freed it from the stack.
+    (FIREWORKS + "FString.h", r"(FString[AW]?) varname; (\S+<size>) FStringFixedBuffer_##varname\(varname\);",
+     r"alignas(\2) char varname##_buffer[sizeof(\2)]; \1 varname; new (varname##_buffer) \2(varname);"),
     # Map keys are const.
     (FIREWORKS + "FInputDevice.h", r"std::pair<uint, uint>", "std::pair<const uint, uint>"),
     # std::sort may compare const objects.

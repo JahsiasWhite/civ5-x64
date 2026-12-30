@@ -2,6 +2,7 @@
 #include "CvGameCoreDLLPCH.h"
 #include "FIFile.h"
 #include "FFileSystem.h"
+#include "FFileStream.h"
 #include "engine_catalog.h"
 #include "engine_settings.h"
 #include "not_ported.h"
@@ -538,3 +539,116 @@ FFileSystem& FFileSystem::GetInstance()
     return files;
 }
 FIFileSystem& FIFileSystem::GetInstance() { return FFileSystem::GetInstance(); }
+
+// FFileStream, table 00a1b510
+
+FFileStream::FFileStream() : m_pRef(nullptr) {}
+// 00484fa0
+FFileStream::~FFileStream()
+{
+    if (m_pRef)
+        m_pRef->Close();
+    delete m_pRef;
+}
+
+// 00484cb0
+bool FFileStream::Open(const char* name, FIFile::OpenMode mode, dword flags, uint bufferSize)
+{
+    return Open(Wide(name).c_str(), mode, flags, bufferSize);
+}
+// 00484d40
+bool FFileStream::Open(const wchar_t* name, FIFile::OpenMode mode, dword flags, uint bufferSize)
+{
+    Close();
+    FIFile* file = FFILESYSTEM.Create();
+    if (bufferSize == 0 && mode == FIFile::modeWrite)
+        bufferSize = 0x8000;
+    if (file->Open(name, mode, flags, bufferSize) != FILE_OK) {
+        delete file;
+        return m_pRef != nullptr;
+    }
+    m_pRef = file;
+    m_uiPosition = 0;
+    return true;
+}
+// 00484dd0
+bool FFileStream::Close()
+{
+    const bool ok = !m_pRef || m_pRef->Close() == FILE_OK;
+    delete m_pRef;
+    m_pRef = nullptr;
+    return ok;
+}
+
+// 00484e10
+unsigned int FFileStream::ReadIt(unsigned int size, void* data)
+{
+    if (!m_pRef || !size || !data)
+        return 0;
+    const uint done = m_pRef->Read(data, size);
+    m_uiBytesRead += done;
+    m_uiPosition += done;
+    return done;
+}
+// 00484e60
+unsigned int FFileStream::WriteIt(unsigned int size, const void* data)
+{
+    if (!m_pRef || !size || !data)
+        return 0;
+    const uint done = m_pRef->Write(data, size);
+    m_uiPosition += done;
+    return done;
+}
+// 00484ea0
+void FFileStream::Skip(unsigned int size)
+{
+    if (!m_pRef)
+        return;
+    m_uiBytesRead += size;
+    m_uiPosition += size;
+    m_pRef->Seek(size, FIFile::current);
+}
+// 00484fe0
+bool FFileStream::AtEnd() const { return !m_pRef || m_pRef->IsEOF(); }
+// 00484ec0
+void FFileStream::Rewind()
+{
+    if (!m_pRef)
+        return;
+    m_uiBytesRead = m_uiPosition = 0;
+    m_pRef->SeekToBegin();
+}
+// 00485000
+void FFileStream::FastFwd()
+{
+    if (m_pRef)
+        m_uiBytesRead = m_uiPosition = m_pRef->SeekToEnd();
+}
+// 00485020
+void FFileStream::Truncate()
+{
+    if (m_pRef)
+        m_pRef->SetLength(m_pRef->GetPosition());
+}
+// 00485050
+void FFileStream::Flush()
+{
+    if (m_pRef)
+        m_pRef->Flush();
+}
+// 00484ee0
+unsigned int FFileStream::GetEOF() const
+{
+    if (!m_pRef)
+        return 0;
+    const uint position = m_pRef->GetPosition();
+    const uint length = m_pRef->SeekToEnd();
+    m_pRef->Seek(position, FIFile::begin);
+    return length;
+}
+// 00485070
+void FFileStream::RaiseException(std::exception& error) const
+{
+    if (!FFILESYSTEM.GetErrorHandler())
+        FDataStream::RaiseException(error);
+}

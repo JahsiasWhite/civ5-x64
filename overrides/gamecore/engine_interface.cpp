@@ -417,6 +417,8 @@ public:
     void ShowLeader(PlayerTypes player);
     void LeaveLeader();
     bool UpdateLeaderView();
+    void SetLoadedGame(bool loaded) { m_bLoadedGame = loaded; }
+    void Reset();
 
 protected:
     // 00664ea0
@@ -452,14 +454,15 @@ private:
     PlayerTypes m_eLeader = NO_PLAYER;
     std::deque<PlayerTypes> m_akWaitingLeaders;
     bool m_bLeaderView = false;
-    // As 00671d90 leaves them
     int m_iReferences = 1;
     int m_iScratchDeal;
+    bool m_bFocusedWidget = false;
     std::bitset<NUM_INTERFACE_DIRTY_BITS> m_abDirty;
     std::vector<IDInfo> m_akSelected;
     std::vector<IDInfo> m_akSelectedCities;
     IDInfo m_kLastSelected;
     CvString m_sTemp;
+    // Reset gives these the same values.
     InterfaceModeTypes m_eInterfaceMode = INTERFACEMODE_SELECTION;
     int m_iInterfaceModeValue = -1;
     int m_iOriginalPlotCount = -1;
@@ -478,7 +481,6 @@ private:
     bool m_bAIRequestingConcessions = false;
     bool m_bHumanMakingDemand = false;
     bool m_bDealInTransit = false;
-    bool m_bFocusedWidget = false;
     bool m_bPolicyNotificationSeen = false;
     bool m_bQuitDiscussionOnBack = false;
     bool m_bDontShowPopups = false;
@@ -604,6 +606,28 @@ void EngineInterface::RunWonderCommands()
     m_akWonderCommands.clear();
 }
 
+// 00673b40. The leader's view ends by itself.
+void EngineInterface::Reset()
+{
+    // 0066daf0
+    m_akSelected.clear();
+    m_akSelectedCities.clear();
+    m_akWonderCommands.clear();
+    m_akWaitingLeaders.clear();
+    m_eLeader = NO_PLAYER;
+    m_bLoadedGame = false;
+    // 00671d90
+    m_abDirty.reset();
+    m_kLastSelected = IDInfo();
+    m_sTemp.clear();
+    m_eInterfaceMode = INTERFACEMODE_SELECTION;
+    m_iInterfaceModeValue = m_iOriginalPlotCount = m_iOriginalPlotIndex = -1;
+    m_iCycleSelectionCounter = m_iEndTurnCounter = m_iPopups = m_iStartDiploRepeats = m_iOfferTradeRepeats = 0;
+    m_bNoSelectionListCycle = m_bCityScreenUp = m_bCombatFocus = m_bCanEndTurn = m_bHasMovedUnit = false;
+    m_bRevealingNewPlots = m_bAIRequestingConcessions = m_bHumanMakingDemand = m_bDealInTransit = false;
+    m_bPolicyNotificationSeen = m_bQuitDiscussionOnBack = m_bDontShowPopups = false;
+}
+
 static EngineInterface* g_interface;
 ICvUserInterface2* CreateEngineInterface()
 {
@@ -615,3 +639,5 @@ void UpdateEngineInterface() { g_interface->Update(); }
 void ShowLeader(PlayerTypes player) { g_interface->ShowLeader(player); }
 void LeaveLeader() { g_interface->LeaveLeader(); }
 bool UpdateLeaderView() { return g_interface->UpdateLeaderView(); }
+void ResetEngineInterface() { g_interface->Reset(); }
+void SetLoadedGame(bool loaded) { g_interface->SetLoadedGame(loaded); }

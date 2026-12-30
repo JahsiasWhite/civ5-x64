@@ -8,6 +8,7 @@
 #include "game_core.h"
 #include "../overrides/include/Engine/LuaHost.h"
 #include "../overrides/include/Engine/Packages.h"
+#include <algorithm>
 #include <cstdio>
 #include <memory>
 #include <unistd.h>
@@ -57,8 +58,23 @@ static bool StartEngine(const std::string& game, const std::string& databases, c
         return std::printf("FAILED: the game's folder\n"), false;
     OpenGameFiles(false, false);
     Engine::OpenPackages(true);
+    // As for a player who owns everything. The tablet interface is never on.
+    std::vector<std::string> active;
+    for (const Engine::Package& package : Engine::GetPackages()) {
+        if (package.id != "CBE91AF606834326BC7758BB489E509F")
+            active.push_back(package.id);
+    }
+    Engine::SetActivePackages(active);
     DllMain(nullptr, DLL_PROCESS_ATTACH, nullptr);
     return true;
+}
+
+// Where the test's saved games go
+static std::wstring UserFolder(const std::string& databases, const std::string& name)
+{
+    std::string folder = databases + "\\" + name + "\\";
+    std::replace(folder.begin(), folder.end(), '/', '\\');
+    return std::wstring(folder.begin(), folder.end());
 }
 
 // With a config.ini that has only defaults
@@ -72,7 +88,9 @@ static ICvGameContext1* StartDLL(Engine::LuaHost& lua, const std::string& databa
     owner.m_pGameDatabase = &g_databases->m_kRules;
     owner.m_pLua = &lua;
     owner.m_bValidateDatabase = ReadValidateDatabase(config);
-    owner.m_sCacheFolder = databases + "/";
+    owner.m_sUserFolder = UserFolder(databases, name);
+    owner.m_sCacheFolder = databases + "/" + name + "/";
+    MakeFolders(owner.m_sUserFolder);
     ICvGameContext1* context = StartGameCore(owner, config);
     Check(context != nullptr, "the DLL starts");
     return context;

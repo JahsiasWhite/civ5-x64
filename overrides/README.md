@@ -50,6 +50,7 @@
 Known differences:
 - Art, landmark and map script lists are left out, and so are their rows in `ScannedFiles`.
 - The databases are always built again; the engine first checks whether they are up to date.
+- `no such table: ContentPackage.LocalizedText` is logged for each of the three map packs, which have no text. The original logs it too.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
@@ -89,7 +90,10 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, counters, what needs redrawing, and which leader is talking |
 | `game_starter` | Starting a new single player game (`CvInitMgr`): random settings, players, civilizations and city states, then the DLL's own start |
 | `turn_state` | Who has ended their turn, and the player's commands to the DLL, for one player |
-| `game_view` | One frame of a running game: when the DLL updates and when the turn ends |
+| `game_view` | One frame of a running game: when the DLL updates and when the turn ends; leaving the game |
+| `game_saver` | Saving and loading a game, quick saves and automatic saves |
+| `save_header` | The start of a saved game: versions 1 to 8 |
+| `save_stream` | The packed part of a saved game |
 | `engine_ref.h` | Holds one of the DLL's objects |
 | `engine_script_system` | The DLL's way into the engine's Lua, and its calls to `GameEvents` |
 | `not_ported.h` | Stops the program where the original isn't ported, and counts the messages to the interface and graphics that nobody gets |
@@ -100,15 +104,20 @@ Known differences:
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
 - The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
 - `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.
-- About 45 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
+- About 40 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
 - Messages to the interface and the graphics go nowhere; the tests list them.
 - `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. It isn't shown here, so from then on a game differs from the original's.
 - A talking leader isn't shown. The game waits, as the original's does, until the program leaves the leader.
 - The player's options are the defaults of `UserSettings.ini`; the file isn't read.
-- Automatic saves aren't written.
+- The save and load menus aren't ported. Loading a network game, or a saved setup without a game, stops the program.
+- Saves with mods are untested, and need the mod's own gameplay DLL if they were made with one.
+- Leaving a game doesn't bring back the choices of the last setup.
+- A save isn't put off while a fight is shown, as no fight is.
+- Loading a second game in one run can change what the other civilizations do: the DLL keeps the last game's battle stances. That is its own code, not the port's.
+- None of the port's saves have been opened in the original.
 - Steam is never there, so no achievements or statistics, as in the original without Steam.
 - A new game starts as on the machine of its one player. Nothing is sent to other machines, and the player's name isn't read from Steam.
-- Starting a game from a map file, with random settings or as a scenario is untested. Loading a saved game isn't ported.
+- Starting a game from a map file, with random settings or as a scenario is untested.
 - Neither a new game nor its turns have been compared with the original's with the same seeds.
 - There is no sound, so sounds have no numbers (-1), as in the engine without its sound system.
 - The version is the program's to give; without one it is `UNKNOWN_VERSION`, as in the engine.

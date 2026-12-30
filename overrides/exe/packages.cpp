@@ -247,6 +247,7 @@ struct Manifest {
 };
 
 static std::vector<Package> s_packages;
+static std::vector<std::string> s_active;
 static FileList* s_speech;
 static std::string s_spokenLanguage;
 static FileList* s_modFiles;
@@ -818,8 +819,11 @@ void OpenPackages(bool officialOnly)
 }
 
 // Part of 007b47c0
+const std::vector<std::string>& GetActivePackages() { return s_active; }
+
 void SetActivePackages(const std::vector<std::string>& ids)
 {
+    s_active = ids;
     for (Package& package : s_packages)
         package.SwitchOn(SET_GAMEPLAY, std::find(ids.begin(), ids.end(), package.id) != ids.end());
     PickSkins();

@@ -7,6 +7,7 @@
 #include "not_ported.h"
 #include "turn_state.h"
 
+static bool g_inView;
 static bool g_started;
 static float g_waited; // since the last update of the game's rules
 
@@ -22,6 +23,29 @@ void EnterGameView()
     Turns::Reset();
     Turns::SendPlayerReady();
     g_started = false;
+    g_inView = true;
+}
+
+bool IsInGameView() { return g_inView; }
+
+// Putting the last setup's choices back (00496cc0) isn't ported; a saved game brings its own.
+void LeaveGameView()
+{
+    ICvGameContext1* context = DllGetGameContext();
+    const Ref<ICvPreGame1> pregame = Own(context->GetPreGame());
+    pregame->setGameStarted(false);
+    GetEngineUtility()->reset();
+    MessageNotPorted("LeaveGameView");
+    ResetEngineInterface();
+    pregame->setGameTurn(0);
+    const unsigned int sync = pregame->syncRandomSeed() ? pregame->syncRandomSeed() : timeGetTime();
+    const unsigned int map = pregame->mapRandomSeed() ? pregame->mapRandomSeed() : timeGetTime();
+    pregame->resetGame();
+    pregame->resetPlayers();
+    pregame->setSyncRandomSeed(sync);
+    pregame->setMapRandomSeed(map);
+    context->SetGraphicsInitialized(false);
+    g_inView = false;
 }
 
 // 006cc1b0, without the DLL's own thread
@@ -62,6 +86,8 @@ static void UpdateTurn(float seconds)
 void UpdateGameView(float seconds)
 {
     Turns::NetworkFrame();
+    if (!g_inView)
+        return;
     if (!g_started) {
         if (!Turns::IsPlayerReady())
             return;

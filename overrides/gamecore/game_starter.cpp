@@ -309,6 +309,12 @@ static void BeginGame()
     Turns::Reset();
 }
 
+void BeginLoadedGame()
+{
+    MessageNotPorted("LaunchGame");
+    BeginGame();
+}
+
 void ConnectLocalPlayer(int number, const char* nickname)
 {
     const PlayerTypes player = static_cast<PlayerTypes>(number);

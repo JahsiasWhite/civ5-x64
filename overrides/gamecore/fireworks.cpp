@@ -402,10 +402,17 @@ STREAM_TYPE(INT32)
 STREAM_TYPE(UINT32)
 STREAM_TYPE(unsigned long)
 STREAM_TYPE(INT64)
-STREAM_TYPE(UINT64)
 STREAM_TYPE(float)
 STREAM_TYPE(double)
 #undef STREAM_TYPE
+// The DLL has no 64-bit numbers in its streams. On x64 its sizes come here, and the files have 32 bits for them.
+void FDataStream::Read(UINT64& value)
+{
+    UINT32 size = 0;
+    Read(size);
+    value = size;
+}
+void FDataStream::Write(const UINT64& value) { Write(static_cast<UINT32>(value)); }
 
 // 1000f560
 void FDataStream::Write(const std::string& text)

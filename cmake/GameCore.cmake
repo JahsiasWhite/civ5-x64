@@ -96,10 +96,11 @@ if(TARGET civ5_engine)
   add_library(civ5_game STATIC overrides/gamecore/game_core.cpp overrides/gamecore/engine_utility.cpp
     overrides/gamecore/engine_script_system.cpp
     overrides/gamecore/engine_interface.cpp
-    overrides/gamecore/game_starter.cpp overrides/gamecore/game_view.cpp overrides/gamecore/turn_state.cpp)
+    overrides/gamecore/game_starter.cpp overrides/gamecore/game_view.cpp overrides/gamecore/turn_state.cpp
+    overrides/gamecore/game_saver.cpp overrides/gamecore/save_header.cpp overrides/gamecore/save_stream.cpp)
   set_target_properties(civ5_game PROPERTIES CXX_STANDARD 14)
-  target_link_libraries(civ5_game PUBLIC civ5_gamecore INTERFACE $<LINK_ONLY:civ5_engine>)
-  foreach(test gamecore_start gamecore_game gamecore_turns)
+  target_link_libraries(civ5_game PUBLIC civ5_gamecore zlib INTERFACE $<LINK_ONLY:civ5_engine>)
+  foreach(test gamecore_start gamecore_game gamecore_turns gamecore_saves)
     add_executable(${test} tests/${test}.cpp)
     set_target_properties(${test} PROPERTIES CXX_STANDARD 14)
     target_link_libraries(${test} PRIVATE civ5_game)
@@ -120,7 +121,7 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   set_tests_properties(build_databases PROPERTIES FIXTURES_SETUP databases)
   add_test(NAME lua_host COMMAND lua_host "${CIV5_GAME_DIR}" "${databases}")
   set_tests_properties(lua_host PROPERTIES FIXTURES_REQUIRED databases)
-  foreach(test gamecore_start gamecore_game gamecore_turns)
+  foreach(test gamecore_start gamecore_game gamecore_turns gamecore_saves)
     add_test(NAME ${test} COMMAND ${test} "${CIV5_GAME_DIR}" "${databases}")
     set_tests_properties(${test} PROPERTIES FIXTURES_REQUIRED databases)
   endforeach()

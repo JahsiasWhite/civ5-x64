@@ -18,6 +18,8 @@ struct GameCoreOwner {
     bool m_bValidateDatabase = false;
     std::string m_sCacheFolder;
     std::string m_sVersion; // the program's own
+    std::string m_sBuild;
+    std::wstring m_sUserFolder; // where saved games go, with a backslash at the end
     // The player's options for scenarios
     bool m_bQuickCombat = false;
     bool m_bQuickMovement = false;
@@ -33,6 +35,8 @@ struct GameCoreOwner {
     bool m_bAdvisorBadAttackInterrupt = true;
     bool m_bAdvisorCityAttackInterrupt = true;
     int m_iAdvisorLevel = 2;
+    int m_iTurnsBetweenAutosave = 10;
+    int m_iNumAutosavesKept = 5;
 };
 
 // 007b2d50, when no DLL was running yet. Null if the DLL doesn't give a context.
@@ -48,6 +52,9 @@ void UpdateEngineInterface();
 void ShowLeader(PlayerTypes player);
 void LeaveLeader();
 bool UpdateLeaderView();
+// 00673b40
+void ResetEngineInterface();
+void SetLoadedGame(bool loaded);
 // The utility's settings for the DLL's thread
 void SetGameCoreThreading(bool on, bool usesJobManager);
 ICvEngineScriptSystem1* GetEngineScriptSystem();

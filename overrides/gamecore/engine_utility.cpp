@@ -6,6 +6,7 @@
 #include "ICvDLLUtility.h"
 #include "engine_ref.h"
 #include "game_core.h"
+#include "game_saver.h"
 #include "not_ported.h"
 #include "turn_state.h"
 #include "../include/Engine/Packages.h"
@@ -525,12 +526,12 @@ public:
     void EnumerateFiles(EnumeratedFilesList&, const char*, const size_t, const char*, const size_t, const bool) override
         { NotPorted("EnumerateFiles"); }
     void ReleaseEnumeratedFilesList(EnumeratedFilesList &) override { NotPorted("ReleaseEnumeratedFilesList"); }
-    void SaveGame(SaveGameTypes) override { NotPorted("SaveGame"); }
-    void LoadGame() override { NotPorted("LoadGame"); }
-    void AutoSave(bool, bool) override { MessageNotPorted("AutoSave"); }
+    void SaveGame(SaveGameTypes) override { Saves::OpenSaveMenu(); }
+    void LoadGame() override { Saves::OpenLoadMenu(); }
+    void AutoSave(bool bInitial, bool bPostTurn) override { Saves::AutoSave(bInitial, bPostTurn); }
     bool saveReplay() override { NotPorted("saveReplay"); }
-    void QuickSave() override { NotPorted("QuickSave"); }
-    void QuickLoad() override { NotPorted("QuickLoad"); }
+    void QuickSave() override { Saves::QuickSave(); }
+    void QuickLoad() override { Saves::QuickLoad(); }
     void sendPbemTurn(PlayerTypes) override {}
     void getPassword(PlayerTypes) override { NotPorted("getPassword"); }
     void RestartGame() override { NotPorted("RestartGame"); }

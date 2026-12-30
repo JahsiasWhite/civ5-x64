@@ -5,3 +5,5 @@
 void ConnectLocalPlayer(int player, const char* nickname);
 // 007c57f0: starts the game with the settings in the pregame. ICvGame1::IsFinalInitialized tells if it worked.
 void StartNewGame();
+// The same end for a game that was loaded.
+void BeginLoadedGame();
