@@ -6,7 +6,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <dirent.h>
 #include <strings.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 #include <wchar.h>
@@ -72,7 +74,10 @@ typedef const GUID& REFIID;
 
 struct POINT { LONG x, y; };
 struct RECT { LONG left, top, right, bottom; };
-union LARGE_INTEGER { LONGLONG QuadPart; };
+union LARGE_INTEGER {
+    struct { DWORD LowPart; LONG HighPart; };
+    LONGLONG QuadPart;
+};
 struct FILETIME { DWORD dwLowDateTime, dwHighDateTime; };
 struct SYSTEMTIME {
     WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;
@@ -184,7 +189,28 @@ inline int MultiByteToWideChar(UINT, DWORD, const char* text, int length, wchar_
     return count;
 }
 
-// No Windows files on the web: every open fails as "not found".
+// To UTF-8 only. Returns the bytes written, or 0 if they don't fit.
+inline int WideCharToMultiByte(UINT, DWORD, const wchar_t* text, int length, char* out, int size, const char*, BOOL*)
+{
+    if (length < 0)
+        length = (int)wcslen(text) + 1;
+    int count = 0;
+    for (int i = 0; i < length; ++i) {
+        const uint32_t code = text[i];
+        const int more = code < 0x80 ? 0 : code < 0x800 ? 1 : code < 0x10000 ? 2 : 3;
+        if (size != 0) {
+            if (count + more >= size)
+                return 0;
+            out[count] = (char)(more ? (0xff00 >> (more + 1)) | (code >> (6 * more)) : code);
+            for (int part = 1; part <= more; ++part)
+                out[count + part] = (char)(0x80 | ((code >> (6 * (more - part))) & 0x3f));
+        }
+        count += more + 1;
+    }
+    return count;
+}
+
+// Files can only be opened to read.
 #define GENERIC_READ 0x80000000u
 #define FILE_SHARE_READ 1
 #define FILE_SHARE_WRITE 2
@@ -194,13 +220,93 @@ inline int MultiByteToWideChar(UINT, DWORD, const char* text, int length, wchar_
 #define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
 #define ERROR_FILE_NOT_FOUND 2
 #define GetFileExInfoStandard 0
-struct WIN32_FILE_ATTRIBUTE_DATA { DWORD dwFileAttributes; };
-inline HANDLE CreateFileW(LPCWSTR, DWORD, DWORD, void*, DWORD, DWORD, HANDLE) { return INVALID_HANDLE_VALUE; }
-inline DWORD GetFileSize(HANDLE, DWORD*) { return INVALID_FILE_SIZE; }
-inline BOOL ReadFile(HANDLE, void*, DWORD, DWORD*, void*) { return FALSE; }
-inline BOOL CloseHandle(HANDLE) { return TRUE; }
+#define FILE_ATTRIBUTE_DIRECTORY 16
+#define FILE_ATTRIBUTE_NORMAL 128
+struct WIN32_FILE_ATTRIBUTE_DATA {
+    DWORD dwFileAttributes;
+    FILETIME ftLastWriteTime;
+};
+struct WIN32_FIND_DATAA {
+    DWORD dwFileAttributes;
+    char cFileName[MAX_PATH];
+};
+// WASI paths only have forward slashes.
+inline char* WasiPath(char (&out)[4 * MAX_PATH], const char* path)
+{
+    snprintf(out, sizeof(out), "%s", path);
+    for (char* c = out; *c; ++c)
+        *c = *c == '\\' ? '/' : *c;
+    return out;
+}
+inline HANDLE CreateFileW(LPCWSTR path, DWORD access, DWORD, void*, DWORD, DWORD, HANDLE)
+{
+    char name[4 * MAX_PATH];
+    if (access != GENERIC_READ || !WideCharToMultiByte(CP_UTF8, 0, path, -1, name, sizeof(name), nullptr, nullptr))
+        return INVALID_HANDLE_VALUE;
+    char path8[4 * MAX_PATH];
+    FILE* file = fopen(WasiPath(path8, name), "rb");
+    return file ? (HANDLE)file : INVALID_HANDLE_VALUE;
+}
+inline BOOL GetFileSizeEx(HANDLE file, LARGE_INTEGER* size)
+{
+    const long at = ftell((FILE*)file);
+    if (fseek((FILE*)file, 0, SEEK_END) != 0)
+        return FALSE;
+    size->QuadPart = ftell((FILE*)file);
+    return fseek((FILE*)file, at, SEEK_SET) == 0;
+}
+inline DWORD GetFileSize(HANDLE file, DWORD*)
+{
+    LARGE_INTEGER size;
+    return GetFileSizeEx(file, &size) ? size.LowPart : INVALID_FILE_SIZE;
+}
+inline BOOL ReadFile(HANDLE file, void* out, DWORD size, DWORD* read, void*)
+{
+    *read = (DWORD)fread(out, 1, size, (FILE*)file);
+    return !ferror((FILE*)file);
+}
+inline BOOL CloseHandle(HANDLE file) { return fclose((FILE*)file) == 0; }
 inline BOOL DeleteFileW(LPCWSTR) { return FALSE; }
 inline DWORD GetFileAttributesExW(LPCWSTR, int, void*) { return INVALID_FILE_ATTRIBUTES; }
+inline BOOL GetFileAttributesExA(LPCSTR path, int, void* out)
+{
+    char name[4 * MAX_PATH];
+    struct stat info;
+    if (stat(WasiPath(name, path), &info) != 0)
+        return FALSE;
+    WIN32_FILE_ATTRIBUTE_DATA* data = (WIN32_FILE_ATTRIBUTE_DATA*)out;
+    data->dwFileAttributes = S_ISDIR(info.st_mode) ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_NORMAL;
+    // 100 ns steps since 1601.
+    const ULONGLONG time = info.st_mtim.tv_sec ? info.st_mtim.tv_sec * 10000000ull + info.st_mtim.tv_nsec / 100 + 116444736000000000ull : 0;
+    data->ftLastWriteTime.dwLowDateTime = (DWORD)time;
+    data->ftLastWriteTime.dwHighDateTime = (DWORD)(time >> 32);
+    return TRUE;
+}
+// Whole folders only: the pattern has to end in \*.
+inline BOOL FindNextFileA(HANDLE search, WIN32_FIND_DATAA* out)
+{
+    const dirent* entry = readdir((DIR*)search);
+    if (!entry)
+        return FALSE;
+    out->dwFileAttributes = entry->d_type == DT_DIR ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_NORMAL;
+    snprintf(out->cFileName, sizeof(out->cFileName), "%s", entry->d_name);
+    return TRUE;
+}
+inline BOOL FindClose(HANDLE search) { return closedir((DIR*)search) == 0; }
+inline HANDLE FindFirstFileA(LPCSTR pattern, WIN32_FIND_DATAA* out)
+{
+    char folder[4 * MAX_PATH];
+    const size_t length = strlen(WasiPath(folder, pattern));
+    if (length < 2 || strcmp(folder + length - 2, "/*") != 0)
+        return INVALID_HANDLE_VALUE;
+    folder[length - 2] = 0;
+    DIR* search = opendir(folder);
+    if (search && FindNextFileA((HANDLE)search, out))
+        return (HANDLE)search;
+    if (search)
+        closedir(search);
+    return INVALID_HANDLE_VALUE;
+}
 inline DWORD GetLastError() { return ERROR_FILE_NOT_FOUND; }
 
 #define HeapCompatibilityInformation 0

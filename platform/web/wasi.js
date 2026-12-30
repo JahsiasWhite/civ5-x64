@@ -11,6 +11,7 @@ const DIRECTORY = 3;
 const REGULAR_FILE = 4;
 const ROOT = 3; // the one folder, where every path starts
 const CREATE_OR_TRUNCATE = 1 | 8;
+const OPEN_DIRECTORY = 2;
 
 class Exit extends Error {
   constructor(code) {
@@ -20,9 +21,10 @@ class Exit extends Error {
 }
 
 // Runs a WASM program to the end and returns its exit code. print() gets one line at a time.
-// args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none;
-// files can only be read.
-export async function run(bytes, print, { args = [], readFile = () => null } = {}) {
+// args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none.
+// listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file;
+// without it, files can only be read.
+export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, writeFile } = {}) {
   let memory;
   let line = '';
   const decoder = new TextDecoder();
@@ -34,8 +36,9 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
   const cached = new Map();
   const view = () => new DataView(memory.buffer);
 
+  const text = (ptr, size) => new TextDecoder().decode(new Uint8Array(memory.buffer, ptr, size));
   const find = (ptr, size) => {
-    const path = new TextDecoder().decode(new Uint8Array(memory.buffer, ptr, size));
+    const path = text(ptr, size);
     if (!cached.has(path)) cached.set(path, readFile(path));
     return cached.get(path);
   };
@@ -44,6 +47,13 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
     view().setUint8(out + 16, type);
     view().setBigUint64(out + 32, BigInt(size), true);
     return OK;
+  };
+
+  const add = (file) => {
+    let fd = ROOT + 1;
+    while (files.has(fd)) fd++;
+    files.set(fd, file);
+    return fd;
   };
 
   const writeSizes = (strings, count, size) => {
@@ -75,12 +85,14 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
       return OK;
     },
     fd_write(fd, iovs, count, written) {
-      if (fd !== 1 && fd !== 2) return EBADF;
+      const file = files.get(fd);
+      if (fd !== 1 && fd !== 2 && !file?.path) return EBADF;
       let total = 0;
       for (let i = 0; i < count; i++) {
         const ptr = view().getUint32(iovs + i * 8, true);
         const size = view().getUint32(iovs + i * 8 + 4, true);
-        line += decoder.decode(new Uint8Array(memory.buffer, ptr, size), { stream: true });
+        if (file) file.parts.push(new Uint8Array(memory.buffer, ptr, size).slice());
+        else line += decoder.decode(new Uint8Array(memory.buffer, ptr, size), { stream: true });
         total += size;
       }
       const lines = line.split('\n');
@@ -103,32 +115,61 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
     fd_fdstat_get(fd, out) {
       if (fd > ROOT && !files.has(fd)) return EBADF;
       new Uint8Array(memory.buffer, out, 24).fill(0);
-      view().setUint8(out, fd < ROOT ? CHARACTER_DEVICE : fd === ROOT ? DIRECTORY : REGULAR_FILE);
+      view().setUint8(out, fd < ROOT ? CHARACTER_DEVICE : fd === ROOT || files.get(fd).entries ? DIRECTORY : REGULAR_FILE);
       view().setBigUint64(out + 8, ~0n, true); // rights
       view().setBigUint64(out + 16, ~0n, true);
       return OK;
     },
     fd_filestat_get(fd, out) {
       const file = files.get(fd);
-      return file ? writeStat(out, REGULAR_FILE, file.data.length) : EBADF;
+      if (!file) return EBADF;
+      return file.data ? writeStat(out, REGULAR_FILE, file.data.length) : writeStat(out, file.entries ? DIRECTORY : REGULAR_FILE, 0);
     },
     path_filestat_get(fd, flags, ptr, size, out) {
       const data = find(ptr, size);
       return data ? writeStat(out, REGULAR_FILE, data.length) : ENOENT;
     },
     path_open(dir, dirflags, ptr, size, oflags, rights, inheriting, fdflags, out) {
-      if (oflags & CREATE_OR_TRUNCATE) return EROFS;
+      if (oflags & CREATE_OR_TRUNCATE) {
+        if (!writeFile) return EROFS;
+        view().setUint32(out, add({ path: text(ptr, size), parts: [] }), true);
+        return OK;
+      }
+      if (oflags & OPEN_DIRECTORY) {
+        const entries = listFolder(text(ptr, size));
+        if (!entries) return ENOENT;
+        view().setUint32(out, add({ entries }), true);
+        return OK;
+      }
       const data = find(ptr, size);
       if (!data) return ENOENT;
-      let fd = ROOT + 1;
-      while (files.has(fd)) fd++;
-      files.set(fd, { data, offset: 0 });
-      view().setUint32(out, fd, true);
+      view().setUint32(out, add({ data, offset: 0 }), true);
+      return OK;
+    },
+    // Each entry is a 24-byte header and a name; the last one is cut off when the buffer is full.
+    fd_readdir(fd, ptr, size, cookie, out) {
+      const entries = files.get(fd)?.entries;
+      if (!entries) return EBADF;
+      let used = 0;
+      for (let i = Number(cookie); i < entries.length && used < size; i++) {
+        const name = new TextEncoder().encode(entries[i].name);
+        const entry = new Uint8Array(24 + name.length);
+        const header = new DataView(entry.buffer);
+        header.setBigUint64(0, BigInt(i + 1), true); // where the next one starts
+        header.setBigUint64(8, BigInt(i + 1), true); // a number for the file
+        header.setUint32(16, name.length, true);
+        header.setUint8(20, entries[i].folder ? DIRECTORY : REGULAR_FILE);
+        entry.set(name, 24);
+        const part = entry.subarray(0, size - used);
+        new Uint8Array(memory.buffer, ptr + used, part.length).set(part);
+        used += part.length;
+      }
+      view().setUint32(out, used, true);
       return OK;
     },
     fd_read(fd, iovs, count, out) {
       const file = files.get(fd);
-      if (!file) return EBADF;
+      if (!file?.data) return EBADF;
       let total = 0;
       for (let i = 0; i < count; i++) {
         const ptr = view().getUint32(iovs + i * 8, true);
@@ -143,14 +184,24 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
     },
     fd_seek(fd, offset, whence, out) {
       const file = files.get(fd);
-      if (!file) return EBADF;
+      if (!file?.data) return EBADF;
       const target = [0, file.offset, file.data.length][whence] + Number(offset);
       if (target < 0) return EINVAL;
       file.offset = target;
       view().setBigUint64(out, BigInt(target), true);
       return OK;
     },
-    fd_close: (fd) => (files.delete(fd) ? OK : EBADF),
+    fd_close(fd) {
+      const file = files.get(fd);
+      if (!file) return EBADF;
+      files.delete(fd);
+      if (!file.path) return OK;
+      const data = new Uint8Array(file.parts.reduce((sum, part) => sum + part.length, 0));
+      file.parts.reduce((at, part) => (data.set(part, at), at + part.length), 0);
+      cached.set(file.path, data);
+      writeFile(file.path, data);
+      return OK;
+    },
     // Timers only. There is one thread, so a sleep has to spin.
     poll_oneoff(subs, events, count, out) {
       const CLOCK = 0;

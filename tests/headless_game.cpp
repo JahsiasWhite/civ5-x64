@@ -57,7 +57,8 @@ int main(int argc, char** argv)
     // Never freed: the DLL still holds queries on it when the program exits.
     alignas(Database::Connection) static char storage[sizeof(Database::Connection)];
     Database::Connection& database = *::new (storage) Database::Connection;
-    if (!database.Open(argv[1], 2 /* read, write */)) {
+    // As in the engine, the rules are a copy in memory; the DLL adds to them when it starts.
+    if (!database.Open(":memory:", 0x8006) || !Database::BinaryIO(argv[1]).Load(database)) {
         std::printf("can't open %s\n", argv[1]);
         return 1;
     }

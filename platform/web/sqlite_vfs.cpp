@@ -1,5 +1,5 @@
 // SQLite file layer for WASM: files live in memory and are gone when the page closes.
-// A file that exists is read in when first opened; changes aren't written back.
+// A file that exists is read in when first opened. Databases are written back if the host lets the program write files.
 #include "sqlite3.h"
 #include <algorithm>
 #include <cstdio>
@@ -25,6 +25,7 @@ struct Handle {
     sqlite3_file base;
     std::shared_ptr<File>* file;
     std::string* deleteOnClose;
+    std::string* saveAs;  // null for journals and temporary files
     int lock;
 };
 
@@ -110,6 +111,7 @@ int Close(sqlite3_file* file)
         Files().erase(*handle->deleteOnClose);
         delete handle->deleteOnClose;
     }
+    delete handle->saveAs;
     delete handle->file;
     file->pMethods = nullptr;
     return SQLITE_OK;
@@ -143,7 +145,16 @@ int Truncate(sqlite3_file* file, sqlite3_int64 size)
     return SQLITE_OK;
 }
 
-int Sync(sqlite3_file*, int) { return SQLITE_OK; }
+int Sync(sqlite3_file* file, int)
+{
+    const std::string* name = H(file)->saveAs;
+    FILE* out = name ? std::fopen(name->c_str(), "wb") : nullptr;
+    if (!out)
+        return SQLITE_OK;
+    const auto& data = F(file).data;
+    const bool ok = std::fwrite(data.data(), 1, data.size(), out) == data.size();
+    return std::fclose(out) == 0 && ok ? SQLITE_OK : SQLITE_IOERR_FSYNC;
+}
 
 int FileSize(sqlite3_file* file, sqlite3_int64* out)
 {
@@ -180,6 +191,8 @@ int Open(sqlite3_vfs*, const char* name, sqlite3_file* file, int flags, int* out
         }
         if (flags & SQLITE_OPEN_DELETEONCLOSE)
             handle->deleteOnClose = new std::string(name);
+        else if (flags & SQLITE_OPEN_MAIN_DB)
+            handle->saveAs = new std::string(name);
     } else {
         found = std::make_shared<File>();
     }

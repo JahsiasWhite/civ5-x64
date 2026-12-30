@@ -35,7 +35,7 @@ int Connection::Count(const char* szTable, bool bCacheStatement) {
             }
         } else {
             pStmt = itStmt->second;
-            if (sqlite3_clear_bindings(pStmt) != 0) {
+            if (sqlite3_reset(pStmt) != 0) {
                 const char* szErr = m_pDb ? sqlite3_errmsg(m_pDb) : 0;
                 IDatabaseLogger* pLogger = m_pLogger;
                 if (pLogger != 0) {
@@ -48,8 +48,8 @@ int Connection::Count(const char* szTable, bool bCacheStatement) {
             int iCount = sqlite3_column_int(pStmt, 0);
             m_map2[strTable] = iCount;
             if (bCacheStatement || !bNewStatement) {
-                CheckResult(sqlite3_clear_bindings(pStmt));
                 CheckResult(sqlite3_reset(pStmt));
+                CheckResult(sqlite3_clear_bindings(pStmt));
             } else {
                 CheckResult(sqlite3_finalize(pStmt));
             }

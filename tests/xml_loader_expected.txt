@@ -1,0 +1,161 @@
+=== xml
+  ok
+=== xml
+  ok
+=== tag MY_PACKAGE Colors
+=== xml
+  ok
+=== dump
+table: CREATE TABLE Fruits ('ID' integer primary key autoincrement , 'Type' text  not null unique , 'Sweet' boolean default 1 , 'Sour' boolean default 0 , 'Odd' boolean default 0 , 'Weight' float default 1.5 , 'Count' integer default 12 , 'Debt' integer default '-12' , 'Note' text default NULL , 'Other' text default 'some text' , 'Color' text default NULL , foreign key (Color) references Colors(Type))
+index: (automatic)
+table: CREATE TABLE sqlite_sequence(name,seq)
+table: CREATE TABLE Colors ('Type' text primary key , 'PackageID' text )
+index: (automatic)
+index: CREATE INDEX 'ByColor' on Fruits (Color ASC, Type)
+rows of Fruits
+1|'APPLE'|1|0|0|1.5 [3ff8000000000000]|5|-12|'it''''s'|'some text'|'RED'
+3|'LEMON'|0|1|0|3.29999995231628 [400a666660000000]|7|'1.2.3'|NULL|'it''''s'|NULL
+6|'PLUM & <ABé€> "''&unknown;'|1|0|0|1.5 [3ff8000000000000]|12|-12|'x'|'some text'|NULL
+8|'PEAR'|1|0|0|1.5 [3ff8000000000000]|12|-12|'replaced'|'some text'|NULL
+9|'GRAPE'|1|0|0|1.5 [3ff8000000000000]|12|-12|NULL|'some text'|'BLUE'
+rows of sqlite_sequence
+'Fruits'|9
+rows of Colors
+'RED'|NULL
+'BLUE'|'MY_PACKAGE'
+'GREEN'|NULL
+=== xml
+  log 2: Fruits.Type may not be NULL
+  log 0: While executing - 'insert into Fruits default values;'
+  log 0: In XMLSerializer while updating table Fruits from file script.xml.
+  log 2: Fruits.Type may not be NULL
+  failed: Database::XMLSerializer (script.xml): Fruits.Type may not be NULL
+=== xml
+  failed: Database::XMLSerializer (script.xml): Fruits.Type may not be NULL
+=== xml
+  log 2: column Type is not unique
+  log 0: While executing - 'insert into Colors('Type', 'PackageID') values (?, ?);'
+  log 0: In XMLSerializer while inserting row into table insert into Colors('Type', 'PackageID') with  values (RED, MY_PACKAGE, ).
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  log 2: column Type is not unique
+  failed: Database::XMLSerializer (script.xml): column Type is not unique
+=== xml
+  ok
+=== transactions 0
+=== xml
+  log 2: column Type is not unique
+  log 0: While executing - 'insert into Colors('Type', 'PackageID') values (?, ?);'
+  log 0: In XMLSerializer while inserting row into table insert into Colors('Type', 'PackageID') with  values (GOLD, MY_PACKAGE, ).
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  log 2: column Type is not unique
+  failed: Database::XMLSerializer (script.xml): column Type is not unique
+=== xml
+  log 2: Database::XMLSerializer (script.xml): Duplicate column names detected in <Row>. Name: Type, Value: B
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): column Type is not unique
+=== xml
+  log 2: Database::XMLSerializer (script.xml): 'Row' or 'Delete' expected, got 'Oops'.
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): column Type is not unique
+=== xml
+  log 2: no such table: Missing
+  log 0: In Query - insert into Missing('Type') values (?);
+  log 0: In XMLSerializer while updating table Missing from file script.xml.
+  failed: Database::XMLSerializer (script.xml): no such table: Missing
+=== xml
+  log 2: table Colors has no column named Missing
+  log 0: In Query - insert into Colors('Missing', 'PackageID') values (?, ?);
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): table Colors has no column named Missing
+=== xml
+  log 2: Database::XMLSerializer (script.xml): <Update> element requires a child <Set> element.
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): table Colors has no column named Missing
+=== xml
+  log 2: Database::XMLSerializer (script.xml): <Set> Needs at least one attribute or child element.
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): table Colors has no column named Missing
+=== xml
+  log 2: Database::XMLSerializer (script.xml): <Where> needs at least one attribute or child element.
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): table Colors has no column named Missing
+=== xml
+  log 2: Database::XMLSerializer (script.xml): Duplicate column names detected in <Delete>. Name: Type, Value: B
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): table Colors has no column named Missing
+=== xml
+  log 2: no such column: Missing
+  log 0: In Query - DELETE FROM Colors WHERE Missing = ?;
+  log 2: Database::XMLSerializer (script.xml): There was an error executing the delete statement! See Database.log for details.
+  log 0: In XMLSerializer while updating table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): no such column: Missing
+=== xml
+  log 2: Database::XMLSerializer (script.xml): Table contains no 'Column' elements.
+  failed: Database::XMLSerializer (script.xml): no such column: Missing
+=== xml
+  failed: Database::XMLSerializer (script.xml): no such column: Missing
+=== xml
+  failed: Database::XMLSerializer (script.xml): no such column: Missing
+=== xml
+  log 2: table Colors already exists
+  log 0: In XMLSerializer while building table Colors from file script.xml.
+  failed: Database::XMLSerializer (script.xml): table Colors already exists
+=== xml
+  log 2: near "y": syntax error
+  log 0: In XMLSerializer while building table Bits from file script.xml.
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  failed: Database::XMLSerializer (script.xml): near "y": syntax error
+=== xml
+  ok
+=== xml
+  ok
+=== xml
+  ok
+=== xml
+  ok
+=== file missing.xml
+  log 2: Database::XMLSerializer (script.xml): Cannot load file into memory.
+  failed: Database::XMLSerializer (script.xml): Cannot load file into memory.
+=== xml
+  ok
+=== xml
+  ok
+=== dump
+table: CREATE TABLE Fruits ('ID' integer primary key autoincrement , 'Type' text  not null unique , 'Sweet' boolean default 1 , 'Sour' boolean default 0 , 'Odd' boolean default 0 , 'Weight' float default 1.5 , 'Count' integer default 12 , 'Debt' integer default '-12' , 'Note' text default NULL , 'Other' text default 'some text' , 'Color' text default NULL , foreign key (Color) references Colors(Type))
+index: (automatic)
+table: CREATE TABLE sqlite_sequence(name,seq)
+table: CREATE TABLE Colors ('Type' text primary key , 'PackageID' text )
+index: (automatic)
+index: CREATE INDEX 'ByColor' on Fruits (Color ASC, Type)
+rows of Fruits
+1|'APPLE'|1|0|0|1.5 [3ff8000000000000]|5|-12|'it''''s'|'some text'|'RED'
+3|'LEMON'|0|1|0|3.29999995231628 [400a666660000000]|7|'1.2.3'|NULL|'it''''s'|NULL
+6|'PLUM & <ABé€> "''&unknown;'|1|0|0|1.5 [3ff8000000000000]|12|-12|'x'|'some text'|NULL
+8|'PEAR'|1|0|0|1.5 [3ff8000000000000]|12|-12|'replaced'|'some text'|NULL
+9|'GRAPE'|1|0|0|1.5 [3ff8000000000000]|12|-12|NULL|'some text'|'BLUE'
+rows of sqlite_sequence
+'Fruits'|9
+rows of Colors
+'RED'|NULL
+'BLUE'|'MY_PACKAGE'
+'GREEN'|NULL
+'GOLD'|'MY_PACKAGE'
+'GRAY'|'MY_PACKAGE'
+'CUT'|'MY_PACKAGE'
+'OFF'|'MY_PACKAGE'
+'MIXED'|'MY_PACKAGE'
+'MARKED'|NULL
+'A&B😀A'|NULL
+=== new
+=== dump

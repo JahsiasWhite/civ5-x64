@@ -61,7 +61,7 @@
     $('status').textContent = 'Playing';
     play.disabled = true;
     $('stop').disabled = false;
-    worker = start('build/headless_game.wasm', ['build/rules.db', 'build/text/Localization-Merged.db', 'game', turns, seed, map],
+    worker = start('build/headless_game.wasm', ['build/databases/Civ5DebugDatabase.db', 'build/databases/Localization-Merged.db', 'game', turns, seed, map],
       (line) => $('output').append(line, '\n'),
       (code) => finish(`${code === 0 ? 'Finished' : 'Failed'} in ${((performance.now() - began) / 1000).toFixed(1)} s`));
   };

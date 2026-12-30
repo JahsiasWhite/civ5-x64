@@ -99,13 +99,12 @@ add_test(NAME gamecore_load COMMAND gamecore_load)
 get_filename_component(game_dir "${CIV5_SDK_DIR}/../Sid Meier's Civilization V" ABSOLUTE)
 set(CIV5_GAME_DIR "${game_dir}" CACHE PATH "Sid Meier's Civilization V folder")
 if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
-  add_test(NAME rules_database COMMAND "${Python3_EXECUTABLE}"
-    "${PROJECT_SOURCE_DIR}/tools/build_database.py" "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/rules.db")
-  add_test(NAME text_database COMMAND "${Python3_EXECUTABLE}"
-    "${PROJECT_SOURCE_DIR}/tools/build_text_database.py" "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/text")
-  add_test(NAME headless_game COMMAND headless_game "${PROJECT_BINARY_DIR}/rules.db"
-    "${PROJECT_BINARY_DIR}/text/Localization-Merged.db" "${CIV5_GAME_DIR}" 50)
-  set_tests_properties(rules_database text_database PROPERTIES FIXTURES_SETUP rules)
+  set(databases "${PROJECT_BINARY_DIR}/databases")
+  file(MAKE_DIRECTORY "${databases}")
+  add_test(NAME build_databases COMMAND build_databases "${CIV5_GAME_DIR}" "${databases}")
+  add_test(NAME headless_game COMMAND headless_game "${databases}/Civ5DebugDatabase.db"
+    "${databases}/Localization-Merged.db" "${CIV5_GAME_DIR}" 50)
+  set_tests_properties(build_databases PROPERTIES FIXTURES_SETUP rules)
   set_tests_properties(headless_game PROPERTIES FIXTURES_REQUIRED rules TIMEOUT 300)
   # The expected output is the original DLL's.
   add_test(NAME localization COMMAND localization "${CIV5_GAME_DIR}/Locale/icudt44l.dat"

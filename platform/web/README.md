@@ -2,9 +2,9 @@ Code only the browser build uses.
 
 | File | What it does |
 |---|---|
-| `sqlite_vfs.cpp` | SQLite's file layer. Files are read into memory, so nothing is saved yet. |
+| `sqlite_vfs.cpp` | SQLite's file layer. Files are read into memory. Databases are saved if the host allows it: Node does, the page doesn't. |
 | `libc.c` | C library calls Lua needs that WASI lacks; they always fail |
-| `wasi.js` | Loads a WASM program and answers its system calls; files are read-only |
+| `wasi.js` | Loads a WASM program and answers its system calls; files are read-only unless the host can write them |
 | `run.mjs` | Runs a WASM program in Node, for `ctest` |
 | `index.html`, `worker.js` | Page that runs the database test and AI games, each in a worker |
 | `serve.mjs` | Local server for the page. Also gives it the installed game's Lua files and ICU data. |

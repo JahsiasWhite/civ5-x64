@@ -14,7 +14,6 @@ public:
     SharedString(const char* szText, size_t uiLength);
     SharedString(const SharedString& copy);
     SharedString& operator=(const SharedString& other);
-    ~SharedString();
 
     const char* GetBuffer(size_t& ruiBufferLength) const;
     const char* GetString(size_t& ruiLength) const;

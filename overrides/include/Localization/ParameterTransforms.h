@@ -8,6 +8,8 @@
 
 namespace Localization {
 
+class ChoiceSelector;
+
 class ParameterTransforms {
 public:
     typedef std::vector<ParameterArgument> Arguments;
@@ -36,6 +38,9 @@ public:
     static Handler Find(const std::string& strName);
 
 private:
+    // Adds the first choice the selector matches.
+    bool ChoiceFormat(const ChoiceSelector& kSelector, std::string& strOut) const;
+
     struct Formatters;  // ICU's
     std::unique_ptr<Formatters> m_spFormatters;
 };

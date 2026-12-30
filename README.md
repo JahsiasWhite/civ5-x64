@@ -11,11 +11,11 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Piece | Decompiled | x64 | Web |
 |---|---|---|---|
 | Build setup | n/a | ✅ Working | ✅ Working |
-| Database | 🟡 352 of 355 functions matched | 🟡 Queries run; XML loading not ported | 🟡 Same as x64; files kept in memory only |
+| Database | 🟡 352 of 355 functions matched | 🟡 Queries and XML loading work; builds the same databases as the game, except art and map lists | 🟡 Same as x64 |
 | Localization | 🟡 73 of 339 functions have source; the rest is rewritten here from the original | 🟡 Gives the same text as the original DLL in all ten languages; no dates yet | 🟡 Same as x64 |
 | Gameplay DLL | Source released by Firaxis | 🟡 AI games run without graphics; no saves or Lua events | 🟡 Same as x64, in the browser too |
 | Lua | Stock 5.1.5 | ✅ Working | ✅ Working |
-| Engine | 🟡 About 14,100 of 19,200 functions have source | ⬜ Not started | ⬜ Not started |
+| Engine | 🟡 About 14,100 of 19,200 functions have source | 🟡 Only its steps to build the databases | 🟡 Same as x64 |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
 | Audio, input, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 
@@ -39,23 +39,23 @@ ctest --preset win64
 ### Watch the AI play
 
 With the game installed, `ctest` also plays 50 turns and checks the text code against the original's answers. If it isn't found next to the SDK, set
-`CIV5_GAME_DIR`. To play longer, build the rules and text databases from your install, then give the
+`CIV5_GAME_DIR`. To play longer, build the rules and text databases from your install (`ctest` does it too), then give the
 number of turns, a seed and a map script:
 
 ```powershell
 $game = "C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V"
 ```
 ```powershell
-python tools\build_database.py $game build\rules.db
+$db = "build\win64\databases"
 ```
 ```powershell
-python tools\build_text_database.py $game build\text
+build\win64\build_databases.exe $game $db
 ```
 ```powershell
-build\win64\headless_game.exe build\rules.db build\text\Localization-Merged.db $game 500 1 Pangaea
+build\win64\headless_game.exe $db\Civ5DebugDatabase.db $db\Localization-Merged.db $game 500 1 Pangaea
 ```
 
-For the web build, replace the program with `node platform\web\run.mjs build\web\headless_game.wasm`.
+For the web build, use `node platform\web\run.mjs build\web\<program>.wasm` for each program.
 
 ## Build (web)
 
@@ -86,7 +86,7 @@ needs the game installed, and `ctest` run once to build the databases.
 | `standins/` | Small replacements for engine parts the gameplay DLL needs ([list](standins/README.md)) |
 | `platform/` | Code for one target only: `win64/`, `web/` |
 | `third_party/` | SQLite, Lua with 32-bit integers as in the game, and the parts of ICU 4.4 the game's text code uses |
-| `tools/` | Copies the SDK source into `build/` and fixes it for modern compilers; builds the rules and text databases |
+| `tools/` | Copies the SDK source into `build/` and fixes it for modern compilers; builds the databases |
 | `tests/` | Tests, run by `ctest` |
 
 ## Rules

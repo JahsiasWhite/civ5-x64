@@ -58,7 +58,7 @@ bool GenderChoiceSelector::Matches(const char* szKey, unsigned int uiLength) con
     return m_pkArg->m_spString->GetFormByGender(szKey, uiLength, 0) == 1;
 }
 
-bool ChoiceFormat(const ChoiceSelector& kSelector, std::string& strOut)
+bool ParameterTransforms::ChoiceFormat(const ChoiceSelector& kSelector, std::string& strOut) const
 {
     const char* szText = kSelector.m_szText;
     const size_t uiLength = kSelector.m_uiLength;

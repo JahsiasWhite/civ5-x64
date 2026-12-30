@@ -1,0 +1,124 @@
+=== xml
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE GameData [ <!ELEMENT GameData ANY> ]>
+<!-- Column types, defaults and references -->
+<GameData>
+	<Table name="Fruits">
+		<Column name="ID" type="integer" primarykey="true" autoincrement="true"/>
+		<Column name="Type" type="text" notnull="true" unique="true"/>
+		<Column name="Sweet" type="boolean" default="true"/>
+		<Column name="Sour" type="boolean" default="false"/>
+		<Column name="Odd" type="boolean" default="1"/>
+		<Column name="Weight" type="float" default="1.5"/>
+		<Column name="Count" default="12"/>
+		<Column name="Debt" default="-12"/>
+		<Column name="Note" type="text" default="NULL"/>
+		<Column name="Other" type="text" default="some text"/>
+		<Column name="Color" type="text" reference="Colors(Type)" default="NULL"/>
+	</Table>
+	<Table name="Colors">
+		<Column name="Type" type="text" primarykey="1"/>
+		<Column name="PackageID" type="text"/>
+	</Table>
+	<Index name="ByColor" table="Fruits"><Column name="Color" sort="ASC"/><Column name="Type"/></Index>
+	<Fruits>
+		<Row><Type>APPLE</Type><Color>RED</Color><Note>a
+	b  </Note></Row>
+		<Row Type="PEAR" Note="it's" Other='say "it"'><Weight>2.25</Weight></Row>
+		<Row Type="LEMON" Sour="true" Sweet="False" Count="007" Debt="1.2.3" />
+		<Row><Type>LIME</Type><Note>it's</Note><Other></Other><Weight>.5</Weight><Count>5.</Count></Row>
+		<Row><Type>FIG</Type><Note>NULLABLE</Note><Other>trueish</Other><Count>-3</Count><Debt>  7  </Debt></Row>
+		<Row><Type>PLUM &amp; &lt;&#65;&#x42;&#233;&#x20ac;&gt; &quot;&apos;&unknown;</Type><Note><![CDATA[ignored]]>x<!-- y -->z</Note></Row>
+		<InsertOrIgnore><Type>APPLE</Type><Note>ignored</Note></InsertOrIgnore>
+		<Replace><Type>PEAR</Type><Note>replaced</Note></Replace>
+	</Fruits>
+	<Colors>
+		<Row><Type>RED</Type></Row>
+	</Colors>
+</GameData>
+=== xml
+<GameData>
+	<Fruits>
+		<Update><Set Note="it's" Count="5"/><Where Type="APPLE"/></Update>
+		<Update><Set><Other>it's</Other><Weight>3.3</Weight></Set><Where><Type>LEMON</Type><Sour>true</Sour></Where></Update>
+		<Delete Type="LIME"/>
+		<Delete><Type>FIG</Type><Count>-3</Count></Delete>
+	</Fruits>
+</GameData>
+=== tag MY_PACKAGE Colors
+=== xml
+<GameData>
+	<Colors>
+		<Row><Type>BLUE</Type></Row>
+		<Row Type="GREEN"/>
+	</Colors>
+	<Fruits><Row><Type>GRAPE</Type><Color>BLUE</Color></Row></Fruits>
+	<DeleteMissingReferences table="Colors" column="Type"/>
+</GameData>
+=== dump
+=== xml
+<GameData><Fruits><Row></Row></Fruits></GameData>
+=== xml
+<GameData><Table name="Counters"><Column name="ID" primarykey="true"/><Column name="N" default="3"/></Table><Counters><Row/><Row></Row><Row ID="7"/><Row/></Counters></GameData>
+=== xml
+<GameData><Colors><Row><Type>GOLD</Type></Row><Row><Type>RED</Type></Row><Row><Type>GRAY</Type></Row></Colors></GameData>
+=== xml
+<GameData><Colors><InsertOrAbort><Type>GOLD</Type></InsertOrAbort><InsertOrAbort><Type>RED</Type></InsertOrAbort><Row><Type>GRAY</Type></Row></Colors></GameData>
+=== transactions 0
+=== xml
+<GameData><Colors><Row><Type>GOLD</Type></Row><Row><Type>RED</Type></Row><Row><Type>GRAY</Type></Row></Colors></GameData>
+=== xml
+<GameData><Colors><Row><Type>A</Type><Type>B</Type></Row></Colors></GameData>
+=== xml
+<GameData><Colors><Oops><Type>A</Type></Oops></Colors></GameData>
+=== xml
+<GameData><Missing><Row><Type>A</Type></Row></Missing></GameData>
+=== xml
+<GameData><Colors><Row><Missing>A</Missing></Row></Colors></GameData>
+=== xml
+<GameData><Colors><Update><Where Type="RED"/></Update></Colors></GameData>
+=== xml
+<GameData><Colors><Update><Set/><Where Type="RED"/></Update></Colors></GameData>
+=== xml
+<GameData><Colors><Update><Set PackageID="x"/><Where/></Update></Colors></GameData>
+=== xml
+<GameData><Colors><Delete Type="A" Type="B"/></Colors></GameData>
+=== xml
+<GameData><Colors><Delete Missing="A"/></Colors></GameData>
+=== xml
+<GameData><Table name="Empty"/></GameData>
+=== xml
+<GameData><Table><Column name="A"/></Table></GameData>
+=== xml
+<GameData><Table name="Bad"><Row name="A"/></Table></GameData>
+=== xml
+<GameData><Table name="Colors"><Column name="A"/></Table></GameData>
+=== xml
+<GameData><Table name="Bits"><Column name="A" type="boolean" default="maybe" unique="0" notnull="yes"/><Column name="B" type="text" default="x'y"/></Table></GameData>
+=== xml
+<GameData><Index table="Colors"><Column name="Type"/></Index></GameData>
+=== xml
+<GameData><Index name="Two"><Column name="Type"/></Index></GameData>
+=== xml
+<GameData><Index name="Two" table="Colors"></Index></GameData>
+=== xml
+<GameData><Index name="Two" table="Colors"><Column sort="ASC"/></Index></GameData>
+=== xml
+<GameData><DeleteMissingReferences table="Colors"/></GameData>
+=== xml
+<GameData><DeleteMissingReferences column="Type"/></GameData>
+=== xml
+<GameData><Colors><Row><Type>CUT</Type></Row><Row><Type>OFF
+=== xml
+<GameData><Colors><Row><Type>MIXED</Color></Row></Colors></GameData>
+=== xml
+not XML
+=== xml
+=== file missing.xml
+=== xml
+<?xml version="1.0"?><?other thing?><!-- a - b -- c --><GameData  ><Colors  ><Row  Type  =  "SPACED"  /  ></Row></Colors></GameData>
+=== xml
+﻿<GameData><Colors><Row Type="MARKED"></Row><Row Type="A&amp;B&#x1F600;&#65;"/></Colors></GameData>
+=== dump
+=== new
+=== dump
