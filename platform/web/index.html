@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>civ5-port</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px system-ui, sans-serif; margin: 2rem; }
+</style>
+<h1>civ5-port</h1>
+<p>Database test: <strong id="status">running</strong></p>
+<pre id="output"></pre>
+<script type="module">
+  import { run } from './wasi.js';
+
+  const status = document.getElementById('status');
+  const output = document.getElementById('output');
+  try {
+    const response = await fetch('build/db_query.wasm');
+    if (!response.ok) throw new Error('build/web/db_query.wasm not found. Build the web preset first.');
+    const code = await run(await response.arrayBuffer(), (line) => output.append(line, '\n'));
+    status.textContent = code === 0 ? 'passed' : 'failed';
+  } catch (error) {
+    status.textContent = 'failed';
+    output.append(String(error));
+  }
+</script>
+</html>

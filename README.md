@@ -2,7 +2,7 @@
 
 Native x64 and browser builds of Civilization V, made from the source in
 [civ5-decomp](https://github.com/JahsiasWhite/civ5-decomp). Early days: only part of the
-database code runs.
+database code runs. The gameplay DLL compiles but doesn't run yet.
 
 You need your own copy of the game. No game files are, or will be, in this repo.
 
@@ -10,21 +10,21 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 
 | Piece | Decompiled | x64 | Web |
 |---|---|---|---|
-| Build setup | n/a | ✅ Working | ⬜ Not started |
-| Database | 🟡 348 of 355 functions matched | 🟡 Queries run; XML loading not ported | ⬜ Not started |
+| Build setup | n/a | ✅ Working | ✅ Working |
+| Database | 🟡 352 of 355 functions matched | 🟡 Queries run; XML loading not ported | 🟡 Same as x64; files kept in memory only |
 | Localization | 🟡 73 of 339 functions have source | ⬜ Not started | ⬜ Not started |
-| Gameplay DLL | Source released by Firaxis | ⬜ Not started | ⬜ Not started |
+| Gameplay DLL | Source released by Firaxis | 🟡 Compiles, doesn't link yet | 🟡 Compiles, doesn't link yet |
+| Lua | Stock 5.1.5 | ✅ Working | ✅ Working |
 | Engine | 🟡 About 14,100 of 19,200 functions have source | ⬜ Not started | ⬜ Not started |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
 | Audio, input, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 
-✅ works and is tested · 🟡 partly done · ⬜ not started
-
-A piece only counts as working once a test covers it. Update the table in the same commit.
-
 ## Build (x64, Windows)
 
-Needs Git, Python, Ninja and MinGW-w64 (x86_64) on `PATH`.
+Needs Git, Python, Ninja, LLVM and MinGW-w64 (x86_64) on `PATH`.
+
+The gameplay DLL also needs the free Civilization V SDK (Steam, Tools). If it isn't found, set
+`CIV5_SDK_DIR` to its folder. Without it, the DLL and Lua are skipped.
 
 ```powershell
 git submodule update --init
@@ -36,15 +36,34 @@ cmake --build --preset win64
 ctest --preset win64
 ```
 
+## Build (web)
+
+Also needs Node, `wasm-ld` (part of LLVM), and two downloads from
+[wasi-sdk 34](https://github.com/WebAssembly/wasi-sdk/releases), unpacked in `~/.wasi-sdk/34`
+(or the folder in `WASI_DIR`):
+
+- the sysroot, as `wasi-sysroot-34.0/`
+- `libclang_rt.builtins.a` for `wasm32-unknown-wasip1`, in `resource/lib/wasm32-unknown-wasip1/`
+
+```powershell
+cmake --preset web
+cmake --build --preset web
+ctest --preset web
+node platform/web/serve.mjs
+```
+
+The last command serves the test page at http://localhost:8010.
+
 ## Layout
 
 | Folder | What it holds |
 |---|---|
 | `decomp/` | civ5-decomp, pinned to a commit. Never edited here. |
 | `overrides/` | Port versions of decomp files that don't work as they are ([list](overrides/README.md)) |
-| `compat/` | Stand-ins for Visual C++ 2008 library headers |
+| `compat/` | Stand-ins for Visual C++ 2008 and Windows headers |
 | `platform/` | Code for one target only: `win64/`, `web/` |
-| `third_party/` | Stock libraries |
+| `third_party/` | SQLite, and Lua with 32-bit integers as in the game |
+| `tools/` | Copies the SDK source into `build/` and fixes it for modern compilers |
 | `tests/` | Tests, run by `ctest` |
 
 ## Rules
@@ -52,3 +71,4 @@ ctest --preset win64
 - Use the decomp's file unless it can't work here. If it can't, add an override and list it.
 - A fix that still matches the original bytes belongs in civ5-decomp.
 - Shared code stays out of `platform/`.
+- SDK source stays in `build/`. Never commit it.

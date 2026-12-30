@@ -48,7 +48,9 @@ static void TestBusy()
 }
 
 int main() {
-    static_assert(sizeof(void*) == 8, "win64 test");
+#ifdef _WIN32
+    static_assert(sizeof(void*) == 8, "x64 only");
+#endif
     std::vector<std::string> errors;
     {
         Database::Connection db(":memory:", SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE);

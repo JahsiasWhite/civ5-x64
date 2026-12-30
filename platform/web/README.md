@@ -1,4 +1,13 @@
-Code only the browser build uses. Empty so far.
+Code only the browser build uses.
 
-First step: build `tests/db_query.cpp` as WASM. SQLite 3.7.17 has no WASM file layer, so it needs a
-small custom VFS.
+| File | What it does |
+|---|---|
+| `sqlite_vfs.cpp` | SQLite's file layer. Files live in memory, so nothing is saved yet. |
+| `libc.c` | C library calls Lua needs that WASI lacks; they always fail |
+| `wasi.js` | Loads a WASM program and answers its system calls |
+| `run.mjs` | Runs a WASM program in Node, for `ctest` |
+| `index.html`, `serve.mjs` | Test page and its local server |
+
+To watch for:
+- `wchar_t` is 4 bytes here and 2 on Windows, so `GetText16` and similar need a fix.
+- Everything runs on the page's one thread, and a sleep blocks it.

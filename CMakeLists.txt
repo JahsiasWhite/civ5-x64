@@ -9,6 +9,11 @@ enable_testing()
 
 add_library(sqlite STATIC third_party/sqlite/sqlite3.c)
 target_include_directories(sqlite SYSTEM PUBLIC third_party/sqlite)
+if(WASI)
+  target_sources(sqlite PRIVATE platform/web/sqlite_vfs.cpp)
+  target_compile_definitions(sqlite PRIVATE
+    SQLITE_OS_OTHER=1 SQLITE_THREADSAFE=0 SQLITE_OMIT_LOAD_EXTENSION)
+endif()
 
 # Database: the subset of CvGameDatabase that runs so far.
 decomp_sources(db_sources db
@@ -34,11 +39,15 @@ target_include_directories(civ5_db PUBLIC
 )
 # Static library: nothing to export. Decomp files that redefine this only cause a warning.
 target_compile_definitions(civ5_db PUBLIC CVGAMEDATABASE_API=)
+target_compile_options(civ5_db PUBLIC
+  "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include \"${PROJECT_SOURCE_DIR}/compat/msvc.h\">")
 target_link_libraries(civ5_db PUBLIC sqlite)
 
 add_executable(db_query tests/db_query.cpp)
 target_link_libraries(db_query PRIVATE civ5_db)
-if(MINGW)
-  target_link_options(db_query PRIVATE -static)
+if(WASI)
+  set_target_properties(db_query PROPERTIES SUFFIX .wasm)
 endif()
 add_test(NAME db_query COMMAND db_query)
+
+include(cmake/GameCore.cmake)

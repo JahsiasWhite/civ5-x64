@@ -6,14 +6,44 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/win64",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-        "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
-        "CMAKE_CXX_COMPILER": "x86_64-w64-mingw32-g++"
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      },
+      "toolchainFile": "${sourceDir}/cmake/win64.cmake"
+    },
+    {
+      "name": "web",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/web",
+      "toolchainFile": "${sourceDir}/cmake/wasi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
       }
     }
   ],
-  "buildPresets": [{ "name": "win64", "configurePreset": "win64" }],
+  "buildPresets": [
+    {
+      "name": "win64",
+      "configurePreset": "win64"
+    },
+    {
+      "name": "web",
+      "configurePreset": "web"
+    }
+  ],
   "testPresets": [
-    { "name": "win64", "configurePreset": "win64", "output": { "outputOnFailure": true } }
+    {
+      "name": "win64",
+      "configurePreset": "win64",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "web",
+      "configurePreset": "web",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
   ]
 }
