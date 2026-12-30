@@ -1,0 +1,140 @@
+sql	CREATE TABLE Languages (ID INTEGER PRIMARY KEY, Type TEXT, Name TEXT, PluralRule INTEGER)
+sql	CREATE TABLE LocalizedText (Language TEXT, Tag TEXT, Text TEXT, Gender TEXT, Plurality TEXT, PRIMARY KEY (Language, Tag))
+sql	CREATE TABLE LanguagePriorities (LanguageSet TEXT, Language TEXT, Priority INTEGER)
+sql	INSERT INTO Languages VALUES (0, 'en_US', 'English', 2), (1, 'fr_FR', 'French', 3), (2, 'pl_PL', 'Polish', 10), (3, 'de_DE', 'German', 2), (4, 'ar_EG', 'Arabic', 13)
+sql	INSERT INTO LanguagePriorities VALUES ('en_US', 'en_US', 100), ('fr_FR', 'fr_FR', 100), ('fr_FR', 'en_US', 50), ('pl_PL', 'pl_PL', 100), ('pl_PL', 'en_US', 50)
+sql	INSERT INTO LocalizedText VALUES ('en_US', 'DOG', 'dog|dogs', 'neuter', '1|2'), ('fr_FR', 'DOG', 'chien|chiens|chienne|chiennes', 'masculine|masculine|feminine|feminine', '1|2|1|2'), ('pl_PL', 'DOG', 'pies|psy|psów', 'masculine:animate', '1|2|3')
+sql	INSERT INTO LocalizedText VALUES ('en_US', 'HERO', 'hero|heroine', 'masculine:vowel|feminine:vowel', NULL), ('en_US', 'COUNT', '{1_Num} {2_What*{1}}', NULL, NULL), ('en_US', 'ONLY', 'only in English', NULL, NULL)
+init	en_US	0
+  started
+text	{1_Num} {2_Num} {3} {4}	1	i:-1234567	l:5000000000	f:1.5	d:2.675
+  warning: A resource bundle lookup returned a result from the root locale (not an error).
+  = -1,234,567 5,000,000,000 1.5 2.675
+text	{2}, then {1}	1	s:first	s:second
+  = second, then first
+text	{1:number "#.#"} {1:number 000} {1:number}	1	d:3.14159
+  = 3.1 003 3.142
+text	{1:percent} {1:currency} {1:roman} {1:spellout} {1:ordinal}	1	i:42
+  warning: A resource bundle lookup returned a result from the root locale (not an error).
+  warning: ICU: A resource bundle lookup returned a fallback result (not an error)
+  warning: ICU: A resource bundle lookup returned a fallback result (not an error)
+  = 4,200% $42.00 XLII forty-two 42ⁿᵈ
+text	{1:upper} {1:lower} {1:title} {2:textkey}	1	s:straße Étude	s:HERO
+  = STRASSE ÉTUDE straße étude  hero
+text	{1:upper}	1	i:5
+  error: FormatUppercase: Unsupported argument, must be string.
+  error: Failed to transform argument. {1:upper}
+  error: Failed to evaluate parameter 1. {1:upper}
+  = 
+text	{1:number}	1	s:five
+  error: FormatNumber: Unsupported, must be numeric argument
+  error: Failed to transform argument. {1:number}
+  error: Failed to evaluate parameter 1. {1:number}
+  = 
+key	COUNT	1	i:1	s:DOG
+  = 1 dog
+key	COUNT	1	i:3	s:DOG
+  = 3 dogs
+key	DOG	2
+  = dogs
+  forms: 1,0 2,0
+key	MISSING	1
+  = MISSING
+text	{DOG} {DOG[2]} {DOG*5} {HERO^'feminine'} {@1} {HERO:gender masculine?he; feminine?she;}	1	s:DOG
+  = dog dogs dogs heroine dog he
+text	{1_Num} {2: plural 1?{2}; other?{1} of {2[2]};}	1	i:4	s:DOG
+  = 4 dog
+text	{1:plural 1?one; 2?several;} {2:plural 1?one; 2?several;}	1	i:1	i:9
+  = one several
+text	{1^{2}} {1^'feminine' *2}	1	s:HERO	s:HERO
+  error: Could not deduce form based on gender and plurality.
+  error: Failed to evaluate parameter 2. {1^{2}} {1^'feminine' *2}
+  = 
+text	{COUNT<<{2}<<{1}}	1	s:DOG	i:7
+  = 7 dogs
+text	one|two	2	P:1|2	G:masculine:a,b|feminine:c	q:2,feminine	q:1,masculine:a
+  plurality set
+  gender set
+  matches: 2 0 2 2
+  matches: 1 0 1 1
+  = two
+  forms: 1,1 2,2
+text	one|two	1	P:3	G:nothing	n:1	n:2
+  plurality refused
+  gender set
+  plurality set
+  plurality refused
+  = one
+  forms: 1,0 1,0
+text	one|two	3
+  = 
+  forms: 1,1 1,1
+text	{0}	1	i:1
+  error: Parameters start with index 1 and not 0. {0}
+  = 
+text	{1	1	i:1
+  error: End of string met while parsing. {1
+  = 
+text	{2}	1	i:1
+  error: Missing argument 2. ({2})
+  error: Failed to evaluate parameter 1. {2}
+  = 
+text	{1:shout}	1	i:1
+  error: Cannot find style. ({1:shout}) (shout)
+  error: Failed to evaluate parameter 1. {1:shout}
+  = 
+text	{1<{2}}	1	i:1	i:2
+  error: Expected '<<' got '<'. {1<{2}}
+  = 
+text	{@1}	1	i:1
+  error: Expected argument(1) to be of type 'string' for dictionary lookup. ({@1})
+  error: Failed to evaluate parameter 1. {@1}
+  = 
+text	{?}	1
+  error: Parameter must start with index or identifier. {?}
+  = 
+text	{DOG*'many'}	1
+  error: Form Specifier must evaluate to an integer value.
+  error: Failed to evaluate parameter 1. {DOG*'many'}
+  = 
+text	{1:plural 1?one}	1	i:1
+  error: conditional transform: End of string while searching for ';'.
+  error: Failed to transform argument. {1:plural 1?one}
+  error: Failed to evaluate parameter 1. {1:plural 1?one}
+  = 
+text	{1[2}	1	s:DOG
+  error: Expected ']'. {1[2}
+  = 
+compare	cote	côte
+  = -1
+compare	b	A
+  = 1
+language	fr_FR
+  now fr_FR
+text	{1_Num} {2*{1}} {2^'feminine' *{1}} {3} {1:spellout}	1	i:1234	s:DOG	s:ONLY
+  warning: A resource bundle lookup returned a result from the root locale (not an error).
+  warning: ICU: A resource bundle lookup returned a fallback result (not an error)
+  = 1 234 chiens chiennes only in English mille-deux-cent-trente-quatre
+compare	cote	côte
+  = -1
+language	pl_PL
+  now pl_PL
+text	{1*2} {1*5} {1*22} {2_Num}	1	s:DOG	d:12345.6
+  error: Could not deduce form based on plurality.
+  error: Failed to evaluate parameter 2. {1*2} {1*5} {1*22} {2_Num}
+  = 
+language	ar_EG
+  now ar_EG
+text	{1_Num} {1:plural 1?a; 2?b; 3?c; 4?d; 5?e; 6?f;}	1	i:103
+  warning: ICU: A resource bundle lookup returned a fallback result (not an error)
+  = ١٠٣ c
+language	xx_XX
+  error: Could not set language to xx_XX.  No table exists for it in the dictionary.
+  still ar_EG
+language	de_DE
+  now de_DE
+text	{1_Num} {1:ordinal} {1:spellout}	1	i:1234
+  warning: A resource bundle lookup returned a result from the root locale (not an error).
+  warning: A resource bundle lookup returned a result from the root locale (not an error).
+  warning: ICU: A resource bundle lookup returned a fallback result (not an error)
+  = 1.234 1.234. ein­tausend­zwei­hundert­vier­und­dreißig

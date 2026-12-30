@@ -1,0 +1,54 @@
+# The original DLL's answers are in localization_expected.txt.
+sql	CREATE TABLE Languages (ID INTEGER PRIMARY KEY, Type TEXT, Name TEXT, PluralRule INTEGER)
+sql	CREATE TABLE LocalizedText (Language TEXT, Tag TEXT, Text TEXT, Gender TEXT, Plurality TEXT, PRIMARY KEY (Language, Tag))
+sql	CREATE TABLE LanguagePriorities (LanguageSet TEXT, Language TEXT, Priority INTEGER)
+sql	INSERT INTO Languages VALUES (0, 'en_US', 'English', 2), (1, 'fr_FR', 'French', 3), (2, 'pl_PL', 'Polish', 10), (3, 'de_DE', 'German', 2), (4, 'ar_EG', 'Arabic', 13)
+sql	INSERT INTO LanguagePriorities VALUES ('en_US', 'en_US', 100), ('fr_FR', 'fr_FR', 100), ('fr_FR', 'en_US', 50), ('pl_PL', 'pl_PL', 100), ('pl_PL', 'en_US', 50)
+sql	INSERT INTO LocalizedText VALUES ('en_US', 'DOG', 'dog|dogs', 'neuter', '1|2'), ('fr_FR', 'DOG', 'chien|chiens|chienne|chiennes', 'masculine|masculine|feminine|feminine', '1|2|1|2'), ('pl_PL', 'DOG', 'pies|psy|psów', 'masculine:animate', '1|2|3')
+sql	INSERT INTO LocalizedText VALUES ('en_US', 'HERO', 'hero|heroine', 'masculine:vowel|feminine:vowel', NULL), ('en_US', 'COUNT', '{1_Num} {2_What*{1}}', NULL, NULL), ('en_US', 'ONLY', 'only in English', NULL, NULL)
+init	en_US	0
+# Numbers and arguments
+text	{1_Num} {2_Num} {3} {4}	1	i:-1234567	l:5000000000	f:1.5	d:2.675
+text	{2}, then {1}	1	s:first	s:second
+text	{1:number "#.#"} {1:number 000} {1:number}	1	d:3.14159
+text	{1:percent} {1:currency} {1:roman} {1:spellout} {1:ordinal}	1	i:42
+text	{1:upper} {1:lower} {1:title} {2:textkey}	1	s:straße Étude	s:HERO
+text	{1:upper}	1	i:5
+text	{1:number}	1	s:five
+# Text keys and forms
+key	COUNT	1	i:1	s:DOG
+key	COUNT	1	i:3	s:DOG
+key	DOG	2
+key	MISSING	1
+text	{DOG} {DOG[2]} {DOG*5} {HERO^'feminine'} {@1} {HERO:gender masculine?he; feminine?she;}	1	s:DOG
+text	{1_Num} {2: plural 1?{2}; other?{1} of {2[2]};}	1	i:4	s:DOG
+text	{1:plural 1?one; 2?several;} {2:plural 1?one; 2?several;}	1	i:1	i:9
+text	{1^{2}} {1^'feminine' *2}	1	s:HERO	s:HERO
+text	{COUNT<<{2}<<{1}}	1	s:DOG	i:7
+text	one|two	2	P:1|2	G:masculine:a,b|feminine:c	q:2,feminine	q:1,masculine:a
+text	one|two	1	P:3	G:nothing	n:1	n:2
+text	one|two	3
+# Mistakes
+text	{0}	1	i:1
+text	{1	1	i:1
+text	{2}	1	i:1
+text	{1:shout}	1	i:1
+text	{1<{2}}	1	i:1	i:2
+text	{@1}	1	i:1
+text	{?}	1
+text	{DOG*'many'}	1
+text	{1:plural 1?one}	1	i:1
+text	{1[2}	1	s:DOG
+# Languages
+compare	cote	côte
+compare	b	A
+language	fr_FR
+text	{1_Num} {2*{1}} {2^'feminine' *{1}} {3} {1:spellout}	1	i:1234	s:DOG	s:ONLY
+compare	cote	côte
+language	pl_PL
+text	{1*2} {1*5} {1*22} {2_Num}	1	s:DOG	d:12345.6
+language	ar_EG
+text	{1_Num} {1:plural 1?a; 2?b; 3?c; 4?d; 5?e; 6?f;}	1	i:103
+language	xx_XX
+language	de_DE
+text	{1_Num} {1:ordinal} {1:spellout}	1	i:1234

@@ -3,6 +3,7 @@
 // The DLL writes to the database. Without one, a tiny one in memory is used.
 #include "CvGameCoreDLLPCH.h"
 #include "CvGameDatabase.h"
+#include "CvLocalization.h"
 #include "headless_engine.h"
 #include <cstdio>
 
@@ -11,6 +12,8 @@ BOOL APIENTRY DllMain(HANDLE, DWORD, LPVOID);
 
 extern const size_t port_connection_size;
 extern const size_t port_results_size;
+extern const size_t port_string_size;
+extern const size_t port_argument_size;
 
 static bool g_passed = true;
 static void Check(bool ok, const char* what)
@@ -25,6 +28,8 @@ int main(int argc, char** argv)
 {
     Check(sizeof(Database::Connection) == port_connection_size, "Connection is the same size in the SDK and the port");
     Check(sizeof(Database::Results) == port_results_size, "Results is the same size in the SDK and the port");
+    Check(sizeof(Localization::String) == port_string_size, "String is the same size in the SDK and the port");
+    Check(sizeof(Localization::ParameterArgument) == port_argument_size, "ParameterArgument is the same size in the SDK and the port");
 
     const bool real = argc > 1;
     Database::Connection database;

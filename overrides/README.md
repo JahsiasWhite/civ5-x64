@@ -22,3 +22,18 @@
 | `db/f_10007520` | `~Results` is inline in the decomp; the gameplay DLL links to it | No |
 | `db/other_names` | Functions some files call under another name | No |
 | `db/sqlite_glue` | SQLite internals the DLL calls directly | No |
+
+`overrides/loc/` and `include/Localization/` hold the localization functions that have no source yet, or whose
+decomp file uses `unsigned int` for sizes, stand-in classes or raw pointers. They can go as civ5-decomp gets them.
+
+| File | What it holds |
+|---|---|
+| `shared_string`, `string`, `single_form_string` | Text, its forms, and composing it with arguments |
+| `parser` | The `{1_Name}` syntax, and genders |
+| `parameter_transforms`, `choice_format` | `{1:number}`, `{1:plural ...}` and the like, through ICU |
+| `language`, `plurality_rules` | Languages and their plural rules |
+| `string_dictionary`, `system` | Lookup in the text database, and start-up |
+| `icu_status` | What the original logs for each ICU error |
+
+Known differences: the date functions are left out, a log message that's too long is cut off (the original stops the
+program), and an injected parameter that doesn't exist is an error (the original reads past the end).

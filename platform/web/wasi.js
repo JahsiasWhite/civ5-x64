@@ -26,7 +26,10 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
   let memory;
   let line = '';
   const decoder = new TextDecoder();
-  const argv = ['program', ...args].map((arg) => new TextEncoder().encode(`${arg}\0`));
+  const encode = (strings) => strings.map((string) => new TextEncoder().encode(`${string}\0`));
+  const argv = encode(['program', ...args]);
+  // The user's language, which ICU uses when it doesn't know the one it's asked for.
+  const environment = encode([`LANG=${Intl.DateTimeFormat().resolvedOptions().locale.replaceAll('-', '_')}`]);
   const files = new Map(); // open files, by number
   const cached = new Map();
   const view = () => new DataView(memory.buffer);
@@ -43,26 +46,25 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
     return OK;
   };
 
+  const writeSizes = (strings, count, size) => {
+    view().setUint32(count, strings.length, true);
+    view().setUint32(size, strings.reduce((sum, string) => sum + string.length, 0), true);
+    return OK;
+  };
+  const writeStrings = (strings, pointers, text) => {
+    strings.forEach((string, i) => {
+      view().setUint32(pointers + i * 4, text, true);
+      new Uint8Array(memory.buffer, text, string.length).set(string);
+      text += string.length;
+    });
+    return OK;
+  };
+
   const calls = {
-    args_sizes_get(count, size) {
-      view().setUint32(count, argv.length, true);
-      view().setUint32(size, argv.reduce((sum, arg) => sum + arg.length, 0), true);
-      return OK;
-    },
-    args_get(pointers, text) {
-      argv.forEach((arg, i) => {
-        view().setUint32(pointers + i * 4, text, true);
-        new Uint8Array(memory.buffer, text, arg.length).set(arg);
-        text += arg.length;
-      });
-      return OK;
-    },
-    environ_sizes_get(count, size) {
-      view().setUint32(count, 0, true);
-      view().setUint32(size, 0, true);
-      return OK;
-    },
-    environ_get: () => OK,
+    args_sizes_get: (count, size) => writeSizes(argv, count, size),
+    args_get: (pointers, text) => writeStrings(argv, pointers, text),
+    environ_sizes_get: (count, size) => writeSizes(environment, count, size),
+    environ_get: (pointers, text) => writeStrings(environment, pointers, text),
     clock_time_get(id, precision, out) {
       const ms = id === 0 ? Date.now() : performance.now();
       view().setBigUint64(out, BigInt(Math.round(ms * 1e6)), true);

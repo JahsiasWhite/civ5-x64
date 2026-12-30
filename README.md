@@ -12,8 +12,8 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 |---|---|---|---|
 | Build setup | n/a | ✅ Working | ✅ Working |
 | Database | 🟡 352 of 355 functions matched | 🟡 Queries run; XML loading not ported | 🟡 Same as x64; files kept in memory only |
-| Localization | 🟡 73 of 339 functions have source | ⬜ Not started | ⬜ Not started |
-| Gameplay DLL | Source released by Firaxis | 🟡 AI games run without graphics; no saves, text or Lua events | 🟡 Same as x64, in the browser too |
+| Localization | 🟡 73 of 339 functions have source; the rest is rewritten here from the original | 🟡 Gives the same text as the original DLL in all ten languages; no dates yet | 🟡 Same as x64 |
+| Gameplay DLL | Source released by Firaxis | 🟡 AI games run without graphics; no saves or Lua events | 🟡 Same as x64, in the browser too |
 | Lua | Stock 5.1.5 | ✅ Working | ✅ Working |
 | Engine | 🟡 About 14,100 of 19,200 functions have source | ⬜ Not started | ⬜ Not started |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
@@ -38,9 +38,9 @@ ctest --preset win64
 
 ### Watch the AI play
 
-With the game installed, `ctest` also plays 50 turns. If it isn't found next to the SDK, set
-`CIV5_GAME_DIR`. To play longer, build the rules database from your install, then give the number
-of turns, a seed and a map script:
+With the game installed, `ctest` also plays 50 turns and checks the text code against the original's answers. If it isn't found next to the SDK, set
+`CIV5_GAME_DIR`. To play longer, build the rules and text databases from your install, then give the
+number of turns, a seed and a map script:
 
 ```powershell
 $game = "C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V"
@@ -49,7 +49,10 @@ $game = "C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization 
 python tools\build_database.py $game build\rules.db
 ```
 ```powershell
-build\win64\headless_game.exe build\rules.db "$game\Assets" 500 1 Pangaea
+python tools\build_text_database.py $game build\text
+```
+```powershell
+build\win64\headless_game.exe build\rules.db build\text\Localization-Merged.db $game 500 1 Pangaea
 ```
 
 For the web build, replace the program with `node platform\web\run.mjs build\web\headless_game.wasm`.
@@ -71,7 +74,7 @@ node platform/web/serve.mjs
 ```
 
 The last command serves a page at http://localhost:8010 that plays AI games on a map you pick. It
-needs the game installed, and `ctest` run once to build the rules database.
+needs the game installed, and `ctest` run once to build the databases.
 
 ## Layout
 
@@ -82,12 +85,13 @@ needs the game installed, and `ctest` run once to build the rules database.
 | `compat/` | Stand-ins for Visual C++ 2008 and Windows headers |
 | `standins/` | Small replacements for engine parts the gameplay DLL needs ([list](standins/README.md)) |
 | `platform/` | Code for one target only: `win64/`, `web/` |
-| `third_party/` | SQLite, and Lua with 32-bit integers as in the game |
-| `tools/` | Copies the SDK source into `build/` and fixes it for modern compilers; builds the rules database |
+| `third_party/` | SQLite, Lua with 32-bit integers as in the game, and the parts of ICU 4.4 the game's text code uses |
+| `tools/` | Copies the SDK source into `build/` and fixes it for modern compilers; builds the rules and text databases |
 | `tests/` | Tests, run by `ctest` |
 
 ## Rules
 
+- Do everything the way the game does. Never invent a format or a shortcut.
 - Use the decomp's file unless it can't work here. If it can't, add an override and list it.
 - A fix that still matches the original bytes belongs in civ5-decomp.
 - Shared code stays out of `platform/`.

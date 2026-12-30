@@ -5,10 +5,17 @@ usage: build_database.py <Civ V folder> <output.db>
 The result holds game data, so keep it out of the repo.
 """
 import os
+import re
 import sqlite3
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
+def parse(path):
+    """An XML file's root. Text keeps its Windows line ends, as in the game's parser."""
+    data = re.sub(rb">[^<]*[^<\s][^<]*<", lambda text: text[0].replace(b"\r", b"&#13;"), path.read_bytes())
+    return ET.fromstring(data)
 
 
 def rules_files(folder):
@@ -102,7 +109,7 @@ class Builder:
 
     def fields(self, table, node):
         """Column names and values, written as attributes or as child elements."""
-        pairs = list(node.attrib.items()) + [(child.tag, (child.text or "").strip()) for child in node]
+        pairs = list(node.attrib.items()) + [(child.tag, (child.text or "").strip(" \t\r\n")) for child in node]
         for i, (name, value) in enumerate(pairs):
             if name.lower() == "id" and value == "":
                 pairs[i] = (name, None)
@@ -134,6 +141,26 @@ class Builder:
                 self.run(where, f"{verb} INTO {name} DEFAULT VALUES")
 
 
+    def load(self, paths):
+        """Creates the tables of all files, then fills them. Returns how many files hold game data."""
+        documents = []
+        for path in paths:
+            root = parse(path)
+            if root.tag == "GameData":
+                documents.append((path.name, root))
+        self.db.execute("BEGIN")
+        for name, root in documents:
+            for node in root.findall("Table"):
+                self.create(name, node)
+        for name, root in documents:
+            for table in root:
+                if table.tag not in ("Table", "Index"):
+                    for node in table:
+                        self.fill(name, table.tag, node)
+        self.db.execute("COMMIT")
+        return len(documents)
+
+
 def main():
     game, output = Path(sys.argv[1]), Path(sys.argv[2])
     if output.exists():
@@ -141,25 +168,11 @@ def main():
     builder = Builder(output)
     builder.db.executescript((game / "Assets/SQL/Civ5EngineDatabaseSchema.sql").read_text("utf-8-sig"))
 
-    documents = []
-    for path in load_order(game):
-        root = ET.parse(path).getroot()
-        if root.tag == "GameData":
-            documents.append((path.name, root))
-    builder.db.execute("BEGIN")
-    for name, root in documents:
-        for node in root.findall("Table"):
-            builder.create(name, node)
-    for name, root in documents:
-        for table in root:
-            if table.tag not in ("Table", "Index"):
-                for node in table:
-                    builder.fill(name, table.tag, node)
-    builder.db.execute("COMMIT")
-
+    count = builder.load(load_order(game))
     for problem in builder.problems:
         print(problem)
-    print(f"{len(documents)} files, {len(builder.problems)} problems")
+    print(f"{count} files, {len(builder.problems)} problems")
 
 
-main()
+if __name__ == "__main__":
+    main()
