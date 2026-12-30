@@ -86,8 +86,10 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
 | `game_core` | The engine's start of the gameplay DLL (`007b2d50`), with its settings from `config.ini` |
 | `engine_utility` | What the DLL asks of the engine (`CvEngineUtilityImpl`) |
-| `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, counters, and what needs redrawing |
+| `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, counters, what needs redrawing, and which leader is talking |
 | `game_starter` | Starting a new single player game (`CvInitMgr`): random settings, players, civilizations and city states, then the DLL's own start |
+| `turn_state` | Who has ended their turn, and the player's commands to the DLL, for one player |
+| `game_view` | One frame of a running game: when the DLL updates and when the turn ends |
 | `engine_ref.h` | Holds one of the DLL's objects |
 | `engine_script_system` | The DLL's way into the engine's Lua, and its calls to `GameEvents` |
 | `not_ported.h` | Stops the program where the original isn't ported, and counts the messages to the interface and graphics that nobody gets |
@@ -98,12 +100,16 @@ Known differences:
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
 - The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
 - `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.
-- About 150 of the DLL's 258 calls to the engine and 50 of its 152 to the interface need the network, graphics, sound or interface, and stop the program. 28 more do once a game is set up.
-- Messages to the interface and the graphics go nowhere; the new game's test lists them.
+- About 45 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
+- Messages to the interface and the graphics go nowhere; the tests list them.
+- `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. It isn't shown here, so from then on a game differs from the original's.
+- A talking leader isn't shown. The game waits, as the original's does, until the program leaves the leader.
+- The player's options are the defaults of `UserSettings.ini`; the file isn't read.
+- Automatic saves aren't written.
 - Steam is never there, so no achievements or statistics, as in the original without Steam.
 - A new game starts as on the machine of its one player. Nothing is sent to other machines, and the player's name isn't read from Steam.
 - Starting a game from a map file, with random settings or as a scenario is untested. Loading a saved game isn't ported.
-- A new game hasn't been compared with one from the original with the same seeds.
+- Neither a new game nor its turns have been compared with the original's with the same seeds.
 - There is no sound, so sounds have no numbers (-1), as in the engine without its sound system.
 - The version is the program's to give; without one it is `UNKNOWN_VERSION`, as in the engine.
 - Nothing is shown or logged when a file can't be opened.

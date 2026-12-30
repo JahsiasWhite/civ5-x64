@@ -9,6 +9,7 @@
 #include "game_core.h"
 #include "game_starter.h"
 #include "not_ported.h"
+#include "turn_state.h"
 #include <vector>
 
 static Ref<ICvPreGame1> GetPreGame() { return Own(DllGetGameContext()->GetPreGame()); }
@@ -295,7 +296,7 @@ static void LaunchGame()
     MessageNotPorted("LaunchGame");
 }
 
-// 004adb80 and 004adaa0, without its reset of the network
+// 004adb80 and 004adaa0
 static void BeginGame()
 {
     bool result = false;
@@ -305,6 +306,7 @@ static void BeginGame()
     for (int i = 0; i < MAX_PLAYERS; ++i)
         Own(game->GetPlayer(static_cast<PlayerTypes>(i)))->LaterInit();
     game->InitTacticalAnalysisMap(Own(DllGetGameContext()->GetMap())->NumPlots());
+    Turns::Reset();
 }
 
 void ConnectLocalPlayer(int number, const char* nickname)

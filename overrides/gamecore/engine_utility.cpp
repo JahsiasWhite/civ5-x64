@@ -7,6 +7,7 @@
 #include "engine_ref.h"
 #include "game_core.h"
 #include "not_ported.h"
+#include "turn_state.h"
 #include "../include/Engine/Packages.h"
 #include <algorithm>
 #include <memory>
@@ -71,11 +72,55 @@ static Ref<ICvPreGame1> PreGame() { return Own(DllGetGameContext()->GetPreGame()
 static Ref<ICvGame1> Game() { return Own(DllGetGameContext()->GetGame()); }
 static Ref<ICvPlayer1> Player(PlayerTypes player) { return Own(Game()->GetPlayer(player)); }
 
-// These do nothing until the game is set up; then they tell the graphics or the interface.
-static void NotPortedInGame(const char* name)
+// These do nothing until the game is set up; then they only tell the graphics or the interface.
+static void MessageInGame(const char* name)
 {
     if (Game()->IsFinalInitialized())
-        NotPorted(name);
+        MessageNotPorted(name);
+}
+
+static void Message(const std::function<void(ICvNetMessageHandler3&)>& message, bool isCommand)
+{
+    const auto run = [message] {
+        const Ref<ICvNetMessageHandler1> handler = Own(DllGetGameContext()->GetNetMessageHandler());
+        message(*Own(handler->QueryInterface<ICvNetMessageHandler3>()));
+    };
+    if (isCommand)
+        Turns::SendCommand(run);
+    else
+        Turns::Send(run);
+}
+// A player's command, which takes back the end of the turn
+static void SendCommand(const std::function<void(ICvNetMessageHandler3&)>& command) { Message(command, true); }
+static void Broadcast(const std::function<void(ICvNetMessageHandler3&)>& message) { Message(message, false); }
+// The active player, if there is one
+static void SendCommand(const std::function<void(ICvNetMessageHandler3&, PlayerTypes)>& command)
+{
+    const PlayerTypes player = Game()->GetActivePlayer();
+    if (player != NO_PLAYER)
+        Message([=](ICvNetMessageHandler3& handler) { command(handler, player); }, true);
+}
+static void Broadcast(const std::function<void(ICvNetMessageHandler3&, PlayerTypes)>& message)
+{
+    const PlayerTypes player = Game()->GetActivePlayer();
+    if (player != NO_PLAYER)
+        Message([=](ICvNetMessageHandler3& handler) { message(handler, player); }, false);
+}
+
+// A copy of the deal goes with the message.
+static void SendDeal(PlayerTypes from, PlayerTypes to, ICvDeal1* deal, const std::function<void(ICvDealAI1&, ICvDeal1*)>& accept)
+{
+    const int id = Own(Game()->GetGameDeals())->CreateDeal();
+    if (const Ref<ICvDeal1> copy = Own(Own(Game()->GetGameDeals())->GetDeal(id)))
+        copy->CopyFrom(deal);
+    Turns::SendCommand([=] {
+        ICvUserInterface2* userInterface = CreateEngineInterface();
+        if (from == Game()->GetActivePlayer() && userInterface->IsDealInTransit())
+            userInterface->SetDealInTransit(false);
+        const Ref<ICvGameDeals1> deals = Own(Game()->GetGameDeals());
+        accept(*Own(Player(to)->GetDealAI()), Own(deals->GetDeal(id)).get());
+        deals->DestroyDeal(id);
+    });
 }
 
 // 007d3270
@@ -124,71 +169,260 @@ public:
     void netMessageDebugLog(const std::string & logMessage) const override { LogNetMessage(logMessage); }
     void sendPlayerInfo(PlayerTypes) override { NotPorted("sendPlayerInfo"); }
     void sendGameInfo(const CvString&, const CvString&) override {}
-    void sendPlayerOption(PlayerOptionTypes, bool) override { NotPorted("sendPlayerOption"); }
-    void sendExtendedGame() override { NotPorted("sendExtendedGame"); }
-    void SendFoundPantheon(PlayerTypes, BeliefTypes) override { NotPorted("SendFoundPantheon"); }
-    void SendFoundReligion(PlayerTypes, ReligionTypes, const char*, BeliefTypes, BeliefTypes, BeliefTypes, BeliefTypes, int, int) override
-        { NotPorted("SendFoundReligion"); }
-    void SendEnhanceReligion(PlayerTypes, ReligionTypes, const char*, BeliefTypes, BeliefTypes, int, int) override
-        { NotPorted("SendEnhanceReligion"); }
-    void SendMoveSpy(PlayerTypes, int, int, int, bool) override { NotPorted("SendMoveSpy"); }
-    void SendStageCoup(PlayerTypes, int) override { NotPorted("SendStageCoup"); }
-    void SendFaithPurchase(PlayerTypes, FaithPurchaseTypes, int) override { NotPorted("SendFaithPurchase"); }
-    void sendAutoMoves() override { NotPorted("sendAutoMoves"); }
-    void sendTurnComplete() override { NotPorted("sendTurnComplete"); }
-    bool HasSentTurnComplete() override { NotPorted("HasSentTurnComplete"); }
-    bool HasReceivedTurnComplete(PlayerTypes) override { NotPorted("HasReceivedTurnComplete"); }
-    bool HasSentTurnAllComplete() override { NotPorted("HasSentTurnAllComplete"); }
-    bool HasReceivedTurnAllComplete(PlayerTypes) override { NotPorted("HasReceivedTurnAllComplete"); }
-    bool HasReceivedTurnAllCompleteFromAllPlayers() override { NotPorted("HasReceivedTurnAllCompleteFromAllPlayers"); }
-    bool sendTurnUnready() override { NotPorted("sendTurnUnready"); }
-    void sendPushMission(int, MissionTypes, int, int, int, bool) override { NotPorted("sendPushMission"); }
-    void sendAutoMission(int) override { NotPorted("sendAutoMission"); }
-    void sendDoCommand(int, CommandTypes, int, int, bool) override { NotPorted("sendDoCommand"); }
-    void sendPushOrder(int, OrderTypes, int, bool, bool, bool) override { NotPorted("sendPushOrder"); }
-    void sendPopOrder(int, int) override { NotPorted("sendPopOrder"); }
-    void sendSwapOrder(int, int) override { NotPorted("sendSwapOrder"); }
-    void sendPurchase(int, UnitTypes, BuildingTypes, ProjectTypes) override { NotPorted("sendPurchase"); }
-    void sendDoTask(int, TaskTypes, int, int, bool, bool, bool, bool) override { NotPorted("sendDoTask"); }
-    void sendResearch(TechTypes, int, PlayerTypes, bool) override { NotPorted("sendResearch"); }
+    void sendPlayerOption(PlayerOptionTypes eOption, bool bValue) override;
+    void sendExtendedGame() override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler, PlayerTypes player) { handler.ResponseExtendedGame(player); });
+    }
+    void SendFoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler) { handler.ResponseFoundPantheon(ePlayer, eBelief); });
+    }
+    void SendFoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1,
+        BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, int iCityX, int iCityY) override
+    {
+        const CvString name = szCustomName ? szCustomName : "";
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseFoundReligion(ePlayer, eReligion, name.c_str(), eBelief1, eBelief2, eBelief3, eBelief4, iCityX,
+                iCityY); });
+    }
+    void SendEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1,
+        BeliefTypes eBelief2, int iCityX, int iCityY) override
+    {
+        const CvString name = szCustomName ? szCustomName : "";
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseEnhanceReligion(ePlayer, eReligion, name.c_str(), eBelief1, eBelief2, iCityX, iCityY); });
+    }
+    void SendMoveSpy(PlayerTypes ePlayer, int iSpyIndex, int iTargetPlayer, int iTargetCity, bool bAsDiplomat) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseMoveSpy(ePlayer, iSpyIndex, iTargetPlayer, iTargetCity, bAsDiplomat); });
+    }
+    void SendStageCoup(PlayerTypes eSpyPlayer, int iSpyIndex) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler) { handler.ResponseStageCoup(eSpyPlayer, iSpyIndex); });
+    }
+    void SendFaithPurchase(PlayerTypes ePlayer, FaithPurchaseTypes eFaithPurchaseType, int iFaithPurchaseIndex) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseFaithPurchase(ePlayer, eFaithPurchaseType, iFaithPurchaseIndex); });
+    }
+    void sendAutoMoves() override { SendCommand([](ICvNetMessageHandler3&, PlayerTypes) {}); }
+    void sendTurnComplete() override { Turns::SendTurnComplete(); }
+    bool HasSentTurnComplete() override { return Turns::HasSentTurnComplete(); }
+    bool HasReceivedTurnComplete(PlayerTypes eID) override { return Turns::HasReceivedTurnComplete(eID); }
+    bool HasSentTurnAllComplete() override { return Turns::HasSentAllComplete(); }
+    bool HasReceivedTurnAllComplete(PlayerTypes eID) override { return Turns::HasReceivedAllComplete(eID); }
+    bool HasReceivedTurnAllCompleteFromAllPlayers() override { return Turns::AllSlotsSynced(); }
+    bool sendTurnUnready() override { return Turns::SendTurnUnready(); }
+    // 006ca120
+    void sendPushMission(int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift) override
+    {
+        const PlayerTypes active = Game()->GetActivePlayer();
+        if (active == NO_PLAYER)
+            return;
+        const Ref<ICvUnit1> unit = Own(Player(active)->GetUnit(iUnitID));
+        if (!bShift && (!unit || unit->IsBusy()))
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponsePushMission(player, iUnitID, eMission, iData1, iData2, iFlags, bShift); });
+    }
+    void sendAutoMission(int iUnitID) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player) { handler.ResponseAutoMission(player, iUnitID); });
+    }
+    void sendDoCommand(int iUnitID, CommandTypes eCommand, int iData1, int iData2, bool bAlt) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseDoCommand(player, iUnitID, eCommand, iData1, iData2, bAlt); });
+    }
+    void sendPushOrder(int iCityID, OrderTypes eOrder, int iData, bool bAlt, bool bShift, bool bCtrl) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseCityPushOrder(player, iCityID, eOrder, iData, bAlt, bShift, bCtrl); });
+    }
+    void sendPopOrder(int iCity, int iNum) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player) { handler.ResponseCityPopOrder(player, iCity, iNum); });
+    }
+    void sendSwapOrder(int iCity, int iNum0) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player) { handler.ResponseCitySwapOrder(player, iCity, iNum0); });
+    }
+    void sendPurchase(int iCity, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType) override
+        { sendPurchase(iCity, eUnitType, eBuildingType, eProjectType, NO_YIELD); }
+    void sendDoTask(int iCity, TaskTypes eTask, int iData1, int iData2, bool bOption, bool bAlt, bool bShift,
+        bool bCtrl) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseCityDoTask(player, iCity, eTask, iData1, iData2, bOption, bAlt, bShift, bCtrl); });
+    }
+    void sendResearch(TechTypes eTech, int iDiscover, PlayerTypes ePlayerToStealFrom, bool bShift) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseResearch(player, eTech, iDiscover, ePlayerToStealFrom, bShift); });
+    }
     void sendChat(const CvString&, ChatTargetTypes, PlayerTypes) override { NotPorted("sendChat"); }
     void sendPing(int, int) override { NotPorted("sendPing"); }
     void sendPause(int) override { NotPorted("sendPause"); }
-    void sendChangeWar(TeamTypes, bool) override { NotPorted("sendChangeWar"); }
-    void sendIgnoreWarning(TeamTypes) override { NotPorted("sendIgnoreWarning"); }
-    void SendPledgeMinorProtection(PlayerTypes, bool) override { NotPorted("SendPledgeMinorProtection"); }
-    void SendMinorNoUnitSpawning(PlayerTypes, bool) override { NotPorted("SendMinorNoUnitSpawning"); }
-    void SendLiberateMinor(PlayerTypes, int) override { NotPorted("SendLiberateMinor"); }
-    void sendUpdatePolicies(bool, int, bool) override { NotPorted("sendUpdatePolicies"); }
-    void SendDiploVote(PlayerTypes) override { NotPorted("SendDiploVote"); }
-    void sendLaunch(PlayerTypes, VictoryTypes) override { NotPorted("sendLaunch"); }
+    void sendChangeWar(TeamTypes iRivalTeam, bool bWar) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseChangeWar(player, iRivalTeam, bWar); });
+    }
+    void sendIgnoreWarning(TeamTypes iRivalTeam) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseIgnoreWarning(player, iRivalTeam); });
+    }
+    void SendPledgeMinorProtection(PlayerTypes eMinor, bool bValue) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponsePledgeMinorProtection(player, eMinor, bValue, false); });
+    }
+    void SendMinorNoUnitSpawning(PlayerTypes eMinor, bool bValue) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseMinorNoUnitSpawning(player, eMinor, bValue); });
+    }
+    void SendLiberateMinor(PlayerTypes eMinor, int iCityID) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseLiberatePlayer(player, eMinor, iCityID); });
+    }
+    void sendUpdatePolicies(bool bNOTPolicyBranch, int iID, bool bValue) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseUpdatePolicies(player, bNOTPolicyBranch, iID, bValue); });
+    }
+    void SendDiploVote(PlayerTypes eVotePlayer) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseDiploVote(player, eVotePlayer); });
+    }
+    void sendLaunch(PlayerTypes ePlayer, VictoryTypes eVictory) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler, PlayerTypes) { handler.ResponseLaunchSpaceship(ePlayer, eVictory); });
+    }
     void sendAdvancedStartAction(AdvancedStartActionTypes, PlayerTypes, int, int, int, bool) override {}
     void sendMinorCivQuestNoInterest(PlayerTypes, bool) override {}
     void sendMinorCivQuestCompleted(PlayerTypes, bool) override {}
     void sendMinorCivIntrusion(PlayerTypes, int) override {}
-    void sendMinorCivEnterTerritory(PlayerTypes) override { NotPorted("sendMinorCivEnterTerritory"); }
-    void sendBarbarianRansom(int, int) override { NotPorted("sendBarbarianRansom"); }
-    void sendGiftUnit(PlayerTypes, int) override { NotPorted("sendGiftUnit"); }
-    void sendReturnCivilian(bool, PlayerTypes, int) override { NotPorted("sendReturnCivilian"); }
-    void SendUpdateCityCitizens(int) override { NotPorted("SendUpdateCityCitizens"); }
-    void SendSellBuilding(int, BuildingTypes) override { NotPorted("SendSellBuilding"); }
-    void SendRenameCity(int, CvString) override { NotPorted("SendRenameCity"); }
-    void SendRenameUnit(int, CvString) override { NotPorted("SendRenameUnit"); }
+    // The message does nothing when it arrives
+    void sendMinorCivEnterTerritory(PlayerTypes) override { SendCommand([](ICvNetMessageHandler3&, PlayerTypes) {}); }
+    void sendBarbarianRansom(int iOptionChosen, int iUnitID) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseBarbarianRansom(player, iOptionChosen, iUnitID); });
+    }
+    void sendGiftUnit(PlayerTypes eMinor, int iUnitID) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseGiftUnit(player, eMinor, iUnitID); });
+    }
+    void sendReturnCivilian(bool bReturn, PlayerTypes ePlayer, int iUnitID) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseReturnCivilian(player, ePlayer, iUnitID, bReturn); });
+    }
+    void SendUpdateCityCitizens(int iCityID) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseUpdateCityCitizens(player, iCityID); });
+    }
+    void SendSellBuilding(int iCityID, BuildingTypes eBuilding) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseSellBuilding(player, iCityID, eBuilding); });
+    }
+    void SendRenameCity(int iCityID, CvString szName) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseRenameCity(player, iCityID, szName.c_str()); });
+    }
+    void SendRenameUnit(int iUnitID, CvString szName) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseRenameUnit(player, iUnitID, szName.c_str()); });
+    }
     void sendPlayerHurry(HurryTypes) override {}
-    void sendSwapUnits(int, MissionTypes, int, int, int, bool) override { NotPorted("sendSwapUnits"); }
-    void sendCityBuyPlot(int, int, int) override { NotPorted("sendCityBuyPlot"); }
-    void sendMinorPledgeProtection(PlayerTypes, PlayerTypes, bool, bool) override { NotPorted("sendMinorPledgeProtection"); }
-    void sendMinorGiftGold(PlayerTypes, int) override { NotPorted("sendMinorGiftGold"); }
-    void sendMinorGiftTileImprovement(PlayerTypes, PlayerTypes, int, int) override
-        { NotPorted("sendMinorGiftTileImprovement"); }
-    void sendMinorBullyGold(PlayerTypes, PlayerTypes, int) override { NotPorted("sendMinorBullyGold"); }
-    void sendMinorBullyUnit(PlayerTypes, PlayerTypes, UnitTypes) override { NotPorted("sendMinorBullyUnit"); }
-    void sendMinorBuyout(PlayerTypes, PlayerTypes) override { NotPorted("sendMinorBuyout"); }
-    void sendGreatPersonChoice(PlayerTypes, UnitTypes) override { NotPorted("sendGreatPersonChoice"); }
-    void sendMayaBonusChoice(PlayerTypes, UnitTypes) override { NotPorted("sendMayaBonusChoice"); }
-    void sendFaithGreatPersonChoice(PlayerTypes, UnitTypes) override { NotPorted("sendFaithGreatPersonChoice"); }
-    void sendSetCityAIFocus(int, CityAIFocusTypes) override { NotPorted("sendSetCityAIFocus"); }
-    void sendSetCityAvoidGrowth(int, bool) override { NotPorted("sendSetCityAvoidGrowth"); }
+    void sendSwapUnits(int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseSwapUnits(player, iUnitID, eMission, iData1, iData2, iFlags, bShift); });
+    }
+    void sendCityBuyPlot(int iCityID, int iX, int iY) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseCityBuyPlot(player, iCityID, iX, iY); });
+    }
+    void sendMinorPledgeProtection(PlayerTypes eMajor, PlayerTypes eMinor, bool bProtect, bool bPledgeNowBroken) override
+    {
+        if (eMajor == NO_PLAYER || eMinor == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler)
+            { handler.ResponsePledgeMinorProtection(eMajor, eMinor, bProtect, bPledgeNowBroken); });
+    }
+    void sendMinorGiftGold(PlayerTypes eMinor, int iGold) override
+    {
+        if (eMinor == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseMinorCivGiftGold(player, eMinor, iGold); });
+    }
+    void sendMinorGiftTileImprovement(PlayerTypes eMajor, PlayerTypes eMinor, int iPlotX, int iPlotY) override
+    {
+        if (eMajor == NO_PLAYER || eMinor == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseMinorCivGiftTileImprovement(eMajor, eMinor, iPlotX, iPlotY); });
+    }
+    void sendMinorBullyGold(PlayerTypes eBully, PlayerTypes eMinor, int iGold) override
+    {
+        if (eMinor == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseMinorCivBullyGold(eBully, eMinor, iGold); });
+    }
+    void sendMinorBullyUnit(PlayerTypes eBully, PlayerTypes eMinor, UnitTypes eUnitType) override
+    {
+        if (eMinor == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseMinorCivBullyUnit(eBully, eMinor, eUnitType); });
+    }
+    void sendMinorBuyout(PlayerTypes eMajor, PlayerTypes eMinor) override
+    {
+        if (eMinor == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseMinorCivBuyout(eMajor, eMinor); });
+    }
+    void sendGreatPersonChoice(PlayerTypes ePlayer, UnitTypes eUnit) override
+    {
+        if (ePlayer == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseGreatPersonChoice(ePlayer, eUnit); });
+    }
+    void sendMayaBonusChoice(PlayerTypes ePlayer, UnitTypes eUnit) override
+    {
+        if (ePlayer == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseMayaBonusChoice(ePlayer, eUnit); });
+    }
+    void sendFaithGreatPersonChoice(PlayerTypes ePlayer, UnitTypes eUnit) override
+    {
+        if (ePlayer == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseFaithGreatPersonChoice(ePlayer, eUnit); });
+    }
+    void sendSetCityAIFocus(int iCityID, CityAIFocusTypes eFocus) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseSetCityAIFocus(player, iCityID, eFocus); });
+    }
+    void sendSetCityAvoidGrowth(int iCityID, bool bAvoidGrowth) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseSetCityAvoidGrowth(player, iCityID, bAvoidGrowth); });
+    }
     void sendUnitSyncCheck(PlayerTypes, int, FMemoryStream &, const std::vector<std::pair<std::string, std::string> > &) const override
         { NotPorted("sendUnitSyncCheck"); }
     void sendPlotSyncCheck(PlayerTypes, short, short, FMemoryStream &, const std::vector<std::pair<std::string, std::string> > &) const override
@@ -199,24 +433,55 @@ public:
         { NotPorted("sendRandomNumberGeneratorSyncCheck"); }
     void sendPlayerSyncCheck(PlayerTypes, FMemoryStream &, const std::vector<std::pair<std::string, std::string> > &) const override
         { NotPorted("sendPlayerSyncCheck"); }
-    void sendFromUIDiploEvent(PlayerTypes, FromUIDiploEventTypes, int, int) override { NotPorted("sendFromUIDiploEvent"); }
-    void sendNetDealAccepted(PlayerTypes, PlayerTypes, ICvDeal1*, int, int, int) const override
-        { NotPorted("sendNetDealAccepted"); }
-    void sendNetDemandAccepted(PlayerTypes, PlayerTypes, ICvDeal1*) const override { NotPorted("sendNetDemandAccepted"); }
+    void sendFromUIDiploEvent(PlayerTypes eOtherPlayer, FromUIDiploEventTypes eEvent, int iArg1, int iArg2) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseDiplomacyFromUI(player, eOtherPlayer, eEvent, iArg1, iArg2); });
+    }
+    // 007c8470
+    void sendNetDealAccepted(PlayerTypes fromPlayer, PlayerTypes toPlayer, ICvDeal1* pDeal, int iDealValueToMe,
+        int iValueImOffering, int iValueTheyreOffering) const override
+    {
+        SendDeal(fromPlayer, toPlayer, pDeal, [=](ICvDealAI1& ai, ICvDeal1* deal)
+            { ai.DoAcceptedDeal(fromPlayer, deal, iDealValueToMe, iValueImOffering, iValueTheyreOffering); });
+    }
+    // 007c8800
+    void sendNetDemandAccepted(PlayerTypes fromPlayer, PlayerTypes toPlayer, ICvDeal1* pDeal) const override
+        { SendDeal(fromPlayer, toPlayer, pDeal, [=](ICvDealAI1& ai, ICvDeal1* deal) { ai.DoAcceptedDemand(fromPlayer, deal); }); }
     void sendTurnReminder(PlayerTypes) override { NotPorted("sendTurnReminder"); }
-    void sendGoodyChoice(PlayerTypes, int, int, GoodyTypes, int) override { NotPorted("sendGoodyChoice"); }
-    void sendSetSwappableGreatWork(PlayerTypes, int, int) override { NotPorted("sendSetSwappableGreatWork"); }
-    void sendSwapGreatWorks(PlayerTypes, int, PlayerTypes, int) override { NotPorted("sendSwapGreatWorks"); }
-    void sendMoveGreatWorks(PlayerTypes, int, int, int, int, int, int) override { NotPorted("sendMoveGreatWorks"); }
+    void sendGoodyChoice(PlayerTypes ePlayerID, int iPlotX, int iPlotY, GoodyTypes eGoody, int iUnitID) override
+    {
+        if (ePlayerID == NO_PLAYER)
+            return;
+        SendCommand([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseGoodyChoice(ePlayerID, iPlotX, iPlotY, eGoody, iUnitID); });
+    }
+    void sendSetSwappableGreatWork(PlayerTypes ePlayer, int iWorkClass, int iWorkIndex) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseSetSwappableGreatWork(ePlayer, iWorkClass, iWorkIndex); });
+    }
+    void sendSwapGreatWorks(PlayerTypes ePlayer1, int iWork1, PlayerTypes ePlayer2, int iWork2) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseSwapGreatWorks(ePlayer1, iWork1, ePlayer2, iWork2); });
+    }
+    void sendMoveGreatWorks(PlayerTypes ePlayer, int iCity1, int iBuildingClass1, int iWorkIndex1, int iCity2,
+        int iBuildingClass2, int iWorkIndex2) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseMoveGreatWorks(ePlayer, iCity1, iBuildingClass1, iWorkIndex1, iCity2, iBuildingClass2,
+                iWorkIndex2); });
+    }
     void netDisconnect() override { NotPorted("netDisconnect"); }
-    void sendPlayerInitialAIProcessed() const override { NotPorted("sendPlayerInitialAIProcessed"); }
+    void sendPlayerInitialAIProcessed() const override {} // only for players who join a network game
     void hotJoinComplete() const override {}
     bool allAIProcessedThisTurn() const override { return allAICivsProcessedThisTurn(); }
     int getMillisecsPerTurn() override { return 100; }
     float getSecsPerTurn() override { return 0.1f; }
     int getTurnsPerSecond() override { return 10; }
     int getTurnsPerMinute() override { return 600; }
-    bool CanAdvanceTurn() override { NotPorted("CanAdvanceTurn"); }
+    bool CanAdvanceTurn() override { return Turns::CanAdvanceTurn(); }
     void openSlot(PlayerTypes eID) override
     {
         if (!Player(eID)->IsBarbarian() && PreGame()->slotStatus(eID) == SS_CLOSED)
@@ -262,79 +527,79 @@ public:
     void ReleaseEnumeratedFilesList(EnumeratedFilesList &) override { NotPorted("ReleaseEnumeratedFilesList"); }
     void SaveGame(SaveGameTypes) override { NotPorted("SaveGame"); }
     void LoadGame() override { NotPorted("LoadGame"); }
-    void AutoSave(bool, bool) override { NotPorted("AutoSave"); }
+    void AutoSave(bool, bool) override { MessageNotPorted("AutoSave"); }
     bool saveReplay() override { NotPorted("saveReplay"); }
     void QuickSave() override { NotPorted("QuickSave"); }
     void QuickLoad() override { NotPorted("QuickLoad"); }
     void sendPbemTurn(PlayerTypes) override {}
     void getPassword(PlayerTypes) override { NotPorted("getPassword"); }
     void RestartGame() override { NotPorted("RestartGame"); }
-    bool getPlayerOption(PlayerOptionTypes) override { NotPorted("getPlayerOption"); }
+    bool getPlayerOption(PlayerOptionTypes eOption) override;
     const char* GetCacheFolderPath() override { return GetGameCoreOwner().m_sCacheFolder.c_str(); }
-    void GameplayEraChanged(PlayerTypes, EraTypes) override { NotPortedInGame("GameplayEraChanged"); }
-    void GameplayBridgeChanged(bool, unsigned char) override { NotPortedInGame("GameplayBridgeChanged"); }
-    void GameplayUnitCreated(ICvUnit1*) override { NotPortedInGame("GameplayUnitCreated"); }
-    void GameplayUnitMoved(ICvUnit1*, const CvPlotIndexVector&) override { NotPortedInGame("GameplayUnitMoved"); }
-    void GameplayUnitTeleported(ICvUnit1*, ICvPlot1*) override { NotPortedInGame("GameplayUnitTeleported"); }
-    void GameplayUnitDestroyed(ICvUnit1*) override { NotPorted("GameplayUnitDestroyed"); }
-    void GameplayUnitDestroyedInCombat(ICvUnit1*) override { NotPorted("GameplayUnitDestroyedInCombat"); }
-    void GameplayUnitSetDamage(ICvUnit1*, int, int) override { NotPortedInGame("GameplayUnitSetDamage"); }
-    void GameplayUnitFortify(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitFortify"); }
-    void GameplayUnitWork(ICvUnit1*, int) override { NotPortedInGame("GameplayUnitWork"); }
-    void GameplayUnitParadrop(ICvUnit1*) override { NotPorted("GameplayUnitParadrop"); }
-    void GameplayUnitActivate(ICvUnit1*) override { NotPortedInGame("GameplayUnitActivate"); }
-    void GameplayUnitEmbark(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitEmbark"); }
-    void GameplayUnitGarrison(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitGarrison"); }
-    void GameplayUnitShouldDimFlag(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitShouldDimFlag"); }
-    void GameplayUnitMarkThreatening(ICvUnit1*, bool) override { NotPorted("GameplayUnitMarkThreatening"); }
-    void GameplayUnitVisibility(ICvUnit1*, bool, bool, const float) override { NotPortedInGame("GameplayUnitVisibility"); }
-    uint GameplayUnitCombat(ICvCombatInfo1*) override { NotPorted("GameplayUnitCombat"); }
-    void GameplayCityCreated(ICvCity1*, EraTypes) override { NotPortedInGame("GameplayCityCreated"); }
-    void GameplayCityDestroyed(ICvCity1*, PlayerTypes) override { NotPorted("GameplayCityDestroyed"); }
-    void GameplayCityCaptured(ICvCity1*, PlayerTypes) override { NotPorted("GameplayCityCaptured"); }
-    void GameplayCitySetDamage(ICvCity1*, int, int) override { NotPortedInGame("GameplayCitySetDamage"); }
-    void GameplayCityPopulationChanged(ICvCity1*, int) override { NotPortedInGame("GameplayCityPopulationChanged"); }
-    uint GameplayCityCombat(ICvCombatInfo1*) override { NotPorted("GameplayCityCombat"); }
-    void GameplayUnitMissionEnd(ICvUnit1*) override { NotPortedInGame("GameplayUnitMissionEnd"); }
-    void GameplayUnitRebased(ICvUnit1*, ICvPlot1*, ICvPlot1*) override { NotPortedInGame("GameplayUnitRebased"); }
-    void GameplayUnitResetAnimationState(ICvUnit1*) override { NotPortedInGame("GameplayUnitResetAnimationState"); }
+    void GameplayEraChanged(PlayerTypes, EraTypes) override { MessageInGame("GameplayEraChanged"); }
+    void GameplayBridgeChanged(bool, unsigned char) override { MessageInGame("GameplayBridgeChanged"); }
+    void GameplayUnitCreated(ICvUnit1*) override { MessageInGame("GameplayUnitCreated"); }
+    void GameplayUnitMoved(ICvUnit1*, const CvPlotIndexVector&) override { MessageInGame("GameplayUnitMoved"); }
+    void GameplayUnitTeleported(ICvUnit1*, ICvPlot1*) override { MessageInGame("GameplayUnitTeleported"); }
+    void GameplayUnitDestroyed(ICvUnit1*) override { MessageInGame("GameplayUnitDestroyed"); }
+    void GameplayUnitDestroyedInCombat(ICvUnit1*) override { MessageInGame("GameplayUnitDestroyedInCombat"); }
+    void GameplayUnitSetDamage(ICvUnit1*, int, int) override { MessageInGame("GameplayUnitSetDamage"); }
+    void GameplayUnitFortify(ICvUnit1*, bool) override { MessageInGame("GameplayUnitFortify"); }
+    void GameplayUnitWork(ICvUnit1*, int) override { MessageInGame("GameplayUnitWork"); }
+    void GameplayUnitParadrop(ICvUnit1*) override { MessageInGame("GameplayUnitParadrop"); }
+    void GameplayUnitActivate(ICvUnit1*) override { MessageInGame("GameplayUnitActivate"); }
+    void GameplayUnitEmbark(ICvUnit1*, bool) override { MessageInGame("GameplayUnitEmbark"); }
+    void GameplayUnitGarrison(ICvUnit1*, bool) override { MessageInGame("GameplayUnitGarrison"); }
+    void GameplayUnitShouldDimFlag(ICvUnit1*, bool) override { MessageInGame("GameplayUnitShouldDimFlag"); }
+    void GameplayUnitMarkThreatening(ICvUnit1*, bool) override { MessageInGame("GameplayUnitMarkThreatening"); }
+    void GameplayUnitVisibility(ICvUnit1*, bool, bool, const float) override { MessageInGame("GameplayUnitVisibility"); }
+    uint GameplayUnitCombat(ICvCombatInfo1*) override { MessageNotPorted("GameplayUnitCombat"); return 0; }
+    void GameplayCityCreated(ICvCity1*, EraTypes) override { MessageInGame("GameplayCityCreated"); }
+    void GameplayCityDestroyed(ICvCity1*, PlayerTypes) override { MessageInGame("GameplayCityDestroyed"); }
+    void GameplayCityCaptured(ICvCity1*, PlayerTypes) override { MessageInGame("GameplayCityCaptured"); }
+    void GameplayCitySetDamage(ICvCity1*, int, int) override { MessageInGame("GameplayCitySetDamage"); }
+    void GameplayCityPopulationChanged(ICvCity1*, int) override { MessageInGame("GameplayCityPopulationChanged"); }
+    uint GameplayCityCombat(ICvCombatInfo1*) override { MessageNotPorted("GameplayCityCombat"); return 0; }
+    void GameplayUnitMissionEnd(ICvUnit1*) override { MessageInGame("GameplayUnitMissionEnd"); }
+    void GameplayUnitRebased(ICvUnit1*, ICvPlot1*, ICvPlot1*) override { MessageInGame("GameplayUnitRebased"); }
+    void GameplayUnitResetAnimationState(ICvUnit1*) override { MessageInGame("GameplayUnitResetAnimationState"); }
     void GameplayTechAcquired(TeamTypes, TechTypes) override { MessageNotPorted("GameplayTechAcquired"); }
-    void GameplayFeatureChanged(ICvPlot1*, FeatureTypes) override { NotPortedInGame("GameplayFeatureChanged"); }
+    void GameplayFeatureChanged(ICvPlot1*, FeatureTypes) override { MessageInGame("GameplayFeatureChanged"); }
     void GameplayPlotStateChange(const ICvPlot1*, const ResourceTypes, const ImprovementTypes, const int, const RouteTypes, const int) override
-        { NotPortedInGame("GameplayPlotStateChange"); }
+        { MessageInGame("GameplayPlotStateChange"); }
     void GameplayPlotIconStateChange(const ICvPlot1*, const ResourceTypes, const ImprovementTypes, const int) override
-        { NotPortedInGame("GameplayPlotIconStateChange"); }
-    void GameplayNaturalWonderRevealed(ICvPlot1*) override { NotPorted("GameplayNaturalWonderRevealed"); }
-    void GameplayWallCreated(ICvPlot1*) override { NotPorted("GameplayWallCreated"); }
-    void GameplayDoFX(ICvPlot1*, int) override { NotPorted("GameplayDoFX"); }
-    void GameplayFOWChanged(int, int, int, bool) override { NotPorted("GameplayFOWChanged"); }
-    void GameplayYieldMightHaveChanged(ICvPlot1*) override { NotPortedInGame("GameplayYieldMightHaveChanged"); }
-    void NotifyAILeadersInGame() override { NotPortedInGame("NotifyAILeadersInGame"); }
-    void NotifySpecificAILeaderInGame(PlayerTypes) override { NotPortedInGame("NotifySpecificAILeaderInGame"); }
-    void GameplayWarStateChanged(TeamTypes, TeamTypes, bool) override { NotPortedInGame("GameplayWarStateChanged"); }
-    void DoClearDiplomacyTradeTable() override { NotPortedInGame("DoClearDiplomacyTradeTable"); }
-    void GameplayDiplomacyAILeaderMessage(PlayerTypes, DiploUIStateTypes, const char*, LeaderheadAnimationTypes, int) override
-        { NotPorted("GameplayDiplomacyAILeaderMessage"); }
-    void GameplayMetTeam(TeamTypes, TeamTypes) override { NotPortedInGame("GameplayMetTeam"); }
+        { MessageInGame("GameplayPlotIconStateChange"); }
+    void GameplayNaturalWonderRevealed(ICvPlot1*) override { MessageInGame("GameplayNaturalWonderRevealed"); }
+    void GameplayWallCreated(ICvPlot1*) override { MessageNotPorted("GameplayWallCreated"); }
+    void GameplayDoFX(ICvPlot1*, int) override { MessageInGame("GameplayDoFX"); }
+    void GameplayFOWChanged(int, int, int, bool) override { MessageInGame("GameplayFOWChanged"); }
+    void GameplayYieldMightHaveChanged(ICvPlot1*) override { MessageInGame("GameplayYieldMightHaveChanged"); }
+    void NotifyAILeadersInGame() override { MessageInGame("NotifyAILeadersInGame"); }
+    void NotifySpecificAILeaderInGame(PlayerTypes) override { MessageInGame("NotifySpecificAILeaderInGame"); }
+    void GameplayWarStateChanged(TeamTypes, TeamTypes, bool) override { MessageInGame("GameplayWarStateChanged"); }
+    void DoClearDiplomacyTradeTable() override { MessageInGame("DoClearDiplomacyTradeTable"); }
+    void GameplayDiplomacyAILeaderMessage(PlayerTypes ePlayer, DiploUIStateTypes, const char*, LeaderheadAnimationTypes, int) override
+        { ShowLeader(ePlayer); }
+    void GameplayMetTeam(TeamTypes, TeamTypes) override { MessageInGame("GameplayMetTeam"); }
     void NetMessageDebug(const std::string &) const override { NotPorted("NetMessageDebug"); }
     void endTurnTimerLength(float seconds) override;
     float endTurnTimerLength() const override;
-    void GameplayWonderCreated(PlayerTypes, ICvPlot1*, BuildingTypes, int) override { NotPorted("GameplayWonderCreated"); }
-    void GameplayWonderEdited(PlayerTypes, ICvPlot1*, BuildingTypes, int) override { NotPorted("GameplayWonderEdited"); }
-    void GameplayWonderRemoved(PlayerTypes, ICvPlot1*, BuildingTypes) override { NotPorted("GameplayWonderRemoved"); }
+    void GameplayWonderCreated(PlayerTypes, ICvPlot1*, BuildingTypes, int) override { MessageInGame("GameplayWonderCreated"); }
+    void GameplayWonderEdited(PlayerTypes, ICvPlot1*, BuildingTypes, int) override { MessageInGame("GameplayWonderEdited"); }
+    void GameplayWonderRemoved(PlayerTypes, ICvPlot1*, BuildingTypes) override { MessageNotPorted("GameplayWonderRemoved"); }
     void GameplaySpaceshipCreated(ICvPlot1*, int) override { NotPorted("GameplaySpaceshipCreated"); }
     void GameplaySpaceshipEdited(ICvPlot1*, int) override { NotPorted("GameplaySpaceshipEdited"); }
     void GameplaySpaceshipRemoved(ICvPlot1*) override { NotPorted("GameplaySpaceshipRemoved"); }
     void GameplayOpenOptionsScreen() override { NotPorted("GameplayOpenOptionsScreen"); }
     void GameplaySearchForPediaEntry(const char *) override { NotPorted("GameplaySearchForPediaEntry"); }
     void GameplayOpenInfoCorner(int) override { MessageNotPorted("GameplayOpenInfoCorner"); }
-    void GameplayWorldAnchor(GenericWorldAnchorTypes, bool, int, int, int) override { NotPorted("GameplayWorldAnchor"); }
-    void GameplayMinimapUnitSelect(int, int) override { NotPorted("GameplayMinimapUnitSelect"); }
-    void GameplayMinimapNotification(int, int, int) override { NotPorted("GameplayMinimapNotification"); }
+    void GameplayWorldAnchor(GenericWorldAnchorTypes, bool, int, int, int) override { MessageNotPorted("GameplayWorldAnchor"); }
+    void GameplayMinimapUnitSelect(int, int) override { MessageNotPorted("GameplayMinimapUnitSelect"); }
+    void GameplayMinimapNotification(int, int, int) override { MessageInGame("GameplayMinimapNotification"); }
     void GameplayGoldenAgeStarted() override { MessageNotPorted("GameplayGoldenAgeStarted"); }
     void GameplayGoldenAgeEnded() override { MessageNotPorted("GameplayGoldenAgeEnded"); }
-    void GameplayTurnChanged(int) override { NotPorted("GameplayTurnChanged"); }
-    void GameplayActivePlayerChanged(PlayerTypes) override { NotPorted("GameplayActivePlayerChanged"); }
+    void GameplayTurnChanged(int) override { Turns::TurnChanged(); }
+    void GameplayActivePlayerChanged(PlayerTypes eID) override { Turns::ActivePlayerChanged(eID); }
     void PublishActivePlayer(PlayerTypes, PlayerTypes) override { MessageNotPorted("PublishActivePlayer"); }
     void PublishNewGameTurn(int) override { MessageNotPorted("PublishNewGameTurn"); }
     // As the original does without Steam
@@ -345,18 +610,18 @@ public:
     bool IncrementSteamStat(ESteamStat) override { return false; }
     bool IncrementSteamStatAndUnlock(ESteamStat, int, EAchievement) override { return false; }
     void SetAdvisorBadAttackInterrupt(bool) override { NotPorted("SetAdvisorBadAttackInterrupt"); }
-    bool GetAdvisorBadAttackInterrupt() override { NotPorted("GetAdvisorBadAttackInterrupt"); }
+    bool GetAdvisorBadAttackInterrupt() override { return GetGameCoreOwner().m_bAdvisorBadAttackInterrupt; }
     void SetAdvisorCityAttackInterrupt(bool) override { NotPorted("SetAdvisorCityAttackInterrupt"); }
-    bool GetAdvisorCityAttackInterrupt() override { NotPorted("GetAdvisorCityAttackInterrupt"); }
-    int GetTutorialLevel() override { NotPorted("GetTutorialLevel"); }
+    bool GetAdvisorCityAttackInterrupt() override { return GetGameCoreOwner().m_bAdvisorCityAttackInterrupt; }
+    int GetTutorialLevel() override { return GetGameCoreOwner().m_iAdvisorLevel; }
     void ReseatPlayer(PlayerTypes, bool) const override { NotPorted("ReseatPlayer"); }
     bool IsNetPlayer(PlayerTypes) const override { return false; }
-    void SendGameDoTurnProcessed() const override { NotPorted("SendGameDoTurnProcessed"); }
+    void SendGameDoTurnProcessed() const override { SendAICivsProcessed(); }
     bool RecordVictoryInformation(int) override { NotPorted("RecordVictoryInformation"); }
     bool RecordLeaderboardScore(int) override { NotPorted("RecordLeaderboardScore"); }
-    bool TunerConnected() override { NotPorted("TunerConnected"); }
-    bool TunerEverConnected() override { NotPorted("TunerEverConnected"); }
-    void PublishEraChanges() override { NotPorted("PublishEraChanges"); }
+    bool TunerConnected() override { return false; }
+    bool TunerEverConnected() override { return false; }
+    void PublishEraChanges() override { MessageNotPorted("PublishEraChanges"); }
     void RecordGameCoreMessages(bool) override { NotPorted("RecordGameCoreMessages"); }
     bool IsProcessingGameCoreMessages() override { NotPorted("IsProcessingGameCoreMessages"); }
     void GetGameCoreLock() override { Lock(); }
@@ -365,31 +630,62 @@ public:
     bool HasGameCoreLock() override { return HasLock(); }
     bool IsGameCoreThread() override { return false; }
     bool IsGameCoreExecuting() override { return false; }
-    void sendPurchase(int, UnitTypes, BuildingTypes, ProjectTypes, int) override { NotPorted("sendPurchase"); }
+    void sendPurchase(int iCity, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType,
+        int ePurchaseYield) override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player)
+            { handler.ResponseCityPurchase(player, iCity, eUnitType, eBuildingType, eProjectType, ePurchaseYield); });
+    }
     bool ReseatConnectedPlayer(PlayerTypes) const override { NotPorted("ReseatConnectedPlayer"); }
-    void SendLeagueVoteEnact(LeagueTypes, int, PlayerTypes, int, int) override { NotPorted("SendLeagueVoteEnact"); }
-    void SendLeagueVoteRepeal(LeagueTypes, int, PlayerTypes, int, int) override { NotPorted("SendLeagueVoteRepeal"); }
-    void SendLeagueVoteAbstain(LeagueTypes, PlayerTypes, int) override { NotPorted("SendLeagueVoteAbstain"); }
-    void SendLeagueProposeEnact(LeagueTypes, ResolutionTypes, PlayerTypes, int) override
-        { NotPorted("SendLeagueProposeEnact"); }
-    void SendLeagueProposeRepeal(LeagueTypes, int, PlayerTypes) override { NotPorted("SendLeagueProposeRepeal"); }
-    void SendLeagueEditName(LeagueTypes, PlayerTypes, const char*) override { NotPorted("SendLeagueEditName"); }
-    void sendChangeIdeology() override { NotPorted("sendChangeIdeology"); }
+    void SendLeagueVoteEnact(LeagueTypes eLeague, int iResolutionID, PlayerTypes eVoter, int iNumVotes, int iChoice) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseLeagueVoteEnact(eLeague, iResolutionID, eVoter, iNumVotes, iChoice); });
+    }
+    void SendLeagueVoteRepeal(LeagueTypes eLeague, int iResolutionID, PlayerTypes eVoter, int iNumVotes, int iChoice) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseLeagueVoteRepeal(eLeague, iResolutionID, eVoter, iNumVotes, iChoice); });
+    }
+    void SendLeagueVoteAbstain(LeagueTypes eLeague, PlayerTypes eVoter, int iNumVotes) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler) { handler.ResponseLeagueVoteAbstain(eLeague, eVoter, iNumVotes); });
+    }
+    void SendLeagueProposeEnact(LeagueTypes eLeague, ResolutionTypes eResolution, PlayerTypes eProposer, int iChoice) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseLeagueProposeEnact(eLeague, eResolution, eProposer, iChoice); });
+    }
+    void SendLeagueProposeRepeal(LeagueTypes eLeague, int iResolutionID, PlayerTypes eProposer) override
+    {
+        Broadcast([=](ICvNetMessageHandler3& handler)
+            { handler.ResponseLeagueProposeRepeal(eLeague, iResolutionID, eProposer); });
+    }
+    void SendLeagueEditName(LeagueTypes eLeague, PlayerTypes ePlayer, const char* szCustomName) override
+    {
+        const CvString name = szCustomName ? szCustomName : "";
+        Broadcast([=](ICvNetMessageHandler3& handler) { handler.ResponseLeagueEditName(eLeague, ePlayer, name.c_str()); });
+    }
+    void sendChangeIdeology() override
+    {
+        SendCommand([=](ICvNetMessageHandler3& handler, PlayerTypes player) { handler.ResponseChangeIdeology(player); });
+    }
     void TradeVisuals_NewRoute(int, int, TradeConnectionType, int, int*, int*) override
-        { NotPorted("TradeVisuals_NewRoute"); }
-    void TradeVisuals_UpdateRouteDirection(int, bool) override { NotPorted("TradeVisuals_UpdateRouteDirection"); }
-    void TradeVisuals_DestroyRoute(int, int) override { NotPorted("TradeVisuals_DestroyRoute"); }
-    void TradeVisuals_ActivatePopupRoute(int) override { NotPorted("TradeVisuals_ActivatePopupRoute"); }
-    void TradeVisuals_DeactivatePopupRoute() override { NotPorted("TradeVisuals_DeactivatePopupRoute"); }
-    void FlushTurnReminders() override { NotPorted("FlushTurnReminders"); }
+        { MessageInGame("TradeVisuals_NewRoute"); }
+    void TradeVisuals_UpdateRouteDirection(int, bool) override { MessageInGame("TradeVisuals_UpdateRouteDirection"); }
+    void TradeVisuals_DestroyRoute(int, int) override { MessageInGame("TradeVisuals_DestroyRoute"); }
+    void TradeVisuals_ActivatePopupRoute(int) override { MessageInGame("TradeVisuals_ActivatePopupRoute"); }
+    void TradeVisuals_DeactivatePopupRoute() override { MessageInGame("TradeVisuals_DeactivatePopupRoute"); }
+    void FlushTurnReminders() override {} // only a network game has any
     void BeginSendBundle() override { m_abBundle[IsGameCoreThread()] = true; }
     void EndSendBundle() override { m_abBundle[IsGameCoreThread()] = false; }
     bool IsPlayerKicked(int) override { NotPorted("IsPlayerKicked"); }
     bool IsPlayerHotJoining(int) override { NotPorted("IsPlayerHotJoining"); }
-    bool allAICivsProcessedThisTurn() const override { NotPorted("allAICivsProcessedThisTurn"); }
-    void SendAICivsProcessed() const override { NotPorted("SendAICivsProcessed"); }
-    bool HasReceivedAICivsProcessed(PlayerTypes) const override { NotPorted("HasReceivedAICivsProcessed"); }
-    int GetNumAICivsProcessed() const override { NotPorted("GetNumAICivsProcessed"); }
+    bool allAICivsProcessedThisTurn() const override { return Turns::AreAICivsProcessed(); }
+    void SendAICivsProcessed() const override { Turns::SendAICivsProcessed(); }
+    bool HasReceivedAICivsProcessed(PlayerTypes eID) const override
+        { return Turns::HasProcessedAICivs(eID); }
+    int GetNumAICivsProcessed() const override { return Turns::CountProcessedAICivs(); }
     void VerifyPlayerSlot(PlayerTypes) const override { NotPorted("VerifyPlayerSlot"); }
     bool ShouldValidateGameDatabase() const override { return GetGameCoreOwner().m_bValidateDatabase; }
     bool GetEvaluatedMapScriptPath(const char*, char*, unsigned int) const override
@@ -418,7 +714,7 @@ private:
     short m_sMarsh = -1;
     int m_aiState[80];
     bool m_bDone = false;
-    // Whether messages are being collected, for each thread. None is ported, so there is never one to send.
+    // Whether messages are being collected, for each thread. That only saves network traffic.
     bool m_abBundle[2] = {};
 };
 
@@ -437,6 +733,53 @@ void EngineUtility::DoMapSetup(int iWorldNumPlots)
     m_sFarm = static_cast<short>(context->GetInfoTypeForString("IMPROVEMENT_FARM", true));
     m_sTradingPost = static_cast<short>(context->GetInfoTypeForString("IMPROVEMENT_TRADING_POST", true));
     m_sMarsh = static_cast<short>(context->GetInfoTypeForString("FEATURE_MARSH", true));
+}
+
+// 006c98c0
+void EngineUtility::sendPlayerOption(PlayerOptionTypes eOption, bool bValue)
+{
+    switch (static_cast<unsigned int>(eOption)) {
+    case PLAYEROPTION_WAIT_END_TURN_HASH: eOption = PLAYEROPTION_WAIT_END_TURN; break;
+    case PLAYEROPTION_SHOW_FRIENDLY_MOVES_HASH: eOption = PLAYEROPTION_SHOW_FRIENDLY_MOVES; break;
+    case PLAYEROPTION_SHOW_ENEMY_MOVES_HASH: eOption = PLAYEROPTION_SHOW_ENEMY_MOVES; break;
+    case PLAYEROPTION_QUICK_MOVES_HASH: eOption = PLAYEROPTION_QUICK_MOVES; break;
+    case PLAYEROPTION_START_AUTOMATED_HASH: eOption = PLAYEROPTION_START_AUTOMATED; break;
+    case PLAYEROPTION_SAFE_AUTOMATION_HASH: eOption = PLAYEROPTION_SAFE_AUTOMATION; break;
+    case PLAYEROPTION_NO_UNIT_CYCLING_HASH: eOption = PLAYEROPTION_NO_UNIT_CYCLING; break;
+    case PLAYEROPTION_LEAVE_FORESTS_HASH: eOption = PLAYEROPTION_LEAVE_FORESTS; break;
+    case PLAYEROPTION_MODDER_1_HASH: eOption = PLAYEROPTION_MODDER_1; break;
+    case PLAYEROPTION_MODDER_2_HASH: eOption = PLAYEROPTION_MODDER_2; break;
+    case PLAYEROPTION_MODDER_3_HASH: eOption = PLAYEROPTION_MODDER_3; break;
+    default: break;
+    }
+    const PlayerTypes player = Game()->GetActivePlayer();
+    if (player == NO_PLAYER)
+        return;
+    Turns::Send([player, eOption, bValue] {
+        Own(DllGetGameContext()->GetNetMessageHandler())->ResponsePlayerOption(player, eOption, bValue);
+    });
+}
+
+// 006cbc70
+bool EngineUtility::getPlayerOption(PlayerOptionTypes eOption)
+{
+    switch (static_cast<unsigned int>(eOption)) {
+    case PLAYEROPTION_SAFE_AUTOMATION:
+    case PLAYEROPTION_SAFE_AUTOMATION_HASH:
+        return GetGameCoreOwner().m_bWorkersDontReplace;
+    case PLAYEROPTION_LEAVE_FORESTS:
+    case PLAYEROPTION_LEAVE_FORESTS_HASH:
+        return GetGameCoreOwner().m_bWorkersLeaveFeatures;
+    case PLAYEROPTION_QUICK_SELECTION_ADVANCE:
+        return GetGameCoreOwner().m_bQuickSelectionAdvance;
+    default:
+        break;
+    }
+    ICvGameContext1* context = DllGetGameContext();
+    if (eOption < 0 || eOption >= NUM_PLAYEROPTION_TYPES)
+        eOption = static_cast<PlayerOptionTypes>(context->GetInfoTypeForHash(eOption, true));
+    const Ref<ICvPlayerOptionInfo1> info = Own(context->GetPlayerOptionInfo(eOption));
+    return info && info->GetDefault();
 }
 
 // 006c88a0
@@ -478,4 +821,6 @@ void EngineUtility::stripSpecialCharacters(CvString& szName)
 void EngineUtility::endTurnTimerLength(float seconds) { PreGame()->setEndTurnTimerLength(seconds); }
 float EngineUtility::endTurnTimerLength() const { return PreGame()->endTurnTimerLength(); }
 
-ICvEngineUtility4* CreateEngineUtility() { return new EngineUtility; }
+static ICvEngineUtility4* g_utility;
+ICvEngineUtility4* CreateEngineUtility() { return g_utility = new EngineUtility; }
+ICvEngineUtility4* GetEngineUtility() { return g_utility; }

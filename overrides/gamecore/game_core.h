@@ -21,6 +21,18 @@ struct GameCoreOwner {
     // The player's options for scenarios
     bool m_bQuickCombat = false;
     bool m_bQuickMovement = false;
+    // The player's options, with the defaults of UserSettings.ini
+    bool m_bWorkersDontReplace = false;
+    bool m_bWorkersLeaveFeatures = false;
+    bool m_bQuickSelectionAdvance = false;
+    bool m_bAutoUnitCycle = true;
+    bool m_bAutoEndTurn = false;
+    bool m_bNoRewardPopups = false;
+    bool m_bSinglePlayerQuickCombat = false;
+    bool m_bMultiplayerQuickCombat = true;
+    bool m_bAdvisorBadAttackInterrupt = true;
+    bool m_bAdvisorCityAttackInterrupt = true;
+    int m_iAdvisorLevel = 2;
 };
 
 // 007b2d50, when no DLL was running yet. Null if the DLL doesn't give a context.
@@ -28,7 +40,14 @@ ICvGameContext1* StartGameCore(const GameCoreOwner& owner, UserConfig& config);
 const GameCoreOwner& GetGameCoreOwner();
 
 ICvEngineUtility4* CreateEngineUtility();
+ICvEngineUtility4* GetEngineUtility();
 ICvUserInterface2* CreateEngineInterface();
+// 006741c0: the interface's own frame
+void UpdateEngineInterface();
+// A leader talks to the player, until the player leaves.
+void ShowLeader(PlayerTypes player);
+void LeaveLeader();
+bool UpdateLeaderView();
 // The utility's settings for the DLL's thread
 void SetGameCoreThreading(bool on, bool usesJobManager);
 ICvEngineScriptSystem1* GetEngineScriptSystem();

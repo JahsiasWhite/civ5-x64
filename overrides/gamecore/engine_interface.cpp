@@ -5,6 +5,7 @@
 #include "not_ported.h"
 #include <algorithm>
 #include <bitset>
+#include <deque>
 #include <vector>
 
 static Ref<ICvGame1> Game() { return Own(DllGetGameContext()->GetGame()); }
@@ -32,7 +33,16 @@ public:
         return this;
     }
 
-    void lookAtSelectionPlot(bool) override { NotPorted("lookAtSelectionPlot"); }
+    // 00666450
+    void lookAtSelectionPlot(bool bRelease) override
+    {
+        const Ref<ICvPlot1> plot = Own(getSelectionPlot());
+        if (plot && !bRelease)
+            lookAt(plot.get(), isCityScreenUp() ? CAMERALOOKAT_CITY_ZOOM_IN : CAMERALOOKAT_NORMAL);
+        else
+            releaseLockedCamera();
+        setDirty(SelectionCamera_DIRTY_BIT, false);
+    }
     bool CanDoInterfaceMode(InterfaceModeTypes, bool) override { NotPorted("CanDoInterfaceMode"); }
     // 00666560
     ICvPlot1* getSelectionPlot() override
@@ -53,17 +63,24 @@ public:
         delete unit;
         return nullptr;
     }
-    bool DoAutoUnitCycle() override { NotPorted("DoAutoUnitCycle"); }
+    bool DoAutoUnitCycle() override { return GetGameCoreOwner().m_bAutoUnitCycle; }
     ICvDeal1* GetScratchDeal() override { return Own(Game()->GetGameDeals())->GetDeal(m_iScratchDeal); }
     void SetScratchDeal(ICvDeal1* pDeal) override
         { Own(Own(Game()->GetGameDeals())->GetDeal(m_iScratchDeal))->CopyFrom(pDeal); }
     bool isPopupUp() override { return m_iPopups > 0; }
     bool isPopupQueued() override { return false; }
-    bool isDiploOrPopupWaiting() override { NotPorted("isDiploOrPopupWaiting"); }
-    bool isDiploActive() override { NotPorted("isDiploActive"); }
+    // 006666d0
+    bool isDiploOrPopupWaiting() override { return Game()->GetActivePlayer() != NO_PLAYER && isPopupUp(); }
+    // 00666770
+    bool isDiploActive() override { return Game()->GetActivePlayer() != NO_PLAYER && m_bLeaderView; }
     bool IsUnitSelected(PlayerTypes playerID, int unitID) override
         { return std::find(m_akSelected.begin(), m_akSelected.end(), IDInfo(playerID, unitID)) != m_akSelected.end(); }
-    void selectUnit(ICvUnit1*, bool, bool, bool) override { NotPorted("selectUnit"); }
+    // 006665c0
+    void selectUnit(ICvUnit1* pUnit, bool bClear, bool bToggle, bool bSound) override
+    {
+        setNoSelectionListCycle(false);
+        Game()->SelectUnit(pUnit, bClear, bToggle, bSound);
+    }
     void selectGroup(ICvUnit1*, bool, bool, bool) override { NotPorted("selectGroup"); }
     void selectAll(ICvPlot1*) override { NotPorted("selectAll"); }
     // 0066cbc0
@@ -122,10 +139,36 @@ public:
         makeSelectionListDirty();
         setCycleSelectionCounter(1);
     }
-    void InsertIntoSelectionList(ICvUnit1*, bool, bool, bool, bool, bool) override
-        { NotPorted("InsertIntoSelectionList"); }
+    // 0066fed0
+    void InsertIntoSelectionList(ICvUnit1* pUnit, bool bClear, bool bToggle, bool, bool, bool bMinimalChange) override
+    {
+        if (pUnit && pUnit->IsBusy())
+            return;
+        const Ref<ICvGame1> game = Game();
+        const bool ignoresDefense = !bMinimalChange && game->SelectionListIgnoreBuildingDefense();
+        const bool found = !bMinimalChange && CanSelectionListFound();
+        const bool work = !bMinimalChange && CanSelectionListWork();
+        if (bClear)
+            ClearSelectionList();
+        else if (RemoveFromSelectionList(pUnit) && bToggle)
+            return;
+        // 0066fe20
+        const IDInfo id = pUnit->GetIDInfo();
+        if (std::find(m_akSelected.begin(), m_akSelected.end(), id) == m_akSelected.end())
+            m_akSelected.push_back(id);
+        makeSelectionListDirty();
+        setCycleSelectionCounter(0);
+        if (GetLengthSelectionList() == 1)
+            verifyPlotListColumn();
+        if (bMinimalChange)
+            return;
+        if (ignoresDefense != game->SelectionListIgnoreBuildingDefense())
+            setDirty(CityInfo_DIRTY_BIT, true);
+        if (found != CanSelectionListFound() || work != CanSelectionListWork())
+            Own(DllGetGameContext()->GetMap())->UpdateSymbolVisibility();
+    }
     int GetLengthSelectionList() override { return static_cast<int>(m_akSelected.size()); }
-    void VisuallyDeselectUnit(ICvUnit1*) override { NotPorted("VisuallyDeselectUnit"); }
+    void VisuallyDeselectUnit(ICvUnit1*) override { MessageNotPorted("VisuallyDeselectUnit"); }
     ICvEnumerator* GetSelectedUnits() override { NotPorted("GetSelectedUnits"); }
     void selectCity(ICvCity1*, bool) override { NotPorted("selectCity"); }
     void selectLookAtCity(bool) override { NotPorted("selectLookAtCity"); }
@@ -174,19 +217,19 @@ public:
     void updateCityScreen(ICvCity1*) override { NotPorted("updateCityScreen"); }
     uint AddMessage(uint, PlayerTypes, bool, int, const char*, LPCTSTR, InterfaceMessageTypes, LPCSTR,
         ColorTypes, int, int, bool, bool) override
-        { NotPorted("AddMessage"); }
+        { MessageNotPorted("AddMessage"); return 0; }
     uint AddUnitMessage(uint, const IDInfo&, PlayerTypes, bool, int, const char*, LPCTSTR,
         InterfaceMessageTypes, LPCSTR, ColorTypes, int, int, bool, bool) override
-        { NotPorted("AddUnitMessage"); }
+        { MessageNotPorted("AddUnitMessage"); return 0; }
     uint AddPlotMessage(uint, int, PlayerTypes, bool, int, const char*, LPCTSTR, InterfaceMessageTypes, LPCSTR,
         ColorTypes, int, int, bool, bool) override
-        { NotPorted("AddPlotMessage"); }
+        { MessageNotPorted("AddPlotMessage"); return 0; }
     uint AddCityMessage(uint, const IDInfo&, PlayerTypes, bool, int, const char*, LPCTSTR,
         InterfaceMessageTypes, LPCSTR, ColorTypes, int, int, bool, bool) override
-        { NotPorted("AddCityMessage"); }
+        { MessageNotPorted("AddCityMessage"); return 0; }
     void clearEventMessages() override {}
-    void AddPopup(const CvPopupInfo&) override { NotPorted("AddPopup"); }
-    void AddPopupText(int, int, const char*, float) override { NotPorted("AddPopupText"); }
+    void AddPopup(const CvPopupInfo&) override { MessageNotPorted("AddPopup"); }
+    void AddPopupText(int, int, const char*, float) override { MessageNotPorted("AddPopupText"); }
     void PublishActivePlayerTurnStart() override { MessageNotPorted("PublishActivePlayerTurnStart"); }
     void PublishActivePlayerTurnEnd() override { MessageNotPorted("PublishActivePlayerTurnEnd"); }
     void PublishRemotePlayerTurnEnd() override { MessageNotPorted("PublishRemotePlayerTurnEnd"); }
@@ -240,11 +283,26 @@ public:
             setDirty(i, true);
     }
     bool updateCursorType() override { return true; }
-    void lookAt(const ICvPlot1*, CameraLookAtTypes) override { NotPorted("lookAt"); }
+    // 00670ce0
+    void lookAt(const ICvPlot1* pPlot, CameraLookAtTypes) override
+    {
+        if (pPlot && DllGetGameContext()->IsGraphicsInitialized())
+            MessageNotPorted("LookAt");
+    }
     void centerCamera(ICvUnit1*) override { NotPorted("centerCamera"); }
     void releaseLockedCamera() override {}
     bool isFocusedWidget() override { return m_bFocusedWidget; }
-    bool isFocused() override { NotPorted("isFocused"); }
+    // 00666ad0
+    bool isFocused() override
+    {
+        if (isFocusedWidget() || isCombatFocus())
+            return true;
+        const Ref<ICvUnit1> unit = Own(GetHeadSelectedUnit());
+        if (unit && unit->IsBusy())
+            return true;
+        const Ref<ICvGame1> game = Game();
+        return game->CountNumHumanGameTurnActive() == 0 && game->GetGameState() != GAMESTATE_OVER;
+    }
     void refreshYieldVisibleMode() override { NotPorted("refreshYieldVisibleMode"); }
     void toggleYieldVisibleMode() override { NotPorted("toggleYieldVisibleMode"); }
     void toggleResourceVisibleMode() override { NotPorted("toggleResourceVisibleMode"); }
@@ -257,7 +315,20 @@ public:
     void UpdateEndTurn() override { MessageNotPorted("PublishEndTurnDirty"); }
     void SetEndTurnBlockingChanged(EndTurnBlockingTypes, EndTurnBlockingTypes) override
         { MessageNotPorted("SetEndTurnBlockingChanged"); }
-    void setInterfaceMode(InterfaceModeTypes) override { NotPorted("setInterfaceMode"); }
+    // 006693c0
+    void setInterfaceMode(InterfaceModeTypes eNewValue) override
+    {
+        if (m_eInterfaceMode != eNewValue) {
+            m_eInterfaceMode = eNewValue;
+            MessageNotPorted("InterfaceMode");
+            for (const InterfaceDirtyBits i : { Center_DIRTY_BIT, Help_DIRTY_BIT, SelectionButtons_DIRTY_BIT,
+                     Cursor_DIRTY_BIT, HighlightPlot_DIRTY_BIT, ColoredPlots_DIRTY_BIT, CityInfo_DIRTY_BIT })
+                setDirty(i, true);
+            m_iInterfaceModeValue = -1;
+        } else if (getInterfaceMode() != INTERFACEMODE_SELECTION) {
+            setInterfaceMode(INTERFACEMODE_SELECTION);
+        }
+    }
     InterfaceModeTypes getInterfaceMode() override { return m_eInterfaceMode; }
     int GetInterfaceModeValue() override { return m_iInterfaceModeValue; }
     void setFlashing(PlayerTypes, bool) override {}
@@ -286,15 +357,19 @@ public:
     bool isInAdvancedStart() const override { return false; }
     void setInAdvancedStart(bool) override {}
     void setBusy(bool) override {}
-    void UpdateCountryBorder(ICvPlot1*) override { NotPorted("UpdateCountryBorder"); }
-    void UpdateAllCountryBorders() override { NotPorted("UpdateAllCountryBorders"); }
+    void UpdateCountryBorder(ICvPlot1*) override { MessageNotPorted("UpdateCountryBorder"); }
+    void UpdateAllCountryBorders() override { MessageNotPorted("UpdateAllCountryBorders"); }
     void DebugCityRoutePlots(ICvPlot1*, bool) override { NotPorted("DebugCityRoutePlots"); }
     void DirectionAction(DirectionTypes) override { NotPorted("DirectionAction"); }
-    void SetSpecificCityInfoDirty(ICvCity1*, CityUpdateTypes) override { NotPorted("SetSpecificCityInfoDirty"); }
+    void SetSpecificCityInfoDirty(ICvCity1* pCity, CityUpdateTypes) override
+    {
+        if (pCity)
+            MessageNotPorted("SpecificCityInfoDirty");
+    }
     void AddHexToUIRange(ICvPlot1*) override { NotPorted("AddHexToUIRange"); }
     void OpenEndGameMenu() override { MessageNotPorted("OpenEndGameMenu"); }
-    void doTurn() override { NotPorted("doTurn"); }
-    bool IsOptionNoRewardPopups() override { NotPorted("IsOptionNoRewardPopups"); }
+    void doTurn() override;
+    bool IsOptionNoRewardPopups() override { return GetGameCoreOwner().m_bNoRewardPopups; }
     bool IsAIRequestingConcessions() const override { return m_bAIRequestingConcessions; }
     void SetAIRequestingConcessions(bool bValue) override { m_bAIRequestingConcessions = bValue; }
     bool IsHumanMakingDemand() const override { return m_bHumanMakingDemand; }
@@ -313,26 +388,35 @@ public:
     void SetForceDiscussionModeQuitOnBack(bool bValue) override { m_bQuitDiscussionOnBack = bValue; }
     void SetTempString(CvString strString) override { m_sTemp = strString; }
     void PublishEndTurnDirty() const override { MessageNotPorted("PublishEndTurnDirty"); }
-    void AddDeferredWonderCommand(WonderCommandType, ICvCity1*, BuildingTypes, int) override
-        { NotPorted("AddDeferredWonderCommand"); }
+    // 0066d310
+    void AddDeferredWonderCommand(WonderCommandType eType, ICvCity1* pCity, BuildingTypes eWonder, int iState) override
+    {
+        if (Game()->IsFinalInitialized())
+            m_akWonderCommands.push_back({ eType, pCity->GetOwner(), Own(pCity->Plot()), eWonder, iState });
+    }
     bool IsLoadedGame() const override { return m_bLoadedGame; }
     void ToggleStrategicView() override { NotPorted("ToggleStrategicView"); }
-    bool IsPopupQueueEmpty() override { NotPorted("IsPopupQueueEmpty"); }
-    bool IsModalStackEmpty() override { NotPorted("IsModalStackEmpty"); }
+    bool IsPopupQueueEmpty() override { return true; }
+    bool IsModalStackEmpty() override { return true; }
     bool IsDontShowPopups() const override { return m_bDontShowPopups || Game()->IsPaused(); }
     void SetDontShowPopups(bool bValue) override { m_bDontShowPopups = bValue; }
     bool IsDealInTransit() override { return m_bDealInTransit; }
     void SetDealInTransit(bool bValue) override { m_bDealInTransit = bValue; }
-    bool IsSPAutoEndTurnEnabled() override { NotPorted("IsSPAutoEndTurnEnabled"); }
+    bool IsSPAutoEndTurnEnabled() override { return GetGameCoreOwner().m_bAutoEndTurn; }
     void SetSPAutoEndTurnEnabled(bool) override { NotPorted("SetSPAutoEndTurnEnabled"); }
     bool IsMPAutoEndTurnEnabled() override { NotPorted("IsMPAutoEndTurnEnabled"); }
     void SetMPAutoEndTurnEnabled(bool) override { NotPorted("SetMPAutoEndTurnEnabled"); }
-    bool IsSPQuickCombatEnabled() override { NotPorted("IsSPQuickCombatEnabled"); }
+    bool IsSPQuickCombatEnabled() override { return GetGameCoreOwner().m_bSinglePlayerQuickCombat; }
     void SetSPQuickCombatEnabled(bool) override { NotPorted("SetSPQuickCombatEnabled"); }
-    bool IsMPQuickCombatEnabled() override { NotPorted("IsMPQuickCombatEnabled"); }
+    bool IsMPQuickCombatEnabled() override { return GetGameCoreOwner().m_bMultiplayerQuickCombat; }
     void SetMPQuickCombatEnabled(bool) override { NotPorted("SetMPQuickCombatEnabled"); }
     void PublishRemotePlayerTurnStart() override { MessageNotPorted("PublishRemotePlayerTurnStart"); }
     void AddPopup(int, int, const int*, int, const bool*) override { NotPorted("AddPopup"); }
+
+    void Update();
+    void ShowLeader(PlayerTypes player);
+    void LeaveLeader();
+    bool UpdateLeaderView();
 
 protected:
     // 00664ea0
@@ -343,6 +427,31 @@ protected:
     }
 
 private:
+    // 00669200
+    bool CanSelectionListWork()
+    {
+        for (const IDInfo& id : m_akSelected) {
+            const Ref<ICvUnit1> unit = Own(FindUnit(id));
+            if (unit && unit->CanWork())
+                return true;
+        }
+        return false;
+    }
+
+    struct WonderCommand {
+        WonderCommandType type;
+        PlayerTypes player;
+        Ref<ICvPlot1> plot;
+        BuildingTypes building;
+        int state;
+    };
+    void RunWonderCommands();
+
+    std::vector<WonderCommand> m_akWonderCommands;
+    // The leader talking to the player, and those waiting
+    PlayerTypes m_eLeader = NO_PLAYER;
+    std::deque<PlayerTypes> m_akWaitingLeaders;
+    bool m_bLeaderView = false;
     // As 00671d90 leaves them
     int m_iReferences = 1;
     int m_iScratchDeal;
@@ -376,8 +485,133 @@ private:
     bool m_bLoadedGame = false;
 };
 
+// 0066fc60
+void EngineInterface::doTurn()
+{
+    SetStartDiploRepeatCount(0);
+    SetOfferTradeRepeatCount(0);
+    const Ref<ICvGame1> game = Game();
+    const PlayerTypes active = game->GetActivePlayer();
+    for (int i = 0; i < MAX_MAJOR_CIVS; ++i) {
+        const Ref<ICvPlayer1> player = Own(game->GetPlayer(static_cast<PlayerTypes>(i)));
+        if (!player || !player->IsAlive() || player->GetNumCities() <= 0)
+            continue;
+        if (i == active && player->IsHuman())
+            MessageNotPorted("PlayerSummary"); // 0066dc20
+        if (player->GetGold() > 0 || player->CalculateBaseNetGold() > 0)
+            continue;
+        Localization::String text = Localization::Lookup("TXT_KEY_NTFN_INCOME_DEFICIT");
+        text << DllGetGameContext()->GetDEFICIT_UNIT_DISBANDING_THRESHOLD();
+        Localization::String summary = Localization::Lookup("TXT_KEY_NTFN_INCOME_DEFICIT_S");
+        player->AddNotification(static_cast<NotificationTypes>(0xbe9725c6), text.toUTF8(), summary.toUTF8(), -1, -1, -1, -1);
+    }
+}
+
+// 00673b60, without the panels
+void EngineInterface::Update()
+{
+    const Ref<ICvGame1> game = Game();
+    if (GetEngineUtility()->IsGameCoreExecuting() || game->IsPaused())
+        return;
+    const PlayerTypes active = game->GetActivePlayer();
+    if (active == NO_PLAYER)
+        return;
+    const Ref<ICvPlayer1> player = Own(game->GetPlayer(active));
+    if (!isFocused() && !isCityScreenUp() && !isDiploOrPopupWaiting() && getInterfaceMode() != INTERFACEMODE_PLACE_UNIT
+        && !isCitySelection()) {
+        if (getCycleSelectionCounter() <= 0) {
+            game->UpdateTestEndTurn();
+        } else if (!m_bNoSelectionListCycle) {
+            changeCycleSelectionCounter(-1);
+            if (getCycleSelectionCounter() == 0) {
+                SetSelectedUnitRevealingNewPlots(false);
+                game->UpdateSelectionList();
+                if (!Own(GetHeadSelectedUnit()) && player->HasBusyUnit())
+                    setCycleSelectionCounter(1);
+            }
+        }
+        if (isDirty(SelectionCamera_DIRTY_BIT) && player->IsTurnActive())
+            lookAtSelectionPlot(false);
+    }
+    if (game->GetGameState() == GAMESTATE_OVER && Own(DllGetGameContext()->GetPreGame())->isNetworkMultiplayerGame())
+        game->UpdateTestEndTurn();
+    RunWonderCommands();
+}
+
+// 00672850. The leader, the text and the choices aren't shown.
+void EngineInterface::ShowLeader(PlayerTypes player)
+{
+    const Ref<ICvGame1> game = Game();
+    if (!game->IsFinalInitialized() || (game->GetVictory() != NO_VICTORY && game->GetGameState() == GAMESTATE_OVER))
+        return;
+    if (m_eLeader != NO_PLAYER && m_eLeader != player) {
+        m_akWaitingLeaders.push_back(player);
+        return;
+    }
+    if (m_eLeader == NO_PLAYER && Own(DllGetGameContext()->GetPreGame())->isNetworkMultiplayerGame())
+        NotPorted("ShowLeader in a network game");
+    m_eLeader = player;
+    MessageNotPorted("AILeaderMessage");
+}
+
+// 006726a0
+void EngineInterface::LeaveLeader()
+{
+    if (!m_akWaitingLeaders.empty()) {
+        m_eLeader = m_akWaitingLeaders.front();
+        m_akWaitingLeaders.pop_front();
+        MessageNotPorted("AILeaderMessage");
+        return;
+    }
+    m_eLeader = NO_PLAYER;
+    m_bLeaderView = false;
+    const Ref<ICvGame1> game = Game();
+    if (const Ref<ICvPlayer1> player = Own(game->GetPlayer(game->GetActivePlayer())))
+        player->ActiveDiplomacyRequestComplete();
+}
+
+// The leader's view replaces the game's, and the rules wait.
+bool EngineInterface::UpdateLeaderView()
+{
+    m_bLeaderView = m_eLeader != NO_PLAYER;
+    return m_bLeaderView;
+}
+
+// 0066ce00
+void EngineInterface::RunWonderCommands()
+{
+    for (size_t i = 0; i < m_akWonderCommands.size(); ++i) {
+        WonderCommand& a = m_akWonderCommands[i];
+        for (size_t j = i + 1; j < m_akWonderCommands.size(); ++j) {
+            WonderCommand& b = m_akWonderCommands[j];
+            // The same object, as the original compares it
+            if (a.plot != b.plot || a.building != b.building)
+                continue;
+            if ((a.type == WONDER_REMOVED && b.type == WONDER_CREATED) || (a.type == WONDER_CREATED && b.type == WONDER_REMOVED))
+                a.type = b.type = WONDER_NO_OP;
+            else if (a.type == WONDER_EDITED && b.type == WONDER_EDITED)
+                a.type = WONDER_NO_OP;
+        }
+    }
+    for (const WonderCommand& command : m_akWonderCommands) {
+        if (command.type == WONDER_CREATED)
+            gDLL->GameplayWonderCreated(command.player, command.plot.get(), command.building, command.state);
+        else if (command.type == WONDER_EDITED)
+            gDLL->GameplayWonderEdited(command.player, command.plot.get(), command.building, command.state);
+        else if (command.type == WONDER_REMOVED)
+            gDLL->GameplayWonderRemoved(command.player, command.plot.get(), command.building);
+    }
+    m_akWonderCommands.clear();
+}
+
+static EngineInterface* g_interface;
 ICvUserInterface2* CreateEngineInterface()
 {
-    static EngineInterface* s_interface = new EngineInterface;
-    return s_interface;
+    if (!g_interface)
+        g_interface = new EngineInterface;
+    return g_interface;
 }
+void UpdateEngineInterface() { g_interface->Update(); }
+void ShowLeader(PlayerTypes player) { g_interface->ShowLeader(player); }
+void LeaveLeader() { g_interface->LeaveLeader(); }
+bool UpdateLeaderView() { return g_interface->UpdateLeaderView(); }
