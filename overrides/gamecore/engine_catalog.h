@@ -38,11 +38,19 @@ public:
 
     const FileEntry* Find(const char* name) const;
     Archive* FindArchive(const FileEntry& entry) const;
+    // What is in an archive that isn't preferred is only used if nothing else has the name.
+    bool PreferArchive(const char* path, bool preferred);
     bool Covers(const char* path) const;
     int FindFiles(std::vector<const FileEntry*>& files, const char* pattern) const;
     int FindFiles(std::vector<std::string>& names, const char* pattern) const;
 
+    // Lists that are off aren't searched.
+    bool IsOn() const { return m_bOn; }
+    void SwitchOn(bool on) { m_bOn = on; }
+
 private:
+    friend void RankFileList(FileList* list, unsigned int kinds, unsigned int rank);
+
     int AddPlainFile(const std::string& path, unsigned int priority);
     bool AddOnePath(const std::string& path, unsigned int priority);
     int AddFiles(const std::string& folder, unsigned int priority, const char* skip, const char* always);
@@ -56,13 +64,18 @@ private:
     std::deque<FileEntry> m_kEntries;
     std::map<std::string, std::unique_ptr<Archive>> m_kArchives;
     std::vector<std::string> m_kFolders;
+    unsigned int m_uiKinds;
+    unsigned int m_uiRank;
+    bool m_bOn;
 };
 
-// The game's list, and more that come before it, the newest first.
+// The game's list, and more that come before it: the last one first.
 FileList& StartFileLists();
 void CloseFileLists();
 FileList* CreateFileList();
 void ReleaseFileList(FileList* list);
+// Lists with the same kinds are searched by rank, the highest first.
+void RankFileList(FileList* list, unsigned int kinds, unsigned int rank);
 FileList* GetMainFileList();
 
 const FileEntry* FindFileEntry(const char* path, Archive** archive);
@@ -70,9 +83,21 @@ Archive* FindArchive(const FileEntry& entry);
 bool IsListedFolder(const char* path);
 std::wstring GetEntryPath(const FileEntry& entry);
 template <class File> int FindListedFiles(std::vector<File>& files, const char* pattern);
+bool GameFileExists(const char* path);
+bool ReadGameFile(const char* path, std::string& text);
 unsigned int ReadArchived(Archive& archive, const FileEntry& entry, unsigned int& position, void* data, unsigned int size);
+
+std::wstring WindowsPath(const wchar_t* path);
+std::wstring Wide(const char* text);
+std::string Narrow(const wchar_t* text);
+bool HasFolder(const char* path);
+// Patterns are split by semicolons; case doesn't matter.
+bool MatchesPatterns(const char* text, const std::string& patterns);
 
 // The base game's archives and folders. Paths start at the current folder.
 bool OpenGameFiles(bool looseFirst, bool lowLeaderTextures);
 void AddGameFolder(const char* folder, int priority, const char* skip, const char* always);
 void UseLowLeaderTextures(bool low);
+bool HasLowLeaderTextures();
+// The priority of folders that belong to the game's own list.
+unsigned int GetLoosePriority();

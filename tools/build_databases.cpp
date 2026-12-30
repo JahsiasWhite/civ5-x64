@@ -2,11 +2,13 @@
 // usage: build_databases <Civ V folder> <output folder> [all]
 //
 // Makes Civ5CoreDatabase.db, Civ5DebugDatabase.db (the finished rules) and the Localization-*.db files.
-// "all" also uses packages that aren't the game's own. The result holds game data, so keep it out of the repo.
+// The output folder is a full path. "all" also opens packages that aren't the game's own, as the engine does. The result holds game data, so keep it out of the repo.
 #include "Engine/GameDatabases.h"
+#include "Engine/Packages.h"
 #include "Database/BinaryIO.h"
 #include <cstdio>
 #include <cstring>
+#include <unistd.h>
 
 static int g_errors;
 
@@ -36,22 +38,34 @@ int main(int argc, char** argv)
         return 2;
     }
     const std::string output = argv[2];
-    const Engine::GameFiles files(argv[1], argc < 4 || std::strcmp(argv[3], "all") != 0);
+    if (chdir(argv[1]) != 0) {
+        std::printf("FAILED: no folder %s\n", argv[1]);
+        return 1;
+    }
+    OpenGameFiles(false, false);
+    Engine::OpenPackages(argc < 4 || std::strcmp(argv[3], "all") != 0);
+    // In the game this depends on what the player owns. The tablet interface is never on.
+    std::vector<std::string> active;
+    for (const Engine::Package& package : Engine::GetPackages()) {
+        if (package.IsOfficial() && package.id != "CBE91AF606834326BC7758BB489E509F")
+            active.push_back(package.id);
+    }
+    Engine::SetActivePackages(active);
 
     Database::Connection rules;
     if (!rules.Open(":memory:", 0x8006))
         return 1;
     rules.SetLogger(Engine::NewLogger(Log));
-    if (!Engine::CreateCoreDatabase(rules, files, Log) || !Save(rules, output + "/Civ5CoreDatabase.db")) {
+    if (!Engine::CreateCoreDatabase(rules, Log) || !Save(rules, output + "/Civ5CoreDatabase.db")) {
         std::printf("FAILED: can't build the rules from %s\n", argv[1]);
         return 1;
     }
-    Engine::LoadPackages(rules, files, Log);
-    if (!Save(rules, output + "/Civ5DebugDatabase.db") || !Engine::CreateTextDatabases(files, output, Log)) {
+    Engine::LoadPackages(rules, Log);
+    if (!Save(rules, output + "/Civ5DebugDatabase.db") || !Engine::CreateTextDatabases(output, Log)) {
         std::printf("FAILED: can't write the databases to %s\n", argv[2]);
         return 1;
     }
-    std::printf("%d packages, %d rules files, %d errors\n", (int)files.Packages().size(),
+    std::printf("%d packages, %d rules files, %d errors\n", (int)Engine::GetPackages().size(),
         Count(rules, "SELECT count(*) FROM ScannedFiles"), g_errors);
     return 0;
 }

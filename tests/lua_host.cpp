@@ -1,12 +1,12 @@
 // Runs scripts in the engine's Lua with the game's rules, texts and Lua files.
-// usage: lua_host <game folder> <databases folder>
-#include <windows.h>
-#include <algorithm>
+// usage: lua_host <game folder> <databases folder, as a full path>
 #include <cstdio>
+#include <unistd.h>
 #include <string>
 #include <vector>
 #include "Database/Connection.h"
 #include "Engine/LuaHost.h"
+#include "Engine/Packages.h"
 #include "sqlite3.h"
 extern "C" {
 #include "lua.h"
@@ -49,60 +49,16 @@ for i in ipairs({[0] = "x", "y"}) do first = first or i end
 assert(first == 0)
 assert(io == nil and loadstring == nil and os.execute == nil)
 assert(#include("NoSuchFile") == 0 and #include("MapGenerator") == 1)
+scripts = include("MapGenerator")
+assert(#include("GameplayUtilities", true) % 2 == 0)
 done = true
 )";
 
-class GameFolder : public Engine::ScriptFiles {
-public:
-    explicit GameFolder(const std::string& game) : m_game(game)
-    {
-        // Brave New World's own come first.
-        Add("Assets/DLC/Expansion2/Gameplay/Lua");
-        Add("Assets/Gameplay/Lua");
-        Add("Assets/Maps");
-    }
-    std::vector<std::string> List() const override { return m_files; }
-    bool Read(const std::string& path, std::string& text) const override
-    {
-        if (path == "test.lua") {
-            text = script;
-            return true;
-        }
-        if (path == "error.lua") {
-            text = "local x = nil\nx.y = 1";
-            return true;
-        }
-        std::FILE* file = std::fopen((m_game + "/" + path).c_str(), "rb");
-        if (!file)
-            return false;
-        char buffer[4096];
-        while (const size_t size = std::fread(buffer, 1, sizeof(buffer), file))
-            text.append(buffer, size);
-        std::fclose(file);
-        return true;
-    }
-
-private:
-    void Add(const std::string& folder)
-    {
-        std::vector<std::string> names;
-        WIN32_FIND_DATAA found;
-        HANDLE search = FindFirstFileA((m_game + "/" + folder + "/*").c_str(), &found);
-        if (search == INVALID_HANDLE_VALUE)
-            return;
-        do {
-            const std::string name = found.cFileName;
-            if (name.size() > 4 && name.compare(name.size() - 4, 4, ".lua") == 0)
-                names.push_back(folder + "/" + name);
-        } while (FindNextFileA(search, &found));
-        FindClose(search);
-        std::sort(names.begin(), names.end());
-        m_files.insert(m_files.end(), names.begin(), names.end());
-    }
-
-    std::string m_game;
-    std::vector<std::string> m_files;
-};
+static bool Write(const std::string& path, const char* text)
+{
+    std::FILE* file = std::fopen(path.c_str(), "wb");
+    return file && std::fputs(text, file) >= 0 && std::fclose(file) == 0;
+}
 
 static int Fail(const char* what)
 {
@@ -124,16 +80,30 @@ int main(int argc, char** argv)
     if (!Localization::Initialize(std::wstring(icu.begin(), icu.end()).c_str(), texts, "Languages", "en_US", true))
         return Fail("start the localization library");
 
-    const GameFolder files(game);
-    Engine::LuaHost host(rules, files, Log);
+    if (chdir(game.c_str()) != 0)
+        return Fail("the game's folder");
+    OpenGameFiles(false, false);
+    Engine::OpenPackages(true);
+    const std::string test = databases + "/test.lua", error = databases + "/error.lua";
+    if (!Write(test, script) || !Write(error, "local x = nil\nx.y = 1"))
+        return Fail("write the scripts");
+    Engine::LuaHost host(rules, Log);
     lua_State* L = host.CreateThread("Test");
-    if (!L || !host.RunFile(L, "test.lua"))
+    if (!L || !host.RunFile(L, test.c_str()))
         return Fail("test script");
+    // include() and the list agree on which file comes first.
+    Archive* archive;
+    const FileEntry* generator = FindFileEntry("MapGenerator.lua", &archive);
+    lua_getglobal(L, "scripts");
+    lua_rawgeti(L, -1, 1);
+    if (!generator || Narrow(GetEntryPath(*generator).c_str()) != "Assets\\DLC\\Expansion2\\Gameplay\\Lua\\MapGenerator.lua" || !lua_isstring(L, -1) || Narrow(GetEntryPath(*generator).c_str()) != lua_tostring(L, -1))
+        return Fail("the first MapGenerator");
+    lua_pop(L, 2);
     if (g_log.size() != 2 || g_log[0] != "Test: a\t1\tnil" || g_log[1].find("Cannot find key - NoSuchColumn") == std::string::npos)
         return Fail("messages");
     g_log.clear();
-    if (host.RunFile(L, "error.lua") || g_log.size() != 1 || g_log[0].find("Runtime Error: ") != 0
-        || g_log[0].find("error.lua") == std::string::npos)
+    if (host.RunFile(L, error.c_str()) || g_log.size() != 1 || g_log[0].find("Runtime Error: ") != 0
+        || g_log[0].find(":2: ") == std::string::npos)
         return Fail("a script with an error");
     if (host.RunFile(L, "missing.lua") || g_log.size() != 2 || g_log[1] != "File Error: missing.lua")
         return Fail("a missing script");
@@ -155,7 +125,7 @@ int main(int argc, char** argv)
         return Fail("the map's name");
     lua_pop(map, 2);
     host.DestroyThread(map);
-    if (!host.RunFile(L, "test.lua"))
+    if (!host.RunFile(L, test.c_str()))
         return Fail("the first thread after the second is gone");
     std::printf("Lua host test: passed\n");
     return 0;

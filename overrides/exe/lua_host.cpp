@@ -17,8 +17,6 @@ int ClearLuaUpvalueKey_007762d0(lua_State* L);
 int LuaDestroyThread_007769c0(lua_State* L);
 
 void (*g_scriptLog)(const char* text);
-static const Engine::ScriptFiles* g_scriptFiles;
-const Engine::ScriptFiles& GetScriptFiles() { return *g_scriptFiles; }
 
 // 00776240: a thread with its own table of globals. Upvalues: Threads, WeakThreads.
 static int CreateThread(lua_State* L)
@@ -189,11 +187,10 @@ static int NewThread(lua_State* L)
 
 namespace Engine {
 
-LuaHost::LuaHost(Database::Connection& gameDatabase, const ScriptFiles& files, void (*log)(const char* text))
+LuaHost::LuaHost(Database::Connection& gameDatabase, void (*log)(const char* text))
     : m_state(luaL_newstate())
 {
     SetGameDatabase(gameDatabase);
-    g_scriptFiles = &files;
     g_scriptLog = log;
     CallProtected_0086ac00(m_state, OpenMainState, nullptr);
     lua_gc(m_state, LUA_GCSETPAUSE, 0x8c);

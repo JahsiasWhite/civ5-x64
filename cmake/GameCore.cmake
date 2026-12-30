@@ -26,7 +26,6 @@ file(GLOB_RECURSE core_sources "${core}/CvGameCoreDLL_Expansion2/*.cpp")
 add_library(civ5_gamecore STATIC ${core_sources}
   overrides/gamecore/fireworks.cpp overrides/gamecore/flua.cpp overrides/gamecore/util.cpp
   overrides/gamecore/world_builder_map.cpp overrides/gamecore/engine_heap.cpp overrides/gamecore/engine_files.cpp
-  overrides/gamecore/engine_catalog.cpp
   overrides/gamecore/engine_logs.cpp overrides/gamecore/engine_config.cpp overrides/gamecore/engine_settings.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
@@ -56,7 +55,7 @@ target_compile_options(civ5_gamecore PUBLIC
   -Wno-everything
   "SHELL:-include \"${PROJECT_SOURCE_DIR}/compat/gamecore/prefix.h\"")
 target_precompile_headers(civ5_gamecore PRIVATE "${core}/CvGameCoreDLL_Expansion2/CvGameCoreDLLPCH.h")
-target_link_libraries(civ5_gamecore PUBLIC lua51 INTERFACE $<LINK_ONLY:civ5_loc>)
+target_link_libraries(civ5_gamecore PUBLIC lua51 civ5_files INTERFACE $<LINK_ONLY:civ5_loc>)
 
 add_library(db_layout OBJECT tests/db_layout.cpp)
 target_link_libraries(db_layout PRIVATE civ5_db)
@@ -84,8 +83,6 @@ foreach(test map_files engine_files engine_config file_list)
     set_target_properties(${test} PROPERTIES SUFFIX .wasm)
   endif()
 endforeach()
-target_include_directories(engine_config PRIVATE overrides/gamecore)
-target_include_directories(file_list PRIVATE overrides/gamecore)
 add_test(NAME engine_files COMMAND engine_files "${PROJECT_BINARY_DIR}/files_test")
 add_test(NAME engine_config COMMAND engine_config "${PROJECT_BINARY_DIR}/config_test")
 

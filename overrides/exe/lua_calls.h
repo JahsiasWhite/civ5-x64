@@ -19,5 +19,3 @@ void ClearLuaTable_0077c8a0(lua_State* L, int index);
 void CopyFields_006d36a0(lua_State* L, int index, const char** names);
 // Pushes the thread and its globals.
 void FindThreadKey_0077c9d0(lua_State* L, lua_State* thread);
-
-const Engine::ScriptFiles& GetScriptFiles();

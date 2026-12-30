@@ -1,11 +1,38 @@
 // The engine's list of files and its archives (.fpk). Addresses are the DirectX 11 exe's.
-#include "CvGameCoreDLLPCH.h"
+#include <windows.h>
 #include "engine_catalog.h"
-#include "engine_settings.h"
 #include "not_ported.h"
 #include <cstring>
+#include <algorithm>
 #include <sys/stat.h>
 #include <unordered_map>
+
+std::wstring WindowsPath(const wchar_t* path)
+{
+    std::wstring text(path);
+    for (wchar_t& c : text)
+        c = c == L'/' ? L'\\' : c;
+    return text;
+}
+
+// 004615b0
+std::wstring Wide(const char* text)
+{
+    std::wstring wide(std::strlen(text) + 1, L'\0');
+    wide.resize(MultiByteToWideChar(CP_ACP, 0, text, static_cast<int>(wide.size()), &wide[0], static_cast<int>(wide.size())));
+    return wide.c_str();
+}
+
+// 004616c0
+std::string Narrow(const wchar_t* text)
+{
+    std::string narrow(std::wcslen(text) * 4 + 1, '\0');
+    narrow.resize(WideCharToMultiByte(CP_ACP, 0, text, -1, &narrow[0], static_cast<int>(narrow.size()), nullptr, nullptr));
+    return narrow.c_str();
+}
+
+// 0046d930
+bool HasFolder(const char* path) { return strchr(path, '\\') || strchr(path, '/'); }
 
 // 06013120
 static std::vector<std::wstring> s_kFolders;
@@ -113,7 +140,7 @@ static bool MatchesOne(const char* text, const char* pattern)
 }
 
 // 0045e650
-static bool Matches(const char* text, const std::string& patterns)
+bool MatchesPatterns(const char* text, const std::string& patterns)
 {
     for (size_t start = 0;;) {
         const size_t end = patterns.find(';', start);
@@ -145,7 +172,7 @@ static bool ReadSizeAndTime(const char* path, unsigned int& size, long long& tim
 class Archive {
 public:
     // 004827e0
-    Archive() : m_hFile(INVALID_HANDLE_VALUE), m_bBigEndian(false), m_iTime(0) { InitializeCriticalSection(&m_kLock); }
+    Archive() : m_bPreferred(true), m_hFile(INVALID_HANDLE_VALUE), m_bBigEndian(false), m_iTime(0) { InitializeCriticalSection(&m_kLock); }
     ~Archive()
     {
         if (m_hFile != INVALID_HANDLE_VALUE)
@@ -208,6 +235,8 @@ public:
 
     long long GetTime() const { return m_iTime; }
 
+    bool m_bPreferred;
+
 private:
     // 00482e30
     bool ReadHeader()
@@ -252,7 +281,7 @@ unsigned int ReadArchived(Archive& archive, const FileEntry& entry, unsigned int
 }
 
 // 0046e1b0, with the sizes from 00491a20
-FileList::FileList() : m_kBuckets(0x3fff) {}
+FileList::FileList() : m_kBuckets(0x3fff), m_uiKinds(0), m_uiRank(0), m_bOn(true) {}
 FileList::~FileList() {}
 
 FileEntry* FileList::FindKey(unsigned int key) const
@@ -362,11 +391,21 @@ Archive* FileList::FindArchive(const FileEntry& entry) const
     return found != m_kArchives.end() ? found->second.get() : nullptr;
 }
 
+// 0046f020
+bool FileList::PreferArchive(const char* path, bool preferred)
+{
+    const auto found = m_kArchives.find(Lower(path + NameStart(path)));
+    if (found == m_kArchives.end())
+        return false;
+    found->second->m_bPreferred = preferred;
+    return true;
+}
+
 // 0046f570
 bool FileList::Covers(const char* path) const
 {
     for (const std::string& folder : m_kFolders) {
-        if (_strnicmp(path, folder.c_str(), folder.size()) == 0)
+        if (Lower(std::string(path).substr(0, folder.size())) == Lower(folder))
             return true;
     }
     return false;
@@ -398,7 +437,7 @@ int FileList::AddPlainFile(const std::string& path, unsigned int priority)
     if (!AddOnePath(path, priority))
         return 0;
     const size_t dot = path.rfind('.');
-    if (dot != std::string::npos && dot >= folder.size() && _stricmp(path.c_str() + dot + 1, "FPK") == 0)
+    if (dot != std::string::npos && dot >= folder.size() && Lower(path.substr(dot + 1)) == "fpk")
         OpenArchive(path.c_str(), priority);
     return 1;
 }
@@ -442,7 +481,7 @@ static std::string FolderPath(const char* folder)
 int FileList::AddFiles(const std::string& folder, unsigned int priority, const char* skip, const char* always)
 {
     const std::string path = FolderPath(folder.c_str());
-    if (path.empty() || GetFileAttributesW(Wide(path.c_str()).c_str()) == INVALID_FILE_ATTRIBUTES || (skip && Matches(path.c_str(), skip)))
+    if (path.empty() || GetFileAttributesW(Wide(path.c_str()).c_str()) == INVALID_FILE_ATTRIBUTES || (skip && MatchesPatterns(path.c_str(), skip)))
         return 0;
     const unsigned int index = FolderIndex(Wide(path.c_str()));
     int count = 0;
@@ -462,7 +501,7 @@ int FileList::AddFiles(const std::string& folder, unsigned int priority, const c
         unsigned int size = 0;
         long long time = 0;
         ReadSizeAndTime((path + name).c_str(), size, time);
-        const bool replace = always && Matches(name.c_str(), always);
+        const bool replace = always && MatchesPatterns(name.c_str(), always);
         count += Add(name, index, replace ? (priority & ~0xdu) | PRIORITY_OVER_ALL : priority, size, time);
     } while (FindNextFileA(search, &found));
     FindClose(search);
@@ -485,7 +524,7 @@ int FileList::FindFiles(std::vector<const FileEntry*>& files, const char* patter
     int count = 0;
     for (const FileEntry* entry : m_kBuckets) {
         for (; entry; entry = entry->m_pNext) {
-            if (pattern && !Matches(s_kNames[entry->m_uiName].c_str(), pattern))
+            if (pattern && !MatchesPatterns(s_kNames[entry->m_uiName].c_str(), pattern))
                 continue;
             files.push_back(entry);
             ++count;
@@ -535,12 +574,38 @@ void ReleaseFileList(FileList* list)
     }
 }
 
+// 00464400
+void RankFileList(FileList* list, unsigned int kinds, unsigned int rank)
+{
+    list->m_uiKinds = kinds;
+    list->m_uiRank = rank;
+    if (kinds == 0 && rank == 0)
+        return;
+    const auto old = std::find_if(s_kExtra.begin(), s_kExtra.end(), [&](const std::unique_ptr<FileList>& other) { return other.get() == list; });
+    if (old == s_kExtra.end())
+        return;
+    std::unique_ptr<FileList> moved = std::move(*old);
+    s_kExtra.erase(old);
+    size_t place = s_kExtra.size();
+    for (size_t i = 0; i < s_kExtra.size(); ++i) {
+        if (s_kExtra[i]->m_uiKinds != kinds)
+            continue;
+        place = i;
+        if (s_kExtra[i]->m_uiRank > rank)
+            break;
+        ++place;
+    }
+    s_kExtra.insert(s_kExtra.begin() + place, std::move(moved));
+}
+
 // Goes through the lists in the order they are searched, until one gives something.
 template <class Function> static auto SearchLists(Function function) -> decltype(function(*s_pMain))
 {
     if (!s_pMain)
         return {};
     for (size_t i = s_kExtra.size(); i-- > 0;) {
+        if (!s_kExtra[i]->IsOn())
+            continue;
         if (const auto found = function(*s_kExtra[i]))
             return found;
     }
@@ -553,12 +618,21 @@ const FileEntry* FindFileEntry(const char* path, Archive** archive)
     *archive = nullptr;
     if (!*path)
         return nullptr;
-    return SearchLists([&](const FileList& list) {
+    const FileEntry* second = nullptr;
+    Archive* secondArchive = nullptr;
+    const FileEntry* first = SearchLists([&](const FileList& list) -> const FileEntry* {
         const FileEntry* entry = list.Find(path);
-        if (entry && entry->m_uiOffset != 0)
-            *archive = list.FindArchive(*entry);
-        return entry;
+        *archive = entry && entry->m_uiOffset != 0 ? list.FindArchive(*entry) : nullptr;
+        if (!*archive || (*archive)->m_bPreferred || &list == s_pMain.get())
+            return entry;
+        second = entry;
+        secondArchive = *archive;
+        return nullptr;
     });
+    if (first)
+        return first;
+    *archive = secondArchive;
+    return second;
 }
 
 // 00462e20
@@ -593,6 +667,48 @@ template <class File> int FindListedFiles(std::vector<File>& files, const char* 
 template int FindListedFiles(std::vector<std::string>&, const char*);
 template int FindListedFiles(std::vector<const FileEntry*>&, const char*);
 
+// 0046d570
+bool GameFileExists(const char* path)
+{
+    if (GetFileAttributesW(WindowsPath(Wide(path).c_str()).c_str()) != INVALID_FILE_ATTRIBUTES)
+        return true;
+    Archive* archive;
+    return FindFileEntry(path, &archive) != nullptr;
+}
+
+static bool ReadFromDisk(const std::wstring& path, std::string& text)
+{
+    const HANDLE file = CreateFileW(WindowsPath(path.c_str()).c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
+        FILE_FLAG_SEQUENTIAL_SCAN | FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE)
+        return false;
+    text.resize(GetFileSize(file, nullptr));
+    DWORD done = 0;
+    const bool ok = text.empty() || (ReadFile(file, &text[0], static_cast<DWORD>(text.size()), &done, nullptr) && done == text.size());
+    CloseHandle(file);
+    return ok;
+}
+
+// Finds the file as 00461dd0 does.
+bool ReadGameFile(const char* path, std::string& text)
+{
+    if (HasFolder(path) && !IsListedFolder(path)) {
+        if (ReadFromDisk(Wide(path), text))
+            return true;
+        if (!s_pMain)
+            return false;
+    }
+    Archive* archive;
+    const FileEntry* entry = FindFileEntry(path, &archive);
+    if (!entry)
+        return ReadFromDisk(Wide(path), text);
+    if (!archive)
+        return ReadFromDisk(GetEntryPath(*entry), text);
+    text.resize(entry->m_uiSize);
+    unsigned int position = 0;
+    return text.empty() || archive->Read(*entry, position, &text[0], entry->m_uiSize) == entry->m_uiSize;
+}
+
 // 00494260
 void UseLowLeaderTextures(bool low)
 {
@@ -610,13 +726,17 @@ void UseLowLeaderTextures(bool low)
     }
 }
 
+bool HasLowLeaderTextures() { return s_pLowTextures != nullptr; }
+
+unsigned int GetLoosePriority() { return s_bLooseFirst ? PRIORITY_OVER_ARCHIVED | PRIORITY_OVER_ALL : PRIORITY_OVER_LOOSE; }
+
 // 00494360
 void AddGameFolder(const char* folder, int priority, const char* skip, const char* always)
 {
     if (!folder)
         return;
     if (priority == -1)
-        priority = s_bLooseFirst ? PRIORITY_OVER_ARCHIVED | PRIORITY_OVER_ALL : PRIORITY_OVER_LOOSE;
+        priority = GetLoosePriority();
     const auto join = [](const char* first, const char* more) {
         return std::string(first) + (more && *more ? (*more == ';' ? "" : ";") + std::string(more) : "");
     };
@@ -627,7 +747,7 @@ void AddGameFolder(const char* folder, int priority, const char* skip, const cha
         s_pLowTextures->AddFolder(folder, priority | PRIORITY_KNOWN_ONLY, skipped.c_str(), first.c_str());
 }
 
-// 0049d230, without the packages
+// 0049d230 up to the packages
 bool OpenGameFiles(bool looseFirst, bool lowLeaderTextures)
 {
     static const char* const textures[] = {"AmericanWashington", "ArabiaHarunAl-Rashid", "AztecMontezuma", "Building", "ChineseWu", "City",
@@ -646,6 +766,6 @@ bool OpenGameFiles(bool looseFirst, bool lowLeaderTextures)
         files.OpenArchive((std::string("Resource\\Common\\") + name + ".fpk").c_str(), 0);
     files.AddFolder("Resource\\Overrides", PRIORITY_OVER_ARCHIVED, nullptr, nullptr);
     AddGameFolder("Assets", -1, "*\\DLC\\*", nullptr);
-    files.AddFolder("Assets\\Sounds\\Speech\\Shared", looseFirst ? PRIORITY_OVER_ARCHIVED | PRIORITY_OVER_ALL : PRIORITY_OVER_LOOSE, nullptr, nullptr);
+    files.AddFolder("Assets\\Sounds\\Speech\\Shared", GetLoosePriority(), nullptr, nullptr);
     return true;
 }

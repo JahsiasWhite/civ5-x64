@@ -37,7 +37,8 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
   const cached = new Map();
   const view = () => new DataView(memory.buffer);
 
-  const text = (ptr, size) => new TextDecoder().decode(new Uint8Array(memory.buffer, ptr, size));
+  // After chdir, the C library puts the folder in front of paths with a drive, too.
+  const text = (ptr, size) => new TextDecoder().decode(new Uint8Array(memory.buffer, ptr, size)).replace(/^.*\/(?=[A-Za-z]:\/)/, '');
   const find = (ptr, size) => {
     const path = text(ptr, size);
     if (!cached.has(path)) cached.set(path, readFile(path));

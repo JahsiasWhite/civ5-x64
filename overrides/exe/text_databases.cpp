@@ -1,5 +1,6 @@
 // The ports of f_004b3080, f_004b33d0 and f_004b2940 of the decomp, without their check for an up-to-date file.
 #include "Engine/GameDatabases.h"
+#include "Engine/Packages.h"
 #include "Database/BinaryIO.h"
 #include "Database/Results.h"
 #include "Database/ResultsCache.h"
@@ -71,7 +72,7 @@ static bool Save(Database::Connection& database, const std::string& path)
     return file.Save(database);
 }
 
-static bool Generate(const GameFiles& files, const std::string& schemaPath, const std::vector<std::string>& paths,
+static bool Generate(const std::string& schemaPath, const std::vector<std::string>& paths,
     bool registerLanguages, const std::string& output, LogFunction log)
 {
     Database::Connection database;
@@ -80,7 +81,7 @@ static bool Generate(const GameFiles& files, const std::string& schemaPath, cons
     database.SetLogger(NewLogger(log));
     database.BeginTransaction();
     std::string schema;
-    if (files.Read(schemaPath, schema))
+    if (ReadGameFile(schemaPath.c_str(), schema))
         database.ExecuteMultiple(schema.c_str(), (int)schema.size());
     {
         Database::XMLSerializer serializer(database);
@@ -88,10 +89,10 @@ static bool Generate(const GameFiles& files, const std::string& schemaPath, cons
         serializer.UseTransactions(false);
         Database::Results insert;
         database.Execute(insert, "Insert into ScannedFiles(Path, DateTime) values(?,?)", -1);
-        StoreFileTime(insert, schemaPath, files.WriteTime(schemaPath));
+        StoreFileTime(insert, schemaPath);
         for (const std::string& path : paths) {
-            if (serializer.Load(files.FullPath(path).c_str(), cache))
-                StoreFileTime(insert, path, files.WriteTime(path));
+            if (serializer.Load(Wide(path.c_str()).c_str(), cache))
+                StoreFileTime(insert, path);
         }
         database.EndTransaction();
     }
@@ -103,7 +104,7 @@ static bool Generate(const GameFiles& files, const std::string& schemaPath, cons
     return Save(database, output);
 }
 
-static bool Merge(const GameFiles& files, const std::string& folder, LogFunction log)
+static bool Merge(const std::string& folder, LogFunction log)
 {
     Database::Connection database;
     if (!database.Open(":memory:", OPEN_FLAGS))
@@ -117,14 +118,14 @@ static bool Merge(const GameFiles& files, const std::string& folder, LogFunction
     {
         Database::Results insert;
         database.Execute(insert, "Insert into ScannedFiles(Path, DateTime) values(?,?)", -1);
-        StoreFileTime(insert, base, GameFiles::WriteTimeOf(base));
+        StoreFileTime(insert, base);
         Database::Results attach;
         if (database.Execute(attach, "ATTACH ? AS ContentPackage", -1)) {
-            for (const Package& package : files.Packages()) {
-                if (!package.active)
+            for (const Package& package : GetPackages()) {
+                if (!package.IsOfficial() || (package.flags & PACKAGE_BROKEN) || !package.IsOn(SET_GAMEPLAY))
                     continue;
                 const std::string path = DatabasePath(folder, package.name);
-                StoreFileTime(insert, path, GameFiles::WriteTimeOf(path));
+                StoreFileTime(insert, path);
                 attach.Bind(1, path.c_str(), true);
                 if (!attach.Execute())
                     return false;
@@ -144,24 +145,20 @@ static bool Merge(const GameFiles& files, const std::string& folder, LogFunction
     return Save(database, DatabasePath(folder, "Merged"));
 }
 
-bool CreateTextDatabases(const GameFiles& files, const std::string& outputFolder, LogFunction log)
+bool CreateTextDatabases(const std::string& outputFolder, LogFunction log)
 {
-    if (!Generate(files, "Assets/SQL/Civ5LocalizationDatabaseSchema.sql", files.List("Assets\\Gameplay\\XML\\NewText"),
+    if (!Generate("Assets/SQL/Civ5LocalizationDatabaseSchema.sql", ListFolder("Assets\\Gameplay\\XML\\NewText", "*.xml"),
             true, DatabasePath(outputFolder, "BaseGame"), log))
         return false;
-    for (const Package& package : files.Packages()) {
-        if (!package.active || package.textData.empty())
-            continue;
+    for (Package& package : GetPackages()) {
         std::vector<std::string> paths;
-        for (const std::string& name : package.textData) {
-            const std::vector<std::string> named = package.FilesNamed(name);
-            paths.insert(paths.end(), named.begin(), named.end());
-        }
-        if (!Generate(files, "Assets/SQL/Civ5DlcLocalizationDatabaseSchema.sql", paths, false,
+        if (!package.GetFiles("TextData", &paths, FILES_OF_OFFICIAL | FILES_IN_FOLDER, SET_ANY, 0, nullptr))
+            continue;
+        if (!Generate("Assets/SQL/Civ5DlcLocalizationDatabaseSchema.sql", paths, false,
                 DatabasePath(outputFolder, package.name), log))
             return false;
     }
-    return Merge(files, outputFolder, log);
+    return Merge(outputFolder, log);
 }
 
 }

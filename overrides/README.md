@@ -36,7 +36,7 @@
 
 | File | What it holds |
 |---|---|
-| `game_files` | The packages in `Assets/DLC`, the check for the game's own (`f_00625440`, `f_00623370`, `f_00623630`), and which file is used when several have the same name |
+| `packages` | The packages in `Assets/DLC`: their manifests, the check for the game's own (`f_00625440`, `f_00623370`, `f_00623630`), the files and interfaces they add to the engine's list (`f_00624b60`, `f_00624860`, `f_00628a20`, `f_00629290`), spoken languages (`f_00494510`) and the files of mods (part of `f_007b47c0`) |
 | `rules_database` | The rules: the engine's list of files (`f_004a6bf0`, the decomp's), then what the packages add (`f_004a5f70`) |
 | `text_databases` | One text database for the base game and for each package, then all of them merged (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
 | `lua_host` | The main Lua state, and a thread with its own globals for each script |
@@ -49,7 +49,10 @@ Known differences:
 - Art, landmark and map script lists are left out, and so are their rows in `ScannedFiles`.
 - The databases are always built again; the engine first checks whether they are up to date.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
-- `include` still gets its list of files from the program. The engine's list is ported (`engine_catalog`), but not what the packages add to it.
+- The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
+- Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
+- An interface's style and colours aren't read. Package names are always the English ones.
+- Mods aren't found or turned on yet. Only the step that lists their files is there, tested with a made-up database.
 - Scripts don't get `LuaEvents`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
   the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
@@ -75,7 +78,7 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `world_builder_map` | Map files: loading versions 0 to 12, saving, scenarios and mod data |
 | `engine_heap` | The temporary heap the engine lends the DLL |
 | `engine_files` | The engine's file system |
-| `engine_catalog` | The engine's list of files, its archives (`.fpk`), and the base game's start of both |
+| `engine_catalog` | The engine's lists of files, their order, archives (`.fpk`), and the base game's start of both. The engine's code uses it too |
 | `engine_logs` | The engine's logs |
 | `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
 | `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
@@ -85,7 +88,6 @@ Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
 - Only `LoggingEnabled`, `LooseFilesOverridePAK` and the two heap sizes are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
-- The list has the base game's files only. What packages and mods add, and the spoken languages, isn't ported.
 - Nothing is shown or logged when a file can't be opened.
 - An archive that is cut off is refused whole; the engine keeps what it read.
 - Nothing reads the graphics setting for low leader textures yet; the program gives it.

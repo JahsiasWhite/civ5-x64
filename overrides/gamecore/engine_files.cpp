@@ -9,33 +9,6 @@
 #include <string>
 #include <vector>
 
-std::wstring WindowsPath(const wchar_t* path)
-{
-    std::wstring text(path);
-    for (wchar_t& c : text)
-        c = c == L'/' ? L'\\' : c;
-    return text;
-}
-
-// 004615b0
-std::wstring Wide(const char* text)
-{
-    std::wstring wide(std::strlen(text) + 1, L'\0');
-    wide.resize(MultiByteToWideChar(CP_ACP, 0, text, static_cast<int>(wide.size()), &wide[0], static_cast<int>(wide.size())));
-    return wide.c_str();
-}
-
-// 004616c0
-std::string Narrow(const wchar_t* text)
-{
-    std::string narrow(std::wcslen(text) * 4 + 1, '\0');
-    narrow.resize(WideCharToMultiByte(CP_ACP, 0, text, -1, &narrow[0], static_cast<int>(narrow.size()), nullptr, nullptr));
-    return narrow.c_str();
-}
-
-// 0046d930
-static bool HasFolder(const char* path) { return strchr(path, '\\') || strchr(path, '/'); }
-
 // 0048ff40, with the folder part from 0046c8b0
 void MakeFolders(const std::wstring& file)
 {

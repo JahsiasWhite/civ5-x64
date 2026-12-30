@@ -1,5 +1,7 @@
-// Running script files, and include(). The decomp's f_0086a750 reads through the engine's file system.
+// Running script files, and include(). The decomp's f_0086a750 asks the DLL's file system, which the engine's Lua is built without.
 #include "lua_calls.h"
+#include "Engine/Packages.h"
+#include <windows.h>
 
 extern const char g_szRefreshIncludeFileList_009a0118[] = "RefreshIncludeFileList";
 extern const char g_szRefreshIncludeFileList_009a0130[] = "RefreshIncludeFileList";
@@ -12,7 +14,10 @@ bool RunFile_0086a750(lua_State* L, const char* path)
     int error = FILE_ERROR;
     std::string text;
     // Compiled Lua starts with an escape character.
-    if (GetScriptFiles().Read(path, text) && (text.empty() || text[0] != 0x1b))
+    const bool found = ReadGameFile(path, text);
+    if (found && text.empty())
+        return true;
+    if (found && text[0] != 0x1b)
         error = luaL_loadbuffer(L, text.data(), text.size(), path);
     else
         lua_pushstring(L, path);
@@ -36,6 +41,24 @@ bool RunFile_0086a750(lua_State* L, const char* path)
     return false;
 }
 
+// 00777da0: adds the scripts of one list, or of all of them.
+static int AddScripts(lua_State* L, int next, const FileList* list)
+{
+    std::vector<const FileEntry*> files;
+    if (list)
+        list->FindFiles(files, "*.lua");
+    else
+        FindListedFiles(files, "*.lua");
+    for (const FileEntry* entry : files) {
+        // 004d6b90
+        char path[3 * MAX_PATH] = "";
+        WideCharToMultiByte(CP_UTF8, 0, GetEntryPath(*entry).c_str(), -1, path, sizeof(path), nullptr, nullptr);
+        lua_pushstring(L, path);
+        lua_rawseti(L, -2, next++);
+    }
+    return next;
+}
+
 // 00777ec0
 int lRefreshIncludeFileList_00777ec0(lua_State* L)
 {
@@ -51,11 +74,8 @@ int lRefreshIncludeFileList_00777ec0(lua_State* L)
         lua_pushnil(L);
         lua_rawseti(L, -2, i);
     }
-    int next = 1;
-    for (const std::string& path : GetScriptFiles().List()) {
-        lua_pushstring(L, path.c_str());
-        lua_rawseti(L, -2, next++);
-    }
+    // The mods' files are in both. Without mods, the engine adds every script a second time.
+    AddScripts(L, AddScripts(L, 1, nullptr), Engine::GetModFiles());
     return 0;
 }
 
