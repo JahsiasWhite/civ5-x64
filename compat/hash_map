@@ -34,6 +34,9 @@ struct Equal {
 template <class Key, class Value, class Traits = hash_compare<Key>>
 class hash_map
     : public std::unordered_map<Key, Value, detail::Hash<Key, Traits>, detail::Equal<Key, Traits>> {
+public:
+    hash_map() {}
+    explicit hash_map(const Traits&) {}
 };
 
 }  // namespace stdext

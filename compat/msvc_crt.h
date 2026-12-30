@@ -43,6 +43,17 @@ inline int strcpy_s(char* dst, size_t size, const char* src)
     return 0;
 }
 template <size_t N> int strcpy_s(char (&dst)[N], const char* src) { return strcpy_s(dst, N, src); }
+inline int vswprintf_s(wchar_t* dst, size_t size, const wchar_t* fmt, va_list args)
+{
+    return vswprintf(dst, size, fmt, args);
+}
+inline int memcpy_s(void* dst, size_t size, const void* src, size_t count)
+{
+    if (count > size)
+        return 34;  // ERANGE
+    memcpy(dst, src, count);
+    return 0;
+}
 inline int strncpy_s(char* dst, size_t size, const char* src, size_t count)
 {
     snprintf(dst, size, "%.*s", (int)count, src);
@@ -58,6 +69,13 @@ inline int strcat_s(char* dst, size_t size, const char* src)
     return strcpy_s(dst + used, size - used, src);
 }
 template <size_t N> int strcat_s(char (&dst)[N], const char* src) { return strcat_s(dst, N, src); }
+
+// aligned_alloc wants a size that is a multiple of the alignment.
+inline void* _aligned_malloc(size_t size, size_t alignment)
+{
+    return aligned_alloc(alignment, (size + alignment - 1) & ~(alignment - 1));
+}
+inline void _aligned_free(void* block) { free(block); }
 
 inline char* _ultoa(unsigned long value, char* dst, int radix)
 {

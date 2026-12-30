@@ -1,0 +1,23 @@
+// The decomp's Lua helpers, under the names their files give them.
+#pragma once
+#include "Engine/LuaHost.h"
+#include "LuaApi.h"
+
+// Errors and messages
+void LogError(const char* format, ...);
+void LogLuaError_0086ac00(lua_State* L, int error);
+
+// Calls that keep errors in; false if there was one
+bool CallProtected_0086a2a0(lua_State* L, int arguments, int results);
+bool CallProtected_0086ac00(lua_State* L, lua_CFunction function, void* data);
+
+// Opens a library and gives it to a thread, read-only.
+void RegisterLuaLib_0077cb70(lua_State* L, lua_State* thread, const char* name, lua_CFunction open);
+
+bool ToBoolOr_00596c00(lua_State* L, int index, bool defaultValue);
+void ClearLuaTable_0077c8a0(lua_State* L, int index);
+void CopyFields_006d36a0(lua_State* L, int index, const char** names);
+// Pushes the thread and its globals.
+void FindThreadKey_0077c9d0(lua_State* L, lua_State* thread);
+
+const Engine::ScriptFiles& GetScriptFiles();

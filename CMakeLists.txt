@@ -17,10 +17,29 @@ if(WASI)
     SQLITE_OS_OTHER=1 SQLITE_THREADSAFE=0 SQLITE_OMIT_LOAD_EXTENSION)
 endif()
 
+# Lua 5.1.5
+file(GLOB lua_sources third_party/lua/*.c)
+add_library(lua51 STATIC ${lua_sources})
+target_include_directories(lua51 PUBLIC third_party/lua)
+if(WASI)
+  # Lua raises errors with longjmp, which WASM does through its exception support.
+  target_compile_options(lua51 PRIVATE "SHELL:-mllvm -wasm-enable-sjlj")
+  target_sources(lua51 PRIVATE platform/web/libc.c)
+  target_compile_definitions(lua51 PRIVATE _WASI_EMULATED_PROCESS_CLOCKS)
+  target_link_libraries(lua51 PUBLIC setjmp wasi-emulated-process-clocks)
+endif()
+
+add_executable(lua_run tests/lua_run.cpp)
+target_link_libraries(lua_run PRIVATE lua51)
+if(WASI)
+  set_target_properties(lua_run PROPERTIES SUFFIX .wasm)
+endif()
+add_test(NAME lua_run COMMAND lua_run)
+
 # Database: the subset of CvGameDatabase that runs so far.
 decomp_sources(db_sources db
   # Connection
-  10001390 100013b0 100013d0 10002860 100028a0 100028c0 100028e0 10002900
+  100012e0 10001310 10001390 100013b0 100013d0 10002860 100028a0 100028c0 100028e0 10002900
   10002940 10003470 100034e0 10003550 100035f0 100036b0 10003840 100038f0 100039b0 10003a00 10003ad0 10003c80 100044a0 100044b0 100044c0 10005b90 10005c90 10005f10 10005f70 10005fe0 10006070
   # Results
   100066f0 10006700 10006740 10006770 100067a0 100067d0 10006830 10006930 10006960 10006990 100069b0 100069e0 10006a00 10006a20 10006ac0 10006b00 10006b40 10006b70 10006be0
@@ -32,6 +51,8 @@ decomp_sources(db_sources db
   100062d0 100062e0 100063a0 100063c0
   # ResultsCache
   1000c0e0 1000d3d0 1000db30 1000dcc0 1000dcf0 1000dd30 1000dd80
+  # GameInfo in Lua
+  1000b300 1000b4c0 1000b570 1000bb10 1000be80 1000bfa0 1000c040
   # XML reader
   10008c60 10009970 100099a0 100099d0 10009a00 1000a750 1000abb0 1000ac80 1000ad60 1000aeb0 1000b080
   # XMLSerializer
@@ -47,6 +68,7 @@ add_library(civ5_db STATIC
   decomp/modules/db/src/database/Results.cpp
   decomp/modules/db/src/database/ResultsCache.cpp
   decomp/modules/db/src/database/XMLSerializer.cpp
+  overrides/db/lua_tables.cpp
   overrides/db/other_names.cpp
   overrides/db/sqlite_glue.cpp
   overrides/db/xml_handles.cpp
@@ -64,7 +86,7 @@ target_include_directories(civ5_db PUBLIC
 target_compile_definitions(civ5_db PUBLIC CVGAMEDATABASE_API=)
 target_compile_options(civ5_db PUBLIC
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include \"${PROJECT_SOURCE_DIR}/compat/msvc.h\">")
-target_link_libraries(civ5_db PUBLIC sqlite)
+target_link_libraries(civ5_db PUBLIC sqlite lua51)
 
 foreach(program db_query xml_loader)
   add_executable(${program} tests/${program}.cpp)
@@ -74,17 +96,6 @@ foreach(program db_query xml_loader)
   endif()
 endforeach()
 add_test(NAME db_query COMMAND db_query)
-
-# The engine's steps to build the databases
-decomp_sources(engine_sources exe 004b1c30)
-file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
-add_library(civ5_engine STATIC ${engine_sources} ${engine_port})
-target_link_libraries(civ5_engine PUBLIC civ5_db)
-add_executable(build_databases tools/build_databases.cpp)
-target_link_libraries(build_databases PRIVATE civ5_engine)
-if(WASI)
-  set_target_properties(build_databases PROPERTIES SUFFIX .wasm)
-endif()
 
 # The expected output is the original DLL's.
 add_test(NAME xml_loader COMMAND xml_loader
@@ -113,16 +124,23 @@ endforeach()
 
 # Localization
 decomp_sources(loc_sources loc
-  10002180 100021b0 100021d0 100021f0 10006340 10007000
-  10008da0 10008ef0 10008f00 10009d40 10009dc0 10009e40 10009ec0
-  1000adb0 1000add0 1000b040 1000b110 1000b260 1000b290 1000b2c0 1000b790 1000b7a0 1000ecb0
+  10001040 100012c0 100012f0 10001d00 10001fc0 10002060 10002180 100021b0 100021d0 100021f0 10002250
+  100025c0 100054b0 10005600 10006290 10006340 100063c0 10006410 10006a30 10007000 10007020
+  100070f0 10007130 10007140 10007160 10007500 10008790 10008a60 10008ae0 10008da0 10008db0
+  10008ed0 10008ef0 10008f00 10008f60 10008f80 10008ff0 10009120 10009380 100095b0 100095e0
+  10009630 100099a0 10009a30 10009d40 10009dc0 10009e40 10009ec0 10009f40 1000ac20 1000adb0
+  1000add0 1000b040 1000b060 1000b110 1000b240 1000b260 1000b290 1000b2c0 1000b790 1000b7a0
+  1000b7b0 1000cb60 1000e840 1000ead0 1000ecb0
 )
-file(GLOB loc_port CONFIGURE_DEPENDS overrides/loc/*.cpp)
-add_library(civ5_loc STATIC ${loc_sources} ${loc_port})
+list(APPEND loc_sources decomp/modules/loc/src/localization/SharedString.cpp
+  overrides/loc/globals.cpp overrides/loc/language.cpp overrides/loc/set_plurality.cpp)
+# Characters index a table there; negative ones would read in front of it.
+set_source_files_properties("${PROJECT_SOURCE_DIR}/decomp/modules/loc/src/auto/f_1000cb60.cpp" PROPERTIES COMPILE_OPTIONS -funsigned-char)
+add_library(civ5_loc STATIC ${loc_sources})
 target_include_directories(civ5_loc PUBLIC
-  decomp/modules/loc/include
+  overrides/include decomp/modules/loc/include
   $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>)
-target_compile_definitions(civ5_loc PUBLIC CVLOCALIZATION_API= PRIVATE NOMINMAX)
+target_compile_definitions(civ5_loc PUBLIC CVLOCALIZATION_API= PRIVATE NOMINMAX _LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR)
 target_compile_options(civ5_loc PUBLIC
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include \"${PROJECT_SOURCE_DIR}/compat/tr1.h\">")
 target_link_libraries(civ5_loc PUBLIC civ5_db icu)
@@ -134,6 +152,28 @@ add_executable(localization tests/localization.cpp)
 target_link_libraries(localization PRIVATE civ5_loc)
 if(WASI)
   set_target_properties(localization PROPERTIES SUFFIX .wasm)
+endif()
+
+# The engine: its steps to build the databases, and its Lua
+decomp_sources(engine_sources exe
+  004a6bf0 004b1c30
+  # Lua: errors, helpers and the main state
+  0086a2a0 0086a620 0077c860 0077c8a0 0077c910 0077c9d0 0077ca60 0077cae0
+  00776740 00776850 00776890 007768f0 00776a30 007762d0 007769c0 00777a70 00777f70
+  # GameInfo, GameDefines and DB
+  006e3b80 006e3e40 006e3f70 006e40e0 006e41d0
+  # Locale
+  00762500 00762770 00762810 00762890 00762930 00762d30 00762dc0 00762ed0 00762fe0 00763180 00763260 00763780
+)
+file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
+add_library(civ5_engine STATIC ${engine_sources} ${engine_port})
+target_link_libraries(civ5_engine PUBLIC civ5_loc)
+add_executable(build_databases tools/build_databases.cpp)
+target_link_libraries(build_databases PRIVATE civ5_engine)
+add_executable(lua_host tests/lua_host.cpp)
+target_link_libraries(lua_host PRIVATE civ5_engine)
+if(WASI)
+  set_target_properties(build_databases lua_host PROPERTIES SUFFIX .wasm)
 endif()
 
 include(cmake/GameCore.cmake)

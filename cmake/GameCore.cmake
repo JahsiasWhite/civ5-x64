@@ -22,28 +22,10 @@ execute_process(
   COMMAND "${Python3_EXECUTABLE}" "${prepare}" "${CIV5_SDK_DIR}/CvGameCoreSource" "${core}"
   COMMAND_ERROR_IS_FATAL ANY)
 
-file(GLOB lua_sources third_party/lua/*.c)
-add_library(lua51 STATIC ${lua_sources})
-target_include_directories(lua51 PUBLIC third_party/lua)
-if(WASI)
-  # Lua raises errors with longjmp, which WASM does through its exception support.
-  target_compile_options(lua51 PRIVATE "SHELL:-mllvm -wasm-enable-sjlj")
-  target_sources(lua51 PRIVATE platform/web/libc.c)
-  target_compile_definitions(lua51 PRIVATE _WASI_EMULATED_PROCESS_CLOCKS)
-  target_link_libraries(lua51 PUBLIC setjmp wasi-emulated-process-clocks)
-endif()
-
-add_executable(lua_run tests/lua_run.cpp)
-target_link_libraries(lua_run PRIVATE lua51)
-if(WASI)
-  set_target_properties(lua_run PROPERTIES SUFFIX .wasm)
-endif()
-add_test(NAME lua_run COMMAND lua_run)
-
 file(GLOB_RECURSE core_sources "${core}/CvGameCoreDLL_Expansion2/*.cpp")
 add_library(civ5_gamecore STATIC ${core_sources}
-  standins/enums.cpp standins/fireworks.cpp standins/flua.cpp standins/headless_engine.cpp standins/headless_game.cpp
-  standins/script_system.cpp standins/worldbuilder.cpp)
+  overrides/gamecore/fireworks.cpp overrides/gamecore/flua.cpp overrides/gamecore/util.cpp
+  overrides/gamecore/world_builder_map.cpp overrides/gamecore/engine_heap.cpp overrides/gamecore/engine_files.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
   $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>
@@ -56,7 +38,6 @@ target_include_directories(civ5_gamecore PUBLIC
   "${core}/FirePlace/include/FireWorks"
   "${core}/CvGameCoreDLL_Expansion2"
   "${core}"
-  standins
 )
 target_compile_definitions(civ5_gamecore PUBLIC
   FXS_IS_DLL WIN32 _WINDOWS _USRDLL CVGAMECOREDLL_EXPORTS CvGameDatabaseAPI= CvLocalizationAPI= FINAL_RELEASE _CRT_SECURE_NO_WARNINGS)
@@ -80,35 +61,41 @@ target_link_libraries(db_layout PRIVATE civ5_db)
 add_library(loc_layout OBJECT tests/loc_layout.cpp)
 target_link_libraries(loc_layout PRIVATE civ5_loc)
 add_executable(gamecore_load tests/gamecore_load.cpp $<TARGET_OBJECTS:db_layout> $<TARGET_OBJECTS:loc_layout>)
-add_executable(headless_game tests/headless_game.cpp)
-foreach(program gamecore_load headless_game)
-  set_target_properties(${program} PROPERTIES CXX_STANDARD 14)
-  target_link_libraries(${program} PRIVATE civ5_gamecore)
-  if(WIN32)
-    target_link_libraries(${program} PRIVATE winmm)
-  endif()
-  if(WASI)
-    set_target_properties(${program} PROPERTIES SUFFIX .wasm)
-    # The default stack is 64 KB, too small for the AI.
-    target_link_options(${program} PRIVATE -Wl,-z,stack-size=8388608)
-  endif()
-endforeach()
+set_target_properties(gamecore_load PROPERTIES CXX_STANDARD 14)
+target_link_libraries(gamecore_load PRIVATE civ5_gamecore)
+if(WIN32)
+  target_link_libraries(gamecore_load PRIVATE winmm)
+endif()
+if(WASI)
+  set_target_properties(gamecore_load PROPERTIES SUFFIX .wasm)
+endif()
 add_test(NAME gamecore_load COMMAND gamecore_load)
 
-# A short game with the real rules, when the game is installed.
+add_executable(map_files tests/map_files.cpp)
+set_target_properties(map_files PROPERTIES CXX_STANDARD 14)
+target_link_libraries(map_files PRIVATE civ5_gamecore)
+if(WIN32)
+  target_link_libraries(map_files PRIVATE winmm)
+endif()
+if(WASI)
+  set_target_properties(map_files PROPERTIES SUFFIX .wasm)
+endif()
+
+# These need the installed game.
 get_filename_component(game_dir "${CIV5_SDK_DIR}/../Sid Meier's Civilization V" ABSOLUTE)
 set(CIV5_GAME_DIR "${game_dir}" CACHE PATH "Sid Meier's Civilization V folder")
 if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   set(databases "${PROJECT_BINARY_DIR}/databases")
   file(MAKE_DIRECTORY "${databases}")
   add_test(NAME build_databases COMMAND build_databases "${CIV5_GAME_DIR}" "${databases}")
-  add_test(NAME headless_game COMMAND headless_game "${databases}/Civ5DebugDatabase.db"
-    "${databases}/Localization-Merged.db" "${CIV5_GAME_DIR}" 50)
-  set_tests_properties(build_databases PROPERTIES FIXTURES_SETUP rules)
-  set_tests_properties(headless_game PROPERTIES FIXTURES_REQUIRED rules TIMEOUT 300)
+  set_tests_properties(build_databases PROPERTIES FIXTURES_SETUP databases)
+  add_test(NAME lua_host COMMAND lua_host "${CIV5_GAME_DIR}" "${databases}")
+  set_tests_properties(lua_host PROPERTIES FIXTURES_REQUIRED databases)
+  add_test(NAME map_files COMMAND map_files "${PROJECT_BINARY_DIR}/saved.Civ5Map"
+    "${CIV5_GAME_DIR}/Assets" "${CIV5_GAME_DIR}/Tutorials")
   # The expected output is the original DLL's.
   add_test(NAME localization COMMAND localization "${CIV5_GAME_DIR}/Locale/icudt44l.dat"
     "${PROJECT_SOURCE_DIR}/tests/localization.txt" "${PROJECT_SOURCE_DIR}/tests/localization_expected.txt")
 else()
-  message(STATUS "Civ V not found: skipping the localization and headless game tests. Set CIV5_GAME_DIR to run it.")
+  message(STATUS "Civ V not found: skipping the localization and database tests. Set CIV5_GAME_DIR to run them.")
 endif()

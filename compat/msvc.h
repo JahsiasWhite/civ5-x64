@@ -4,6 +4,7 @@
 #if !defined(_WIN32)
 #define __declspec(x)
 #define __int64 long long
+#define __forceinline inline __attribute__((always_inline))
 
 #define _CRTIMP
 #define DECLSPEC_DEPRECATED

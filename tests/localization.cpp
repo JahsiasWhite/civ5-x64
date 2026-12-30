@@ -21,8 +21,9 @@
 typedef unsigned int Size;
 typedef __int64 Int64;
 #else
-#include "Localization/System.h"
-typedef size_t Size;
+#include "Database/Connection.h"
+#include "Localization/StringDictionary.h"
+typedef unsigned int Size;
 typedef long long Int64;
 namespace Localization {
 class ILocalizationLogger {
@@ -31,6 +32,9 @@ public:
     virtual ~ILocalizationLogger() {}
     virtual void Log(const char* text, LogTypes type) = 0;
 };
+bool Initialize(const wchar_t* icuData, Database::Connection& database, const char* languageTable, const char* language, bool localizedText);
+bool SetCurrentLanguage(const char* language);
+void SetLogger(ILocalizationLogger* logger);
 }
 #endif
 #include <cstdio>

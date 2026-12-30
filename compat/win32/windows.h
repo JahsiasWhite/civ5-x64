@@ -210,14 +210,19 @@ inline int WideCharToMultiByte(UINT, DWORD, const wchar_t* text, int length, cha
     return count;
 }
 
-// Files can only be opened to read.
+// Files can be opened to read, or to write from scratch.
 #define GENERIC_READ 0x80000000u
+#define GENERIC_WRITE 0x40000000u
 #define FILE_SHARE_READ 1
 #define FILE_SHARE_WRITE 2
+#define CREATE_ALWAYS 2
 #define OPEN_EXISTING 3
+#define OPEN_ALWAYS 4
+#define FILE_FLAG_RANDOM_ACCESS 0x10000000
 #define FILE_FLAG_SEQUENTIAL_SCAN 0x08000000
 #define INVALID_FILE_SIZE ((DWORD)-1)
 #define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
+#define INVALID_SET_FILE_POINTER ((DWORD)-1)
 #define ERROR_FILE_NOT_FOUND 2
 #define GetFileExInfoStandard 0
 #define FILE_ATTRIBUTE_DIRECTORY 16
@@ -238,13 +243,21 @@ inline char* WasiPath(char (&out)[4 * MAX_PATH], const char* path)
         *c = *c == '\\' ? '/' : *c;
     return out;
 }
-inline HANDLE CreateFileW(LPCWSTR path, DWORD access, DWORD, void*, DWORD, DWORD, HANDLE)
+inline bool WasiPath(char (&out)[4 * MAX_PATH], const wchar_t* path)
 {
     char name[4 * MAX_PATH];
-    if (access != GENERIC_READ || !WideCharToMultiByte(CP_UTF8, 0, path, -1, name, sizeof(name), nullptr, nullptr))
+    if (!WideCharToMultiByte(CP_UTF8, 0, path, -1, name, sizeof(name), nullptr, nullptr))
+        return false;
+    WasiPath(out, name);
+    return true;
+}
+inline HANDLE CreateFileW(LPCWSTR path, DWORD access, DWORD, void*, DWORD creation, DWORD, HANDLE)
+{
+    const bool read = access == GENERIC_READ && creation == OPEN_EXISTING;
+    char name[4 * MAX_PATH];
+    if ((!read && creation != CREATE_ALWAYS) || !WasiPath(name, path))
         return INVALID_HANDLE_VALUE;
-    char path8[4 * MAX_PATH];
-    FILE* file = fopen(WasiPath(path8, name), "rb");
+    FILE* file = fopen(name, read ? "rb" : "wb");
     return file ? (HANDLE)file : INVALID_HANDLE_VALUE;
 }
 inline BOOL GetFileSizeEx(HANDLE file, LARGE_INTEGER* size)
@@ -266,7 +279,34 @@ inline BOOL ReadFile(HANDLE file, void* out, DWORD size, DWORD* read, void*)
     return !ferror((FILE*)file);
 }
 inline BOOL CloseHandle(HANDLE file) { return fclose((FILE*)file) == 0; }
-inline BOOL DeleteFileW(LPCWSTR) { return FALSE; }
+inline BOOL WriteFile(HANDLE file, const void* data, DWORD size, DWORD* written, void*)
+{
+    *written = (DWORD)fwrite(data, 1, size, (FILE*)file);
+    return *written == size;
+}
+inline DWORD SetFilePointer(HANDLE file, LONG offset, LONG*, DWORD origin)
+{
+    return fseek((FILE*)file, offset, (int)origin) == 0 ? (DWORD)ftell((FILE*)file) : INVALID_SET_FILE_POINTER;
+}
+inline BOOL SetEndOfFile(HANDLE) { return FALSE; }
+inline BOOL DeleteFileW(LPCWSTR path)
+{
+    char name[4 * MAX_PATH];
+    return WasiPath(name, path) && unlink(name) == 0;
+}
+inline DWORD GetFileAttributesW(LPCWSTR path)
+{
+    char name[4 * MAX_PATH];
+    struct stat info;
+    if (!WasiPath(name, path) || stat(name, &info) != 0)
+        return INVALID_FILE_ATTRIBUTES;
+    return S_ISDIR(info.st_mode) ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_NORMAL;
+}
+inline BOOL CreateDirectoryW(LPCWSTR path, void*)
+{
+    char name[4 * MAX_PATH];
+    return WasiPath(name, path) && mkdir(name, 0777) == 0;
+}
 inline DWORD GetFileAttributesExW(LPCWSTR, int, void*) { return INVALID_FILE_ATTRIBUTES; }
 inline BOOL GetFileAttributesExA(LPCSTR path, int, void* out)
 {
@@ -308,6 +348,13 @@ inline HANDLE FindFirstFileA(LPCSTR pattern, WIN32_FIND_DATAA* out)
     return INVALID_HANDLE_VALUE;
 }
 inline DWORD GetLastError() { return ERROR_FILE_NOT_FOUND; }
+
+// Dates and times go by the Windows user's settings, which the web doesn't have: no text.
+#define LOCALE_USER_DEFAULT 0x0400
+#define TIME_NOSECONDS 2
+inline BOOL SystemTimeToTzSpecificLocalTime(const void*, SYSTEMTIME*, SYSTEMTIME*) { return FALSE; }
+inline int GetDateFormatW(DWORD, DWORD, const SYSTEMTIME*, LPCWSTR, LPWSTR, int) { return 0; }
+inline int GetTimeFormatW(DWORD, DWORD, const SYSTEMTIME*, LPCWSTR, LPWSTR, int) { return 0; }
 
 #define HeapCompatibilityInformation 0
 inline HANDLE HeapCreate(DWORD, size_t, size_t) { return (HANDLE)1; }

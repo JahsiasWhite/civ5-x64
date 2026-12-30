@@ -1,44 +1,38 @@
-// Localization::Language: one language's type name, plural rule, sorting and transforms.
+// Language in full. The decomp has a public and an inner version, which only agree on 32 bits.
 #pragma once
-#include "Localization/LocalizationAPI.h"
 #include "Localization/ParameterTransforms.h"
-#include <cstddef>
-#include <memory>
-
-namespace icu_44 { class Collator; }
 
 namespace Localization {
 
-class IPluralityRule {
-public:
-    virtual unsigned int GetMaxPluralForms() const = 0;
-    virtual unsigned int GetPluralForm(int iNumber) const = 0;
-};
-
-// Null for a number that isn't a rule.
-IPluralityRule* CreatePluralityRule(int iRule);
-
+// One language: its name, sorting rules, plural rule and number formats.
+// src: EXE
 class Language {
 public:
+    // src: GUESS (confidence: medium) [0x10001d00]
     Language(const char* szType, IPluralityRule* pkPluralityRule);
-    Language(const Language& copy);
-    Language& operator=(const Language&) = delete;
+    // src: GUESS (confidence: medium) [0x10001ea0]
+    Language(const Language& kOther);
+    // src: GUESS (confidence: medium) [0x10001e20]
     virtual ~Language();
-
-    CVLOCALIZATION_API const char* GetType() const;
-    CVLOCALIZATION_API unsigned int GetPluralForm(int iNumber) const;
-    CVLOCALIZATION_API IPluralityRule* GetPluralityRule() const;
+    // src: EXE [0x10001ff0]
     CVLOCALIZATION_API void SetPluralityRule(IPluralityRule* pkPluralityRule);
-    CVLOCALIZATION_API bool Compare(const char* szStr1, size_t uiLen1, const char* szStr2, size_t uiLen2, int& riResult) const;
+    // src: EXE
+    CVLOCALIZATION_API const char* GetType() const;
+    CVLOCALIZATION_API IPluralityRule* GetPluralityRule() const;
     CVLOCALIZATION_API const ParameterTransforms& GetParameterTransforms() const;
+    // src: EXE [0x10001fc0]
+    CVLOCALIZATION_API unsigned int GetPluralForm(int iNumber) const;
+    // src: EXE
+    CVLOCALIZATION_API bool Compare(const char* szStr1, unsigned int uiLen1, const char* szStr2, unsigned int uiLen2, int& riResult) const;
 
 private:
-    char m_szType[32];
-    icu_44::Collator* m_pkCollator;
-    std::shared_ptr<IPluralityRule> m_spPluralityRule;
-    ParameterTransforms m_kTransforms;
+    char m_szType[0x20];                                    // +0x04
+    icu_44::Collator* m_pkCollator;                         // +0x24
+    std::tr1::shared_ptr<IPluralityRule> m_spPluralityRule; // +0x28
+    ParameterTransforms m_kTransforms;                      // +0x30
 };
 
+// src: EXE
 CVLOCALIZATION_API const Language& GetCurrentLanguage();
 
 }  // namespace Localization

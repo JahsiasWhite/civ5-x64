@@ -25,34 +25,63 @@
 | `include/Database/XMLSerializer.h`, `include/Database/ResultsCache.h` | No constructors; `Connection` meant the wrong thing to other compilers | Maybe |
 | `include/Xml*.h`, `include/Unk_10078b*.h`, `db/xml_handles` | The XML reader's nodes and handles had fixed 32-bit layouts, and a stand-in class for each function | No |
 | `db/xml_tables`, `db/xml_serializer` | Character tables, constructors and helpers that have no source yet | Yes, needs a match |
+| `include/LuaApi.h` | Lengths were `unsigned int`; x64 needs `size_t` | Maybe |
+| `include/Database/Lua.h` | Declares every function of the class | Yes |
+| `db/f_1000b4c0` | Made room for a 32-bit pointer | Yes |
+| `db/lua_tables` | `GameInfo`'s Lua functions that have no source yet | Yes, needs a match |
 | `db/other_names` | Functions some files call under another name | No |
 | `db/sqlite_glue` | SQLite internals the DLL calls directly | No |
 
-`overrides/exe/` holds the engine's steps to build its databases. It uses the decomp's `f_004b1c30` as it is.
+`overrides/exe/` holds the engine's steps to build its databases, and its Lua.
 
 | File | What it holds |
 |---|---|
 | `game_files` | The packages in `Assets/DLC`, and which file is used when several have the same name |
-| `rules_database` | The rules: a fixed list of files, then what the packages add (`f_004a5f70`) |
+| `rules_database` | The rules: the engine's list of files (`f_004a6bf0`, the decomp's), then what the packages add (`f_004a5f70`) |
 | `text_databases` | One text database for the base game and for each package, then all of them merged (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
+| `lua_host` | The main Lua state, and a thread with its own globals for each script |
+| `lua_errors` | The script log, and calls that keep errors in; the decomp keeps pointers in 32 bits (`f_0086a120`, `f_0086a180`, `f_0086ac00`, `f_0077cb70`) |
+| `lua_include` | Running script files, and `include` (`f_0086a750`) |
+| `lua_database`, `f_006e41d0` | `GameInfo`, `GameDefines` and `DB` |
+| `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 
 Known differences:
 - Art, landmark and map script lists are left out, and so are their rows in `ScannedFiles`.
 - The databases are always built again; the engine first checks whether they are up to date.
 - The game's own packages are a list; the engine checks a signature.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
+- `include` gets its list of files from the program: the engine's file system, which decides their order, isn't ported.
+- Scripts don't get `LuaEvents`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
+  the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
-`overrides/loc/` and `include/Localization/` hold the localization functions that have no source yet, or whose
-decomp file uses `unsigned int` for sizes, stand-in classes or raw pointers. They can go as civ5-decomp gets them.
+`overrides/loc/` and `include/Localization/` replace what doesn't work outside 32-bit Visual C++.
+
+| File | Why | Fix in civ5-decomp? |
+|---|---|---|
+| `include/Localization/*` | 32-bit layouts and sizes; the SDK's header asks for `size_t` versions | No |
+| `loc/f_1000ac20` | The decomp cuts the text query off at 255 characters; the original has 316 | Yes |
+| `loc/f_100012c0` | Not decompiled yet. It picks a form by gender | Yes, needs a match |
+| `loc/f_10001fc0`, `loc/f_10002060`, `loc/f_1000b060`, `loc/f_1000e840`, `loc/f_1000ead0` | 32-bit layouts, stand-in classes or Windows calls | No |
+| `loc/language`, `loc/set_plurality`, `loc/globals` | Small getters and the library's variables | No |
+
+Known difference: dates give nothing on the web, and are untested on x64.
+
+`overrides/gamecore/` holds what the gameplay DLL gets from Firaxis's libraries, read from the original.
 
 | File | What it holds |
 |---|---|
-| `shared_string`, `string`, `single_form_string` | Text, its forms, and composing it with arguments |
-| `parser` | The `{1_Name}` syntax, and genders |
-| `parameter_transforms`, `choice_format` | `{1:number}`, `{1:plural ...}` and the like, through ICU |
-| `language`, `plurality_rules` | Languages and their plural rules |
-| `string_dictionary`, `system` | Lookup in the text database, and start-up |
-| `icu_status` | What the original logs for each ICU error |
+| `fireworks` | FireWorks: memory, locks, strings, streams, change tracking |
+| `flua` | FLua: errors, values and tables |
+| `util` | How enums are saved and named |
+| `world_builder_map` | Map files: loading versions 0 to 12, saving, scenarios and mod data |
+| `engine_heap` | The temporary heap the engine lends the DLL |
+| `engine_files` | The engine's file system, for plain files |
+| `not_ported.h` | Stops the program where the original isn't ported |
 
-Known differences: the date functions are left out, a log message that's too long is cut off (the original stops the
-program), and an injected parameter that doesn't exist is an error (the original reads past the end).
+Known differences:
+- The game has no maps in versions 0 to 5 and 8, so loading those is untested.
+- The temporary heap is always 68 MB, the default; the engine reads the size from `config.ini`, and uses a smaller one with some graphics settings.
+- Files don't open from archives (`.fpk`), and nothing is shown or logged when one can't be opened.
+- On the web, files can't be opened to edit, and folders aren't made.
+
+Not ported: logs, `FStringA::Format`, and the rest of the file system: narrow file names, buffers, `ReadAll`, `Exist`, sizes and times.

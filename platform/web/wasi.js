@@ -22,9 +22,9 @@ class Exit extends Error {
 
 // Runs a WASM program to the end and returns its exit code. print() gets one line at a time.
 // args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none.
-// listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file;
-// without it, files can only be read.
-export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, writeFile } = {}) {
+// listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file
+// and removeFile(path) deletes one; without them, files can only be read.
+export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, writeFile, removeFile } = {}) {
   let memory;
   let line = '';
   const decoder = new TextDecoder();
@@ -146,6 +146,12 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
       view().setUint32(out, add({ data, offset: 0 }), true);
       return OK;
     },
+    path_unlink_file(dir, ptr, size) {
+      if (!removeFile) return EROFS;
+      const path = text(ptr, size);
+      cached.delete(path);
+      return removeFile(path) ? OK : ENOENT;
+    },
     // Each entry is a 24-byte header and a name; the last one is cut off when the buffer is full.
     fd_readdir(fd, ptr, size, cookie, out) {
       const entries = files.get(fd)?.entries;
@@ -184,6 +190,13 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
     },
     fd_seek(fd, offset, whence, out) {
       const file = files.get(fd);
+      if (file?.parts) {
+        // A file being written only grows, so its end is the one place to be.
+        const end = file.parts.reduce((sum, part) => sum + part.length, 0);
+        if ([0, end, end][whence] + Number(offset) !== end) return EINVAL;
+        view().setBigUint64(out, BigInt(end), true);
+        return OK;
+      }
       if (!file?.data) return EBADF;
       const target = [0, file.offset, file.data.length][whence] + Number(offset);
       if (target < 0) return EINVAL;

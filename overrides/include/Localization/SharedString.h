@@ -1,8 +1,7 @@
-// Localization::SharedString: a piece of a string buffer that several instances share.
-// Sizes are size_t, as in the SDK header.
+// Localization::SharedString: an immutable piece of a string buffer that several
+// instances share. Layout from the DLL's code (offsets below); names follow the SDK.
 #pragma once
 #include "Localization/LocalizationAPI.h"
-#include <cstddef>
 #include <memory>
 
 namespace Localization {
@@ -10,24 +9,29 @@ namespace Localization {
 class CVLOCALIZATION_API SharedString {
     friend class String;
 public:
+    // src: EXE [0x10007000]
     SharedString();
-    SharedString(const char* szText, size_t uiLength);
-    SharedString(const SharedString& copy);
-    SharedString& operator=(const SharedString& other);
+    // src: EXE [0x10007020]
+    SharedString(const char* szText, unsigned int uiLength);
+    // The copy constructor [0x10007080], assignment [0x100070c0] and destructor [0x10001000]
+    // are the compiler's own.
 
-    const char* GetBuffer(size_t& ruiBufferLength) const;
-    const char* GetString(size_t& ruiLength) const;
-    size_t GetBufferLength() const;
-    size_t GetOffset() const;
-    size_t GetLength() const;
-    bool SetOffsetAndLength(size_t uiOffset, size_t uiLength);
+    // src: EXE [0x10007130]
+    const char* GetBuffer(unsigned int& ruiBufferLength) const;
+    // src: EXE [0x10007140]
+    const char* GetString(unsigned int& ruiLength) const;
+    unsigned int GetBufferLength() const;
+    unsigned int GetOffset() const;
+    unsigned int GetLength() const;
+    // src: EXE [0x10007160]
+    bool SetOffsetAndLength(unsigned int uiOffset, unsigned int uiLength);
+    // src: EXE [0x100070f0]
     bool operator==(const SharedString& kOther) const;
 
-    // Start of the piece; the buffer goes on after its end.
-    const char* GetText() const { return m_spBuffer.get() + m_offset; }
-
 private:
-    std::tr1::shared_ptr<const char> m_spBuffer;
+    // src: GUESS (confidence: high)
+    std::tr1::shared_ptr<const char> m_spBuffer;  // +0x00 (+0x04 rep)
+    // size_t as in the SDK, so the class has the same size there.
     size_t m_BufferLength;
     size_t m_offset;
     size_t m_length;

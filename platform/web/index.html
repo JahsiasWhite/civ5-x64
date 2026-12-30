@@ -7,79 +7,25 @@
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px system-ui, sans-serif; margin: 2rem; }
-  form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
-  label { display: grid; gap: .25rem; }
-  input, select, button { font: inherit; }
-  input { width: 6rem; }
   pre { overflow-x: auto; }
 </style>
 <h1>civ5-port</h1>
-<p>Database test: <strong id="database">running</strong></p>
-<h2>AI game</h2>
-<form id="form">
-  <label>Map <select name="map"></select></label>
-  <label>Seed <input name="seed" type="number" min="0" max="4294967295" value="1" required></label>
-  <label>Turns <input name="turns" type="number" min="1" max="500" value="100" required></label>
-  <button>Play</button>
-  <button type="button" id="stop" disabled>Stop</button>
-</form>
-<p id="status" role="status"></p>
+<p>Database: <strong id="db_query">running</strong></p>
+<p>Gameplay DLL: <strong id="gamecore_load">running</strong></p>
 <pre id="output"></pre>
 <script type="module">
-  const $ = (id) => document.getElementById(id);
-  const form = $('form');
-  const play = form.querySelector('button');
-  let worker;
-
-  function start(program, args, print, done) {
-    const started = new Worker('worker.js', { type: 'module' });
-    started.onmessage = ({ data }) => {
-      if ('line' in data) return print(data.line);
-      started.terminate();
-      done(data.code);
+  for (const program of ['db_query', 'gamecore_load']) {
+    const worker = new Worker('worker.js', { type: 'module' });
+    const finish = (code) => {
+      worker.terminate();
+      document.getElementById(program).textContent = code === 0 ? 'passed' : 'failed';
     };
-    started.onerror = () => {
-      started.terminate();
-      done(1);
+    worker.onmessage = ({ data }) => {
+      if ('line' in data) document.getElementById('output').append(data.line, '\n');
+      else finish(data.code);
     };
-    started.postMessage({ program, args });
-    return started;
-  }
-
-  function finish(text) {
-    $('status').textContent = text;
-    play.disabled = false;
-    $('stop').disabled = true;
-  }
-
-  form.onsubmit = (event) => {
-    event.preventDefault();
-    const { map, seed, turns } = Object.fromEntries(new FormData(form));
-    worker?.terminate();
-    const began = performance.now();
-    $('output').textContent = '';
-    $('status').textContent = 'Playing';
-    play.disabled = true;
-    $('stop').disabled = false;
-    worker = start('build/headless_game.wasm', ['build/databases/Civ5DebugDatabase.db', 'build/databases/Localization-Merged.db', 'game', turns, seed, map],
-      (line) => $('output').append(line, '\n'),
-      (code) => finish(`${code === 0 ? 'Finished' : 'Failed'} in ${((performance.now() - began) / 1000).toFixed(1)} s`));
-  };
-  $('stop').onclick = () => {
-    worker.terminate();
-    finish('Stopped');
-  };
-
-  const lines = [];
-  start('build/db_query.wasm', [], (line) => lines.push(line), (code) => {
-    $('database').textContent = code === 0 ? 'passed' : `failed: ${lines.join(' ')}`;
-  });
-
-  const maps = await (await fetch('maps')).json();
-  form.map.append(...maps.map((name) => new Option(name.replaceAll('_', ' '), name, false, name === 'Pangaea')));
-  if (!maps.length) {
-    play.disabled = true;
-    $('status').textContent = 'Civ V not found. Set CIV5_GAME_DIR to its folder and restart the server.';
+    worker.onerror = () => finish(1);
+    worker.postMessage(`build/${program}.wasm`);
   }
 </script>
 </html>
