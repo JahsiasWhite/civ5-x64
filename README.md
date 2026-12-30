@@ -15,7 +15,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Localization | 🟡 347 of 383 functions matched | 🟡 Gives the same text as the original DLL in all ten languages; dates are untested | 🟡 Same as x64, without dates |
 | Gameplay DLL | Source released by Firaxis | 🟡 Loads, and reads and saves map files; needs the engine to start a game | 🟡 Same as x64 |
 | Lua | Stock 5.1.5 | 🟡 Runs map scripts with the rules and texts; most engine libraries are missing | 🟡 Same as x64 |
-| Engine | 🟡 About 14,900 of 18,800 functions have source | 🟡 Only its steps to build the databases, its Lua, and plain files | 🟡 Same as x64 |
+| Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, its Lua, plain files and logs | 🟡 Same as x64 |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
 | Audio, input, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 
@@ -36,8 +36,8 @@ cmake --build --preset win64
 ctest --preset win64
 ```
 
-With the game installed, `ctest` also builds the rules and text databases, runs a map script, loads and saves every map, and checks the text code against
-the original's answers. If the game isn't found next to the SDK, set `CIV5_GAME_DIR`.
+With the game installed, `ctest` also builds the rules and text databases, runs a map script, loads and saves every map, checks its packages, and checks the text code against
+the original's answers. If the game isn't found, set `CIV5_GAME_DIR`; without it, the engine is skipped.
 
 ## Build (web)
 

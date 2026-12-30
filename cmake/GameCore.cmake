@@ -25,7 +25,8 @@ execute_process(
 file(GLOB_RECURSE core_sources "${core}/CvGameCoreDLL_Expansion2/*.cpp")
 add_library(civ5_gamecore STATIC ${core_sources}
   overrides/gamecore/fireworks.cpp overrides/gamecore/flua.cpp overrides/gamecore/util.cpp
-  overrides/gamecore/world_builder_map.cpp overrides/gamecore/engine_heap.cpp overrides/gamecore/engine_files.cpp)
+  overrides/gamecore/world_builder_map.cpp overrides/gamecore/engine_heap.cpp overrides/gamecore/engine_files.cpp
+  overrides/gamecore/engine_logs.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
   $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>
@@ -81,9 +82,18 @@ if(WASI)
   set_target_properties(map_files PROPERTIES SUFFIX .wasm)
 endif()
 
+add_executable(engine_files tests/engine_files.cpp)
+set_target_properties(engine_files PROPERTIES CXX_STANDARD 14)
+target_link_libraries(engine_files PRIVATE civ5_gamecore)
+if(WIN32)
+  target_link_libraries(engine_files PRIVATE winmm)
+endif()
+if(WASI)
+  set_target_properties(engine_files PROPERTIES SUFFIX .wasm)
+endif()
+add_test(NAME engine_files COMMAND engine_files "${PROJECT_BINARY_DIR}/files_test")
+
 # These need the installed game.
-get_filename_component(game_dir "${CIV5_SDK_DIR}/../Sid Meier's Civilization V" ABSOLUTE)
-set(CIV5_GAME_DIR "${game_dir}" CACHE PATH "Sid Meier's Civilization V folder")
 if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   set(databases "${PROJECT_BINARY_DIR}/databases")
   file(MAKE_DIRECTORY "${databases}")
@@ -96,6 +106,4 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   # The expected output is the original DLL's.
   add_test(NAME localization COMMAND localization "${CIV5_GAME_DIR}/Locale/icudt44l.dat"
     "${PROJECT_SOURCE_DIR}/tests/localization.txt" "${PROJECT_SOURCE_DIR}/tests/localization_expected.txt")
-else()
-  message(STATUS "Civ V not found: skipping the localization and database tests. Set CIV5_GAME_DIR to run them.")
 endif()

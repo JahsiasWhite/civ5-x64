@@ -154,8 +154,28 @@ if(WASI)
   set_target_properties(localization PROPERTIES SUFFIX .wasm)
 endif()
 
-# The engine: its steps to build the databases, and its Lua
+# The installed game
+if(NOT CIV5_GAME_DIR)
+  foreach(steam "C:/Program Files (x86)/Steam" "C:/Steam" "D:/Steam" "D:/SteamLibrary" "E:/SteamLibrary")
+    if(EXISTS "${steam}/steamapps/common/Sid Meier's Civilization V/CivilizationV_DX11.exe")
+      set(game_dir "${steam}/steamapps/common/Sid Meier's Civilization V")
+      break()
+    endif()
+  endforeach()
+endif()
+set(CIV5_GAME_DIR "${game_dir}" CACHE PATH "Sid Meier's Civilization V folder")
+
+# The engine: its steps to build the databases, and its Lua. It needs 16 bytes from the game to check packages.
+if(EXISTS "${CIV5_GAME_DIR}/CivilizationV_DX11.exe")
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(package_key "${PROJECT_BINARY_DIR}/package_key.cpp")
+add_custom_command(OUTPUT "${package_key}"
+  COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/read_package_key.py"
+    "${CIV5_GAME_DIR}/CivilizationV_DX11.exe" "${package_key}"
+  DEPENDS tools/read_package_key.py VERBATIM)
 decomp_sources(engine_sources exe
+  # MD5
+  00485820 00485850 004858f0 004859c0 00486060
   004a6bf0 004b1c30
   # Lua: errors, helpers and the main state
   0086a2a0 0086a620 0077c860 0077c8a0 0077c910 0077c9d0 0077ca60 0077cae0
@@ -166,14 +186,20 @@ decomp_sources(engine_sources exe
   00762500 00762770 00762810 00762890 00762930 00762d30 00762dc0 00762ed0 00762fe0 00763180 00763260 00763780
 )
 file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
-add_library(civ5_engine STATIC ${engine_sources} ${engine_port})
+add_library(civ5_engine STATIC ${engine_sources} ${engine_port} "${package_key}")
 target_link_libraries(civ5_engine PUBLIC civ5_loc)
 add_executable(build_databases tools/build_databases.cpp)
 target_link_libraries(build_databases PRIVATE civ5_engine)
 add_executable(lua_host tests/lua_host.cpp)
 target_link_libraries(lua_host PRIVATE civ5_engine)
+add_executable(packages tests/packages.cpp)
+target_link_libraries(packages PRIVATE civ5_engine)
 if(WASI)
-  set_target_properties(build_databases lua_host PROPERTIES SUFFIX .wasm)
+  set_target_properties(build_databases lua_host packages PROPERTIES SUFFIX .wasm)
+endif()
+add_test(NAME packages COMMAND packages "${CIV5_GAME_DIR}")
+else()
+  message(STATUS "Civ V not found: skipping the engine and the tests that need the game. Set CIV5_GAME_DIR to build them.")
 endif()
 
 include(cmake/GameCore.cmake)

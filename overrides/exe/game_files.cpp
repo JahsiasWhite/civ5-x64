@@ -21,16 +21,25 @@ public:
     bool CallSlot1(void* a, void* b);
 };
 
-namespace Engine {
-
-// The engine checks the signature in <Key>; these are the packages that pass.
-static const char* const g_officialPackages[] = {
-    "293C1EE3117644F6AC1F59663826DE74", "B685D5DE7CCA4E7581B42F60754E6330", "ECF7C605BA114CAC8D80D71306AAC471",
-    "B3030D39C0D84BC791B17AD1CAF585AB", "112C22B2530842B6B734171CCAB3037B", "BBB0D085A0B14475B0073E549CF3ADC3",
-    "EA67AED558594875BF3A360FE9E55D1B", "7459BA32576444AE8E9501AD0E0EFD48", "3F49DF5468B644D1A930A168628FAA59",
-    "46EAEFFC7B1D443DBFC8F825DFEFB094", "4255F5F7D3AB4E55ACEE4670082040ED", "0E3751A1F8404E1B9706519BF484E59D",
-    "6DA0763641234018B6436575B4EC336B", "8871E74829A449108C578C99E32D0167", "CBE91AF606834326BC7758BB489E509F",
+// MD5, the decomp's.
+struct MD5Context_00485820 {
+    void Init();
 };
+class Md5_004859c0 {
+public:
+    void Update(const void* pvData, unsigned int uiSize);
+    void Finish();
+
+    unsigned int m_auiState[4];
+    unsigned int m_auiBitCount[2];
+    unsigned char m_aucBuffer[64];
+    unsigned char m_aucDigest[16];
+};
+unsigned char g_aucPadding_00b41b30[64] = {0x80};
+// Read from the game when this is built.
+extern const unsigned char g_akKey_00625440[16];
+
+namespace Engine {
 
 static std::string Lower(std::string text)
 {
@@ -75,6 +84,151 @@ static std::string Value(XmlElement_10076390& element)
     value.erase(0, value.find_first_not_of(spaces));
     value.erase(value.find_last_not_of(spaces) + 1);
     return value;
+}
+
+// 006212b0, 00621370, 00621420
+static bool ReadHex(const std::string& text, size_t& at, int digits, unsigned int& number)
+{
+    at = std::min(text.find_first_not_of("{- ", at), text.size());
+    number = 0;
+    if (at == text.size())
+        return false;
+    for (; digits != 0 && at < text.size(); --digits, ++at) {
+        const char digit[] = {text[at], 0};
+        if (!std::isxdigit((unsigned char)digit[0]))
+            return false;
+        number = number * 16 + std::strtoul(digit, nullptr, 16);
+    }
+    return true;
+}
+
+// 00621550, with the bytes in the order they have in memory
+static bool ReadGuid(const std::string& text, std::string& bytes)
+{
+    size_t at = 0;
+    unsigned int number;
+    for (int size : {4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1}) {
+        if (!ReadHex(text, at, size * 2, number))
+            return false;
+        for (int i = 0; i < size; ++i)
+            bytes += (char)(number >> (8 * i));
+    }
+    return true;
+}
+
+// 006230b0
+static bool ReadHexBytes(const std::string& text, std::string& bytes)
+{
+    for (size_t i = 0; i < text.size(); i += 2) {
+        std::string pair = text.substr(i, 2);
+        if (!std::all_of(pair.begin(), pair.end(), [](unsigned char c) { return std::isxdigit(c); }))
+            return false;
+        pair.resize(2, '0');
+        bytes += (char)std::strtoul(pair.c_str(), nullptr, 16);
+    }
+    return true;
+}
+
+static bool FindChild(XmlElement_10076390 parent, const std::string& name, XmlElement_10076390& child)
+{
+    if (!parent.FirstChild(&child))
+        return false;
+    do {
+        if (Name(child) == name)
+            return true;
+    } while (child.NextSibling(&child));
+    return false;
+}
+
+static bool FindNext(XmlElement_10076390& element, const std::string& name)
+{
+    while (element.NextSibling(&element)) {
+        if (Name(element) == name)
+            return true;
+    }
+    return false;
+}
+
+struct SignedTag {
+    enum Kind { Text, Hex, File, Guid };
+    std::string name;
+    Kind kind;
+    bool needed;
+};
+
+// 00623370: what the key covers, in the order of the tags
+static bool SignedBytes(const XmlElement_10076390& root, const std::vector<SignedTag>& tags, std::string& bytes)
+{
+    bool good = true;
+    for (const SignedTag& tag : tags) {
+        bool found = false;
+        XmlElement_10076390 element;
+        if (!tag.name.empty() && FindChild(root, tag.name, element)) {
+            do {
+                const std::string text = Value(element);
+                if (tag.kind == SignedTag::Text) {
+                    bytes += text;
+                    good = true;
+                } else if (tag.kind == SignedTag::Hex) {
+                    good = ReadHexBytes(text, bytes);
+                } else if (tag.kind == SignedTag::File) {
+                    std::string checksum;
+                    element.GetAttribute(checksum, "Checksum", 8);
+                    bytes += Upper(text) + Upper(checksum);
+                    good = true;
+                } else {
+                    good = ReadGuid(text, bytes);
+                }
+                found |= good;
+            } while (FindNext(element, tag.name) && good);
+        }
+        if (tag.needed && !found)
+            return false;
+    }
+    return good;
+}
+
+// 00623630: whether the package is one of the game's own
+static bool KeyFits(const std::string& key, const std::string& bytes)
+{
+    std::string mixed;
+    const size_t count = std::max(bytes.size() * 2, bytes.size() + 16);
+    size_t used = 0;
+    for (size_t i = 0, next = 0; i < count; ++i) {
+        if (used < bytes.size() && i % 2 == 0)
+            mixed += bytes[used++];
+        else
+            mixed += (char)g_akKey_00625440[next++ % 16];
+    }
+    Md5_004859c0 sum;
+    reinterpret_cast<MD5Context_00485820*>(&sum)->Init();
+    sum.Update(mixed.data(), (unsigned int)mixed.size());
+    sum.Finish();
+    return key.size() == 16 && std::memcmp(sum.m_aucDigest, key.data(), 16) == 0;
+}
+
+// The end of 00625440
+static bool IsOfficial(const XmlElement_10076390& root)
+{
+    std::vector<SignedTag> tags = {
+        {"GUID", SignedTag::Guid, true}, {"SteamApp", SignedTag::Text, true}, {"Version", SignedTag::Text, true}};
+    XmlElement_10076390 list, tag;
+    if (FindChild(root, "PTags", list) && FindChild(list, "Tag", tag)) {
+        do {
+            const std::string name = Value(tag);
+            if (std::any_of(tags.begin(), tags.end(), [&](const SignedTag& t) { return Lower(t.name) == Lower(name); }))
+                continue;
+            std::string type;
+            tag.GetAttribute(type, "Type", 4);
+            type = Lower(type);
+            tags.push_back({name, type == "text" ? SignedTag::Text : type == "hex" ? SignedTag::Hex
+                    : type == "guid" ? SignedTag::Guid : SignedTag::File, false});
+        } while (FindNext(tag, "Tag"));
+    }
+    XmlElement_10076390 element;
+    std::string bytes, key;
+    return FindChild(root, "Key", element) && SignedBytes(root, tags, bytes) && ReadHexBytes(Value(element), key)
+        && KeyFits(key, bytes);
 }
 
 struct Entry {
@@ -152,6 +306,9 @@ bool GameFiles::ReadPackage(const std::string& folder, Package& package) const
     XmlElement_10076390 root;
     reinterpret_cast<Cursor_1000a970*>(&document)->Step18(reinterpret_cast<Handle_1000a970*>(&root));
 
+    if (Lower(Name(root)) != "civ5package")
+        return false;
+
     std::vector<XmlElement_10076390> gameplay;
     const auto readList = [&package](XmlElement_10076390& element, const std::string& name) {
         if (name == "GameData")
@@ -166,6 +323,9 @@ bool GameFiles::ReadPackage(const std::string& folder, Package& package) const
         const std::string name = Name(element);
         readList(element, name);
         if (name == "GUID") {
+            std::string bytes;
+            if (!ReadGuid(Value(element), bytes))
+                return false;
             for (char c : Value(element)) {
                 if (std::isxdigit((unsigned char)c))
                     package.id += (char)std::toupper((unsigned char)c);
@@ -196,8 +356,7 @@ bool GameFiles::ReadPackage(const std::string& folder, Package& package) const
             } while (element.NextSibling(&element));
         }
     }
-    for (const char* id : g_officialPackages)
-        package.official |= package.id == id;
+    package.official = IsOfficial(root);
     return true;
 }
 

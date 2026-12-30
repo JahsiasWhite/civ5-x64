@@ -36,7 +36,7 @@
 
 | File | What it holds |
 |---|---|
-| `game_files` | The packages in `Assets/DLC`, and which file is used when several have the same name |
+| `game_files` | The packages in `Assets/DLC`, the check for the game's own (`f_00625440`, `f_00623370`, `f_00623630`), and which file is used when several have the same name |
 | `rules_database` | The rules: the engine's list of files (`f_004a6bf0`, the decomp's), then what the packages add (`f_004a5f70`) |
 | `text_databases` | One text database for the base game and for each package, then all of them merged (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
 | `lua_host` | The main Lua state, and a thread with its own globals for each script |
@@ -48,7 +48,6 @@
 Known differences:
 - Art, landmark and map script lists are left out, and so are their rows in `ScannedFiles`.
 - The databases are always built again; the engine first checks whether they are up to date.
-- The game's own packages are a list; the engine checks a signature.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
 - `include` gets its list of files from the program: the engine's file system, which decides their order, isn't ported.
 - Scripts don't get `LuaEvents`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
@@ -76,12 +75,15 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `world_builder_map` | Map files: loading versions 0 to 12, saving, scenarios and mod data |
 | `engine_heap` | The temporary heap the engine lends the DLL |
 | `engine_files` | The engine's file system, for plain files |
+| `engine_logs` | The engine's logs |
 | `not_ported.h` | Stops the program where the original isn't ported |
 
 Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
 - The temporary heap is always 68 MB, the default; the engine reads the size from `config.ini`, and uses a smaller one with some graphics settings.
-- Files don't open from archives (`.fpk`), and nothing is shown or logged when one can't be opened.
-- On the web, files can't be opened to edit, and folders aren't made.
+- Files are only found by their path: archives (`.fpk`) and the engine's list of files aren't ported. Nothing is shown or logged when one can't be opened.
+- Logs are off, the default; the engine reads the setting from `config.ini`. They go to `log`, not to the player's own folder.
+- Text is formatted by the compiler's own library, which can round a decimal number differently.
+- On the web, files can't be opened to edit, and have no times.
 
-Not ported: logs, `FStringA::Format`, and the rest of the file system: narrow file names, buffers, `ReadAll`, `Exist`, sizes and times.
+Not ported: big-endian files, and reading ahead.

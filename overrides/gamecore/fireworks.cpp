@@ -63,9 +63,6 @@ void TempHeap::DeAllocate(const byte* bytes)
     }
 }
 
-// The engine makes this.
-FILogFileMgr& FILogFileMgr::GetInstance() { NotPorted("FILogFileMgr::GetInstance"); }
-
 // Locks: 100122f0 - 10012320
 
 FCriticalSection::FCriticalSection() { InitializeCriticalSection(&m_kCriticalSection); }
@@ -257,7 +254,24 @@ int FStringA::Replace(char from, char to)
     return count;
 }
 
-void FStringA::Format(LPCSTR, ...) { NotPorted("FStringA::Format"); }
+// The engine's 0045f8e0, which works out how long the text can get before writing it
+void FStringA::FormatV(LPCSTR format, va_list arguments)
+{
+    va_list again;
+    va_copy(again, arguments);
+    const int length = vsnprintf(nullptr, 0, format, again);
+    va_end(again);
+    SetLength(length > 0 ? length : 0);
+    if (length > 0)
+        vsnprintf(m_pszString, length + 1, format, arguments);
+}
+void FStringA::Format(LPCSTR format, ...)
+{
+    va_list arguments;
+    va_start(arguments, format);
+    FormatV(format, arguments);
+    va_end(arguments);
+}
 
 // 10010a50
 void FStringW::Reallocate(size_t length)

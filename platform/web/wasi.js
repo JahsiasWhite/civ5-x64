@@ -23,8 +23,8 @@ class Exit extends Error {
 // Runs a WASM program to the end and returns its exit code. print() gets one line at a time.
 // args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none.
 // listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file
-// and removeFile(path) deletes one; without them, files can only be read.
-export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, writeFile, removeFile } = {}) {
+// removeFile(path) deletes one and makeFolder(path) makes a folder; without them, files can only be read.
+export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, writeFile, removeFile, makeFolder } = {}) {
   let memory;
   let line = '';
   const decoder = new TextDecoder();
@@ -127,7 +127,8 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
     },
     path_filestat_get(fd, flags, ptr, size, out) {
       const data = find(ptr, size);
-      return data ? writeStat(out, REGULAR_FILE, data.length) : ENOENT;
+      if (data) return writeStat(out, REGULAR_FILE, data.length);
+      return listFolder(text(ptr, size)) ? writeStat(out, DIRECTORY, 0) : ENOENT;
     },
     path_open(dir, dirflags, ptr, size, oflags, rights, inheriting, fdflags, out) {
       if (oflags & CREATE_OR_TRUNCATE) {
@@ -151,6 +152,19 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
       const path = text(ptr, size);
       cached.delete(path);
       return removeFile(path) ? OK : ENOENT;
+    },
+    path_create_directory(dir, ptr, size) {
+      if (!makeFolder) return EROFS;
+      return makeFolder(text(ptr, size)) ? OK : ENOENT;
+    },
+    path_rename(dir, ptr, size, newDir, newPtr, newSize) {
+      if (!writeFile || !removeFile) return EROFS;
+      const [from, to, data] = [text(ptr, size), text(newPtr, newSize), find(ptr, size)];
+      if (!data) return ENOENT;
+      writeFile(to, data);
+      cached.set(to, data);
+      cached.delete(from);
+      return removeFile(from) ? OK : ENOENT;
     },
     // Each entry is a 24-byte header and a name; the last one is cut off when the buffer is full.
     fd_readdir(fd, ptr, size, cookie, out) {

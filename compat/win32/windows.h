@@ -230,6 +230,7 @@ inline int WideCharToMultiByte(UINT, DWORD, const wchar_t* text, int length, cha
 struct WIN32_FILE_ATTRIBUTE_DATA {
     DWORD dwFileAttributes;
     FILETIME ftLastWriteTime;
+    DWORD nFileSizeHigh, nFileSizeLow;
 };
 struct WIN32_FIND_DATAA {
     DWORD dwFileAttributes;
@@ -307,7 +308,26 @@ inline BOOL CreateDirectoryW(LPCWSTR path, void*)
     char name[4 * MAX_PATH];
     return WasiPath(name, path) && mkdir(name, 0777) == 0;
 }
-inline DWORD GetFileAttributesExW(LPCWSTR, int, void*) { return INVALID_FILE_ATTRIBUTES; }
+// 100 ns steps since 1601.
+inline FILETIME WriteTimeOf(const struct stat& info)
+{
+    const ULONGLONG time = info.st_mtim.tv_sec ? info.st_mtim.tv_sec * 10000000ull + info.st_mtim.tv_nsec / 100 + 116444736000000000ull : 0;
+    return {(DWORD)time, (DWORD)(time >> 32)};
+}
+inline BOOL GetFileTime(HANDLE file, FILETIME*, FILETIME*, FILETIME* written)
+{
+    struct stat info;
+    if (!file || fstat(fileno((FILE*)file), &info) != 0)
+        return FALSE;
+    *written = WriteTimeOf(info);
+    return TRUE;
+}
+inline BOOL MoveFileW(LPCWSTR from, LPCWSTR to)
+{
+    char oldName[4 * MAX_PATH], newName[4 * MAX_PATH];
+    struct stat info;
+    return WasiPath(oldName, from) && WasiPath(newName, to) && stat(newName, &info) != 0 && rename(oldName, newName) == 0;
+}
 inline BOOL GetFileAttributesExA(LPCSTR path, int, void* out)
 {
     char name[4 * MAX_PATH];
@@ -316,11 +336,15 @@ inline BOOL GetFileAttributesExA(LPCSTR path, int, void* out)
         return FALSE;
     WIN32_FILE_ATTRIBUTE_DATA* data = (WIN32_FILE_ATTRIBUTE_DATA*)out;
     data->dwFileAttributes = S_ISDIR(info.st_mode) ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_NORMAL;
-    // 100 ns steps since 1601.
-    const ULONGLONG time = info.st_mtim.tv_sec ? info.st_mtim.tv_sec * 10000000ull + info.st_mtim.tv_nsec / 100 + 116444736000000000ull : 0;
-    data->ftLastWriteTime.dwLowDateTime = (DWORD)time;
-    data->ftLastWriteTime.dwHighDateTime = (DWORD)(time >> 32);
+    data->ftLastWriteTime = WriteTimeOf(info);
+    data->nFileSizeHigh = (DWORD)((ULONGLONG)info.st_size >> 32);
+    data->nFileSizeLow = (DWORD)info.st_size;
     return TRUE;
+}
+inline BOOL GetFileAttributesExW(LPCWSTR path, int level, void* out)
+{
+    char name[4 * MAX_PATH];
+    return WasiPath(name, path) && GetFileAttributesExA(name, level, out);
 }
 // Whole folders only: the pattern has to end in \*.
 inline BOOL FindNextFileA(HANDLE search, WIN32_FIND_DATAA* out)
