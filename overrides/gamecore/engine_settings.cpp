@@ -40,6 +40,14 @@ void ReadHeapSizes(UserConfig& config)
         g_uiMaxTempHeap = g_uiMinTempHeap;
 }
 
+// Part of 00496670
+bool ReadLooseFilesFirst(UserConfig& config)
+{
+    bool on = false;
+    config.GetBool("Debugging", "LooseFilesOverridePAK", &on, "Set to 1 to have loose files override PAK files if the loose file is newer", false);
+    return on;
+}
+
 // 004964f0, with the folder from 004776e0. The engine only does this if logging is on.
 void OpenLog()
 {

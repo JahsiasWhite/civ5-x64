@@ -1,5 +1,5 @@
 // node run.mjs <program.wasm> [args]: runs it with the same loader the page uses.
-import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, fstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, unlinkSync, writeFileSync } from 'node:fs';
 import { run } from './wasi.js';
 
 const [program, ...args] = process.argv.slice(2);
@@ -9,6 +9,15 @@ const readFile = (path) => {
   } catch {
     return null;
   }
+};
+const openFile = (path) => {
+  try {
+    const fd = openSync(path);
+    const info = fstatSync(fd);
+    if (info.isFile()) return { size: info.size, read: (bytes, offset) => readSync(fd, bytes, 0, bytes.length, offset), close: () => closeSync(fd) };
+    closeSync(fd);
+  } catch {}
+  return null;
 };
 const listFolder = (path) => {
   try {
@@ -33,5 +42,5 @@ const makeFolder = (path) => {
     return false;
   }
 };
-const options = { args, readFile, listFolder, writeFile: writeFileSync, removeFile, makeFolder };
+const options = { args, readFile, listFolder, openFile, writeFile: writeFileSync, removeFile, makeFolder };
 process.exitCode = await run(readFileSync(program), console.log, options);

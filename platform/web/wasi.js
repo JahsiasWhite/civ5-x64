@@ -23,8 +23,9 @@ class Exit extends Error {
 // Runs a WASM program to the end and returns its exit code. print() gets one line at a time.
 // args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none.
 // listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file
+// openFile(path), if given, returns { size, read(bytes, offset), close() } or null, so big files aren't read whole.
 // removeFile(path) deletes one and makeFolder(path) makes a folder; without them, files can only be read.
-export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, writeFile, removeFile, makeFolder } = {}) {
+export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, openFile, writeFile, removeFile, makeFolder } = {}) {
   let memory;
   let line = '';
   const decoder = new TextDecoder();
@@ -41,6 +42,20 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
     const path = text(ptr, size);
     if (!cached.has(path)) cached.set(path, readFile(path));
     return cached.get(path);
+  };
+  // An open file, whole or in pieces.
+  const open = (path) => {
+    if (openFile && !cached.has(path)) return openFile(path);
+    if (!cached.has(path)) cached.set(path, readFile(path));
+    const data = cached.get(path);
+    return data && {
+      size: data.length,
+      read(bytes, offset) {
+        const part = data.subarray(offset, offset + bytes.length);
+        bytes.set(part);
+        return part.length;
+      },
+    };
   };
   const writeStat = (out, type, size) => {
     new Uint8Array(memory.buffer, out, 64).fill(0);
@@ -123,11 +138,14 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
     fd_filestat_get(fd, out) {
       const file = files.get(fd);
       if (!file) return EBADF;
-      return file.data ? writeStat(out, REGULAR_FILE, file.data.length) : writeStat(out, file.entries ? DIRECTORY : REGULAR_FILE, 0);
+      return writeStat(out, file.entries ? DIRECTORY : REGULAR_FILE, file.source?.size ?? 0);
     },
     path_filestat_get(fd, flags, ptr, size, out) {
-      const data = find(ptr, size);
-      if (data) return writeStat(out, REGULAR_FILE, data.length);
+      const source = open(text(ptr, size));
+      if (source) {
+        source.close?.();
+        return writeStat(out, REGULAR_FILE, source.size);
+      }
       return listFolder(text(ptr, size)) ? writeStat(out, DIRECTORY, 0) : ENOENT;
     },
     path_open(dir, dirflags, ptr, size, oflags, rights, inheriting, fdflags, out) {
@@ -142,9 +160,9 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
         view().setUint32(out, add({ entries }), true);
         return OK;
       }
-      const data = find(ptr, size);
-      if (!data) return ENOENT;
-      view().setUint32(out, add({ data, offset: 0 }), true);
+      const source = open(text(ptr, size));
+      if (!source) return ENOENT;
+      view().setUint32(out, add({ source, offset: 0 }), true);
       return OK;
     },
     path_unlink_file(dir, ptr, size) {
@@ -189,15 +207,14 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
     },
     fd_read(fd, iovs, count, out) {
       const file = files.get(fd);
-      if (!file?.data) return EBADF;
+      if (!file?.source) return EBADF;
       let total = 0;
       for (let i = 0; i < count; i++) {
         const ptr = view().getUint32(iovs + i * 8, true);
         const size = view().getUint32(iovs + i * 8 + 4, true);
-        const part = file.data.subarray(file.offset, file.offset + size);
-        new Uint8Array(memory.buffer, ptr, size).set(part);
-        file.offset += part.length;
-        total += part.length;
+        const done = file.source.read(new Uint8Array(memory.buffer, ptr, size), file.offset);
+        file.offset += done;
+        total += done;
       }
       view().setUint32(out, total, true);
       return OK;
@@ -211,8 +228,8 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
         view().setBigUint64(out, BigInt(end), true);
         return OK;
       }
-      if (!file?.data) return EBADF;
-      const target = [0, file.offset, file.data.length][whence] + Number(offset);
+      if (!file?.source) return EBADF;
+      const target = [0, file.offset, file.source.size][whence] + Number(offset);
       if (target < 0) return EINVAL;
       file.offset = target;
       view().setBigUint64(out, BigInt(target), true);
@@ -222,6 +239,7 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
       const file = files.get(fd);
       if (!file) return EBADF;
       files.delete(fd);
+      file.source?.close?.();
       if (!file.path) return OK;
       const data = new Uint8Array(file.parts.reduce((sum, part) => sum + part.length, 0));
       file.parts.reduce((at, part) => (data.set(part, at), at + part.length), 0);

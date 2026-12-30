@@ -1,5 +1,7 @@
 // The parts of the Windows API the gameplay DLL uses, for WASM.
 #pragma once
+#include <algorithm>
+#include <cctype>
 #include <climits>
 #include <cstdint>
 #include <cstdio>
@@ -11,6 +13,7 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#include <vector>
 #include <wchar.h>
 
 typedef int BOOL;
@@ -223,8 +226,12 @@ inline int WideCharToMultiByte(UINT, DWORD, const wchar_t* text, int length, cha
 #define INVALID_FILE_SIZE ((DWORD)-1)
 #define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
 #define INVALID_SET_FILE_POINTER ((DWORD)-1)
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
 #define ERROR_FILE_NOT_FOUND 2
 #define GetFileExInfoStandard 0
+#define FILE_ATTRIBUTE_HIDDEN 2
+#define FILE_ATTRIBUTE_SYSTEM 4
 #define FILE_ATTRIBUTE_DIRECTORY 16
 #define FILE_ATTRIBUTE_NORMAL 128
 struct WIN32_FILE_ATTRIBUTE_DATA {
@@ -346,29 +353,64 @@ inline BOOL GetFileAttributesExW(LPCWSTR path, int level, void* out)
     char name[4 * MAX_PATH];
     return WasiPath(name, path) && GetFileAttributesExA(name, level, out);
 }
-// Whole folders only: the pattern has to end in \*.
+// Names come in NTFS's order. Patterns know * and ?, and *.* is every file.
+struct WasiSearch {
+    std::vector<WIN32_FIND_DATAA> files;
+    size_t next;
+};
+inline bool WasiMatches(const char* name, const char* pattern)
+{
+    if (*pattern == '*')
+        return WasiMatches(name, pattern + 1) || (*name && WasiMatches(name + 1, pattern));
+    if (!*name || !*pattern)
+        return *name == *pattern;
+    return (*pattern == '?' || toupper((unsigned char)*pattern) == toupper((unsigned char)*name)) && WasiMatches(name + 1, pattern + 1);
+}
 inline BOOL FindNextFileA(HANDLE search, WIN32_FIND_DATAA* out)
 {
-    const dirent* entry = readdir((DIR*)search);
-    if (!entry)
+    WasiSearch* found = (WasiSearch*)search;
+    if (found->next == found->files.size())
         return FALSE;
-    out->dwFileAttributes = entry->d_type == DT_DIR ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_NORMAL;
-    snprintf(out->cFileName, sizeof(out->cFileName), "%s", entry->d_name);
+    *out = found->files[found->next++];
     return TRUE;
 }
-inline BOOL FindClose(HANDLE search) { return closedir((DIR*)search) == 0; }
-inline HANDLE FindFirstFileA(LPCSTR pattern, WIN32_FIND_DATAA* out)
+inline BOOL FindClose(HANDLE search)
+{
+    delete (WasiSearch*)search;
+    return TRUE;
+}
+inline HANDLE FindFirstFileA(LPCSTR path, WIN32_FIND_DATAA* out)
 {
     char folder[4 * MAX_PATH];
-    const size_t length = strlen(WasiPath(folder, pattern));
-    if (length < 2 || strcmp(folder + length - 2, "/*") != 0)
+    char* slash = strrchr(WasiPath(folder, path), '/');
+    const char* pattern = slash ? slash + 1 : folder;
+    if (strcmp(pattern, "*.*") == 0)
+        pattern = "*";
+    if (slash)
+        *slash = 0;
+    DIR* entries = opendir(slash ? folder : ".");
+    if (!entries)
         return INVALID_HANDLE_VALUE;
-    folder[length - 2] = 0;
-    DIR* search = opendir(folder);
-    if (search && FindNextFileA((HANDLE)search, out))
+    WasiSearch* search = new WasiSearch();
+    while (const dirent* entry = readdir(entries)) {
+        if (!WasiMatches(entry->d_name, pattern))
+            continue;
+        WIN32_FIND_DATAA file;
+        file.dwFileAttributes = entry->d_type == DT_DIR ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_NORMAL;
+        snprintf(file.cFileName, sizeof(file.cFileName), "%s", entry->d_name);
+        search->files.push_back(file);
+    }
+    closedir(entries);
+    std::sort(search->files.begin(), search->files.end(), [](const WIN32_FIND_DATAA& a, const WIN32_FIND_DATAA& b) {
+        for (size_t i = 0;; ++i) {
+            const int x = toupper((unsigned char)a.cFileName[i]), y = toupper((unsigned char)b.cFileName[i]);
+            if (x != y || !x)
+                return x < y;
+        }
+    });
+    if (FindNextFileA((HANDLE)search, out))
         return (HANDLE)search;
-    if (search)
-        closedir(search);
+    delete search;
     return INVALID_HANDLE_VALUE;
 }
 inline DWORD GetLastError() { return ERROR_FILE_NOT_FOUND; }

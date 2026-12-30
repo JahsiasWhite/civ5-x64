@@ -26,6 +26,7 @@ file(GLOB_RECURSE core_sources "${core}/CvGameCoreDLL_Expansion2/*.cpp")
 add_library(civ5_gamecore STATIC ${core_sources}
   overrides/gamecore/fireworks.cpp overrides/gamecore/flua.cpp overrides/gamecore/util.cpp
   overrides/gamecore/world_builder_map.cpp overrides/gamecore/engine_heap.cpp overrides/gamecore/engine_files.cpp
+  overrides/gamecore/engine_catalog.cpp
   overrides/gamecore/engine_logs.cpp overrides/gamecore/engine_config.cpp overrides/gamecore/engine_settings.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
@@ -72,7 +73,7 @@ if(WASI)
 endif()
 add_test(NAME gamecore_load COMMAND gamecore_load)
 
-foreach(test map_files engine_files engine_config)
+foreach(test map_files engine_files engine_config file_list)
   add_executable(${test} tests/${test}.cpp)
   set_target_properties(${test} PROPERTIES CXX_STANDARD 14)
   target_link_libraries(${test} PRIVATE civ5_gamecore)
@@ -84,8 +85,14 @@ foreach(test map_files engine_files engine_config)
   endif()
 endforeach()
 target_include_directories(engine_config PRIVATE overrides/gamecore)
+target_include_directories(file_list PRIVATE overrides/gamecore)
 add_test(NAME engine_files COMMAND engine_files "${PROJECT_BINARY_DIR}/files_test")
 add_test(NAME engine_config COMMAND engine_config "${PROJECT_BINARY_DIR}/config_test")
+
+if(EXISTS "${CIV5_GAME_DIR}/Resource/Common")
+  set(game_files "${CIV5_GAME_DIR}")
+endif()
+add_test(NAME file_list COMMAND file_list "${PROJECT_BINARY_DIR}/list_test" ${game_files})
 
 # These need the installed game.
 if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")

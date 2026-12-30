@@ -1,14 +1,15 @@
-// The engine's file system: plain files only, not the archives or the list of files. Addresses are the DirectX 11 exe's.
+// The engine's file system. Addresses are the DirectX 11 exe's.
 #include "CvGameCoreDLLPCH.h"
 #include "FIFile.h"
 #include "FFileSystem.h"
+#include "engine_catalog.h"
 #include "engine_settings.h"
 #include "not_ported.h"
 #include <cstring>
 #include <string>
 #include <vector>
 
-static std::wstring WindowsPath(const wchar_t* path)
+std::wstring WindowsPath(const wchar_t* path)
 {
     std::wstring text(path);
     for (wchar_t& c : text)
@@ -17,12 +18,23 @@ static std::wstring WindowsPath(const wchar_t* path)
 }
 
 // 004615b0
-static std::wstring Wide(const char* text)
+std::wstring Wide(const char* text)
 {
     std::wstring wide(std::strlen(text) + 1, L'\0');
     wide.resize(MultiByteToWideChar(CP_ACP, 0, text, static_cast<int>(wide.size()), &wide[0], static_cast<int>(wide.size())));
     return wide.c_str();
 }
+
+// 004616c0
+std::string Narrow(const wchar_t* text)
+{
+    std::string narrow(std::wcslen(text) * 4 + 1, '\0');
+    narrow.resize(WideCharToMultiByte(CP_ACP, 0, text, -1, &narrow[0], static_cast<int>(narrow.size()), nullptr, nullptr));
+    return narrow.c_str();
+}
+
+// 0046d930
+static bool HasFolder(const char* path) { return strchr(path, '\\') || strchr(path, '/'); }
 
 // 0048ff40, with the folder part from 0046c8b0
 void MakeFolders(const std::wstring& file)
@@ -42,25 +54,39 @@ void MakeFolders(const std::wstring& file)
     }
 }
 
+// 06027710
+static struct OpenLock {
+    OpenLock() { InitializeCriticalSection(&m_kLock); }
+    ~OpenLock() { DeleteCriticalSection(&m_kLock); }
+    CRITICAL_SECTION m_kLock;
+} s_kOpenLock;
+
 class FFile : public FIFile {
 public:
-    FFile() : m_hFile(nullptr), m_pBuffer(nullptr), m_eMode(modeRead), m_uiLength(0), m_uiPosition(0) {}
+    FFile() : m_hFile(nullptr), m_pBuffer(nullptr), m_eMode(modeRead), m_uiLength(0), m_uiPosition(0), m_pArchive(nullptr), m_pEntry(nullptr) {}
     // 00489780
     ~FFile() override { FFile::Close(); }
 
-    // 00461c10, then 0046ccc0: the same as below
+    // 00461c10: the same as below
     FileErr Open(const char* name, OpenMode mode, dword flags, uint bufferSize) override
     {
         return Open(name ? Wide(name).c_str() : nullptr, mode, flags, bufferSize);
     }
 
-    // 00461dd0, then 0046cf80 and 0046d1f0
+    // 00461dd0
     FileErr Open(const wchar* name, OpenMode mode, dword flags, uint bufferSize) override
     {
+        EnterCriticalSection(&s_kOpenLock.m_kLock);
         if (IsOpen())
             Close();
-        if (!name)
-            return FILE_NOTFOUND;
+        const FileErr error = name ? Find(name, mode, flags, bufferSize) : FILE_NOTFOUND;
+        LeaveCriticalSection(&s_kOpenLock.m_kLock);
+        return error;
+    }
+
+    // 0046cf80, 0046d1f0: not through the list
+    FileErr OpenOnDisk(const wchar* name, OpenMode mode, dword flags, uint bufferSize)
+    {
         if ((flags & FFILE_FLAG_BIG_ENDIAN) || (bufferSize > 0 && mode == modeRead && (flags & 1)))
             NotPorted("FFile::Open for big-endian files, or for reading ahead");
         m_uiPosition = 0;
@@ -105,6 +131,13 @@ public:
     // 00461ba0, 0046cc70
     FileErr Close() override
     {
+        if (m_pEntry) {
+            m_pEntry = nullptr;
+            m_pArchive = nullptr;
+            m_uiPosition = 0;
+            m_sName.clear();
+            return FILE_OK;
+        }
         delete m_pBuffer;
         m_pBuffer = nullptr;
         if (m_hFile) {
@@ -122,7 +155,8 @@ public:
     byte* GetViewEnd() const override { return nullptr; }
     byte* GetViewPtr() const override { return nullptr; }
 
-    uint GetLength() const override { return m_uiLength; }
+    // 00482880
+    uint GetLength() const override { return m_pEntry ? m_pEntry->m_uiSize : m_uiLength; }
     // 0046d520
     void SetLength(uint size) override
     {
@@ -134,12 +168,15 @@ public:
         m_uiLength = GetFileSize(m_hFile, nullptr);
     }
 
-    bool IsOpen() const override { return m_hFile != nullptr; }
+    // 00482860
+    bool IsOpen() const override { return m_pEntry || m_hFile; }
     bool IsMapped() const override { return false; }
 
-    // 0046d460
+    // 004828a0, 0046d460
     uint Seek(long offset, SeekMode origin) override
     {
+        if (m_pEntry)
+            return SeekEntry(offset, origin);
         if (!m_hFile)
             return 0;
         if (m_pBuffer)
@@ -157,9 +194,11 @@ public:
     // 004442b0
     bool IsEOF() override { return GetPosition() >= GetLength(); }
 
-    // 0046d2c0
+    // 00464630, 0046d2c0
     uint Read(void* data, uint size) override
     {
+        if (m_pEntry)
+            return ReadArchived(*m_pArchive, *m_pEntry, m_uiPosition, data, size);
         if (!m_hFile)
             return 0;
         return m_pBuffer ? m_pBuffer->Read(static_cast<byte*>(data), size) : ReadNow(data, size);
@@ -182,6 +221,63 @@ public:
     }
 
 private:
+    // The middle of 00461dd0: folders the list doesn't cover are tried first, then the list, by the name alone.
+    FileErr Find(const wchar* name, OpenMode mode, dword flags, uint bufferSize)
+    {
+        const std::string path = Narrow(name);
+        const bool folder = HasFolder(path.c_str());
+        const bool listed = folder && IsListedFolder(path.c_str());
+        if (folder && !listed) {
+            const FileErr error = OpenOnDisk(name, mode, flags | 4, bufferSize);
+            if (error == FILE_OK || !GetMainFileList())
+                return error;
+        }
+        Archive* archive;
+        const FileEntry* entry = FindFileEntry(path.c_str(), &archive);
+        if (!entry)
+            return OpenOnDisk(name, mode, flags, bufferSize);
+        const FileErr error = OpenEntry(*entry, archive, mode, flags, bufferSize);
+        if (m_pArchive)
+            m_sName = WindowsPath(name);
+        return error;
+    }
+
+    // 00461f80
+    FileErr OpenEntry(const FileEntry& entry, Archive* archive, OpenMode mode, dword flags, uint bufferSize)
+    {
+        m_pArchive = archive ? archive : FindArchive(entry);
+        if (!m_pArchive)
+            return OpenOnDisk(GetEntryPath(entry).c_str(), mode, flags, bufferSize);
+        if (mode != modeRead)
+            return FILE_BADMODE;
+        m_eMode = mode;
+        m_pEntry = &entry;
+        m_uiPosition = 0;
+        return FILE_OK;
+    }
+
+    // 00482d80
+    uint SeekEntry(long offset, SeekMode origin)
+    {
+        const uint length = m_pEntry->m_uiSize;
+        const uint back = 0u - static_cast<uint>(offset);
+        switch (origin) {
+        case begin:
+            m_uiPosition = offset <= 0 ? 0 : std::min(static_cast<uint>(offset), length);
+            break;
+        case current:
+            if (offset < 0)
+                m_uiPosition = back >= m_uiPosition ? 0 : m_uiPosition - back;
+            else
+                m_uiPosition = std::min<uint>(m_uiPosition + offset, length);
+            break;
+        case end:
+            m_uiPosition = offset >= 0 ? length : back > length ? 0 : length - back;
+            break;
+        }
+        return m_uiPosition;
+    }
+
     // 0046d300
     uint ReadNow(void* data, uint size)
     {
@@ -341,6 +437,8 @@ private:
     OpenMode m_eMode;
     uint m_uiLength;
     uint m_uiPosition;
+    Archive* m_pArchive;
+    const FileEntry* m_pEntry;
 };
 
 // 004869a0, 0045a220
@@ -421,16 +519,28 @@ FileErr FFileSystem::ReadAll(const wchar* name, byte** data, size_t* size, dword
     return ReadFileInto(name, data, size, flags, allocator);
 }
 
-// 004620b0, 0046d570
+// 004620b0
 bool FFileSystem::Exist(const char* name) { return Exist(Wide(name).c_str()); }
 // 00462190, 0046d6d0
-bool FFileSystem::Exist(const wchar* name) { return GetFileAttributesW(WindowsPath(name).c_str()) != INVALID_FILE_ATTRIBUTES; }
+bool FFileSystem::Exist(const wchar* name)
+{
+    if (GetFileAttributesW(WindowsPath(name).c_str()) != INVALID_FILE_ATTRIBUTES)
+        return true;
+    Archive* archive;
+    return FindFileEntry(Narrow(name).c_str(), &archive) != nullptr;
+}
 
 // 00462260, 0046d770
 uint FFileSystem::GetLength(const char* name) { return GetLength(Wide(name).c_str()); }
 // 004622c0, 0046d850
 uint FFileSystem::GetLength(const wchar* name)
 {
+    const std::string path = Narrow(name);
+    Archive* archive;
+    if (!HasFolder(path.c_str()) || IsListedFolder(path.c_str())) {
+        if (const FileEntry* entry = FindFileEntry(path.c_str(), &archive))
+            return entry->m_uiSize;
+    }
     WIN32_FILE_ATTRIBUTE_DATA data;
     return GetFileAttributesExW(WindowsPath(name).c_str(), GetFileExInfoStandard, &data) ? data.nFileSizeLow : 0;
 }
@@ -445,8 +555,8 @@ FFileTimestamp FFileSystem::GetLastWriteTime(const char* name)
 
 // 00486fb0: nothing sets one yet
 FFileErrorHandler* FFileSystem::GetErrorHandler() { return nullptr; }
-// 00486fc0: there is no list of files yet
-bool FFileSystem::IsFileCatalogEnabled() { return false; }
+// 00486fc0
+bool FFileSystem::IsFileCatalogEnabled() { return GetMainFileList() != nullptr; }
 
 // 00486920
 FFileSystem& FFileSystem::GetInstance()

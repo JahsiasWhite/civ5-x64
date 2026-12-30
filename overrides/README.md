@@ -49,7 +49,7 @@ Known differences:
 - Art, landmark and map script lists are left out, and so are their rows in `ScannedFiles`.
 - The databases are always built again; the engine first checks whether they are up to date.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
-- `include` gets its list of files from the program: the engine's file system, which decides their order, isn't ported.
+- `include` still gets its list of files from the program. The engine's list is ported (`engine_catalog`), but not what the packages add to it.
 - Scripts don't get `LuaEvents`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
   the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
@@ -74,18 +74,23 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `util` | How enums are saved and named |
 | `world_builder_map` | Map files: loading versions 0 to 12, saving, scenarios and mod data |
 | `engine_heap` | The temporary heap the engine lends the DLL |
-| `engine_files` | The engine's file system, for plain files |
+| `engine_files` | The engine's file system |
+| `engine_catalog` | The engine's list of files, its archives (`.fpk`), and the base game's start of both |
 | `engine_logs` | The engine's logs |
 | `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
-| `engine_settings` | The player's folder, and what is taken from `config.ini`: logging and the temporary heap's size |
+| `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
 | `not_ported.h` | Stops the program where the original isn't ported |
 
 Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
-- Only `LoggingEnabled` and the two heap sizes are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
+- Only `LoggingEnabled`, `LooseFilesOverridePAK` and the two heap sizes are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
-- Files are only found by their path: archives (`.fpk`) and the engine's list of files aren't ported. Nothing is shown or logged when one can't be opened.
+- The list has the base game's files only. What packages and mods add, and the spoken languages, isn't ported.
+- Nothing is shown or logged when a file can't be opened.
+- An archive that is cut off is refused whole; the engine keeps what it read.
+- Nothing reads the graphics setting for low leader textures yet; the program gives it.
+- On the web, names with letters outside ASCII get another checksum, so they have another place in the list.
 - Text is formatted by the compiler's own library, which can round a decimal number differently.
 - On the web, files can't be opened to edit, and have no times. There is no player's folder, so `config.ini` is looked for in the current one.
 
-Not ported: big-endian files, and reading ahead.
+Not ported: big-endian files (big-endian archives are), reading ahead, and `FPK7` archives, which the game has none of.
