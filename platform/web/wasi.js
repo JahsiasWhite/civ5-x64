@@ -149,7 +149,7 @@ export async function run(bytes, print, { args = [], readFile = () => null } = {
       return OK;
     },
     fd_close: (fd) => (files.delete(fd) ? OK : EBADF),
-    // Timers only. The page has one thread, so a sleep has to spin.
+    // Timers only. There is one thread, so a sleep has to spin.
     poll_oneoff(subs, events, count, out) {
       const CLOCK = 0;
       const ABSOLUTE = 1;

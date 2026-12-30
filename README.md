@@ -13,7 +13,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Build setup | n/a | ✅ Working | ✅ Working |
 | Database | 🟡 352 of 355 functions matched | 🟡 Queries run; XML loading not ported | 🟡 Same as x64; files kept in memory only |
 | Localization | 🟡 73 of 339 functions have source | ⬜ Not started | ⬜ Not started |
-| Gameplay DLL | Source released by Firaxis | 🟡 AI games run without graphics; no saves, text or Lua events | 🟡 Same as x64, in Node |
+| Gameplay DLL | Source released by Firaxis | 🟡 AI games run without graphics; no saves, text or Lua events | 🟡 Same as x64, in the browser too |
 | Lua | Stock 5.1.5 | ✅ Working | ✅ Working |
 | Engine | 🟡 About 14,100 of 19,200 functions have source | ⬜ Not started | ⬜ Not started |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
@@ -70,7 +70,8 @@ ctest --preset web
 node platform/web/serve.mjs
 ```
 
-The last command serves the test page at http://localhost:8010.
+The last command serves a page at http://localhost:8010 that plays AI games on a map you pick. It
+needs the game installed, and `ctest` run once to build the rules database.
 
 ## Layout
 
