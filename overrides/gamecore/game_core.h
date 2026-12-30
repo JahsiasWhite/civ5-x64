@@ -6,6 +6,7 @@
 class ICvGameContext1;
 class ICvEngineScriptSystem1;
 class ICvEngineUtility4;
+class ICvUserInterface2;
 namespace Database { class Connection; }
 namespace Engine { class LuaHost; }
 
@@ -17,6 +18,9 @@ struct GameCoreOwner {
     bool m_bValidateDatabase = false;
     std::string m_sCacheFolder;
     std::string m_sVersion; // the program's own
+    // The player's options for scenarios
+    bool m_bQuickCombat = false;
+    bool m_bQuickMovement = false;
 };
 
 // 007b2d50, when no DLL was running yet. Null if the DLL doesn't give a context.
@@ -24,6 +28,7 @@ ICvGameContext1* StartGameCore(const GameCoreOwner& owner, UserConfig& config);
 const GameCoreOwner& GetGameCoreOwner();
 
 ICvEngineUtility4* CreateEngineUtility();
+ICvUserInterface2* CreateEngineInterface();
 // The utility's settings for the DLL's thread
 void SetGameCoreThreading(bool on, bool usesJobManager);
 ICvEngineScriptSystem1* GetEngineScriptSystem();

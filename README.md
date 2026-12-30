@@ -2,7 +2,7 @@
 
 Native x64 and browser builds of Civilization V, made from the source in
 [civ5-decomp](https://github.com/JahsiasWhite/civ5-decomp). Early days: the database, text and
-Lua code run, and the engine starts the gameplay DLL with the game's rules. It can't play yet: starting a game isn't ported. There is nothing to see yet.
+Lua code run, and the engine starts a new game: it makes the map and places the players. Taking turns isn't ported, and there is nothing to see yet.
 
 You need your own copy of the game. No game files are, or will be, in this repo.
 
@@ -13,9 +13,9 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Build setup | n/a | ✅ Working | ✅ Working |
 | Database | 🟡 355 of 356 functions matched | 🟡 Queries and XML loading work; builds the same databases as the game, except art and map lists | 🟡 Same as x64 |
 | Localization | 🟡 347 of 383 functions matched | 🟡 Gives the same text as the original DLL in all ten languages; dates are untested | 🟡 Same as x64, without dates |
-| Gameplay DLL | Source released by Firaxis | 🟡 Starts and reads all the rules; reads and saves map files; can't start a game yet | 🟡 Same as x64 |
+| Gameplay DLL | Source released by Firaxis | 🟡 Reads all the rules; starts a new game with a map, civilizations, city states and first units; reads and saves map files; can't take turns yet | 🟡 Same as x64 |
 | Lua | Stock 5.1.5 | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions; most engine libraries are missing | 🟡 Same as x64 |
-| Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases and start the gameplay DLL, its Lua, files, `.fpk` archives, expansions and DLC, logs and `config.ini` | 🟡 Same as x64 |
+| Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, start the gameplay DLL and start a new game, its Lua, files, `.fpk` archives, expansions and DLC, logs and `config.ini` | 🟡 Same as x64 |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
 | Audio, input, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 
@@ -36,7 +36,7 @@ cmake --build --preset win64
 ctest --preset win64
 ```
 
-With the game installed, `ctest` also builds the rules and text databases, starts the gameplay DLL with them, runs a map script, loads and saves every map, checks its packages and which files they replace, and checks the text code against
+With the game installed, `ctest` also builds the rules and text databases, starts the gameplay DLL with them, starts a new game, runs a map script, loads and saves every map, checks its packages and which files they replace, and checks the text code against
 the original's answers. If the game isn't found, set `CIV5_GAME_DIR`; without it, the engine is skipped.
 
 ## Build (web)
@@ -55,7 +55,7 @@ ctest --preset web
 node platform/web/serve.mjs
 ```
 
-The last command serves a page at http://localhost:8010 that builds the databases and starts the gameplay DLL in the browser.
+The last command serves a page at http://localhost:8010 that builds the databases and starts a new game in the browser.
 It reads the installed game through the local server, which only this computer can reach. Without the game, it runs two tests.
 
 ## Layout

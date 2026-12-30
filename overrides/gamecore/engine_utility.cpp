@@ -1,9 +1,10 @@
 // What the gameplay DLL asks of the engine (CvEngineUtilityImpl, table 009854a0), read from the original.
-// The network, graphics, sound, interface and Steam aren't ported: what needs them stops with NotPorted.
+// The network, graphics, sound and interface aren't ported: what needs them stops with NotPorted. Steam is never there.
 #include "CvGameCoreDLLPCH.h"
 #include "CvEnumSerialization.h"
 #include "FILogFile.h"
 #include "ICvDLLUtility.h"
+#include "engine_ref.h"
 #include "game_core.h"
 #include "not_ported.h"
 #include "../include/Engine/Packages.h"
@@ -66,15 +67,15 @@ static void Unlock()
     LeaveCriticalSection(GetSection());
 }
 
-extern "C" ICvGameContext1* DllGetGameContext();
+static Ref<ICvPreGame1> PreGame() { return Own(DllGetGameContext()->GetPreGame()); }
+static Ref<ICvGame1> Game() { return Own(DllGetGameContext()->GetGame()); }
+static Ref<ICvPlayer1> Player(PlayerTypes player) { return Own(Game()->GetPlayer(player)); }
 
-// 006c7ec0
-struct PreGameDeleter {
-    void operator()(ICvPreGame1* pregame) const { delete pregame; }
-};
-static std::unique_ptr<ICvPreGame1, PreGameDeleter> PreGame()
+// These do nothing until the game is set up; then they tell the graphics or the interface.
+static void NotPortedInGame(const char* name)
 {
-    return std::unique_ptr<ICvPreGame1, PreGameDeleter>(DllGetGameContext()->GetPreGame());
+    if (Game()->IsFinalInitialized())
+        NotPorted(name);
 }
 
 // 007d3270
@@ -216,8 +217,16 @@ public:
     int getTurnsPerSecond() override { return 10; }
     int getTurnsPerMinute() override { return 600; }
     bool CanAdvanceTurn() override { NotPorted("CanAdvanceTurn"); }
-    void openSlot(PlayerTypes) override { NotPorted("openSlot"); }
-    void closeSlot(PlayerTypes) override { NotPorted("closeSlot"); }
+    void openSlot(PlayerTypes eID) override
+    {
+        if (!Player(eID)->IsBarbarian() && PreGame()->slotStatus(eID) == SS_CLOSED)
+            PreGame()->setSlotStatus(eID, SS_COMPUTER);
+    }
+    void closeSlot(PlayerTypes eID) override
+    {
+        if (!Player(eID)->IsBarbarian())
+            PreGame()->setSlotStatus(eID, SS_CLOSED);
+    }
     CvString getMapScriptName() override { return PreGame()->mapScriptName(); }
     bool getTransferredMap() override { return PreGame()->transferredMap(); }
     bool isWBMapScript() override { return PreGame()->isWBMapScript(); }
@@ -262,51 +271,51 @@ public:
     void RestartGame() override { NotPorted("RestartGame"); }
     bool getPlayerOption(PlayerOptionTypes) override { NotPorted("getPlayerOption"); }
     const char* GetCacheFolderPath() override { return GetGameCoreOwner().m_sCacheFolder.c_str(); }
-    void GameplayEraChanged(PlayerTypes, EraTypes) override { NotPorted("GameplayEraChanged"); }
-    void GameplayBridgeChanged(bool, unsigned char) override { NotPorted("GameplayBridgeChanged"); }
-    void GameplayUnitCreated(ICvUnit1*) override { NotPorted("GameplayUnitCreated"); }
-    void GameplayUnitMoved(ICvUnit1*, const CvPlotIndexVector&) override { NotPorted("GameplayUnitMoved"); }
-    void GameplayUnitTeleported(ICvUnit1*, ICvPlot1*) override { NotPorted("GameplayUnitTeleported"); }
+    void GameplayEraChanged(PlayerTypes, EraTypes) override { NotPortedInGame("GameplayEraChanged"); }
+    void GameplayBridgeChanged(bool, unsigned char) override { NotPortedInGame("GameplayBridgeChanged"); }
+    void GameplayUnitCreated(ICvUnit1*) override { NotPortedInGame("GameplayUnitCreated"); }
+    void GameplayUnitMoved(ICvUnit1*, const CvPlotIndexVector&) override { NotPortedInGame("GameplayUnitMoved"); }
+    void GameplayUnitTeleported(ICvUnit1*, ICvPlot1*) override { NotPortedInGame("GameplayUnitTeleported"); }
     void GameplayUnitDestroyed(ICvUnit1*) override { NotPorted("GameplayUnitDestroyed"); }
     void GameplayUnitDestroyedInCombat(ICvUnit1*) override { NotPorted("GameplayUnitDestroyedInCombat"); }
-    void GameplayUnitSetDamage(ICvUnit1*, int, int) override { NotPorted("GameplayUnitSetDamage"); }
-    void GameplayUnitFortify(ICvUnit1*, bool) override { NotPorted("GameplayUnitFortify"); }
-    void GameplayUnitWork(ICvUnit1*, int) override { NotPorted("GameplayUnitWork"); }
+    void GameplayUnitSetDamage(ICvUnit1*, int, int) override { NotPortedInGame("GameplayUnitSetDamage"); }
+    void GameplayUnitFortify(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitFortify"); }
+    void GameplayUnitWork(ICvUnit1*, int) override { NotPortedInGame("GameplayUnitWork"); }
     void GameplayUnitParadrop(ICvUnit1*) override { NotPorted("GameplayUnitParadrop"); }
-    void GameplayUnitActivate(ICvUnit1*) override { NotPorted("GameplayUnitActivate"); }
-    void GameplayUnitEmbark(ICvUnit1*, bool) override { NotPorted("GameplayUnitEmbark"); }
-    void GameplayUnitGarrison(ICvUnit1*, bool) override { NotPorted("GameplayUnitGarrison"); }
-    void GameplayUnitShouldDimFlag(ICvUnit1*, bool) override { NotPorted("GameplayUnitShouldDimFlag"); }
+    void GameplayUnitActivate(ICvUnit1*) override { NotPortedInGame("GameplayUnitActivate"); }
+    void GameplayUnitEmbark(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitEmbark"); }
+    void GameplayUnitGarrison(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitGarrison"); }
+    void GameplayUnitShouldDimFlag(ICvUnit1*, bool) override { NotPortedInGame("GameplayUnitShouldDimFlag"); }
     void GameplayUnitMarkThreatening(ICvUnit1*, bool) override { NotPorted("GameplayUnitMarkThreatening"); }
-    void GameplayUnitVisibility(ICvUnit1*, bool, bool, const float) override { NotPorted("GameplayUnitVisibility"); }
+    void GameplayUnitVisibility(ICvUnit1*, bool, bool, const float) override { NotPortedInGame("GameplayUnitVisibility"); }
     uint GameplayUnitCombat(ICvCombatInfo1*) override { NotPorted("GameplayUnitCombat"); }
-    void GameplayCityCreated(ICvCity1*, EraTypes) override { NotPorted("GameplayCityCreated"); }
+    void GameplayCityCreated(ICvCity1*, EraTypes) override { NotPortedInGame("GameplayCityCreated"); }
     void GameplayCityDestroyed(ICvCity1*, PlayerTypes) override { NotPorted("GameplayCityDestroyed"); }
     void GameplayCityCaptured(ICvCity1*, PlayerTypes) override { NotPorted("GameplayCityCaptured"); }
-    void GameplayCitySetDamage(ICvCity1*, int, int) override { NotPorted("GameplayCitySetDamage"); }
-    void GameplayCityPopulationChanged(ICvCity1*, int) override { NotPorted("GameplayCityPopulationChanged"); }
+    void GameplayCitySetDamage(ICvCity1*, int, int) override { NotPortedInGame("GameplayCitySetDamage"); }
+    void GameplayCityPopulationChanged(ICvCity1*, int) override { NotPortedInGame("GameplayCityPopulationChanged"); }
     uint GameplayCityCombat(ICvCombatInfo1*) override { NotPorted("GameplayCityCombat"); }
-    void GameplayUnitMissionEnd(ICvUnit1*) override { NotPorted("GameplayUnitMissionEnd"); }
-    void GameplayUnitRebased(ICvUnit1*, ICvPlot1*, ICvPlot1*) override { NotPorted("GameplayUnitRebased"); }
-    void GameplayUnitResetAnimationState(ICvUnit1*) override { NotPorted("GameplayUnitResetAnimationState"); }
-    void GameplayTechAcquired(TeamTypes, TechTypes) override { NotPorted("GameplayTechAcquired"); }
-    void GameplayFeatureChanged(ICvPlot1*, FeatureTypes) override { NotPorted("GameplayFeatureChanged"); }
+    void GameplayUnitMissionEnd(ICvUnit1*) override { NotPortedInGame("GameplayUnitMissionEnd"); }
+    void GameplayUnitRebased(ICvUnit1*, ICvPlot1*, ICvPlot1*) override { NotPortedInGame("GameplayUnitRebased"); }
+    void GameplayUnitResetAnimationState(ICvUnit1*) override { NotPortedInGame("GameplayUnitResetAnimationState"); }
+    void GameplayTechAcquired(TeamTypes, TechTypes) override { MessageNotPorted("GameplayTechAcquired"); }
+    void GameplayFeatureChanged(ICvPlot1*, FeatureTypes) override { NotPortedInGame("GameplayFeatureChanged"); }
     void GameplayPlotStateChange(const ICvPlot1*, const ResourceTypes, const ImprovementTypes, const int, const RouteTypes, const int) override
-        { NotPorted("GameplayPlotStateChange"); }
+        { NotPortedInGame("GameplayPlotStateChange"); }
     void GameplayPlotIconStateChange(const ICvPlot1*, const ResourceTypes, const ImprovementTypes, const int) override
-        { NotPorted("GameplayPlotIconStateChange"); }
+        { NotPortedInGame("GameplayPlotIconStateChange"); }
     void GameplayNaturalWonderRevealed(ICvPlot1*) override { NotPorted("GameplayNaturalWonderRevealed"); }
     void GameplayWallCreated(ICvPlot1*) override { NotPorted("GameplayWallCreated"); }
     void GameplayDoFX(ICvPlot1*, int) override { NotPorted("GameplayDoFX"); }
     void GameplayFOWChanged(int, int, int, bool) override { NotPorted("GameplayFOWChanged"); }
-    void GameplayYieldMightHaveChanged(ICvPlot1*) override { NotPorted("GameplayYieldMightHaveChanged"); }
-    void NotifyAILeadersInGame() override { NotPorted("NotifyAILeadersInGame"); }
-    void NotifySpecificAILeaderInGame(PlayerTypes) override { NotPorted("NotifySpecificAILeaderInGame"); }
-    void GameplayWarStateChanged(TeamTypes, TeamTypes, bool) override { NotPorted("GameplayWarStateChanged"); }
-    void DoClearDiplomacyTradeTable() override { NotPorted("DoClearDiplomacyTradeTable"); }
+    void GameplayYieldMightHaveChanged(ICvPlot1*) override { NotPortedInGame("GameplayYieldMightHaveChanged"); }
+    void NotifyAILeadersInGame() override { NotPortedInGame("NotifyAILeadersInGame"); }
+    void NotifySpecificAILeaderInGame(PlayerTypes) override { NotPortedInGame("NotifySpecificAILeaderInGame"); }
+    void GameplayWarStateChanged(TeamTypes, TeamTypes, bool) override { NotPortedInGame("GameplayWarStateChanged"); }
+    void DoClearDiplomacyTradeTable() override { NotPortedInGame("DoClearDiplomacyTradeTable"); }
     void GameplayDiplomacyAILeaderMessage(PlayerTypes, DiploUIStateTypes, const char*, LeaderheadAnimationTypes, int) override
         { NotPorted("GameplayDiplomacyAILeaderMessage"); }
-    void GameplayMetTeam(TeamTypes, TeamTypes) override { NotPorted("GameplayMetTeam"); }
+    void GameplayMetTeam(TeamTypes, TeamTypes) override { NotPortedInGame("GameplayMetTeam"); }
     void NetMessageDebug(const std::string &) const override { NotPorted("NetMessageDebug"); }
     void endTurnTimerLength(float seconds) override;
     float endTurnTimerLength() const override;
@@ -318,22 +327,23 @@ public:
     void GameplaySpaceshipRemoved(ICvPlot1*) override { NotPorted("GameplaySpaceshipRemoved"); }
     void GameplayOpenOptionsScreen() override { NotPorted("GameplayOpenOptionsScreen"); }
     void GameplaySearchForPediaEntry(const char *) override { NotPorted("GameplaySearchForPediaEntry"); }
-    void GameplayOpenInfoCorner(int) override { NotPorted("GameplayOpenInfoCorner"); }
+    void GameplayOpenInfoCorner(int) override { MessageNotPorted("GameplayOpenInfoCorner"); }
     void GameplayWorldAnchor(GenericWorldAnchorTypes, bool, int, int, int) override { NotPorted("GameplayWorldAnchor"); }
     void GameplayMinimapUnitSelect(int, int) override { NotPorted("GameplayMinimapUnitSelect"); }
     void GameplayMinimapNotification(int, int, int) override { NotPorted("GameplayMinimapNotification"); }
-    void GameplayGoldenAgeStarted() override { NotPorted("GameplayGoldenAgeStarted"); }
-    void GameplayGoldenAgeEnded() override { NotPorted("GameplayGoldenAgeEnded"); }
+    void GameplayGoldenAgeStarted() override { MessageNotPorted("GameplayGoldenAgeStarted"); }
+    void GameplayGoldenAgeEnded() override { MessageNotPorted("GameplayGoldenAgeEnded"); }
     void GameplayTurnChanged(int) override { NotPorted("GameplayTurnChanged"); }
     void GameplayActivePlayerChanged(PlayerTypes) override { NotPorted("GameplayActivePlayerChanged"); }
-    void PublishActivePlayer(PlayerTypes, PlayerTypes) override { NotPorted("PublishActivePlayer"); }
-    void PublishNewGameTurn(int) override { NotPorted("PublishNewGameTurn"); }
-    void UnlockAchievement(EAchievement) override { NotPorted("UnlockAchievement"); }
-    bool IsAchievementUnlocked(EAchievement) const override { NotPorted("IsAchievementUnlocked"); }
-    bool GetSteamStat(ESteamStat, int32 *) const override { NotPorted("GetSteamStat"); }
-    bool SetSteamStat(ESteamStat, int32) override { NotPorted("SetSteamStat"); }
-    bool IncrementSteamStat(ESteamStat) override { NotPorted("IncrementSteamStat"); }
-    bool IncrementSteamStatAndUnlock(ESteamStat, int, EAchievement) override { NotPorted("IncrementSteamStatAndUnlock"); }
+    void PublishActivePlayer(PlayerTypes, PlayerTypes) override { MessageNotPorted("PublishActivePlayer"); }
+    void PublishNewGameTurn(int) override { MessageNotPorted("PublishNewGameTurn"); }
+    // As the original does without Steam
+    void UnlockAchievement(EAchievement) override {}
+    bool IsAchievementUnlocked(EAchievement) const override { return false; }
+    bool GetSteamStat(ESteamStat, int32 *) const override { return false; }
+    bool SetSteamStat(ESteamStat, int32) override { return false; }
+    bool IncrementSteamStat(ESteamStat) override { return false; }
+    bool IncrementSteamStatAndUnlock(ESteamStat, int, EAchievement) override { return false; }
     void SetAdvisorBadAttackInterrupt(bool) override { NotPorted("SetAdvisorBadAttackInterrupt"); }
     bool GetAdvisorBadAttackInterrupt() override { NotPorted("GetAdvisorBadAttackInterrupt"); }
     void SetAdvisorCityAttackInterrupt(bool) override { NotPorted("SetAdvisorCityAttackInterrupt"); }
@@ -372,8 +382,8 @@ public:
     void TradeVisuals_ActivatePopupRoute(int) override { NotPorted("TradeVisuals_ActivatePopupRoute"); }
     void TradeVisuals_DeactivatePopupRoute() override { NotPorted("TradeVisuals_DeactivatePopupRoute"); }
     void FlushTurnReminders() override { NotPorted("FlushTurnReminders"); }
-    void BeginSendBundle() override { NotPorted("BeginSendBundle"); }
-    void EndSendBundle() override { NotPorted("EndSendBundle"); }
+    void BeginSendBundle() override { m_abBundle[IsGameCoreThread()] = true; }
+    void EndSendBundle() override { m_abBundle[IsGameCoreThread()] = false; }
     bool IsPlayerKicked(int) override { NotPorted("IsPlayerKicked"); }
     bool IsPlayerHotJoining(int) override { NotPorted("IsPlayerHotJoining"); }
     bool allAICivsProcessedThisTurn() const override { NotPorted("allAICivsProcessedThisTurn"); }
@@ -408,6 +418,8 @@ private:
     short m_sMarsh = -1;
     int m_aiState[80];
     bool m_bDone = false;
+    // Whether messages are being collected, for each thread. None is ported, so there is never one to send.
+    bool m_abBundle[2] = {};
 };
 
 static const char* const g_resources[] = {"RESOURCE_FUR", "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_COAL",

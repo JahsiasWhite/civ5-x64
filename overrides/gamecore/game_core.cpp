@@ -117,7 +117,7 @@ static int RegisterGameData(lua_State* L)
     return 0;
 }
 
-// The DLL is built in, so finding it is left out. So is the interface's object for the DLL (00674210).
+// The DLL is built in, so finding it is left out.
 ICvGameContext1* StartGameCore(const GameCoreOwner& owner, UserConfig& config)
 {
     g_owner = owner;
@@ -138,6 +138,8 @@ ICvGameContext1* StartGameCore(const GameCoreOwner& owner, UserConfig& config)
     context->Init();
     ICvPreGame1* pregame = context->GetPreGame();
     ApplySettings(context, pregame, config);
+    if (ICvGameContext2* context2 = context->QueryInterface<ICvGameContext2>())
+        context2->SetEngineUserInterface(CreateEngineInterface());
     if (owner.m_pLua)
         owner.m_pLua->SetGameCore(RegisterGameData);
 

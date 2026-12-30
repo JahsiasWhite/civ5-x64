@@ -1,45 +1,13 @@
 // Starts the gameplay DLL as the engine does, with the game's databases, and calls its scripts both ways.
 // usage: gamecore_start <game folder> <databases folder, as a full path>
-#include "CvGameCoreDLLPCH.h"
+#include "gamecore_run.h"
 #include "CvEnumSerialization.h"
-#include "CvGameDatabase.h"
-#include "CvLocalization.h"
 #include "ICvDLLScriptSystem.h"
-#include "FILogFile.h"
-#include "engine_settings.h"
-#include "game_core.h"
-#include "../overrides/include/Engine/LuaHost.h"
-#include "../overrides/include/Engine/Packages.h"
-#include <cstdio>
-#include <unistd.h>
 
-BOOL APIENTRY DllMain(HANDLE, DWORD, LPVOID);
-
-static bool g_passed = true;
-static void Check(bool ok, const char* what)
-{
-    if (!ok) {
-        std::printf("FAILED: %s\n", what);
-        g_passed = false;
-    }
-}
 static void Log(const char* text)
 {
     std::printf("  %s\n", text);
     g_passed = false;
-}
-
-static bool Copy(const std::string& from, const std::string& to)
-{
-    std::FILE* in = std::fopen(from.c_str(), "rb");
-    std::FILE* out = std::fopen(to.c_str(), "wb");
-    bool ok = in && out;
-    static char part[1 << 20];
-    for (size_t size; ok && (size = std::fread(part, 1, sizeof(part), in)) > 0;)
-        ok = std::fwrite(part, 1, size, out) == size;
-    if (in)
-        std::fclose(in);
-    return out && std::fclose(out) == 0 && ok;
 }
 
 // The DLL keeps a place for every ID, unused ones too.
@@ -133,38 +101,13 @@ int main(int argc, char** argv)
 {
     if (argc != 3)
         return std::printf("usage: gamecore_start <game folder> <databases folder>\n"), 1;
-    const std::string game = argv[1];
-    const std::string databases = argv[2];
     LOGFILEMGR.DisableLogging(); // as config.ini's default does
-
-    // The DLL adds to its database.
-    const std::string rulesPath = databases + "/gamecore_start.db";
-    if (!Copy(databases + "/Civ5DebugDatabase.db", rulesPath))
-        return std::printf("FAILED: copy the database\n"), 1;
-    Database::Connection rules(rulesPath.c_str(), 2 /* SQLITE_OPEN_READWRITE */);
-    Database::Connection texts((databases + "/Localization-Merged.db").c_str(), 1 /* SQLITE_OPEN_READONLY */);
-    const std::string icu = game + "/Locale/icudt44l.dat";
-    Check(Localization::Initialize(std::wstring(icu.begin(), icu.end()).c_str(), texts, "Languages", "en_US", true),
-        "start the localization library");
-    if (chdir(game.c_str()) != 0)
-        return std::printf("FAILED: the game's folder\n"), 1;
-    OpenGameFiles(false, false);
-    Engine::OpenPackages(true);
-    DllMain(nullptr, DLL_PROCESS_ATTACH, nullptr);
-
+    if (!StartEngine(argv[1], argv[2], "gamecore_start"))
+        return 1;
     {
+        Database::Connection& rules = g_databases->m_kRules;
         Engine::LuaHost lua(rules, Log);
-        const std::string configPath = databases + "/gamecore_start.ini";
-        std::remove(configPath.c_str());
-        UserConfig config;
-        config.Open(std::wstring(configPath.begin(), configPath.end()).c_str());
-        GameCoreOwner owner;
-        owner.m_pGameDatabase = &rules;
-        owner.m_pLua = &lua;
-        owner.m_bValidateDatabase = ReadValidateDatabase(config);
-        owner.m_sCacheFolder = databases + "/";
-        ICvGameContext1* context = StartGameCore(owner, config);
-        Check(context != nullptr, "the DLL starts");
+        ICvGameContext1* context = StartDLL(lua, argv[2], "gamecore_start");
         if (!context)
             return 1;
 
@@ -194,8 +137,5 @@ int main(int argc, char** argv)
         CheckScripts(lua);
         context->Uninit();
     }
-    DllMain(nullptr, DLL_PROCESS_DETACH, nullptr);
-    if (g_passed)
-        std::printf("Gameplay DLL start: passed\n");
-    return g_passed ? 0 : 1;
+    return Finish("Gameplay DLL start");
 }

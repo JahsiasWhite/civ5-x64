@@ -94,18 +94,22 @@ add_test(NAME file_list COMMAND file_list "${PROJECT_BINARY_DIR}/list_test" ${ga
 # The DLL together with the engine that starts it
 if(TARGET civ5_engine)
   add_library(civ5_game STATIC overrides/gamecore/game_core.cpp overrides/gamecore/engine_utility.cpp
-    overrides/gamecore/engine_script_system.cpp)
+    overrides/gamecore/engine_script_system.cpp
+    overrides/gamecore/engine_interface.cpp
+    overrides/gamecore/game_starter.cpp)
   set_target_properties(civ5_game PROPERTIES CXX_STANDARD 14)
   target_link_libraries(civ5_game PUBLIC civ5_gamecore INTERFACE $<LINK_ONLY:civ5_engine>)
-  add_executable(gamecore_start tests/gamecore_start.cpp)
-  set_target_properties(gamecore_start PROPERTIES CXX_STANDARD 14)
-  target_link_libraries(gamecore_start PRIVATE civ5_game)
-  if(WIN32)
-    target_link_libraries(gamecore_start PRIVATE winmm)
-  endif()
-  if(WASI)
-    set_target_properties(gamecore_start PROPERTIES SUFFIX .wasm)
-  endif()
+  foreach(test gamecore_start gamecore_game)
+    add_executable(${test} tests/${test}.cpp)
+    set_target_properties(${test} PROPERTIES CXX_STANDARD 14)
+    target_link_libraries(${test} PRIVATE civ5_game)
+    if(WIN32)
+      target_link_libraries(${test} PRIVATE winmm)
+    endif()
+    if(WASI)
+      set_target_properties(${test} PROPERTIES SUFFIX .wasm)
+    endif()
+  endforeach()
 endif()
 
 # These need the installed game.
@@ -116,8 +120,10 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   set_tests_properties(build_databases PROPERTIES FIXTURES_SETUP databases)
   add_test(NAME lua_host COMMAND lua_host "${CIV5_GAME_DIR}" "${databases}")
   set_tests_properties(lua_host PROPERTIES FIXTURES_REQUIRED databases)
-  add_test(NAME gamecore_start COMMAND gamecore_start "${CIV5_GAME_DIR}" "${databases}")
-  set_tests_properties(gamecore_start PROPERTIES FIXTURES_REQUIRED databases)
+  foreach(test gamecore_start gamecore_game)
+    add_test(NAME ${test} COMMAND ${test} "${CIV5_GAME_DIR}" "${databases}")
+    set_tests_properties(${test} PROPERTIES FIXTURES_REQUIRED databases)
+  endforeach()
   add_test(NAME map_files COMMAND map_files "${PROJECT_BINARY_DIR}/saved.Civ5Map"
     "${CIV5_GAME_DIR}/Assets" "${CIV5_GAME_DIR}/Tutorials")
   # The expected output is the original DLL's.
