@@ -15,5 +15,6 @@ void SetLogFolder(const std::wstring& folder);
 void OpenConfig(UserConfig& config);
 void ReadHeapSizes(UserConfig& config);
 bool ReadLooseFilesFirst(UserConfig& config);
+bool ReadValidateDatabase(UserConfig& config);
 void OpenLog();
 void ReadLogging(UserConfig& config);

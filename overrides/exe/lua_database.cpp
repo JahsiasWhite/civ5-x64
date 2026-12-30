@@ -3,6 +3,7 @@
 #include "Database/Lua.h"
 #include "Database/Results.h"
 #include "lua_calls.h"
+#include "Database/Connection.h"
 
 using Database::Scripting::Lua;
 

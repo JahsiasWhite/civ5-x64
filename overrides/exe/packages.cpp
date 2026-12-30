@@ -1,5 +1,6 @@
 // Packages: reading manifests, and what they add to the engine's list of files. Addresses are the DirectX 11 exe's.
 #include "Engine/Packages.h"
+#include "Database/Connection.h"
 #include "Database/Results.h"
 #include "XmlElement_10076390.h"
 #include "XmlParser_1000b080.h"

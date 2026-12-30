@@ -184,6 +184,9 @@ decomp_sources(engine_sources exe
   # Lua: errors, helpers and the main state
   0086a2a0 0086a620 0077c860 0077c8a0 0077c910 0077c9d0 0077ca60 0077cae0
   00776740 00776850 00776890 007768f0 00776a30 007762d0 007769c0 00777a70 00777f70
+  # LuaEvents, GameEvents and GameCore
+  00758840 006e7300 006ec0e0 007589e0 00758fb0 00759010 00759730 007598b0 00759990
+  0076e070 0076e100 0076e260 0076e330 0076e3b0 0077c960 007587a0
   # GameInfo, GameDefines and DB
   006e3b80 006e3e40 006e3f70 006e40e0 006e41d0
   # Locale
@@ -192,6 +195,8 @@ decomp_sources(engine_sources exe
 file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
 add_library(civ5_engine STATIC ${engine_sources} ${engine_port} "${package_key}")
 target_link_libraries(civ5_engine PUBLIC civ5_loc civ5_files)
+# The gameplay DLL has its own of these.
+target_compile_definitions(civ5_engine PRIVATE FLua=EngineFLua FCriticalSection=EngineCriticalSection)
 add_executable(build_databases tools/build_databases.cpp)
 target_link_libraries(build_databases PRIVATE civ5_engine)
 add_executable(lua_host tests/lua_host.cpp)

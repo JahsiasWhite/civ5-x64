@@ -19,3 +19,9 @@ void ClearLuaTable_0077c8a0(lua_State* L, int index);
 void CopyFields_006d36a0(lua_State* L, int index, const char** names);
 // Pushes the thread and its globals.
 void FindThreadKey_0077c9d0(lua_State* L, lua_State* thread);
+
+// Threads with their own globals, and what they share
+lua_State* NewLuaThread(lua_State* L);
+void DestroyLuaThread(lua_State* L, lua_State* thread);
+void GiveLuaEvents_0076e410(lua_State* L, lua_State* thread);
+void GiveGameCore_00758820(lua_State* L, lua_State* thread);

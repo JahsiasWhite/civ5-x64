@@ -7,25 +7,54 @@
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px system-ui, sans-serif; margin: 2rem; }
-  pre { overflow-x: auto; }
+  td { padding: 0 1.5rem .4rem 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 <h1>civ5-port</h1>
-<p>Database: <strong id="db_query">running</strong></p>
-<p>Gameplay DLL: <strong id="gamecore_load">running</strong></p>
-<pre id="output"></pre>
+<table id="results"></table>
+<div id="output"></div>
 <script type="module">
-  for (const program of ['db_query', 'gamecore_load']) {
+  const game = 'C:/Civ5';
+  const databases = 'C:/databases';
+  // Each list runs in a worker of its own; a program can use what the ones before it wrote.
+  const lists = [
+    [{ name: 'db_query', title: 'Database' }],
+    [{ name: 'gamecore_load', title: 'Load the gameplay DLL' }],
+    [{ name: 'packages', title: 'Expansions and DLC', args: [game, 'C:/packages'], needsGame: true }],
+    [
+      { name: 'build_databases', title: "Build the game's databases from its XML", args: [game, databases], needsGame: true },
+      { name: 'lua_host', title: "Run the game's Lua scripts", args: [game, databases], needsGame: true },
+      { name: 'gamecore_start', title: "Start the gameplay DLL with the game's rules", args: [game, databases], needsGame: true },
+    ],
+  ];
+  const states = {};
+  const outputs = {};
+  for (const { name, title } of lists.flat()) {
+    const row = document.getElementById('results').insertRow();
+    row.insertCell().textContent = title;
+    states[name] = row.insertCell().appendChild(document.createElement('strong'));
+    states[name].id = name;
+    states[name].textContent = 'waiting';
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    heading.hidden = true;
+    outputs[name] = document.createElement('pre');
+    document.getElementById('output').append(heading, outputs[name]);
+  }
+  for (const list of lists) {
     const worker = new Worker('worker.js', { type: 'module' });
-    const finish = (code) => {
-      worker.terminate();
-      document.getElementById(program).textContent = code === 0 ? 'passed' : 'failed';
-    };
     worker.onmessage = ({ data }) => {
-      if ('line' in data) document.getElementById('output').append(data.line, '\n');
-      else finish(data.code);
+      if (data.done) return worker.terminate();
+      if (data.state) states[data.name].textContent = data.state;
+      if ('line' in data) {
+        outputs[data.name].previousSibling.hidden = false;
+        outputs[data.name].append(data.line, '\n');
+      }
     };
-    worker.onerror = () => finish(1);
-    worker.postMessage(`build/${program}.wasm`);
+    worker.onerror = () => {
+      for (const { name } of list) if (!states[name].textContent.startsWith('passed')) states[name].textContent = 'failed';
+    };
+    worker.postMessage(list);
   }
 </script>
 </html>

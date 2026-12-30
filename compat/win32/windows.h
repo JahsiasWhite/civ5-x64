@@ -117,6 +117,8 @@ inline void InitializeCriticalSection(CRITICAL_SECTION*) {}
 inline void DeleteCriticalSection(CRITICAL_SECTION*) {}
 inline void EnterCriticalSection(CRITICAL_SECTION*) {}
 inline void LeaveCriticalSection(CRITICAL_SECTION*) {}
+inline BOOL TryEnterCriticalSection(CRITICAL_SECTION*) { return 1; }
+inline DWORD GetCurrentThreadId() { return 1; }
 template <class T> T InterlockedIncrement(volatile T* p) { return *p = *p + 1; }
 template <class T> T InterlockedDecrement(volatile T* p) { return *p = *p - 1; }
 template <class T> T InterlockedIncrement64(volatile T* p) { return *p = *p + 1; }

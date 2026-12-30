@@ -48,6 +48,14 @@ bool ReadLooseFilesFirst(UserConfig& config)
     return on;
 }
 
+// Part of 00496670
+bool ReadValidateDatabase(UserConfig& config)
+{
+    bool on = false;
+    config.GetBool("Debugging", "ValidateGameDatabase", &on, "Validates the game database whenever it is changed.", false);
+    return on;
+}
+
 // 004964f0, with the folder from 004776e0. The engine only does this if logging is on.
 void OpenLog()
 {

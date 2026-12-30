@@ -5,7 +5,7 @@
 #include <string>
 #include <utility>
 #include <vector>
-#include "Database/Connection.h"
+namespace Database { class Connection; }
 #include "engine_catalog.h"
 
 namespace Engine {

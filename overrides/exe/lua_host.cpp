@@ -1,5 +1,6 @@
 // The engine's main Lua state and its script threads, read from the original.
 #include "lua_calls.h"
+#include <initializer_list>
 
 void SetGameDatabase(Database::Connection& database);
 void RegisterDatabaseLibs_006e41d0(lua_State* L, lua_State* thread);
@@ -185,6 +186,20 @@ static int NewThread(lua_State* L)
     return 0;
 }
 
+lua_State* NewLuaThread(lua_State* L)
+{
+    lua_State* thread = nullptr;
+    lua_cpcall(L, NewThread, &thread);
+    return thread;
+}
+
+// f_00777390
+void DestroyLuaThread(lua_State* L, lua_State* thread)
+{
+    lua_cpcall(L, LuaDestroyThread_007769c0, thread);
+    lua_gc(L, LUA_GCCOLLECT, 0);
+}
+
 namespace Engine {
 
 LuaHost::LuaHost(Database::Connection& gameDatabase, void (*log)(const char* text))
@@ -199,30 +214,30 @@ LuaHost::LuaHost(Database::Connection& gameDatabase, void (*log)(const char* tex
 
 LuaHost::~LuaHost()
 {
+    SetGameCore(nullptr);
     lua_close(m_state);
 }
 
-// 006c7940. The engine also gives the thread LuaEvents, the interface's enums, Network, Steam, ContentManager, Modding,
-// FLua, OptionsManager, UI and the gameplay DLL's own functions; none of them are ported.
+// 006c7940. The engine also gives the thread ArtInfo, the interface's enums, Network, Steam, ContentManager, Modding,
+// FLua, OptionsManager and UI; none of them are ported.
 lua_State* LuaHost::CreateThread(const char* name)
 {
-    lua_State* thread = nullptr;
-    lua_cpcall(m_state, NewThread, &thread);
+    lua_State* thread = NewLuaThread(m_state);
     if (!thread)
         return nullptr;
     lua_pushstring(thread, name);
     lua_setglobal(thread, "StateName");
     CallProtected_0086ac00(m_state, OpenThread, thread);
+    GiveLuaEvents_0076e410(m_state, thread);
     RegisterDatabaseLibs_006e41d0(m_state, thread);
     RegisterLuaLib_0077cb70(m_state, thread, "Locale", RegisterLocaleLib_00731960);
+    GiveGameCore_00758820(m_state, thread);
     return thread;
 }
 
-// f_00777390
 void LuaHost::DestroyThread(lua_State* thread)
 {
-    lua_cpcall(m_state, LuaDestroyThread_007769c0, thread);
-    lua_gc(m_state, LUA_GCCOLLECT, 0);
+    DestroyLuaThread(m_state, thread);
 }
 
 bool LuaHost::RunFile(lua_State* thread, const char* path)

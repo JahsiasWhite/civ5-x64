@@ -43,6 +43,8 @@
 | `lua_errors` | The script log, and calls that keep errors in; the decomp keeps pointers in 32 bits (`f_0086a120`, `f_0086a180`, `f_0086ac00`, `f_0077cb70`) |
 | `lua_include` | Running script files, and `include` (`f_0086a750`) |
 | `lua_database`, `f_006e41d0` | `GameInfo`, `GameDefines` and `DB` |
+| `lua_events` | `LuaEvents` and `GameEvents`; the functions that have no source yet |
+| `lua_game_core` | How scripts get the gameplay DLL's own functions (`f_007586d0`, `007583e0`) |
 | `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 
 Known differences:
@@ -53,7 +55,7 @@ Known differences:
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - An interface's style and colours aren't read. Package names are always the English ones.
 - Mods aren't found or turned on yet. Only the step that lists their files is there, tested with a made-up database.
-- Scripts don't get `LuaEvents`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
+- Scripts don't get `ArtInfo`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
   the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
 `overrides/loc/` and `include/Localization/` replace what doesn't work outside 32-bit Visual C++.
@@ -82,12 +84,20 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `engine_logs` | The engine's logs |
 | `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
 | `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
+| `game_core` | The engine's start of the gameplay DLL (`007b2d50`), with its settings from `config.ini` |
+| `engine_utility` | What the DLL asks of the engine (`CvEngineUtilityImpl`) |
+| `engine_script_system` | The DLL's way into the engine's Lua, and its calls to `GameEvents` |
 | `not_ported.h` | Stops the program where the original isn't ported |
 
 Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
-- Only `LoggingEnabled`, `LooseFilesOverridePAK` and the two heap sizes are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
+- Only logging, `LooseFilesOverridePAK`, `ValidateGameDatabase`, the two heap sizes, and what the start of the gameplay DLL reads are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
+- The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
+- `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.
+- The DLL gets no interface object (`00674210`). About 200 of its 258 calls to the engine need the network, graphics, sound, interface or Steam, and stop the program.
+- There is no sound, so sounds have no numbers (-1), as in the engine without its sound system.
+- The version is the program's to give; without one it is `UNKNOWN_VERSION`, as in the engine.
 - Nothing is shown or logged when a file can't be opened.
 - An archive that is cut off is refused whole; the engine keeps what it read.
 - Nothing reads the graphics setting for low leader textures yet; the program gives it.

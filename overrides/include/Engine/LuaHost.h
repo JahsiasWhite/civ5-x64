@@ -1,6 +1,6 @@
 // The engine's Lua: one main state, and a thread with its own globals for each script.
 #pragma once
-#include "Database/Connection.h"
+namespace Database { class Connection; }
 
 struct lua_State;
 
@@ -14,11 +14,18 @@ public:
     LuaHost(Database::Connection& gameDatabase, void (*log)(const char* text));
     ~LuaHost();
 
+    // The gameplay DLL's own functions, for threads made after this.
+    void SetGameCore(int (*registerGameData)(lua_State*));
+
     lua_State* CreateThread(const char* name);
+    // The interface's scripts also get GameEvents, where they add functions for the DLL to call.
+    void GiveGameEvents(lua_State* thread);
     void DestroyThread(lua_State* thread);
     bool RunFile(lua_State* thread, const char* path);
     // Calls the function under its arguments; an error is logged.
     bool Call(lua_State* thread, int arguments, int results);
+
+    lua_State* GetState() const { return m_state; }
 
 private:
     lua_State* m_state;

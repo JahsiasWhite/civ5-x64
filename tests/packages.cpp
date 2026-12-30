@@ -1,6 +1,7 @@
 // Checks the installed game's packages, and the files they and mods add to the engine's list.
 // usage: packages <game folder> <folder to write to>
 #include "Engine/Packages.h"
+#include "Database/Connection.h"
 #include "Database/Results.h"
 #include <algorithm>
 #include <cstdio>
