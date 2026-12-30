@@ -2,6 +2,7 @@
 #include "CvGameCoreDLLPCH.h"
 #include "FIFile.h"
 #include "FFileSystem.h"
+#include "engine_settings.h"
 #include "not_ported.h"
 #include <cstring>
 #include <string>
@@ -24,7 +25,7 @@ static std::wstring Wide(const char* text)
 }
 
 // 0048ff40, with the folder part from 0046c8b0
-static void MakeFolders(const std::wstring& file)
+void MakeFolders(const std::wstring& file)
 {
     size_t end = file.rfind(L'\\');
     if (end == std::wstring::npos)

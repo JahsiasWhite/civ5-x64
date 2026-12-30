@@ -94,6 +94,7 @@ int main()
     Check(sizeof(Localization::String) == port_string_size, "String is the same size in the SDK and the port");
     Check(sizeof(Localization::ParameterArgument) == port_argument_size, "ParameterArgument is the same size in the SDK and the port");
 
+    LOGFILEMGR.DisableLogging(); // as config.ini's default does
     DllMain(nullptr, DLL_PROCESS_ATTACH, nullptr);
     ICvGameContext1* context = DllGetGameContext();
     Check(context != nullptr, "the DLL gives a game context");

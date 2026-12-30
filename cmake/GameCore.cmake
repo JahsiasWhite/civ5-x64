@@ -26,7 +26,7 @@ file(GLOB_RECURSE core_sources "${core}/CvGameCoreDLL_Expansion2/*.cpp")
 add_library(civ5_gamecore STATIC ${core_sources}
   overrides/gamecore/fireworks.cpp overrides/gamecore/flua.cpp overrides/gamecore/util.cpp
   overrides/gamecore/world_builder_map.cpp overrides/gamecore/engine_heap.cpp overrides/gamecore/engine_files.cpp
-  overrides/gamecore/engine_logs.cpp)
+  overrides/gamecore/engine_logs.cpp overrides/gamecore/engine_config.cpp overrides/gamecore/engine_settings.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
   $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>
@@ -72,26 +72,20 @@ if(WASI)
 endif()
 add_test(NAME gamecore_load COMMAND gamecore_load)
 
-add_executable(map_files tests/map_files.cpp)
-set_target_properties(map_files PROPERTIES CXX_STANDARD 14)
-target_link_libraries(map_files PRIVATE civ5_gamecore)
-if(WIN32)
-  target_link_libraries(map_files PRIVATE winmm)
-endif()
-if(WASI)
-  set_target_properties(map_files PROPERTIES SUFFIX .wasm)
-endif()
-
-add_executable(engine_files tests/engine_files.cpp)
-set_target_properties(engine_files PROPERTIES CXX_STANDARD 14)
-target_link_libraries(engine_files PRIVATE civ5_gamecore)
-if(WIN32)
-  target_link_libraries(engine_files PRIVATE winmm)
-endif()
-if(WASI)
-  set_target_properties(engine_files PROPERTIES SUFFIX .wasm)
-endif()
+foreach(test map_files engine_files engine_config)
+  add_executable(${test} tests/${test}.cpp)
+  set_target_properties(${test} PROPERTIES CXX_STANDARD 14)
+  target_link_libraries(${test} PRIVATE civ5_gamecore)
+  if(WIN32)
+    target_link_libraries(${test} PRIVATE winmm)
+  endif()
+  if(WASI)
+    set_target_properties(${test} PROPERTIES SUFFIX .wasm)
+  endif()
+endforeach()
+target_include_directories(engine_config PRIVATE overrides/gamecore)
 add_test(NAME engine_files COMMAND engine_files "${PROJECT_BINARY_DIR}/files_test")
+add_test(NAME engine_config COMMAND engine_config "${PROJECT_BINARY_DIR}/config_test")
 
 # These need the installed game.
 if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")

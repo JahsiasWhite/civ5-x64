@@ -1,6 +1,11 @@
 // The engine's temporary heap, which the gameplay DLL borrows. Addresses are the DirectX 11 exe's.
 #include "CvGameCoreDLLPCH.h"
 #include "FTempHeap.h"
+#include "engine_settings.h"
+
+// 00a25034, 00a2509c
+unsigned int g_uiMinTempHeap = 32 << 20;
+unsigned int g_uiMaxTempHeap = 68 << 20;
 
 TempHeap::TempHeap() : m_pMemHead(nullptr), m_uiCurrentOffset(0), m_uiCapacity(0), m_dwFlags(0) {}
 TempHeap::~TempHeap() { Shutdown(); }
@@ -49,11 +54,11 @@ BOOL TempHeap::OwnsAllocation(const byte* bytes) const
     return m_pMemHead && bytes >= m_pMemHead && bytes < m_pMemHead + m_uiCapacity;
 }
 
-// Part of 0049e690. The size is config.ini's default "Maximum Temp Heap Size", in MB.
+// Part of 0049e690, for full-size leader textures
 static bool Start(TempHeap& heap)
 {
     const uint step = 0x100000;
-    uint size = 68 * step;
+    uint size = g_uiMaxTempHeap;
     while (heap.Startup(size, nullptr) == 0 && size >= step)
         size -= step;
     return true;

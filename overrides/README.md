@@ -76,14 +76,16 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `engine_heap` | The temporary heap the engine lends the DLL |
 | `engine_files` | The engine's file system, for plain files |
 | `engine_logs` | The engine's logs |
+| `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
+| `engine_settings` | The player's folder, and what is taken from `config.ini`: logging and the temporary heap's size |
 | `not_ported.h` | Stops the program where the original isn't ported |
 
 Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
-- The temporary heap is always 68 MB, the default; the engine reads the size from `config.ini`, and uses a smaller one with some graphics settings.
+- Only `LoggingEnabled` and the two heap sizes are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
+- The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
 - Files are only found by their path: archives (`.fpk`) and the engine's list of files aren't ported. Nothing is shown or logged when one can't be opened.
-- Logs are off, the default; the engine reads the setting from `config.ini`. They go to `log`, not to the player's own folder.
 - Text is formatted by the compiler's own library, which can round a decimal number differently.
-- On the web, files can't be opened to edit, and have no times.
+- On the web, files can't be opened to edit, and have no times. There is no player's folder, so `config.ini` is looked for in the current one.
 
 Not ported: big-endian files, and reading ahead.

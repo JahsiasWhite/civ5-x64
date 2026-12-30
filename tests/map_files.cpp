@@ -249,6 +249,7 @@ int main(int argc, char** argv)
         std::printf("map_files <file to save to> <folder>...\n");
         return 1;
     }
+    LOGFILEMGR.DisableLogging(); // as config.ini's default does
     CheckModData();
     std::vector<std::string> maps;
     for (int i = 2; i < argc; ++i)

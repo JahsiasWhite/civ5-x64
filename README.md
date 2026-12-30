@@ -15,7 +15,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Localization | 🟡 347 of 383 functions matched | 🟡 Gives the same text as the original DLL in all ten languages; dates are untested | 🟡 Same as x64, without dates |
 | Gameplay DLL | Source released by Firaxis | 🟡 Loads, and reads and saves map files; needs the engine to start a game | 🟡 Same as x64 |
 | Lua | Stock 5.1.5 | 🟡 Runs map scripts with the rules and texts; most engine libraries are missing | 🟡 Same as x64 |
-| Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, its Lua, plain files and logs | 🟡 Same as x64 |
+| Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, its Lua, plain files, logs and `config.ini` | 🟡 Same as x64 |
 | Renderer | Part of the engine | ⬜ Not started | ⬜ Not started |
 | Audio, input, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 

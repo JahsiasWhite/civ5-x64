@@ -100,7 +100,7 @@ static void CheckLogs()
     files.Delete(path);
     files.Delete(old);
 
-    Check(!logs.IsLoggingEnabled(), "logging is off at the start");
+    logs.DisableLogging();
     FILogFile* log = logs.GetLog("port_test.log", FILogFile::kDontTimeStamp);
     log->Msg("not written");
     Check(!files.Exist(path), "nothing is written while logging is off");

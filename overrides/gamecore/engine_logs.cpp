@@ -2,14 +2,16 @@
 #include "CvGameCoreDLLPCH.h"
 #include "FIFile.h"
 #include "FILogFile.h"
+#include "engine_settings.h"
 #include <cstdarg>
 #include <string>
 #include <vector>
 
-// 00468360. On only if LoggingEnabled is set in config.ini, which isn't read yet.
-static bool s_bEnabled = false;
-// 06027728. The engine changes it to the player's own folder.
-static const wchar_t* const s_szFolder = L"log\\";
+// 00b41b2f. On until config.ini is read.
+static bool s_bEnabled = true;
+// 06027728
+static std::wstring s_sFolder = L"log\\";
+void SetLogFolder(const std::wstring& folder) { s_sFolder = folder; }
 
 class FLogFile : public FILogFile {
 public:
@@ -186,7 +188,7 @@ public:
     // 004686c0
     FILogFile* GetLog(LPCWSTR name, uint flags, const TCHAR* title) override
     {
-        const std::wstring path = std::wstring(s_szFolder) + name;
+        const std::wstring path = s_sFolder + name;
         const auto found = Find(path);
         if (found != m_kLogs.end())
             return *found;
@@ -218,7 +220,7 @@ public:
     // 00468860
     bool DeleteLog(LPCWSTR name) override
     {
-        const auto found = Find(std::wstring(s_szFolder) + name);
+        const auto found = Find(s_sFolder + name);
         return found != m_kLogs.end() && (DeleteLog(*found), true);
     }
 
