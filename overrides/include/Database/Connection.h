@@ -115,7 +115,7 @@ private:
     // src: GUESS (confidence: high)
     std::string m_strFileName;                          // +0x04
     // src: GUESS (confidence: medium)
-    stdext::hash_map<std::string, int, StringHashCompare_10002420> m_map1;          // +0x20
+    stdext::hash_map<std::string, sqlite3_stmt*, StringHashCompare_10002420> m_map1;          // +0x20
     // src: GUESS (confidence: medium)
     stdext::hash_map<std::string, unsigned int, StringHashCompare_10002420> m_map2; // +0x4c
     // src: GUESS (confidence: high)

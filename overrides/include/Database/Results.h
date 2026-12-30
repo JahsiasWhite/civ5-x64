@@ -44,32 +44,21 @@ struct OwnedCommand : public Command {
     OwnedCommand& operator=(const Command& kOther) { Command::operator=(kOther); return *this; }
 };
 
+// The gameplay DLL links to these inline functions, so they must exist on their own too.
+#define EMIT_INLINE __attribute__((used))
+
 class Results {
 public:
     // src: EXE [0x10006d60]
-    CVGAMEDATABASE_API static void* operator new(size_t uiSize) { return malloc(uiSize); }
+    EMIT_INLINE CVGAMEDATABASE_API static void* operator new(size_t uiSize) { return malloc(uiSize); }
     // src: EXE [0x10006d70]
-    CVGAMEDATABASE_API static void operator delete(void* pMem) { free(pMem); }
+    EMIT_INLINE CVGAMEDATABASE_API static void operator delete(void* pMem) { free(pMem); }
     // src: EXE [0x10007cd0]
     CVGAMEDATABASE_API Results(const char* szColumns = 0);
     // src: EXE [0x10007af0]
     CVGAMEDATABASE_API Results(const Results& kOther);
     // src: EXE [0x10007520]
-#ifdef CVGAMEDATABASE_BUILD
-    // Inline in the DLL: its vector deleting destructor (0x10007670) inlines it.
-    CVGAMEDATABASE_API virtual ~Results()
-    {
-        if (m_Command.stmt != 0) {
-            FinalizeCommand_10002ce0(&m_Command);
-        }
-        if (m_szColumns != 0) {
-            Free_1000ecc0((void*)m_szColumns);
-        }
-        m_szColumns = 0;
-    }
-#else
     CVGAMEDATABASE_API virtual ~Results();
-#endif
     // src: EXE [0x100066f0]
     CVGAMEDATABASE_API virtual const char* GetColumns() const;
 

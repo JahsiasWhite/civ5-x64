@@ -49,3 +49,6 @@
 #ifndef _Inout_z_cap_c_
 #define _Inout_z_cap_c_(size)
 #endif
+#if !defined(__int64) && !defined(_MSC_EXTENSIONS)
+#define __int64 long long
+#endif

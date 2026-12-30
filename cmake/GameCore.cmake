@@ -41,7 +41,9 @@ endif()
 add_test(NAME lua_run COMMAND lua_run)
 
 file(GLOB_RECURSE core_sources "${core}/CvGameCoreDLL_Expansion2/*.cpp")
-add_library(civ5_gamecore STATIC ${core_sources})
+add_library(civ5_gamecore STATIC ${core_sources}
+  standins/enums.cpp standins/fireworks.cpp standins/flua.cpp standins/headless_engine.cpp standins/headless_game.cpp
+  standins/localization.cpp standins/script_system.cpp standins/worldbuilder.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
   $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>
@@ -53,9 +55,11 @@ target_include_directories(civ5_gamecore PUBLIC
   "${core}/FirePlace/include"
   "${core}/FirePlace/include/FireWorks"
   "${core}/CvGameCoreDLL_Expansion2"
+  "${core}"
+  standins
 )
 target_compile_definitions(civ5_gamecore PUBLIC
-  FXS_IS_DLL WIN32 _WINDOWS _USRDLL CVGAMECOREDLL_EXPORTS FINAL_RELEASE _CRT_SECURE_NO_WARNINGS)
+  FXS_IS_DLL WIN32 _WINDOWS _USRDLL CVGAMECOREDLL_EXPORTS CvGameDatabaseAPI= CvLocalizationAPI= FINAL_RELEASE _CRT_SECURE_NO_WARNINGS)
 target_compile_features(civ5_gamecore PUBLIC cxx_std_14)
 set_target_properties(civ5_gamecore PROPERTIES CXX_STANDARD 14)
 target_compile_options(civ5_gamecore PUBLIC
@@ -64,7 +68,40 @@ target_compile_options(civ5_gamecore PUBLIC
   -U_MSC_VER -U_MSC_FULL_VER -U_MSC_BUILD
   -fdelayed-template-parsing
   -fno-strict-aliasing
+  # The original reads unset local variables; without this, the same seed plays differently each run.
+  -ftrivial-auto-var-init=zero
   -Wno-everything
   "SHELL:-include \"${PROJECT_SOURCE_DIR}/compat/gamecore/prefix.h\"")
 target_precompile_headers(civ5_gamecore PRIVATE "${core}/CvGameCoreDLL_Expansion2/CvGameCoreDLLPCH.h")
-target_link_libraries(civ5_gamecore PUBLIC lua51)
+target_link_libraries(civ5_gamecore PUBLIC lua51 INTERFACE $<LINK_ONLY:civ5_db>)
+
+add_library(db_layout OBJECT tests/db_layout.cpp)
+target_link_libraries(db_layout PRIVATE civ5_db)
+add_executable(gamecore_load tests/gamecore_load.cpp $<TARGET_OBJECTS:db_layout>)
+add_executable(headless_game tests/headless_game.cpp)
+foreach(program gamecore_load headless_game)
+  set_target_properties(${program} PROPERTIES CXX_STANDARD 14)
+  target_link_libraries(${program} PRIVATE civ5_gamecore)
+  if(WIN32)
+    target_link_libraries(${program} PRIVATE winmm)
+  endif()
+  if(WASI)
+    set_target_properties(${program} PROPERTIES SUFFIX .wasm)
+    # The default stack is 64 KB, too small for the AI.
+    target_link_options(${program} PRIVATE -Wl,-z,stack-size=8388608)
+  endif()
+endforeach()
+add_test(NAME gamecore_load COMMAND gamecore_load)
+
+# A short game with the real rules, when the game is installed.
+get_filename_component(game_dir "${CIV5_SDK_DIR}/../Sid Meier's Civilization V" ABSOLUTE)
+set(CIV5_GAME_DIR "${game_dir}" CACHE PATH "Sid Meier's Civilization V folder")
+if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
+  add_test(NAME rules_database COMMAND "${Python3_EXECUTABLE}"
+    "${PROJECT_SOURCE_DIR}/tools/build_database.py" "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/rules.db")
+  add_test(NAME headless_game COMMAND headless_game "${PROJECT_BINARY_DIR}/rules.db" "${CIV5_GAME_DIR}/Assets" 50)
+  set_tests_properties(rules_database PROPERTIES FIXTURES_SETUP rules)
+  set_tests_properties(headless_game PROPERTIES FIXTURES_REQUIRED rules TIMEOUT 300)
+else()
+  message(STATUS "Civ V not found: skipping the headless game test. Set CIV5_GAME_DIR to run it.")
+endif()

@@ -1,6 +1,8 @@
 // SQLite file layer for WASM: files live in memory and are gone when the page closes.
+// A file that exists is read in when first opened; changes aren't written back.
 #include "sqlite3.h"
 #include <algorithm>
+#include <cstdio>
 #include <cstring>
 #include <ctime>
 #include <map>
@@ -30,6 +32,21 @@ std::map<std::string, std::shared_ptr<File>>& Files()
 {
     static std::map<std::string, std::shared_ptr<File>> files;
     return files;
+}
+
+// Null if there is no such file.
+std::shared_ptr<File> ReadIn(const char* name)
+{
+    FILE* in = std::fopen(name, "rb");
+    if (!in)
+        return nullptr;
+    auto file = std::make_shared<File>();
+    unsigned char part[4096];  // the stack is small
+    while (const size_t count = std::fread(part, 1, sizeof(part), in))
+        file->data.insert(file->data.end(), part, part + count);
+    const bool ok = !std::ferror(in);
+    std::fclose(in);
+    return ok ? file : nullptr;
 }
 
 Handle* H(sqlite3_file* file) { return reinterpret_cast<Handle*>(file); }
@@ -154,6 +171,8 @@ int Open(sqlite3_vfs*, const char* name, sqlite3_file* file, int flags, int* out
             if ((flags & SQLITE_OPEN_CREATE) && (flags & SQLITE_OPEN_EXCLUSIVE))
                 return SQLITE_CANTOPEN;
             found = it->second;
+        } else if ((found = ReadIn(name))) {
+            Files()[name] = found;
         } else if (flags & SQLITE_OPEN_CREATE) {
             found = Files()[name] = std::make_shared<File>();
         } else {
