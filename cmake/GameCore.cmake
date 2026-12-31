@@ -123,6 +123,7 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
     add_test(NAME ${test} COMMAND ${test} "${CIV5_GAME_DIR}" "${databases}")
     set_tests_properties(${test} PROPERTIES FIXTURES_REQUIRED databases)
   endforeach()
+  add_test(NAME fonts COMMAND fonts "${CIV5_GAME_DIR}")
   add_test(NAME map_files COMMAND map_files "${PROJECT_BINARY_DIR}/saved.Civ5Map"
     "${CIV5_GAME_DIR}/Assets" "${CIV5_GAME_DIR}/Tutorials")
   # The expected output is the original DLL's.

@@ -839,23 +839,259 @@ void GridButton::SetState(unsigned int value)
     grid.SetState(value);
 }
 
-// 0068d140, 0068c930
-void AlphaAnimation::Load(const Node& node, Context* context)
+static void ReadDirection(const Node& node, int* direction)
+{
+    std::string text;
+    if (!node.GetAttribute(&text, "Direction"))
+        return;
+    if (StartsWith(text, 'U'))
+        *direction = Bar::TO_TOP;
+    else if (StartsWith(text, 'D'))
+        *direction = Bar::TO_BOTTOM;
+    else if (StartsWith(text, 'L'))
+        *direction = Bar::TO_LEFT;
+}
+
+// 00690ab0
+void Bar::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
-    ReadNumber(node, "AlphaStart", &alphaStart);
-    ReadNumber(node, "AlphaBegin", &alphaStart);
-    ReadNumber(node, "AlphaEnd", &alphaEnd);
-    std::string text;
-    if (node.GetAttribute(&text, "Texture")) {
-        picture.reset(new Picture);
-        picture->texture = Manager::Get().LoadTexture(text.c_str());
+    ReadColor(node, "FGColor", &foregroundColor);
+    if (ReadColor(node, "BGColor", &backgroundColor))
+        flags |= BAR_HAS_BACKGROUND;
+    ReadDirection(node, &direction);
+    Control::Load(node, context);
+}
+
+// f_00690680
+void Bar::Layout()
+{
+    foreground.size = background.size = size;
+    foreground.SetColor(foregroundColor);
+    background.SetColor(backgroundColor);
+    foreground.Layout();
+    background.Layout();
+    Control::Layout();
+}
+
+// 006c24b0
+void TextureBar::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    if (ReadColor(node, "ShadowColor", &shadowColor))
+        flags |= TEXTURE_BAR_HAS_SHADOW;
+    if (IsTrue(node, "HasShadow"))
+        flags |= TEXTURE_BAR_HAS_SHADOW;
+    const Texture* texture = nullptr;
+    if (ReadTexture(node, "Texture", &texture) && texture) {
+        picture.texture = shadow.texture = texture;
+        picture.textureSize = shadow.textureSize = Vec2((float)texture->width, (float)texture->height);
     }
-    if (picture)
-        ReadPoint(node, "TextureOffset", &picture->start);
+    ReadPoint(node, "TextureOffset", &textureOffset);
+    ReadDirection(node, &direction);
+    Control::Load(node, context);
+}
+
+// f_006c1b70
+void TextureBar::Layout()
+{
+    picture.size = shadow.size = size;
+    picture.start = shadow.start = textureOffset;
+    Control::Layout();
+}
+
+// f_006b9610
+void TextButton::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    LoadText(node, context);
+    LoadButton(node, context);
+}
+
+// f_006b8e30. What the XML leaves out comes from the context, even if the control's style gave it. The original keeps
+// a style's number, and the fonts don't all have the same order.
+void TextButton::LoadText(const Node& node, Context* owner)
+{
+    static const char* const colorNames[] = {"NormalState", "MouseOver", "ButtonDown", "Disabled"};
+    static const char* const styleNames[] = {"FontStyle", "MouseOverStyle", "ButtonDownStyle", "DisabledStyle"};
+    std::string value;
+    for (int i = 0; i < 4; ++i) {
+        if (node.GetAttribute(&value, colorNames[i]))
+            owner->FindColorSet(value.c_str(), &stateColors[i]);
+        else
+            stateColors[i] = i ? stateColors[0] : owner->colors;
+    }
+    text.colors = stateColors[0];
+    text.flags |= LABEL_OWN_COLORS;
+    text.LoadText(node, owner);
+    if (!node.GetAttribute(&styleFont, "Font"))
+        styleFont = owner->font.empty() ? "TwCenMT14" : owner->font;
+    std::string style = owner->fontStyle;
+    node.GetAttribute(&style, styleNames[0]);
+    text.fontStyle = style;
+    for (int i = 0; i < 4; ++i) {
+        stateStyles[i] = style;
+        if (i)
+            node.GetAttribute(&stateStyles[i], styleNames[i]);
+    }
+}
+
+// f_006b89f0
+void TextButton::Layout()
+{
+    text.Layout();
+    size = text.size;
+    ButtonBase::Layout();
+}
+
+// f_006b8a20
+void TextButton::SetState(unsigned int value)
+{
+    ButtonBase::SetState(value);
+    text.colors = stateColors[value];
+    text.flags |= LABEL_OWN_COLORS;
+    text.fontStyle = stateStyles[value];
+}
+
+// f_00697190. The box reads the same element, so it has the button's children too.
+void BoxButton::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    box.Load(node, context);
+    box.SetOffset(Vec2());
+    LoadButton(node, context);
+}
+
+// f_00697010
+void BoxButton::Layout()
+{
+    box.Layout();
+    ButtonBase::Layout();
+}
+
+// f_00696810
+CheckBox::CheckBox()
+{
+    size = button.size = Vec2(32, 32);
+}
+
+// f_00695c80
+void CheckBox::Load(const Node& node, Context* context)
+{
+    std::string value;
+    LoadStyle(node, context);
+    text.LoadText(node, context);
+    text.flags |= node.GetAttribute(&value, "TextAnchor") ? ReadAnchor(value) : FLAG_CENTER_Y;
+    text.flags |= node.GetAttribute(&value, "TextAnchorSide") ? ReadAnchorSide(value) : FLAG_OUTSIDE_X;
+    Vec2 at;
+    if (ReadPoint(node, "TextOffset", &at))
+        text.SetOffset(at);
+    ReadTexture(node, "ButtonTexture", &button.picture.texture);
+    ReadTexture(node, "CheckTexture", &check.texture);
+    if (IsTrue(node, "IsChecked"))
+        flags |= CHECK_BOX_CHECKED;
+    ReadPoint(node, "CheckTextureOffset", &check.start);
+    ReadPoint(node, "CheckOffset", &checkOffset);
+    ReadPoint(node, "CheckSize", &checkSize);
+    ReadPoint(node, "ButtonSize", &button.size);
+    LoadButton(node, context);
+}
+
+// f_00695690
+void CheckBox::Layout()
+{
+    if (!button.picture.texture)
+        button.picture.texture = Manager::Get().LoadTexture("Assets/UI/Art/Controls/CheckBox.dds");
+    if (!check.texture)
+        check.texture = Manager::Get().LoadTexture("Assets/UI/Art/Controls/CheckMark.dds");
+    size = button.size;
+    button.parent = this;
+    button.Layout();
+    text.parent = &button;
+    text.Layout();
+    check.size = check.textureSize = checkSize;
+    ButtonBase::Layout();
+}
+
+// f_00695800
+void CheckBox::SetState(unsigned int value)
+{
+    button.SetState(value);
+    text.SetState(value);
+    ButtonBase::SetState(value);
+}
+
+// 006b04a0. The original makes one number of the group's name and the context.
+void RadioButton::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    std::string value;
+    if (node.GetAttribute(&value, "RadioGroup"))
+        group = value.substr(0, 32);
+    CheckBox::Load(node, context);
+}
+
+// 006a12b0
+void EditBox::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    text.LoadText(node, context);
+    static const struct {
+        const char* name;
+        unsigned int flag;
+    } switches[] = {
+        {"NumberInput", EDIT_NUMBERS}, {"EditMode", EDIT_ALWAYS}, {"KeepFocus", EDIT_KEEPS_FOCUS}, {"CallOnChar", EDIT_CALLS_ON_CHAR},
+        {"Obscure", EDIT_OBSCURED},
+    };
+    for (const auto& s : switches) {
+        if (IsTrue(node, s.name))
+            flags |= s.flag;
+    }
+    if (!ReadColor(node, "CursorColor", &cursor.color))
+        cursor.color = Color(1, 1, 0.75f, 1);
+    if (!ReadColor(node, "HighlightColor", &highlight.color))
+        highlight.color = Color(0.35f, 0.35f, 0.35f, 1);
+    unsigned int length = (unsigned int)maxLength;
+    const bool found = ReadNumber(node, "MaxLength", &length);
+    maxLength = (int)length;
+    if (found && length > 0) {
+        // Up to four bytes for each character
+        const unsigned int bytes = length * 4 + 1;
+        maxBytes = (int)bytes;
+        if (bytes >= 512) {
+            maxBytes = 513;
+            maxLength = -1;
+        }
+    }
+    ReadNumber(node, "FocusStop", &focusStop);
+    Control::Load(node, context);
+}
+
+// f_006a0790
+void EditBox::Layout()
+{
+    Control::Layout();
+    text.parent = this;
+    text.flags |= FLAG_CENTER_Y;
+    if (flags & EDIT_OBSCURED)
+        text.flags |= LABEL_OBSCURED;
+    text.Layout();
+    text.flags &= ~LABEL_FLAG_27;
+    cursor.parent = this;
+    cursor.size = Vec2(1, size.y);
+    cursor.Layout();
+    highlight.parent = this;
+    highlight.flags |= FLAG_CENTER_Y;
+    highlight.Layout();
+}
+
+// f_0068c930
+void Animation::LoadAnimation(const Node& node, Context* context)
+{
     ReadNumber(node, "Speed", &speed);
     ReadNumber(node, "Pause", &pause);
     ReadNumber(node, "EndPause", &endPause);
+    std::string text;
     if (node.GetAttribute(&text, "Cycle")) {
         if (SameText(text, "Once"))
             cycle = CYCLE_ONCE;
@@ -876,14 +1112,37 @@ void AlphaAnimation::Load(const Node& node, Context* context)
     Control::Load(node, context);
 }
 
+// f_0068b450
+void Animation::LayoutAnimation()
+{
+    Control::Layout();
+    pauseLeft = pause;
+    SetProgress(0);
+}
+
+// 0068d140
+void AlphaAnimation::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadNumber(node, "AlphaStart", &alphaStart);
+    ReadNumber(node, "AlphaBegin", &alphaStart);
+    ReadNumber(node, "AlphaEnd", &alphaEnd);
+    std::string text;
+    if (node.GetAttribute(&text, "Texture")) {
+        picture.reset(new Picture);
+        picture->texture = Manager::Get().LoadTexture(text.c_str());
+    }
+    if (picture)
+        ReadPoint(node, "TextureOffset", &picture->start);
+    LoadAnimation(node, context);
+}
+
 // 0068b850
 void AlphaAnimation::Layout()
 {
     if (picture)
         picture->size = picture->textureSize = size;
-    Control::Layout();
-    pauseLeft = pause;
-    SetProgress(0);
+    LayoutAnimation();
 }
 
 // 0068c3c0
@@ -898,6 +1157,53 @@ void AlphaAnimation::SetSize(Vec2 value)
 void AlphaAnimation::SetProgress(float value)
 {
     branchAlpha = (1 - value) * alphaStart + alphaEnd * value;
+}
+
+// 0068d000
+void SlideAnimation::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    if (!ReadPoint(node, "Start", &slideStart))
+        ReadPoint(node, "Begin", &slideStart);
+    ReadPoint(node, "End", &slideEnd);
+    LoadAnimation(node, context);
+}
+
+// f_0068b7c0
+void SlideAnimation::Layout()
+{
+    if (parent)
+        size = parent->size;
+    offset = slideStart;
+    LayoutAnimation();
+}
+
+// 0068c2b0
+void SlideAnimation::SetProgress(float value)
+{
+    SetOffset(slideStart * (1 - value) + slideEnd * value);
+}
+
+// 0068cb20
+void ScrollAnimation::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadTexture(node, "Texture", &picture.texture);
+    ReadTexture(node, "MaskTexture", &mask);
+    LoadAnimation(node, context);
+}
+
+// f_0068b560
+void ScrollAnimation::Layout()
+{
+    Control::Layout();
+    picture.size = picture.textureSize = size;
+}
+
+// f_0068c170
+void ScrollAnimation::SetProgress(float value)
+{
+    picture.start = Vec2(0, value);
 }
 
 }

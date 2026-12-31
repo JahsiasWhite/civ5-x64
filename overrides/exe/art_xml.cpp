@@ -83,6 +83,42 @@ bool XmlAttribute_004a4ff0::GetText(const char** text, unsigned int* length)
     return GetValue(Get<XmlAttribute_1000b080>(this), text, length);
 }
 
+static bool IsAscii(const char* text, unsigned int length)
+{
+    for (unsigned int i = 0; i < length; ++i) {
+        if (text[i] & 0x80)
+            return false;
+    }
+    return true;
+}
+
+static bool ReadBoolText(bool* value, const char* text, unsigned int length)
+{
+    if (length == 0)
+        return false;
+    if (std::strchr("tTfF", text[0])) {
+        *value = text[0] == 't' || text[0] == 'T';
+        return true;
+    }
+    return ParseValue<bool>(*value, text, length);
+}
+
+// f_0047a2b0
+bool XmlAttribute_004a4ff0::ReadInt(int* value)
+{
+    const char* text;
+    unsigned int length;
+    return GetText(&text, &length) && IsAscii(text, length) && ParseValue<int>(*value, text, length);
+}
+
+// f_0047a1f0
+bool XmlAttribute_004a4ff0::ReadBool(bool* value)
+{
+    const char* text;
+    unsigned int length;
+    return GetText(&text, &length) && IsAscii(text, length) && ReadBoolText(value, text, length);
+}
+
 XmlNode_004a5200::XmlNode_004a5200() : m_ai00() {}
 XmlNode_004a5200::~XmlNode_004a5200() {}
 
@@ -112,15 +148,6 @@ bool XmlNode_004a5200::FirstAttribute(XmlAttribute_004a4ff0* attribute, const ch
 bool XmlNode_004a5200::GetText(const char** text, unsigned int* length)
 {
     return GetValue(Get<XmlNode_1000b080>(this), text, length);
-}
-
-static bool IsAscii(const char* text, unsigned int length)
-{
-    for (unsigned int i = 0; i < length; ++i) {
-        if (text[i] & 0x80)
-            return false;
-    }
-    return true;
 }
 
 // f_004e2b70, f_0047a370
@@ -174,13 +201,7 @@ bool XmlNode_004a5200::ReadBool(bool* value)
 {
     const char* text;
     unsigned int length;
-    if (!GetAscii(&text, &length) || length == 0)
-        return false;
-    if (std::strchr("tTfF", text[0])) {
-        *value = text[0] == 't' || text[0] == 'T';
-        return true;
-    }
-    return ParseValue<bool>(*value, text, length);
+    return GetAscii(&text, &length) && ReadBoolText(value, text, length);
 }
 
 class XmlCursor_004a5200 : public XmlNode_004a5200 {

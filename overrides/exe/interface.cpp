@@ -68,8 +68,7 @@ void Manager::Log(const std::string& text) const
 Control* Manager::MakeControl(const Node& node, Context* context)
 {
     static const char* const notPorted[] = {
-        "ScrollAnim", "FlipAnim", "SlideAnim", "TextButton", "CheckBox", "Line", "ReplayMap", "ScrollPanel", "Meter", "Bar", "TextureBar",
-        "BoxButton", "WorldAnchor", "RadioButton", "Slider", "EditBox", "PullDown", "ToolTipType",
+        "FlipAnim", "Line", "ReplayMap", "ScrollPanel", "Meter", "WorldAnchor", "Slider", "PullDown", "ToolTipType",
     };
     static const char* const others[] = {
         "ColorSet", "Instance", "Shuttle", "UpButton", "DownButton", "ScrollBar", "ButtonData", "StackData", "GridData", "InstanceData",
@@ -97,6 +96,24 @@ Control* Manager::MakeControl(const Node& node, Context* context)
         control = new Box;
     else if (name == "Container")
         control = new Control;
+    else if (name == "ScrollAnim")
+        control = new ScrollAnimation;
+    else if (name == "SlideAnim")
+        control = new SlideAnimation;
+    else if (name == "TextButton")
+        control = new TextButton;
+    else if (name == "CheckBox")
+        control = new CheckBox;
+    else if (name == "Bar")
+        control = new Bar;
+    else if (name == "TextureBar")
+        control = new TextureBar;
+    else if (name == "BoxButton")
+        control = new BoxButton;
+    else if (name == "RadioButton")
+        control = new RadioButton;
+    else if (name == "EditBox")
+        control = new EditBox;
     if (control) {
         control->Load(node, context);
         return control;

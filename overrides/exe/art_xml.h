@@ -9,6 +9,9 @@ public:
     XmlAttribute_004a4ff0();
     ~XmlAttribute_004a4ff0();
     bool GetText(const char** text, unsigned int* length);
+    // The value stays as it was when these fail.
+    bool ReadInt(int* value);
+    bool ReadBool(bool* value);
     int m_ai00[2];
 };
 

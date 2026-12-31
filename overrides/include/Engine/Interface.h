@@ -1,5 +1,5 @@
 // The engine's interface: its controls, the XML files that describe them, and where everything goes on the screen.
-// Drawing, fonts and the interface's scripts aren't here yet.
+// Drawing, placing text and the interface's scripts aren't here yet.
 #pragma once
 #include "../../exe/art_xml.h"
 #include <map>
@@ -22,6 +22,8 @@ struct Rect {
     float left = 0, top = 0, right = 0, bottom = 0;
 };
 struct Color {
+    Color() {}
+    Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
     float r = 1, g = 1, b = 1, a = 1;
 };
 struct ColorSet {
@@ -60,8 +62,13 @@ enum ControlFlags : unsigned int {
     GRID_AUTO_SIZE = 0x400000, GRID_ONE_STATE = 0x800000,
     BUTTON_NO_SOUND = 0x2000000, BUTTON_HAS_TEXT = 0x8000000, BUTTON_NO_TEXTURE = 0x10000000, BUTTON_OWN_STEP = 0x20000000,
     BUTTON_TEXT_ANCHOR = 0x40000000, BUTTON_ONE_STATE = 0x80000000u,
+    BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
+    CHECK_BOX_CHECKED = 0x8000000,
+    EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
+    // What these two mean isn't known. An edit box takes the second one from its label.
+    LABEL_FLAG_24 = 0x1000000, LABEL_FLAG_27 = 0x8000000,
     LABEL_LOADED = 0x2000000, LABEL_OWN_COLORS = 0x4000000, LABEL_REDUCE = 0x10000000, LABEL_NEVER_IME = 0x20000000,
-    LABEL_ALWAYS_IME = 0x40000000,
+    LABEL_ALWAYS_IME = 0x40000000, LABEL_OBSCURED = 0x80000000u,
     CONTEXT_DEFERRED = 0x10000000,
 };
 
@@ -144,6 +151,7 @@ private:
 
 class Label : public Control {
 public:
+    Label() { flags |= LABEL_FLAG_24 | LABEL_FLAG_27; } // 006bcc60
     ControlType GetType() const override { return TYPE_TEXT; }
     void Load(const Node& node, Context* context) override;
     void LoadText(const Node& node, Context* owner);
@@ -233,20 +241,129 @@ public:
     Grid grid;
 };
 
-// Fades what is in it.
-class AlphaAnimation : public Control {
+// Two boxes: how full the bar is, and what is behind it.
+class Bar : public Control {
+public:
+    enum Direction { TO_TOP, TO_BOTTOM, TO_LEFT, TO_RIGHT };
+    ControlType GetType() const override { return TYPE_BAR; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    Box foreground, background;
+    Color foregroundColor{0, 1, 0, 1}, backgroundColor{0, 0, 0, 1};
+    int direction = TO_RIGHT;
+};
+
+class TextureBar : public Control {
+public:
+    ControlType GetType() const override { return TYPE_TEXTURE_BAR; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    Picture picture, shadow;
+    Vec2 textureOffset;
+    Color shadowColor{1, 1, 1, 0.5f};
+    int direction = Bar::TO_RIGHT;
+};
+
+// A text whose colours and style follow the button's state.
+class TextButton : public ButtonBase {
+public:
+    ControlType GetType() const override { return TYPE_TEXT_BUTTON; }
+    void Load(const Node& node, Context* context) override;
+    void LoadText(const Node& node, Context* context);
+    void Layout() override;
+    void SetState(unsigned int value) override;
+    Label text;
+    // Normal, under the mouse, pressed, disabled
+    ColorSet stateColors[4];
+    std::string stateStyles[4];
+    std::string styleFont; // the styles' numbers are this font's, which may not be the text's
+};
+
+class BoxButton : public ButtonBase {
+public:
+    ControlType GetType() const override { return TYPE_BOX_BUTTON; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetColor(const Color& value) override { box.SetColor(value); }
+    Box box;
+};
+
+class CheckBox : public ButtonBase {
+public:
+    CheckBox();
+    ControlType GetType() const override { return TYPE_CHECK_BOX; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetState(unsigned int value) override;
+    Picture check;
+    Button button;
+    TextButton text;
+    Vec2 checkSize{32, 32}, checkOffset;
+};
+
+// Of the buttons with the same group in the same context, one is checked.
+class RadioButton : public CheckBox {
+public:
+    ControlType GetType() const override { return TYPE_RADIO; }
+    void Load(const Node& node, Context* context) override;
+    std::string group;
+};
+
+class EditBox : public Control {
+public:
+    ControlType GetType() const override { return TYPE_EDIT_BOX; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    Label text;
+    Box cursor, highlight;
+    // -1 for no limit in characters
+    int maxBytes = 512, maxLength = -1, focusStop = -1;
+};
+
+class Animation : public Control {
 public:
     enum Cycle { CYCLE_ONCE, CYCLE_LOOP, CYCLE_BOUNCE, CYCLE_ONE_BOUNCE };
     enum Curve { CURVE_LINEAR, CURVE_POWER, CURVE_ROOT };
+    virtual void SetProgress(float value) = 0;
+    float progress = 0, speed = 1, pause = 0, endPause = 0, pauseLeft = 0, power = 2;
+    int cycle = CYCLE_LOOP, curve = CURVE_LINEAR;
+
+protected:
+    void LoadAnimation(const Node& node, Context* context);
+    void LayoutAnimation();
+};
+
+// Fades what is in it.
+class AlphaAnimation : public Animation {
+public:
     ControlType GetType() const override { return TYPE_ALPHA; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
     void SetSize(Vec2 size) override;
-    void SetProgress(float value);
-    float progress = 0, speed = 1, pause = 0, endPause = 0, pauseLeft = 0, power = 2;
-    int cycle = CYCLE_LOOP, curve = CURVE_LINEAR;
+    void SetProgress(float value) override;
     float alphaStart = 0, alphaEnd = 1;
     std::unique_ptr<Picture> picture;
+};
+
+// Moves what is in it.
+class SlideAnimation : public Animation {
+public:
+    ControlType GetType() const override { return TYPE_SLIDE; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetProgress(float value) override;
+    Vec2 slideStart, slideEnd;
+};
+
+// Moves its texture.
+class ScrollAnimation : public Animation {
+public:
+    ControlType GetType() const override { return TYPE_SCROLL; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetProgress(float value) override;
+    Picture picture;
+    const Texture* mask = nullptr;
 };
 
 // A screen or a part of one, with an XML file and a script of its own. Its file is read when it is laid out.
@@ -283,6 +400,49 @@ private:
 struct ColorFile {
     std::map<std::string, Color> colors;
     std::map<std::string, ColorSet> sets;
+};
+
+// A letter: its place in the font's textures, its box on the line, and how far the next letter is.
+struct Glyph {
+    Rect texture, box;
+    float advance = 0;
+};
+
+class Font {
+public:
+    struct FontTexture {
+        std::string name;
+        std::string file;
+        bool found = false;
+        bool allowColor = false;
+        int width = 0, height = 0; // the tiles' picture, not the letters' one
+    };
+    struct Style {
+        std::string name;
+        int layers[3] = {-1, -1, -1}; // textures
+    };
+
+    // The name of its description, without ".ggxml". False if something in it is missing.
+    bool Load(const std::string& name);
+    // The first letter stands for those that the font doesn't have. The font must have letters.
+    const Glyph& GetGlyph(unsigned int code) const;
+    bool HasGlyph(unsigned int code) const { return m_glyphsByCode.count(code) != 0; }
+    // The first style if there is none with the name
+    unsigned int FindStyle(const char* name) const;
+    unsigned int GetLineHeight() const { return (unsigned int)((unsigned int)height * 1.2f); }
+
+    std::string name;
+    int ascent = 0, descent = 0, height = 0;
+    std::vector<Style> styles;
+    std::vector<FontTexture> textures;
+    std::vector<Glyph> glyphs;
+
+private:
+    void AddTexture(const Node& node);
+    void AddStyle(const Node& node);
+    void AddGlyph(const Node& node, int spacing, int textureHeight, int textureWidth);
+
+    std::map<unsigned int, unsigned int> m_glyphsByCode;
 };
 
 class Manager {

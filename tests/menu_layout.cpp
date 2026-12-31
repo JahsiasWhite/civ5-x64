@@ -58,6 +58,24 @@ static void Print(const Control& control, Vec2 origin, int depth)
     }
 }
 
+// The controls that only the screens behind the menu use.
+static bool CheckInner(const Control& control, int* counts)
+{
+    ++counts[control.GetType()];
+    if (const CheckBox* const box = dynamic_cast<const CheckBox*>(&control)) {
+        if (box->size.x != box->button.size.x || box->size.y != box->button.size.y || !box->check.texture || !box->button.picture.texture)
+            return false;
+    } else if (const EditBox* const edit = dynamic_cast<const EditBox*>(&control)) {
+        if (edit->size.x <= 0 || edit->cursor.size.y != edit->size.y)
+            return false;
+    }
+    for (const Control* child : control.children) {
+        if (!CheckInner(*child, counts))
+            return false;
+    }
+    return true;
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3 && argc != 5)
@@ -105,6 +123,11 @@ int main(int argc, char** argv)
     }
     if (stack->size.x != 320 || stack->size.y != below)
         return Fail("the menu's size");
+
+    int counts[32] = {};
+    if (!CheckInner(*front, counts) || !counts[TYPE_CHECK_BOX] || !counts[TYPE_EDIT_BOX] || !counts[TYPE_TEXT_BUTTON])
+        return Fail("the screens behind the menu");
+    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON]);
 
     std::printf("Not ported yet, on the screens behind the menu:");
     for (const auto& kind : manager.GetMissing())
