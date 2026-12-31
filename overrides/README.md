@@ -54,6 +54,8 @@
 | `interface` | The interface's styles, colours and screens (`f_006282a0`, `f_00627550`, `f_00681aa0`, `f_006855a0`, `f_006799f0`, `f_00679100`, part of `f_0067a690`) |
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006a0790`, …) |
 | `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
+| `interface_drawing` | Drawing pictures into batches and queues: `f_006c3690` to `f_006c4a70`, and what they call (`f_00688820`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` have no source and were read from the original |
+| `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, … `0069ae00`, `0069afb0`, `006a96e0`, `006a95b0`, `006a9770`, `0068cca0`, `0068cf60`, `006973c0` and `006c2950` have no source and were read from the original |
 
 Known differences:
 - `MapScripts` and its two option tables stay empty: the function that runs each script to read them (`007af9e0`) has no source yet. The list of scripts is there.
@@ -65,7 +67,13 @@ Known differences:
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - Package names are always the English ones.
-- The interface is only placed, not drawn, and its scripts don't run. Labels have no size yet: `006bb640`, `006bdb20` (measure and build text) and
+- Controls put their pictures and boxes into lists of things to draw, with the same results as the original's code, but nothing puts the lists on the screen. What goes through the screens in order (`00682d80`) has no source and isn't ported.
+- Grids (`006a6ed0`) and text (`006bf2a0`) aren't drawn, only what is in them: these have no source.
+- The option that outlines every control (`f_0067d4b0`) isn't there, and nothing sets how full a texture bar is yet.
+- Textures have no format yet (`0082f580`, which reads it, has no source), so the largest value the shader gets for them is 0. Textures split into an index and its tiles aren't read.
+- Textures stay loaded as long as the interface; the original drops those that nothing uses.
+- Records for drawing pictures one at a time aren't given out again after a frame (`0082b800`).
+- The interface's scripts don't run. Labels have no size yet: `006bb640`, `006bdb20` (measure and build text) and
   `006854a0`, `00685c30` (find a loaded font) have no source,
   so a stack that holds labels is too small. The main menu's own stack holds none.
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read (`0082f580` has no source).

@@ -1,7 +1,8 @@
 // The engine's interface: its controls, the XML files that describe them, and where everything goes on the screen.
-// Drawing, placing text and the interface's scripts aren't here yet.
+// Grids, text and the interface's scripts aren't drawn or run yet.
 #pragma once
 #include "../../exe/art_xml.h"
+#include "Drawing.h"
 #include <map>
 #include <memory>
 #include <string>
@@ -13,26 +14,9 @@ namespace Database { class Connection; }
 namespace Engine {
 namespace UI {
 
-struct Vec2 {
-    Vec2() {}
-    Vec2(float x, float y) : x(x), y(y) {}
-    float x = 0, y = 0;
-};
-struct Rect {
-    float left = 0, top = 0, right = 0, bottom = 0;
-};
-struct Color {
-    Color() {}
-    Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
-    float r = 1, g = 1, b = 1, a = 1;
-};
 struct ColorSet {
     ColorSet() { colors[3] = {0, 0, 0, 0}; }
     Color colors[4];
-};
-struct Texture {
-    std::string file;
-    int width = 0, height = 0;
 };
 
 enum ControlType {
@@ -64,6 +48,7 @@ enum ControlFlags : unsigned int {
     BUTTON_TEXT_ANCHOR = 0x40000000, BUTTON_ONE_STATE = 0x80000000u,
     BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
     CHECK_BOX_CHECKED = 0x8000000,
+    EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
     LABEL_FLAG_24 = 0x1000000, LABEL_FLAG_27 = 0x8000000,
@@ -91,6 +76,8 @@ public:
     virtual void SetColor(const Color&) {}
     virtual void SetSize(Vec2 size);
     virtual void UpdateBounds();
+    // Draws the control and everything in it. The point and the alpha are its parent's.
+    virtual void Draw(const DrawPass& pass, const Vec2& point, float alpha) const;
 
     void SetOffset(Vec2 offset);
     void SetName(const char* name);
@@ -115,12 +102,8 @@ public:
 protected:
     void LoadStyle(const Node& node, Context* context);
     void UpdateExtent();
-};
-
-// The part of a texture that a control shows.
-struct Picture {
-    Vec2 size, textureSize, start;
-    const Texture* texture = nullptr;
+    void DrawChildren(const DrawPass& pass, const Vec2& point, float alpha) const;
+    Vec2 Place(const Vec2& point) const { return Vec2(position.x + point.x, position.y + point.y); }
 };
 
 class Box : public Control {
@@ -128,6 +111,7 @@ public:
     ControlType GetType() const override { return TYPE_COLOR_BOX; }
     void Load(const Node& node, Context* context) override;
     void SetColor(const Color& value) override { color = value; }
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Color color;
 };
 
@@ -137,13 +121,12 @@ public:
     ControlType GetType() const override { return TYPE_IMAGE; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
-    void SetColor(const Color& value) override { color = value; }
+    void SetColor(const Color& value) override { picture.color = value; }
     void SetSize(Vec2 size) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Picture picture;
-    const Texture* mask = nullptr;
     Stretch stretch = STRETCH_NOT_SET;
     Vec2 textureSize;
-    Color color;
 
 private:
     void Resize(Vec2 size);
@@ -171,6 +154,7 @@ public:
     void AddChild(Control* child) override;
     void UpdatePosition() override;
     void UpdateBounds() override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     void CalculateSize();
     // Where the next control goes, from the stack's start. `next` starts at 0 and moves on.
     Vec2 PlaceChild(const Control& child, Vec2& next) const;
@@ -221,12 +205,12 @@ public:
     ControlType GetType() const override { return TYPE_BUTTON; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
-    void SetColor(const Color& value) override { color = value; }
+    void SetColor(const Color& value) override { picture.color = value; }
     void SetSize(Vec2 size) override;
     void SetState(unsigned int value) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Vec2 textureOffset, stateOffset;
     Picture picture;
-    Color color;
 };
 
 class GridButton : public ButtonBase {
@@ -238,6 +222,7 @@ public:
     void SetColor(const Color& value) override { grid.SetColor(value); }
     void SetSize(Vec2 size) override;
     void SetState(unsigned int value) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Grid grid;
 };
 
@@ -248,6 +233,7 @@ public:
     ControlType GetType() const override { return TYPE_BAR; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Box foreground, background;
     Color foregroundColor{0, 1, 0, 1}, backgroundColor{0, 0, 0, 1};
     int direction = TO_RIGHT;
@@ -255,10 +241,13 @@ public:
 
 class TextureBar : public Control {
 public:
+    TextureBar() { picture.sampler = shadow.sampler = 9; } // 006c1d50
     ControlType GetType() const override { return TYPE_TEXTURE_BAR; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Picture picture, shadow;
+    Vec2 pictureOffset, shadowOffset; // how full the bar is moves these; setting that isn't ported
     Vec2 textureOffset;
     Color shadowColor{1, 1, 1, 0.5f};
     int direction = Bar::TO_RIGHT;
@@ -272,6 +261,7 @@ public:
     void LoadText(const Node& node, Context* context);
     void Layout() override;
     void SetState(unsigned int value) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Label text;
     // Normal, under the mouse, pressed, disabled
     ColorSet stateColors[4];
@@ -285,6 +275,7 @@ public:
     void Load(const Node& node, Context* context) override;
     void Layout() override;
     void SetColor(const Color& value) override { box.SetColor(value); }
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Box box;
 };
 
@@ -295,6 +286,7 @@ public:
     void Load(const Node& node, Context* context) override;
     void Layout() override;
     void SetState(unsigned int value) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Picture check;
     Button button;
     TextButton text;
@@ -314,6 +306,7 @@ public:
     ControlType GetType() const override { return TYPE_EDIT_BOX; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Label text;
     Box cursor, highlight;
     // -1 for no limit in characters
@@ -341,6 +334,7 @@ public:
     void Layout() override;
     void SetSize(Vec2 size) override;
     void SetProgress(float value) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     float alphaStart = 0, alphaEnd = 1;
     std::unique_ptr<Picture> picture;
 };
@@ -362,8 +356,8 @@ public:
     void Load(const Node& node, Context* context) override;
     void Layout() override;
     void SetProgress(float value) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Picture picture;
-    const Texture* mask = nullptr;
 };
 
 // A screen or a part of one, with an XML file and a script of its own. Its file is read when it is laid out.

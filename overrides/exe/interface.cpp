@@ -290,6 +290,11 @@ const Texture* Manager::LoadTexture(const char* file)
     texture.file = file;
     texture.width = size[1];
     texture.height = size[0];
+    // The format is missing: 0082f580, which reads it, has no source.
+    TextureRecord record;
+    record.width = size[1];
+    record.height = size[0];
+    texture.tiles = texture.index = AddTextureRecord(record);
     return &texture;
 }
 

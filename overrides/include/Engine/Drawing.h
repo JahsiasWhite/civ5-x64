@@ -1,0 +1,193 @@
+// The interface's pictures and the lists of things to draw that they go into. Nothing puts the lists on the screen yet.
+#pragma once
+#include <deque>
+#include <string>
+#include <vector>
+
+namespace Engine {
+namespace UI {
+
+struct Vec2 {
+    Vec2() {}
+    Vec2(float x, float y) : x(x), y(y) {}
+    float x = 0, y = 0;
+};
+struct Vec3 {
+    float x = 0, y = 0, z = 0;
+};
+struct Rect {
+    float left = 0, top = 0, right = 0, bottom = 0;
+};
+struct Color {
+    Color() {}
+    Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
+    float r = 1, g = 1, b = 1, a = 1;
+};
+
+// What the renderer knows of a texture.
+struct TextureRecord {
+    unsigned int width = 0, height = 0;
+    unsigned int format = 0; // DXGI_FORMAT
+};
+// Returns its number. 0 stands for no texture.
+unsigned int AddTextureRecord(const TextureRecord& record);
+// Null if there is none with the number.
+const TextureRecord* GetTextureRecord(unsigned int number);
+
+struct Texture {
+    std::string file;
+    int width = 0, height = 0;
+    // Records. A split texture has tiles and an index of them; for any other both are the same.
+    unsigned int tiles = 0, index = 0;
+    float tileSize = 0; // 0 if it isn't split
+};
+
+// What the shader reads for each picture.
+struct PictureConstants {
+    struct Source {
+        float tileSize, unused04[3];
+        float maximum, unused14[3]; // the largest value in the tiles' format
+        float tilesWidth, tilesHeight, unused28[2];
+        float indexWidth, indexHeight, unused38[2];
+    };
+    float width, height, x, y;
+    float textureWidth, textureHeight, textureX, textureY; // parts of the whole texture
+    float transform[4];
+    float color[4];
+    float world[3]; // only for pictures in the world
+    float alpha;
+    float depth;
+    float unknown54;
+    float unused58[2];
+    float clipLeft, clipRight, clipTop, clipBottom;
+    Source sources[2]; // the texture and the mask
+};
+static_assert(sizeof(PictureConstants) == 0xf0, "The shader's layout");
+
+// Pictures to draw together. Those off the screen are left out.
+class DrawBatch {
+public:
+    struct Range {
+        Rect rect; // on the screen, which goes from -1 to 1
+        int owner = 0;
+        unsigned int offset = 0; // of the constants
+        unsigned short size = 0, flags = 0;
+    };
+    struct Command {
+        const Texture* texture = nullptr;
+        const Texture* mask = nullptr;
+        short record = 0, sampler = 0;
+        unsigned short range = 0, flags = 0;
+    };
+
+    // Room for one picture's constants, until the next call.
+    PictureConstants& Allocate();
+    // Draws what was put there last.
+    void Submit(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
+    void SubmitInWorld(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
+
+    int owner = 0;
+    float viewProjection[4][4] = {};
+    // For pictures in the world: these always face the viewer.
+    float worldViewProjection[4][4] = {};
+    Vec3 right, up;
+
+    std::vector<PictureConstants> constants;
+    std::vector<Range> ranges;
+    std::vector<Command> commands;
+    int skipped = 0;
+
+private:
+    void AddCommand(const Rect& rect, const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
+};
+
+// What the renderer binds for one draw.
+struct DrawRecord {
+    short type = 0;
+    int vertices = 0, indices = 0;
+    int count = 0;
+    unsigned short textures[4] = {};
+    short samplers[4] = {};
+    unsigned char textureCount = 0;
+};
+
+// Pictures to draw one at a time, in order.
+class DrawQueue {
+public:
+    struct Entry {
+        unsigned int record = 0;
+        int target = 0;
+        short flags = 0;
+        unsigned int offset = 0; // of the constants
+        unsigned short size = 0;
+    };
+
+    PictureConstants& Allocate();
+    // Uses what was put there last.
+    void Push(unsigned int record, int target, short flags);
+    // 0 if there is no room for more. It starts with one user.
+    unsigned int AcquireRecord(DrawRecord** record, short type);
+    // Returns how many users are left.
+    int ReleaseRecord(unsigned int number);
+
+    int target = 0;
+    int vertices = 0, indices = 0; // of the shape that all pictures share
+
+    std::vector<PictureConstants> constants;
+    std::vector<Entry> entries;
+    std::deque<DrawRecord> records;
+    std::vector<int> users;
+    // Without users. The renderer gives them out again after the frame, which isn't ported.
+    std::vector<unsigned int> released;
+};
+
+// Where a control and everything in it draw: into a batch or a queue, on the screen, clipped or in the world.
+struct DrawPass {
+    explicit DrawPass(DrawBatch& batch) : batch(&batch) {}
+    explicit DrawPass(DrawQueue& queue) : queue(&queue) {}
+    DrawBatch* batch = nullptr;
+    DrawQueue* queue = nullptr;
+    const Rect* clip = nullptr;
+    const Vec3* world = nullptr; // never with a clip
+    float unknown54 = 1; // not used in the world
+    float depth = 0;
+};
+
+// The part of a texture that a control shows, and how.
+class Picture {
+public:
+    // How it goes over what is there, clipped or not; what each one means isn't known.
+    enum { MODES = 4 };
+
+    // Works out the parts of the texture. Call it after changing a size or the texture.
+    void Update();
+    // Shows a record in place of the texture.
+    void SetRecord(int number);
+
+    // One of the six below
+    void Draw(const DrawPass& pass, const Vec2& place, float alpha) const;
+    void Draw(DrawBatch& batch, const Vec2& place, float alpha, float unknown54, float depth) const;
+    void DrawClipped(DrawBatch& batch, const Vec2& place, float alpha, float unknown54, float depth, const Rect& clip) const;
+    void DrawInWorld(DrawBatch& batch, const Vec2& place, float alpha, const Vec3& world, float depth) const;
+    void Draw(DrawQueue& queue, const Vec2& place, float alpha, float unknown54, float depth) const;
+    void DrawClipped(DrawQueue& queue, const Vec2& place, float alpha, float unknown54, float depth, const Rect& clip) const;
+    void DrawInWorld(DrawQueue& queue, const Vec2& place, float alpha, const Vec3& world, float depth) const;
+
+    float transform[4] = {1, 0, 0, 1};
+    Color color;
+    Vec2 size, textureSize, start;
+    int sampler = 10, mode = 0;
+    const Texture* texture = nullptr;
+    const Texture* mask = nullptr;
+    int record = 0;
+    Vec2 sizePart, startPart;
+
+private:
+    void FillPlace(PictureConstants& constants, const Vec2& place) const;
+    bool FillSources(PictureConstants& constants) const;
+    unsigned int MakeRecord(DrawQueue& queue) const;
+    void Push(DrawQueue& queue, PictureConstants& constants, short flags) const;
+};
+
+}
+}

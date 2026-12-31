@@ -201,6 +201,8 @@ decomp_sources(engine_sources exe
   0076e070 0076e100 0076e260 0076e330 0076e3b0 0077c960 007587a0
   # GameInfo, GameDefines and DB
   006e3b80 006e3e40 006e3f70 006e40e0 006e41d0
+  # Drawing
+  0082ee30
   # Locale
   00762500 00762770 00762810 00762890 00762930 00762d30 00762dc0 00762ed0 00762fe0 00763180 00763260 00763780
 )
@@ -221,11 +223,20 @@ add_executable(menu_layout tests/menu_layout.cpp)
 target_link_libraries(menu_layout PRIVATE civ5_engine)
 add_executable(fonts tests/fonts.cpp)
 target_link_libraries(fonts PRIVATE civ5_engine)
+add_executable(picture_drawing tests/picture_drawing.cpp)
+target_link_libraries(picture_drawing PRIVATE civ5_engine)
+add_executable(control_drawing tests/control_drawing.cpp)
+target_link_libraries(control_drawing PRIVATE civ5_engine)
 if(WASI)
-  set_target_properties(build_databases rules_database lua_host packages menu_layout fonts PROPERTIES SUFFIX .wasm)
+  set_target_properties(build_databases rules_database lua_host packages menu_layout fonts picture_drawing control_drawing PROPERTIES SUFFIX .wasm)
 endif()
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/packages_test")
 add_test(NAME packages COMMAND packages "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/packages_test")
+# The expected output is the original's.
+add_test(NAME picture_drawing COMMAND picture_drawing
+  "${PROJECT_SOURCE_DIR}/tests/picture_drawing.txt" "${PROJECT_SOURCE_DIR}/tests/picture_drawing_expected.txt")
+add_test(NAME control_drawing COMMAND control_drawing
+  "${PROJECT_SOURCE_DIR}/tests/control_drawing.txt" "${PROJECT_SOURCE_DIR}/tests/control_drawing_expected.txt")
 else()
   message(STATUS "Civ V not found: skipping the engine and the tests that need the game. Set CIV5_GAME_DIR to build them.")
 endif()

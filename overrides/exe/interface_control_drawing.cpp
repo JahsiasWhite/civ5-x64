@@ -1,0 +1,241 @@
+// Draws the interface's controls. Read from the original, which has six functions for each: into a batch or a queue, each on
+// the screen, clipped or in the world. In the world, only images, text and grids show; the other controls just draw what is
+// in them.
+#include "Engine/Interface.h"
+#include <algorithm>
+
+namespace Engine {
+namespace UI {
+
+static Vec2 operator+(const Vec2& a, const Vec2& b)
+{
+    return Vec2(a.x + b.x, a.y + b.y);
+}
+
+static Rect Move(const Rect& rect, const Vec2& by)
+{
+    return {rect.left + by.x, rect.top + by.y, rect.right + by.x, rect.bottom + by.y};
+}
+
+// 00698f10, which also tells which one is inside the other. Touching is enough.
+static bool Overlap(const Rect& a, const Rect& b)
+{
+    if (a.left <= b.left && a.top <= b.top && a.right >= b.right && a.bottom >= b.bottom)
+        return true;
+    if (a.left >= b.left && a.top >= b.top && b.right >= a.right && b.bottom >= a.bottom)
+        return true;
+    return b.right >= a.left && a.right >= b.left && b.bottom >= a.top && a.bottom >= b.top;
+}
+
+// 0069ac40, 0069ad50, 0069ae00, 0069afb0, 0069b1b0, 0069b100. The original can also draw every control's outline, to look for mistakes.
+void Control::DrawChildren(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (children.empty())
+        return;
+    const Vec2 place = Place(point);
+    const float childAlpha = branchAlpha * alpha;
+    DrawPass unclipped = pass;
+    unclipped.clip = nullptr;
+    for (const Control* child : children) {
+        if (child->flags & (FLAG_HIDDEN | FLAG_ONLY_UNDER_MOUSE))
+            continue;
+        if (!pass.clip || child->flags & FLAG_NO_CLIP)
+            child->Draw(unclipped, place, childAlpha);
+        else if (Overlap(*pass.clip, Move(child->bounds, place)))
+            child->Draw(pass, place, childAlpha);
+    }
+}
+
+void Control::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    DrawChildren(pass, point, alpha);
+}
+
+// 006b79d0, 006b7b80, 006b7d30, 006b7f50, 006b8170, 006b8320
+void Stack::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    const Vec2 place = Place(point), inner = start + point;
+    const float childAlpha = branchAlpha * alpha;
+    Vec2 next;
+    for (const Control* child : children) {
+        const Vec2 at = PlaceChild(*child, next);
+        if (child->flags & (FLAG_HIDDEN | FLAG_ONLY_UNDER_MOUSE) || child->size.x == 0 || child->size.y == 0)
+            continue;
+        if (child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y))
+            child->Draw(pass, place, childAlpha);
+        else if (!pass.clip || Overlap(*pass.clip, Move(Move(child->bounds, at), inner)))
+            child->Draw(pass, inner + at, childAlpha);
+    }
+}
+
+// 00697e90, 00698180, 00698000, 00698260. The control's own alpha is left out, and clipped boxes are always at depth 0.
+void Box::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    // The least that a batch draws is just above 0.
+    const float least = pass.batch ? 1.1210387714598537e-44f : 0;
+    if (!pass.world && !(flags & BOX_HIDDEN) && (pass.clip || color.a > least)) {
+        unsigned int number = 0;
+        if (pass.queue) {
+            DrawRecord* record;
+            number = pass.queue->AcquireRecord(&record, 0x41);
+            if (number != 0) {
+                record->vertices = pass.queue->vertices;
+                record->indices = pass.queue->indices;
+                record->count = 2;
+            }
+        }
+        if (pass.batch || number != 0) {
+            PictureConstants& constants = pass.batch ? pass.batch->Allocate() : pass.queue->Allocate();
+            const Vec2 place = Place(point);
+            constants.width = size.x;
+            constants.height = size.y;
+            constants.x = place.x;
+            constants.y = place.y;
+            constants.color[0] = color.r;
+            constants.color[1] = color.g;
+            constants.color[2] = color.b;
+            constants.color[3] = color.a;
+            constants.alpha = alpha;
+            constants.depth = pass.clip ? 0 : pass.depth;
+            constants.unknown54 = pass.unknown54;
+            if (pass.clip) {
+                constants.clipLeft = pass.clip->left;
+                constants.clipRight = pass.clip->right;
+                constants.clipTop = pass.clip->top;
+                constants.clipBottom = pass.clip->bottom;
+            }
+            const unsigned char mode = pass.clip ? 5 : 1;
+            if (pass.batch) {
+                pass.batch->Submit(nullptr, nullptr, 0, 0, mode);
+            } else {
+                pass.queue->Push(number, pass.queue->target, mode);
+                pass.queue->ReleaseRecord(number);
+            }
+        }
+    }
+    DrawChildren(pass, point, alpha);
+}
+
+// 006a9520, 006a96e0, 006a95b0, 006a9770, 006a9650, 006a9810
+void Image::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    picture.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+}
+
+// 006925b0, 006927c0, 006926b0, 006928c0
+void Button::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world && !(flags & BUTTON_NO_TEXTURE))
+        picture.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+    if (!pass.world && flags & BUTTON_HAS_TEXT && label)
+        label->Draw(pass, Place(point), branchAlpha * alpha);
+}
+
+// 006a3e90, 006a4080, 006a3f80, 006a4170
+void GridButton::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world)
+        grid.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+    if (!pass.world && flags & BUTTON_HAS_TEXT && label)
+        label->Draw(pass, Place(point), branchAlpha * alpha);
+}
+
+// 00690c10, 00690dc0, 00690ce0, 00690e90
+void Bar::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world) {
+        if (flags & BAR_HAS_BACKGROUND)
+            background.Draw(pass, Place(point), branchAlpha * alpha);
+        foreground.Draw(pass, Place(point), branchAlpha * alpha);
+    }
+    DrawChildren(pass, point, alpha);
+}
+
+// 006c26f0, 006c2950, 006c2820, 006c2a80
+void TextureBar::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world) {
+        if (flags & TEXTURE_BAR_HAS_SHADOW)
+            shadow.Draw(pass, Place(point) + shadowOffset, branchAlpha * alpha);
+        picture.Draw(pass, Place(point) + pictureOffset, branchAlpha * alpha);
+    }
+    DrawChildren(pass, point, alpha);
+}
+
+// 00697330, 006b9210, 006b9170, 006973c0
+void TextButton::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world)
+        text.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+}
+
+// The same four
+void BoxButton::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world)
+        box.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+}
+
+// 00696060, 00696270, 00696160, 00696370
+void CheckBox::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world) {
+        const Vec2 place = Place(point);
+        const float partAlpha = branchAlpha * alpha;
+        button.Draw(pass, place, partAlpha);
+        if (flags & CHECK_BOX_CHECKED)
+            check.Draw(pass, place + checkOffset, partAlpha);
+        text.Draw(pass, place, partAlpha);
+    }
+    DrawChildren(pass, point, alpha);
+}
+
+// 006a1620, 006a19f0, 006a17d0, 006a1ba0. The text never leaves the box, and without a clip the other parts don't either.
+void EditBox::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world) {
+        const Vec2 place = Place(point);
+        const float partAlpha = branchAlpha * alpha;
+        Rect area = {place.x, place.y, place.x + size.x, place.y + size.y};
+        DrawPass parts = pass;
+        if (!pass.clip)
+            parts.clip = &area;
+        if (flags & EDIT_SHOWS_HIGHLIGHT)
+            highlight.Draw(parts, place, partAlpha);
+        if (flags & EDIT_SHOWS_CURSOR)
+            cursor.Draw(parts, place, partAlpha);
+        if (pass.clip) {
+            area.left = std::max(area.left, pass.clip->left);
+            area.top = std::max(area.top, pass.clip->top);
+            area.right = std::min(area.right, pass.clip->right);
+            area.bottom = std::min(area.bottom, pass.clip->bottom);
+            parts.clip = &area;
+        }
+        text.Draw(parts, place, partAlpha);
+    }
+    DrawChildren(pass, point, alpha);
+}
+
+// 0068d270, 0068d3b0, 0068d310, 0068d450
+void AlphaAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world && picture)
+        picture->Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+}
+
+// 0068cc10, 0068cd40, 0068cca0, 0068cf60
+void ScrollAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world)
+        picture.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+}
+
+}
+}

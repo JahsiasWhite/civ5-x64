@@ -38,22 +38,38 @@
   ];
   const states = {};
   const outputs = {};
-  for (const { name, title } of lists.flat()) {
+  function addRow(name, title, state) {
     const row = document.getElementById('results').insertRow();
     row.insertCell().textContent = title;
     states[name] = row.insertCell().appendChild(document.createElement('strong'));
     states[name].id = name;
-    states[name].textContent = 'waiting';
+    states[name].textContent = state;
+  }
+  for (const { name, title } of lists.flat()) {
+    addRow(name, title, 'waiting');
     const heading = document.createElement('h2');
     heading.textContent = title;
     heading.hidden = true;
     outputs[name] = document.createElement('pre');
     document.getElementById('output').append(heading, outputs[name]);
   }
+  // The lists run at the same time, so this is less than the sum.
+  addRow('total', 'Total', 'running');
+  states.total.className = 'running';
+  const start = performance.now();
+  let left = lists.length;
+  function finish() {
+    if (--left > 0) return;
+    states.total.textContent = `${((performance.now() - start) / 1000).toFixed(1)} s`;
+    states.total.className = '';
+  }
   for (const list of lists) {
     const worker = new Worker('worker.js', { type: 'module' });
     worker.onmessage = ({ data }) => {
-      if (data.done) return worker.terminate();
+      if (data.done) {
+        worker.terminate();
+        return finish();
+      }
       if (data.state) {
         states[data.name].textContent = data.state;
         states[data.name].className = data.state === 'running' ? 'running' : '';
@@ -69,6 +85,8 @@
         states[name].textContent = 'failed';
         states[name].className = '';
       }
+      worker.terminate();
+      finish();
     };
     worker.postMessage(list);
   }

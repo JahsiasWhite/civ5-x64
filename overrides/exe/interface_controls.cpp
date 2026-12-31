@@ -345,7 +345,7 @@ void Image::Load(const Node& node, Context* context)
     LoadStyle(node, context);
     ReadTexture(node, "Texture", &picture.texture);
     ReadPoint(node, "TextureOffset", &picture.start);
-    ReadTexture(node, "MaskTexture", &mask);
+    ReadTexture(node, "MaskTexture", &picture.mask);
     std::string text;
     if (node.GetAttribute(&text, "StretchMode")) {
         static const char* const modes[] = {"None", "Uniform", "Fill", "UniformToFill"};
@@ -365,10 +365,13 @@ void Image::Load(const Node& node, Context* context)
 void Image::Layout()
 {
     Control::Layout();
+    if (flags & IMAGE_SHARP)
+        picture.sampler = 5;
     if (stretch == STRETCH_NOT_SET)
         picture.size = picture.textureSize = size;
     else
         Resize(size);
+    picture.Update();
 }
 
 // 006a8e90
@@ -744,7 +747,7 @@ void Button::Load(const Node& node, Context* context)
     }
     ReadTexture(node, "Texture", &picture.texture);
     ReadPoint(node, "TextureOffset", &textureOffset);
-    ReadColor(node, "Color", &color);
+    ReadColor(node, "Color", &picture.color);
     if (ReadPoint(node, "StateOffsetIncrement", &stateOffset))
         flags |= BUTTON_OWN_STEP;
     if (IsTrue(node, "NoStateChange"))
@@ -761,6 +764,7 @@ void Button::Layout()
         stateOffset.y = size.y;
     picture.size = picture.textureSize = size;
     picture.start = textureOffset;
+    picture.Update();
     if (label) {
         label->parent = this;
         label->context = context;
@@ -782,8 +786,10 @@ void Button::SetSize(Vec2 value)
 void Button::SetState(unsigned int value)
 {
     ButtonBase::SetState(value);
-    if (!(flags & BUTTON_ONE_STATE))
+    if (!(flags & BUTTON_ONE_STATE)) {
         picture.start = stateOffset * (float)value + textureOffset;
+        picture.Update();
+    }
 }
 
 // 006a3cd0
@@ -897,6 +903,9 @@ void TextureBar::Layout()
 {
     picture.size = shadow.size = size;
     picture.start = shadow.start = textureOffset;
+    picture.Update();
+    shadow.Update();
+    shadow.color = shadowColor;
     Control::Layout();
 }
 
@@ -1010,6 +1019,7 @@ void CheckBox::Layout()
     text.parent = &button;
     text.Layout();
     check.size = check.textureSize = checkSize;
+    check.Update();
     ButtonBase::Layout();
 }
 
@@ -1140,8 +1150,10 @@ void AlphaAnimation::Load(const Node& node, Context* context)
 // 0068b850
 void AlphaAnimation::Layout()
 {
-    if (picture)
+    if (picture) {
         picture->size = picture->textureSize = size;
+        picture->Update();
+    }
     LayoutAnimation();
 }
 
@@ -1189,7 +1201,7 @@ void ScrollAnimation::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
     ReadTexture(node, "Texture", &picture.texture);
-    ReadTexture(node, "MaskTexture", &mask);
+    ReadTexture(node, "MaskTexture", &picture.mask);
     LoadAnimation(node, context);
 }
 
@@ -1198,12 +1210,14 @@ void ScrollAnimation::Layout()
 {
     Control::Layout();
     picture.size = picture.textureSize = size;
+    picture.sampler = 9;
+    picture.Update();
 }
 
 // f_0068c170
 void ScrollAnimation::SetProgress(float value)
 {
-    picture.start = Vec2(0, value);
+    picture.start = picture.startPart = Vec2(0, value);
 }
 
 }
