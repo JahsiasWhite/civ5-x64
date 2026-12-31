@@ -81,6 +81,8 @@ public:
     virtual void Draw(const DrawPass& pass, const Vec2& point, float alpha) const;
 
     void SetOffset(Vec2 offset);
+    // The screen has a new size. A control whose Size says "Full" follows it.
+    void OnScreenSize();
     void SetName(const char* name);
     void ReprocessAnchoring();
     // Gives the context the names of this control and of those in it.
@@ -496,6 +498,14 @@ public:
 
     // Screens use their "_small.xml" files where there are any. The game's own setting picks this below 1100 lines.
     bool smallInterface = false;
+    // Sets that whenever the size changes. Screens that are already read keep their files.
+    bool autoSmallInterface = false;
+
+    // Fits what fills the screen to its new size.
+    void SetScreenSize(int width, int height);
+    // Once for each time the control asks
+    void FollowScreenSize(Control* control) { m_followers.push_back(control); }
+    void StopFollowing(Control* control);
 
     int GetWidth() const { return m_width; }
     int GetHeight() const { return m_height; }
@@ -509,6 +519,7 @@ private:
     int m_width, m_height;
     void (*m_log)(const char* text);
     std::vector<Context*> m_screens;
+    std::vector<Control*> m_followers;
     // By the interface that brings them, the last one first, then by kind
     typedef std::pair<int, int> Rank;
     std::map<Rank, std::unique_ptr<XmlDocument_004fed30>> m_skinStyles;

@@ -282,6 +282,9 @@ int main(int argc, char** argv)
                 controls[parent]->AddChild(controls.back());
         } else if (what == "layout") {
             controls[0]->Layout();
+        } else if (what == "screen") {
+            const int width = ReadInt();
+            manager.SetScreenSize(width, ReadInt());
         } else if (what == "end") {
             delete controls[0];
             controls.clear();

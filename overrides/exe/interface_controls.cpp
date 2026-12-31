@@ -126,8 +126,11 @@ static bool ReadTexture(const Node& node, const char* name, const Texture** text
     return true;
 }
 
+// 0069f5a0
 Control::~Control()
 {
+    if (flags & (FLAG_FULL_WIDTH | FLAG_FULL_HEIGHT))
+        Manager::Get().StopFollowing(this);
     for (Control* child : children)
         delete child;
 }
@@ -156,8 +159,11 @@ void Control::Load(const Node& node, Context* owner)
     std::string text;
     context = owner;
     ReadPoint(node, "Offset", &offset);
-    if (node.GetAttribute(&text, "Size"))
+    if (node.GetAttribute(&text, "Size")) {
         flags |= ReadPoint(text, &size);
+        if (flags & (FLAG_FULL_WIDTH | FLAG_FULL_HEIGHT))
+            manager.FollowScreenSize(this);
+    }
     if (node.GetAttribute(&text, "Anchor"))
         flags |= ReadAnchor(text);
     if (node.GetAttribute(&text, "AnchorSide"))
@@ -316,6 +322,17 @@ void Control::SetSize(Vec2 value)
     UpdateExtent();
     ReprocessAnchoring();
     UpdateBounds();
+}
+
+// 00699a40
+void Control::OnScreenSize()
+{
+    Vec2 wanted = size;
+    if (flags & FLAG_FULL_WIDTH)
+        wanted.x = (float)Manager::Get().GetWidth();
+    if (flags & FLAG_FULL_HEIGHT)
+        wanted.y = (float)Manager::Get().GetHeight();
+    SetSize(wanted);
 }
 
 // 00699f50
@@ -1136,7 +1153,7 @@ void Slider::SetState(unsigned int wanted)
 void Slider::SetValue(float wanted)
 {
     value = 0 > wanted ? 0 : wanted > 1 ? 1 : wanted;
-    const float place = std::floor((float)range * value + (float)gutter);
+    const float place = (float)std::floor((double)range * value + gutter);
     shuttle.SetOffset(flags & SLIDER_VERTICAL ? Vec2(0, place) : Vec2(place, 0));
 }
 

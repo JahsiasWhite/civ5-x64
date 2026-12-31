@@ -1,5 +1,6 @@
 // The interface's files: styles, colours, textures' sizes and screens. Read from the original.
 #include "Engine/Interface.h"
+#include <algorithm>
 #include "Database/Connection.h"
 #include "Database/Results.h"
 #include "Engine/Packages.h"
@@ -56,6 +57,23 @@ Manager::~Manager()
     for (Context* screen : m_screens)
         delete screen;
     s_manager = nullptr;
+}
+
+// The end of 00681580
+void Manager::SetScreenSize(int width, int height)
+{
+    m_width = width;
+    m_height = height;
+    if (autoSmallInterface)
+        smallInterface = height < 1100;
+    for (size_t i = 0; i < m_followers.size(); ++i)
+        m_followers[i]->OnScreenSize();
+}
+
+// 0049a510. The original takes out one entry, so a control that asked twice is still called after it is gone.
+void Manager::StopFollowing(Control* control)
+{
+    m_followers.erase(std::remove(m_followers.begin(), m_followers.end(), control), m_followers.end());
 }
 
 void Manager::Log(const std::string& text) const
@@ -336,6 +354,7 @@ void Context::Layout()
         return;
     size = Vec2((float)Manager::Get().GetWidth(), (float)Manager::Get().GetHeight());
     flags |= FLAG_FULL_WIDTH | FLAG_FULL_HEIGHT;
+    Manager::Get().FollowScreenSize(this);
     if (!LoadFile())
         Manager::Get().Log("Unable to load " + file + ".xml");
     Control::Layout();

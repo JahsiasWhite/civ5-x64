@@ -82,6 +82,19 @@ static bool CheckInner(const Control& control, int* counts)
     return true;
 }
 
+// How many controls of the two trees are at different places
+static int CountDifferent(const Control& a, const Control& b, int* total)
+{
+    ++*total;
+    int different = a.position.x != b.position.x || a.position.y != b.position.y || a.size.x != b.size.x || a.size.y != b.size.y;
+    if (different)
+        std::printf("  %s %s: %g,%g %gx%g, not %g,%g %gx%g\n", NameOf(a.GetType()), a.name.c_str(), a.position.x, a.position.y, a.size.x, a.size.y,
+            b.position.x, b.position.y, b.size.x, b.size.y);
+    for (size_t i = 0; i < a.children.size() && i < b.children.size(); ++i)
+        different += CountDifferent(*a.children[i], *b.children[i], total);
+    return different + (a.children.size() != b.children.size());
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3 && argc != 5)
@@ -139,6 +152,19 @@ int main(int argc, char** argv)
     std::printf("Not ported yet, on the screens behind the menu:");
     for (const auto& kind : manager.GetMissing())
         std::printf(" %s (%d)", kind.first.c_str(), kind.second);
-    std::printf("\nMenu layout test: passed\n");
+    std::printf("\n");
+
+    // A smaller window, and the same screens read at that size
+    manager.SetScreenSize(1280, 720);
+    Context small;
+    small.SetFile("Assets/UI/FrontEnd/FrontEnd");
+    if (logo->position.x != 1280 - 630)
+        return Fail("move the logo");
+    int total = 0;
+    if (CountDifferent(*front, small, &total))
+        return Fail("fit the screens to a smaller window");
+    std::printf("Resized: %d controls\n", total);
+
+    std::printf("Menu layout test: passed\n");
     return 0;
 }
