@@ -197,10 +197,10 @@ void Control::Load(const Node& node, Context* owner)
     if (node.GetAttribute(&text, "BranchAlpha"))
         branchAlpha = ToFloat(text);
     if (node.GetAttribute(&text, "ToolTip"))
-        tip = Localization::Lookup(text.c_str()).toUTF8();
+        SetTip(Localization::Lookup(text.c_str()).toUTF8());
     if (node.GetAttribute(&text, "ToolTipType")) {
         tipType = text;
-        flags |= FLAG_TIP_TYPE;
+        flags |= FLAG_HAS_TIP;
     }
 
     Node child;
@@ -234,6 +234,15 @@ void Control::AddChild(Control* child)
     child->parent = this;
     child->context = context;
     children.push_back(child);
+}
+
+void Control::RemoveChild(Control* child)
+{
+    const auto found = std::find(children.begin(), children.end(), child);
+    if (found == children.end())
+        return;
+    children.erase(found);
+    delete child;
 }
 
 // 0069aa30
@@ -677,6 +686,12 @@ void Label::LoadText(const Node& node, Context* owner)
         leadingOffset = (short)ToInt(value);
     if (node.GetAttribute(&value, "String"))
         text = value.empty() ? value : std::string(Localization::Lookup(value.c_str()).toUTF8());
+}
+
+// 006be5d0, without measuring the text
+void Label::SetText(const char* value)
+{
+    text = value ? value : "";
 }
 
 // 006bf1a0, without measuring the text (006bb640, 006bdb20)

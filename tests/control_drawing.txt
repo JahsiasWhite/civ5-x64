@@ -1323,3 +1323,240 @@ qdraw 0 0 301.25 0.75 0.625 -0.625
 qclipped 0 489.25 0 0.25 0.0 0.375 -43.5 295.0 258.75 342.5
 qworld 0 0.75 -10.75 0.375 0.375 -0.5625 -1.75 0.25 -3.0
 end
+screen 800 600
+control -1 6 0 0 <X />
+control 0 7 0 0 <X />
+control 1 3 0 0 <X Size="60,12" />
+control 0 0 0 0 <X Size="50,40" ToolTipType="a" />
+layout
+tipbasics 0 1 2
+control -1 0 0 0 <X Size="400,200" />
+tipadd 4 -1 a
+tiptarget 3
+mouse 400 395
+tipfollow
+tiptarget 3
+mouse 399 396
+tipfollow
+end
+control -1 6 0 0 <X AlphaEnd="1" Offset="108,134" BranchAlpha=".75" Size="18,9" Cycle="Once" AlphaStart=".25" NoClip="0" />
+control 0 7 0 0 <X ToolTipType="c" Speed="1" Offset="-52,184" Size="2,59" Start="10,-25" />
+control 1 3 0 0 <X ToolTipType="a" LRSize="97,0" NoStateChange="1" LRTexStart="223,58" LLTexStart="28,16" HKerning="3,19" LSize="9,33" CTexStart="16,150" LCTexStart="195,200" Offset="87,123" Size="Full,Full" LTexStart="41,26" ULTexStart="157,28" StateOffsetIncrement="93,64" UCTexStart="148,5" TextureOffset="-4,94" VKerning="6,17" RTexStart="80,12" />
+control 0 3 0 0 <X ToolTipType="c" StateOffsetIncrement="121,82" BranchAlpha="0" ULSize="18,21" UCTexStart="136,30" LCTexStart="127,54" LSize="41,43" LRTexStart="156,86" LLTexStart="34,75" Offset="61,-28" LCSize="85,44" LLSize="89,48" URTexStart="226,127" AutoSize="0" LRSize="79,23" ULTexStart="74,178" Size="Full,Full" VKerning="16,20" HKerning="5,-1" />
+layout
+tipbasics 0 1 2
+screen 800 600
+tiptype 3 a
+tiptype 3 a
+mouse 0 0
+tipfollow
+tiptarget 3
+tiptarget 3
+size 3 567.0 695.25
+mouse 0 0
+tipfollow
+tiptext 3 world
+tiptype 3 none
+tiptext 3 world
+mouse 0 688.5
+tipfollow
+tipset a
+mouse 1268.75 784.75
+tipfollow
+tipset a
+tiptext 3 -
+tiptype 3 none
+end
+control -1 6 0 0 <X Offset="15,-52" Pause="1" BranchAlpha=".75" Anchor="L,C" Speed="0" />
+control 0 7 0 0 <X ToolTipType="b" Size="20,56" End="0,-25" Offset="36,27" Anchor="R,B" AnchorSide="I,O" />
+control 1 3 0 0 <X TextureOffset="30,199" LSize="11,57" LCSize="85,55" NoStateChange="0" UCSize="64,17" CTexStart="67,169" UCTexStart="68,166" VKerning="1,-9" Offset="196,98" ULSize="119,37" Size="178,245" RSize="105,26" LLTexStart="161,185" URSize="79,33" LRSize="120,44" LRTexStart="10,101" AutoSize="0" />
+control 0 5 0 0 <X BranchAlpha=".5" Color="0,199,0" TextureOffset="179,30" Size="full,full" NoStateChange="1" Hidden="1" StateOffsetIncrement="40,-55" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+tipset a
+tiptarget 3
+control -1 0 0 0 <X HideBox="1" BranchAlpha=".5" Size="14,57" />
+tipadd 4 -1 a
+control -1 1 0 0 <X StretchMode="UniformToFill" Anchor="R,T" Sampler="Linear" Size="149,33" Disabled="1" />
+tipadd 5 4 a
+mouse 18.5 781.25
+tipfollow
+mouse 44.75 0
+tipfollow
+tiptext 3 -
+tiptarget 3
+mouse 1026.5 0
+tipfollow
+control -1 0 0 0 <X Offset="22,-33" HideBox="1" Color="0,0,135,177" />
+tipadd 6 5 a
+tiptarget 3
+size 2 116.5 83.5
+end
+control -1 6 0 0 <X Speed=".5" AlphaStart="1" Offset="-5,32" AlphaEnd="0" Size="39,56" />
+control 0 7 0 0 <X Start="419,0" Speed=".5" Offset="7,-4" />
+control 1 3 0 0 <X ToolTipType="c" NoStateChange="1" RSize="12,37" TextureOffset="102,69" LLSize="108,31" LCTexStart="241,159" Hidden="1" LTexStart="270,40" BranchAlpha=".5" LSize="34,6" ULTexStart="198,94" LRSize="11,48" VKerning="-3,5" Anchor="R,T" AutoSize="0" LLTexStart="104,78" UCSize="83,11" CTexStart="186,150" ULSize="53,20" UCTexStart="137,181" StateOffsetIncrement="110,139" />
+control 2 0 0 0 <X Anchor="C,T" Color="0,151,0,65" Size="Full,50" NoClip="0" Offset="188,47" />
+layout
+tipbasics 0 1 2
+screen 800 600
+tiptext 3 -
+size 3 495.25 165.0
+tiptext 3 none
+control -1 1 0 0 <X Offset="164,39" Size="28,9" Sampler="Linear" Anchor="C,B" Color="0,255,71,128" />
+tipadd 4 -1 b
+tiptarget 3
+mouse 1115.0 960.5
+tipfollow
+tipforget 3
+size 2 153.75 552.75
+end
+control -1 6 0 0 <X ToolTipType="c" Size="300,286" Anchor="R,C" Offset="64,127" />
+control 0 7 0 0 <X Offset="170,-25" Size="60,350" Start="-99,10" Speed=".25" />
+control 1 3 0 0 <X URSize="1,51" StateOffsetIncrement="-19,-52" LLTexStart="256,107" LCTexStart="67,104" UCTexStart="81,35" VKerning="-7,20" LRTexStart="238,134" LSize="82,26" ULTexStart="23,8" Offset="148,141" RTexStart="155,150" CSize="104,4" NoStateChange="0" RSize="4,38" ULSize="99,54" />
+control 0 0 0 0 <X HideBox="0" Size="344,23" Anchor="L,T" Offset="110,123" />
+control 2 0 0 0 <X Offset="61,137" Anchor="L,C" HideBox="1" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+tiptype 3 b
+mouse 0 573.0
+tipfollow
+tiptype 3 zz
+tipset zz
+size 4 418.0 644.25
+mouse 812.0 479.5
+tipfollow
+tiptarget 3
+tiptype 4 none
+mouse 0 0
+tipfollow
+control -1 3 0 0 <X URTexStart="59,159" ULTexStart="14,86" Size="Full,0" LSize="47,53" HKerning="-5,19" AutoSize="0" LLSize="47,16" VKerning="-2,5" Anchor="L,B" CTexStart="4,4" ULSize="65,9" LLTexStart="53,113" LRSize="66,29" LRTexStart="153,14" RSize="50,46" />
+tipadd 5 -1 a
+tiptext 3 hello
+tipforget 3
+mouse 0 29.0
+tipfollow
+mouse 413.5 0
+tipfollow
+tiptype 4 none
+mouse 29.5 577.5
+tipfollow
+end
+control -1 6 0 0 <X AlphaEnd=".25" Speed="1" Size="Full,0" AlphaStart=".5" Cycle="OneBounce" Offset="96,125" />
+control 0 7 0 0 <X ToolTipType="b" Start="0,12" Size="0,236" Offset="-48,-25" Hidden="1" />
+control 1 3 0 0 <X LLSize="60,43" LTexStart="111,19" Offset="69,106" ULSize="93,16" StateOffsetIncrement="8,36" LRSize="38,10" LCTexStart="136,188" LRTexStart="83,36" LCSize="95,39" RSize="86,9" NoStateChange="0" TextureOffset="28,159" CSize="95,31" UCSize="39,34" URSize="71,13" />
+control 0 1 0 0 <X Offset="115,122" Sampler="Linear" Size="0,19" Color="215,0,83,255" StretchMode="Uniform" />
+control 0 0 0 0 <X Offset="15,167" NoClip="1" Size="55,2" Anchor="C,C" BranchAlpha="0" />
+layout
+tipbasics 0 1 2
+screen 800 600
+tiptext 4 -
+size 4 421.0 60.75
+tiptext 3 world
+mouse 948.75 214.75
+tipfollow
+tipforget 4
+tipset b
+tipset zz
+control -1 3 0 0 <X LRSize="18,10" LCSize="16,2" Size="0,36" LLSize="67,4" AutoSize="0" URTexStart="173,54" Offset="121,-8" RSize="43,12" VKerning="12,16" ULSize="54,60" UCSize="79,19" CSize="18,11" StateOffsetIncrement="52,18" LCTexStart="30,84" URSize="120,39" UCTexStart="4,95" CTexStart="274,96" />
+tipadd 5 -1 d
+tiptext 3 -
+tiptext 4 world
+tipset d
+tiptarget 3
+tiptarget 4
+mouse 109.75 0
+tipfollow
+mouse 0 0
+tipfollow
+tipforget 4
+end
+control -1 6 0 0 <X Hidden="1" Size="0,49" AlphaStart=".5" Pause=".5" BranchAlpha=".75" />
+control 0 7 0 0 <X BranchAlpha=".5" Size="Full,Full" NoClip="0" Start="0,10" />
+control 1 3 0 0 <X ToolTipType="b" HKerning="14,-8" Size="Full,Full" LRTexStart="249,167" RTexStart="109,107" BranchAlpha="1" StateOffsetIncrement="-52,-50" NoClip="0" TextureOffset="124,62" AutoSize="0" URTexStart="258,97" LTexStart="287,62" URSize="54,47" LSize="5,51" LRSize="40,15" UCSize="46,15" VKerning="13,-8" Offset="-17,72" CTexStart="258,51" ULTexStart="38,77" />
+control 2 5 0 0 <X Size="Full,0" Color="255,182,0,120" Anchor="C,C" Offset="-12,103" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+tipforget 3
+mouse 536.25 800.75
+tipfollow
+tiptarget 3
+tiptext 3 -
+mouse 638.0 947.5
+tipfollow
+tiptarget 3
+mouse 440.5 708.75
+tipfollow
+mouse 268.5 468.75
+tipfollow
+mouse 0 0
+tipfollow
+mouse 1326.5 0
+tipfollow
+tiptarget -1
+tiptype 3 d
+tiptarget 3
+end
+control -1 6 0 0 <X Offset="161,189" Size="0,294" AlphaEnd="0" AnchorSide="I,I" Pause=".5" />
+control 0 7 0 0 <X Size="0,17" BranchAlpha=".75" Speed=".25" NoClip="1" Offset="67,50" />
+control 1 3 0 0 <X UCTexStart="88,141" LLSize="12,30" Disabled="1" LLTexStart="207,148" RSize="30,1" URSize="79,51" CSize="5,41" TextureOffset="191,153" LSize="4,4" Size="0,55" Anchor="R,B" LRTexStart="239,171" AutoSize="0" LCTexStart="280,9" LCSize="18,32" RTexStart="11,140" LRSize="112,42" LTexStart="96,192" ULTexStart="270,130" URTexStart="103,200" UCSize="99,59" />
+control 0 3 0 0 <X LLSize="89,3" UCSize="62,22" ULTexStart="118,117" LRTexStart="136,132" CSize="112,34" VKerning="12,-5" LSize="102,20" RTexStart="115,141" RSize="17,57" ULSize="68,57" CTexStart="261,132" Anchor="C,B" URSize="95,48" LCTexStart="182,85" HKerning="-7,0" StateOffsetIncrement="152,158" URTexStart="92,73" BranchAlpha="0" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+mouse 921.25 740.5
+tipfollow
+tipforget 3
+tiptype 3 a
+mouse 0 0
+tipfollow
+tiptarget 3
+tipforget 3
+tiptype 3 c
+tiptext 3 hello
+tiptype 3 zz
+tiptarget 3
+tiptarget -1
+tiptype 3 a
+tipforget 3
+end
+control -1 6 0 0 <X ToolTipType="d" Anchor="C,B" Offset="196,21" Speed=".25" Cycle="Once" NoClip="0" Pause=".5" AlphaEnd=".5" AlphaStart=".25" />
+control 0 7 0 0 <X Start="-40,-25" Speed=".5" Offset="177,-32" Anchor="L,C" BranchAlpha="0" End="0,-25" />
+control 1 3 0 0 <X ULTexStart="215,197" URSize="61,11" LLTexStart="89,31" LRTexStart="142,198" URTexStart="44,133" LSize="34,9" StateOffsetIncrement="14,-50" CSize="50,28" HKerning="7,10" AutoSize="0" TextureOffset="193,115" ULSize="104,38" RSize="110,34" Size="Full,0" LLSize="49,3" UCSize="48,57" LCTexStart="46,124" LTexStart="177,47" BranchAlpha="1" LRSize="30,11" Offset="6,62" VKerning="-5,-5" />
+control 2 0 0 0 <X Offset="13,-44" HideBox="1" Size="57,22" />
+control 2 2 0 0 <X Offset="112,67" WrapWidth="0" StackGrowth="Left" AnchorSide="I,I" BranchAlpha="0" Padding="145,139" WrapGrowth="Left" />
+control 0 2 0 0 <X Size="0,5" Offset="91,185" WrapGrowth="Top" WrapWidth="300" BranchAlpha=".75" />
+layout
+tipbasics 0 1 2
+screen 800 600
+mouse 162.5 840.5
+tipfollow
+tiptype 4 a
+mouse 215.0 0
+tipfollow
+tiptext 5 none
+mouse 0 428.25
+tipfollow
+tiptype 4 b
+tiptext 4 none
+tipforget 4
+tiptext 5 hello
+mouse 0 98.25
+tipfollow
+control -1 0 0 0 <X Size="183,174" Offset="170,-46" HideBox="0" BranchAlpha="1" />
+tipadd 6 -1 d
+tiptarget 5
+mouse 675.5 0
+tipfollow
+tiptarget 3
+mouse 197.5 126.75
+tipfollow
+mouse 339.5 0
+tipfollow
+tiptype 3 b
+mouse 552.5 87.5
+tipfollow
+size 2 711.25 629.5
+end

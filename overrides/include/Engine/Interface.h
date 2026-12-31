@@ -36,7 +36,7 @@ enum ControlFlags : unsigned int {
     FLAG_CENTER_Y = 0x80, FLAG_BOTTOM = 0x100, FLAG_OUTSIDE_Y = 0x200,
     FLAG_TAKES_BUTTONS = 0x400, FLAG_TAKES_MOVES = 0x800, FLAG_TAKES_WHEEL = 0x1000,
     FLAG_ONLY_UNDER_MOUSE = 0x2000,
-    FLAG_TIP_TYPE = 0x4000,
+    FLAG_HAS_TIP = 0x4000,
     FLAG_WATCHES_MOUSE = 0x8000,
     FLAG_UNDER_MOUSE = 0x10000,
     FLAG_DISABLED = 0x20000,
@@ -83,6 +83,7 @@ public:
     // Places the control and everything in it.
     virtual void Layout();
     virtual void AddChild(Control* child); // it now belongs to this control
+    void RemoveChild(Control* child); // and deletes it
     virtual void UpdatePosition();
     virtual void SetHidden(bool hidden);
     virtual void SetDisabled(bool disabled);
@@ -108,6 +109,14 @@ public:
     void OnScreenSize();
     void SetName(const char* name);
     void ReprocessAnchoring();
+    // Null takes the tip away.
+    void SetTip(const char* text);
+    // The name of a ToolTipType. It goes before the text.
+    void SetTipType(const char* type);
+    // Fills the tip when it is shown.
+    void SetTipHandler(std::function<void(Control&)> handler);
+    // The mouse is now over the control.
+    void ShowTip();
     // Gives the context the names of this control and of those in it.
     virtual void RegisterNames(Context& context);
 
@@ -122,6 +131,8 @@ public:
     Vec2 offset;
     float branchAlpha = 1;
     std::string tip, tipType;
+    bool hasTipText = false; // it can be empty
+    std::function<void(Control&)> tipHandler;
     std::vector<Control*> children;
     std::vector<Control*> shownUnderMouse, hiddenUnderMouse; // among the children
 
@@ -190,6 +201,7 @@ public:
     void LoadText(const Node& node, Context* owner);
     // The size stays 0 until fonts are ported.
     void Layout() override;
+    void SetText(const char* value);
     std::string text, font, fontStyle;
     ColorSet colors;
     short wrapWidth = -1, truncateWidth = -1, leadingOffset = 0;
@@ -592,6 +604,45 @@ private:
     std::map<std::string, Control*> m_names;
 };
 
+// The screen with the tip that is beside the mouse. Its script calls RegisterBasicControls; until then there are no tips.
+class ToolTips : public Context {
+public:
+    // The root is at the mouse, the store holds the kinds of tips, and the text is in the grid, for tips that are only text.
+    void RegisterBasicControls(Control* root, Control* store, Label* text, Grid* grid);
+    // From a screen's ToolTipType element. Takes the place of the one with its name.
+    void AddType(const Node& node, Context* owner);
+    void AddType(const std::string& name, Control* tip);
+    void RemoveType(const std::string& name);
+    // Gives the table the names of the controls in a kind of tip.
+    void GetTypeControls(const std::string& name, Context& table) const;
+    void SetToolTipType(const std::string& name);
+    void SetToolTipString(const char* text);
+    // What the mouse is over. The first one counts, until Follow or null.
+    void SetTarget(Control* target);
+    // For after each message of the mouse: shows the target's tip or hides it, and places it.
+    void Follow();
+    void RefreshIfShown(Control* control);
+    // The control is going away.
+    void Forget(const Control* control);
+    // Before the screen is read again
+    void Reset();
+    Control* GetTarget() const { return m_target; }
+    Control* GetShown() const { return m_shown; }
+    const std::string& GetCurrent() const { return m_current; }
+
+private:
+    void Select(const std::string& name);
+    void Place();
+
+    Control *m_root = nullptr, *m_store = nullptr;
+    Label* m_text = nullptr;
+    Grid* m_grid = nullptr;
+    Control *m_target = nullptr, *m_shown = nullptr;
+    std::map<std::string, Control*> m_tips; // the grid has no name
+    std::string m_current;
+    bool m_ready = false, m_visible = false;
+};
+
 // Named colours, from one file.
 struct ColorFile {
     std::map<std::string, Color> colors;
@@ -742,7 +793,7 @@ public:
     // Those under the mouse that watch it: as of the last message, and those that know it. What makes the second list
     // from the first (00686ab0) isn't decompiled yet.
     std::vector<Control*> hovered, entered;
-    Control* tipControl = nullptr; // under the mouse
+    std::unique_ptr<ToolTips> tips;
 
     int GetWidth() const { return m_width; }
     int GetHeight() const { return m_height; }

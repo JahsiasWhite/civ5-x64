@@ -37,12 +37,11 @@ bool Control::DispatchInput(unsigned int message, int wide, int extra, const Vec
         if (!(children[i]->flags & (FLAG_HIDDEN | FLAG_ONLY_UNDER_MOUSE)) && children[i]->PassInput(message, wide, extra, place))
             return true;
     }
-    if ((message == MOUSE_MOVE || message == POINTER_MOVE) && flags & (FLAG_WATCHES_MOUSE | FLAG_TIP_TYPE) && Contains(point)) {
+    if ((message == MOUSE_MOVE || message == POINTER_MOVE) && flags & (FLAG_WATCHES_MOUSE | FLAG_HAS_TIP) && Contains(point)) {
         Manager& manager = Manager::Get();
         if (flags & FLAG_WATCHES_MOUSE)
             manager.hovered.push_back(this); // f_00687190
-        if (flags & FLAG_TIP_TYPE && !manager.tipControl)
-            manager.tipControl = this; // f_0067b2a0
+        manager.tips->SetTarget(this);
     }
     return false;
 }
@@ -508,7 +507,7 @@ void Manager::PopModal(Control* control)
     }
 }
 
-// f_00681d00. The original also has the window send where the mouse is every 0.4 seconds, and updates the tip and what is dragged.
+// f_00681d00. The original also has the window send where the mouse is every 0.4 seconds, and updates what is dragged.
 void Manager::Update(float seconds)
 {
     DropClosedModals();
@@ -518,6 +517,7 @@ void Manager::Update(float seconds)
         if (!(m_screens[i]->flags & FLAG_HIDDEN))
             m_screens[i]->Update(seconds);
     }
+    tips->Update(seconds);
 }
 
 // f_006950a0, f_00695220
@@ -560,8 +560,8 @@ void Manager::Forget(const Control* control)
 {
     for (std::vector<Control*>* const list : {&entered, &hovered, &m_modals, &m_closedModals})
         list->erase(std::remove(list->begin(), list->end(), control), list->end());
-    if (tipControl == control)
-        tipControl = nullptr;
+    if (tips)
+        tips->Forget(control);
     StopAwaitingMouseUp(control);
 }
 

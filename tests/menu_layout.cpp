@@ -142,6 +142,55 @@ static int CountDifferent(const Control& a, const Control& b, int* total)
     return different + (a.children.size() != b.children.size());
 }
 
+// What ToolTips.lua does, then the mouse over the top panel
+static const char* CheckTips(Manager& manager)
+{
+    ToolTips& tips = *manager.tips;
+    tips.SetFile("Assets/UI/FrontEnd/ToolTips");
+    Control* const root = tips.LookUpControl("ToolTipRoot");
+    Control* const store = tips.LookUpControl("ToolTipStore");
+    Label* const text = dynamic_cast<Label*>(tips.LookUpControl("ToolTipText"));
+    Grid* const grid = dynamic_cast<Grid*>(tips.LookUpControl("ToolTipGrid"));
+    if (!root || !store || !text || !grid)
+        return "the tips' own controls";
+    tips.RegisterBasicControls(root, store, text, grid);
+    const size_t before = store->children.size();
+    Context panel;
+    panel.SetFile("Assets/UI/InGame/TopPanel");
+    // Read again, it takes the first one's place.
+    Context again;
+    again.SetFile("Assets/UI/InGame/TopPanel");
+    if (store->children.size() != before + 1)
+        return "the top panel's tip";
+    Context table;
+    tips.GetTypeControls("TooltipTypeTopPanel", table);
+    const Control* const label = table.LookUpControl("TooltipLabel");
+    Control* const gold = panel.LookUpControl("GoldPerTurn");
+    if (!label || !gold)
+        return "the top panel's names";
+    const Control* const tip = label->parent;
+    int asked = 0;
+    gold->SetTipHandler([&](Control& control) { asked += &control == gold; });
+    manager.mouse = Vec2(100, 50);
+    tips.SetTarget(gold);
+    tips.Follow();
+    if (asked != 1 || root->flags & FLAG_HIDDEN || tip->flags & FLAG_HIDDEN || !(grid->flags & FLAG_HIDDEN) || root->position.x != 100 ||
+        tip->position.x != 30 || tip->position.y != 5)
+        return "the top panel's tip under the mouse";
+    // Text only, at the other side of the screen
+    gold->SetTipType(nullptr);
+    gold->SetTip("Gold");
+    tips.SetTarget(gold);
+    manager.mouse = Vec2((float)manager.GetWidth(), 50);
+    tips.Follow();
+    if (text->text != "Gold" || !(tip->flags & FLAG_HIDDEN) || grid->flags & FLAG_HIDDEN || !(grid->flags & FLAG_RIGHT))
+        return "a tip that is only text";
+    tips.Follow();
+    if (!(root->flags & FLAG_HIDDEN))
+        return "hide the tip";
+    return nullptr;
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3 && argc != 5)
@@ -217,6 +266,12 @@ int main(int argc, char** argv)
     if (!CheckEntries(*front, &entries) || !entries || !g_log.empty())
         return Fail("the pull-downs' entries");
     std::printf("Pull-down entries: %d\n", entries);
+
+    if (const char* const wrong = CheckTips(manager))
+        return Fail(wrong);
+    if (!g_log.empty())
+        return Fail("read the tips");
+    std::printf("Tips: shown and hidden\n");
 
     std::printf("Menu layout test: passed\n");
     return 0;

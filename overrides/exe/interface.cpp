@@ -20,6 +20,7 @@ Manager::Manager(int width, int height, const Database::Connection* rules, void 
     : m_width(width), m_height(height), m_log(log)
 {
     s_manager = this;
+    tips.reset(new ToolTips);
     LoadColors("Assets/UI/ColorAtlas.xml", &m_colors);
     // 00628a20: the first file that loads
     for (const InterfaceFiles& entry : GetInterfaceFiles("Style")) {
@@ -57,6 +58,7 @@ Manager::~Manager()
 {
     for (Context* screen : m_screens)
         delete screen;
+    tips.reset();
     s_manager = nullptr;
 }
 
@@ -94,7 +96,7 @@ void Manager::Log(const std::string& text) const
 Control* Manager::MakeControl(const Node& node, Context* context)
 {
     static const char* const notPorted[] = {
-        "ReplayMap", "Meter", "ToolTipType",
+        "ReplayMap", "Meter",
     };
     static const char* const others[] = {
         "ColorSet", "Instance", "Shuttle", "UpButton", "DownButton", "ScrollBar", "ButtonData", "StackData", "GridData", "InstanceData",
@@ -102,6 +104,10 @@ Control* Manager::MakeControl(const Node& node, Context* context)
     };
     const std::string name = node.GetName();
     Control* control = nullptr;
+    if (name == "ToolTipType") {
+        tips->AddType(node, context);
+        return nullptr;
+    }
     if (name == "AlphaAnim")
         control = new AlphaAnimation;
     else if (name == "Button")

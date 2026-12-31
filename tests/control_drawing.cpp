@@ -335,6 +335,74 @@ static void PrintPart(const Control* part)
         Print(" part %x %d", part->flags, dynamic_cast<const ButtonBase&>(*part).state);
 }
 
+static Label s_tipText;
+
+// The tip, and every control's place
+static void PrintTips(const Manager& manager)
+{
+    PrintNames("target", {manager.tips->GetTarget()});
+    PrintNames(" shown", {manager.tips->GetShown()});
+    Print(" type '%s' text '%s'\n", manager.tips->GetCurrent().c_str(), s_tipText.text.c_str());
+    for (size_t i = 0; i < s_controls.size(); ++i) {
+        const Control* const control = s_controls[i];
+        if (!control)
+            continue;
+        Print("control %d %x", (int)i, control->flags);
+        PrintFloats(&control->position, 2);
+        PrintFloats(&control->offset, 2);
+        PrintFloats(&control->size, 2);
+        PrintFloats(&control->bounds, 4);
+        Print("\n");
+    }
+}
+
+// False if the word isn't about tips.
+static bool RunTips(Manager& manager, const std::string& what)
+{
+    ToolTips& tips = *manager.tips;
+    char word[64];
+    const auto readWord = [&] {
+        if (std::fscanf(s_file, "%63s", word) != 1)
+            word[0] = 0;
+        return std::string(word) == "-" ? std::string() : std::string(word);
+    };
+    if (what == "tipbasics") {
+        Control* const root = s_controls[ReadInt()];
+        Control* const store = s_controls[ReadInt()];
+        tips.RegisterBasicControls(root, store, &s_tipText, dynamic_cast<Grid*>(s_controls[ReadInt()]));
+    } else if (what == "tipadd") {
+        Control* const tip = s_controls[ReadInt()];
+        const int old = ReadInt();
+        const std::string name = readWord();
+        tips.RemoveType(name);
+        if (old >= 0)
+            s_controls[old] = nullptr;
+        tips.AddType(name, tip);
+    } else if (what == "tiptext") {
+        Control* const control = s_controls[ReadInt()];
+        const std::string text = readWord();
+        control->SetTip(text == "none" ? nullptr : text.c_str());
+    } else if (what == "tiptype") {
+        Control* const control = s_controls[ReadInt()];
+        const std::string type = readWord();
+        control->SetTipType(type == "none" ? nullptr : type.c_str());
+    } else if (what == "tiptarget") {
+        const int number = ReadInt();
+        tips.SetTarget(number < 0 ? nullptr : s_controls[number]);
+    } else if (what == "tipset") {
+        tips.SetToolTipType(readWord());
+    } else if (what == "tipfollow") {
+        tips.Follow();
+    } else if (what == "tipforget") {
+        tips.Forget(s_controls[ReadInt()]);
+    } else {
+        return false;
+    }
+    Print("%s\n", what.c_str());
+    PrintTips(manager);
+    return true;
+}
+
 static void PrintInput(const Manager& manager)
 {
     for (size_t i = 0; i < s_controls.size(); ++i) {
@@ -391,7 +459,7 @@ static void PrintInput(const Manager& manager)
     }
     PrintNames("hovered", manager.hovered);
     PrintNames(" entered", manager.entered);
-    PrintNames(" tip", {manager.tipControl});
+    PrintNames(" tip", {manager.tips->GetTarget()});
     PrintNames(" modals", manager.GetModals());
     PrintNames(" closed", manager.GetClosedModals());
     Print("\n");
@@ -603,10 +671,13 @@ int main(int argc, char** argv)
         } else if (what == "frame") {
             Print("frame\n");
             manager.hovered.clear();
-            manager.tipControl = nullptr;
+            manager.tips->SetTarget(nullptr);
             manager.DropClosedModals();
             PrintInput(manager);
+        } else if (RunTips(manager, what)) {
         } else if (what == "end") {
+            manager.tips->Reset();
+            s_tipText.SetText("");
             delete controls[0];
             controls.clear();
         } else {
