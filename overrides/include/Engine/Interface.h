@@ -3,6 +3,7 @@
 #pragma once
 #include "../../exe/art_xml.h"
 #include "Drawing.h"
+#include <functional>
 #include <map>
 #include <memory>
 #include <string>
@@ -28,6 +29,7 @@ enum ControlType {
 enum ControlFlags : unsigned int {
     FLAG_LAID_OUT = 1,
     FLAG_HIDDEN = 2,
+    FLAG_EXCLUSIVE = 4, // a modal
     FLAG_LOADED = 8,
     // The anchor, and whether the control is outside its parent on that side
     FLAG_CENTER_X = 0x10, FLAG_RIGHT = 0x20, FLAG_OUTSIDE_X = 0x40,
@@ -36,14 +38,17 @@ enum ControlFlags : unsigned int {
     FLAG_ONLY_UNDER_MOUSE = 0x2000,
     FLAG_TIP_TYPE = 0x4000,
     FLAG_WATCHES_MOUSE = 0x8000,
+    FLAG_UNDER_MOUSE = 0x10000,
     FLAG_DISABLED = 0x20000,
     FLAG_NO_CLIP = 0x40000,
+    FLAG_MODAL = 0x80000,
     FLAG_FULL_WIDTH = 0x100000, FLAG_FULL_HEIGHT = 0x200000,
     // Each class has its own from here on.
     BOX_HIDDEN = 0x400000,
     IMAGE_SHARP = 0x400000,
     ANIMATION_STOPPED = 0x800000,
     GRID_AUTO_SIZE = 0x400000, GRID_ONE_STATE = 0x800000,
+    BUTTON_LEFT_DOWN = 0x400000, BUTTON_RIGHT_DOWN = 0x800000, BUTTON_MIDDLE_DOWN = 0x1000000,
     BUTTON_NO_SOUND = 0x2000000, BUTTON_HAS_TEXT = 0x8000000, BUTTON_NO_TEXTURE = 0x10000000, BUTTON_OWN_STEP = 0x20000000,
     BUTTON_TEXT_ANCHOR = 0x40000000, BUTTON_ONE_STATE = 0x80000000u,
     BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
@@ -51,7 +56,7 @@ enum ControlFlags : unsigned int {
     SLIDER_VERTICAL = 0x10000000,
     PANEL_VERTICAL = 0x400000, PANEL_DISABLES_BAR = 0x800000, PANEL_BAR_HIDDEN = 0x1000000, PANEL_HAS_FIXED = 0x2000000,
     PANEL_FULL_CLIP = 0x4000000,
-    PULL_DOWN_OPEN = 0x400000, PULL_DOWN_SCROLL_SPACE = 0x2000000, PULL_DOWN_AUTO_SIZE = 0x4000000,
+    PULL_DOWN_OPEN = 0x400000, PULL_DOWN_PRESSED = 0x1000000, PULL_DOWN_SCROLL_SPACE = 0x2000000, PULL_DOWN_AUTO_SIZE = 0x4000000,
     EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
@@ -83,6 +88,13 @@ public:
     virtual void UpdateBounds();
     // Draws the control and everything in it. The point and the alpha are its parent's.
     virtual void Draw(const DrawPass& pass, const Vec2& point, float alpha) const;
+    // Offers a message to the control and everything in it. True if one of them took it. The point is the parent's,
+    // the numbers are those that Windows sends.
+    virtual bool PassInput(unsigned int message, int wide, int extra, const Vec2& point);
+    // Whether the mouse is over the control. The point is its parent's.
+    virtual bool Contains(const Vec2& point) const;
+    virtual void MouseEnter();
+    virtual void MouseLeave();
 
     void SetOffset(Vec2 offset);
     // The screen has a new size. A control whose Size says "Full" follows it.
@@ -110,6 +122,9 @@ protected:
     void LoadStyle(const Node& node, Context* context);
     void UpdateExtent();
     void DrawChildren(const DrawPass& pass, const Vec2& point, float alpha) const;
+    bool DispatchInput(unsigned int message, int wide, int extra, const Vec2& point);
+    bool FilterMessage(unsigned int message, const Vec2& point) const;
+    void ApplyMouseOver(bool over);
     Vec2 Place(const Vec2& point) const { return Vec2(position.x + point.x, position.y + point.y); }
 };
 
@@ -162,6 +177,7 @@ public:
     void UpdatePosition() override;
     void UpdateBounds() override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
     void CalculateSize();
     // Where the next control goes, from the stack's start. `next` starts at 0 and moves on.
     Vec2 PlaceChild(const Control& child, Vec2& next) const;
@@ -206,17 +222,25 @@ private:
     unsigned int MakeRecord(DrawQueue& queue) const;
 };
 
+// Pressing a button isn't decompiled yet, so nothing calls Click.
 class ButtonBase : public Control {
 public:
+    enum Event { EVENT_LEFT_CLICK, EVENT_RIGHT_CLICK = 2, EVENT_MIDDLE_CLICK, EVENT_MOUSE_ENTER = 5, EVENT_MOUSE_LEAVE, EVENTS };
     ButtonBase() { flags |= FLAG_WATCHES_MOUSE; }
     void Layout() override;
     virtual void SetState(unsigned int value) { state = value; }
     void SetDisabled(bool disabled) override;
+    void MouseEnter() override;
+    void MouseLeave() override;
+    virtual void Click(Event event);
+    // They get the button's two numbers.
+    std::function<void(int, int)> handlers[EVENTS];
     int void1 = 0, void2 = 0;
     unsigned int state = 0;
     std::unique_ptr<Label> label;
 
 protected:
+    void Tell(Event event);
     void LoadButton(const Node& node, Context* context);
 };
 
@@ -307,6 +331,10 @@ public:
     void Layout() override;
     void SetState(unsigned int value) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    bool Contains(const Vec2& point) const override;
+    void Click(Event event) override;
+    void SetCheckAndTell(bool checked);
+    std::function<void(bool, int, int)> checkHandler;
     Picture check;
     Button button;
     TextButton text;
@@ -318,6 +346,7 @@ class RadioButton : public CheckBox {
 public:
     ControlType GetType() const override { return TYPE_RADIO; }
     void Load(const Node& node, Context* context) override;
+    void Click(Event) override {} // 006b01c0 isn't decompiled yet
     std::string group;
 };
 
@@ -332,6 +361,8 @@ public:
     void SetSize(Vec2 size) override;
     void SetState(unsigned int value) override;
     void SetValue(float value); // from 0 to 1
+    void SetValueAndTell(float value);
+    std::function<void(float, int, int)> valueHandler;
     // How much of the slider the shuttle takes up
     void SetShuttleRatio(float ratio);
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
@@ -354,6 +385,7 @@ public:
     void SetSize(Vec2 size) override;
     void RegisterNames(Context& context) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
     // After a change of what is in it
     void CalculateInternalSize();
     void SetScrollValue(float value); // from 0 to 1
@@ -377,6 +409,9 @@ public:
     void RegisterNames(Context& context) override;
     void SetDisabled(bool disabled) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
+    // Opens or closes the list.
+    void Toggle();
     // After a change of the entries
     void CalculateInternals();
     std::unique_ptr<Control> button;
@@ -386,9 +421,10 @@ public:
     unsigned int scrollThreshold = 100; // the list's largest height
     float entryWidth = 0, scrollSpace = 0;
     std::map<std::string, Node> templates; // what the entries are made from
+    const Vec2& GetKeptPoint() const { return m_keptPoint; }
 
 private:
-    // Where the list was when it was last drawn closed. It stays there while it is open.
+    // Where the list was when it was last drawn, or got input, closed. It stays there while it is open.
     mutable Vec2 m_keptPoint;
     mutable float m_keptUnknown54 = 1, m_keptDepth = 0;
     mutable Rect m_keptClip;
@@ -565,6 +601,24 @@ public:
     void FollowScreenSize(Control* control) { m_followers.push_back(control); }
     void StopFollowing(Control* control);
 
+    // Modals get input before everything else.
+    void PushModal(Control* control, bool exclusive);
+    // It stays in the list until DropClosedModals, which is for the start of a frame.
+    void PopModal(Control* control);
+    void DropClosedModals();
+    const std::vector<Control*>& GetModals() const { return m_modals; }
+    const std::vector<Control*>& GetClosedModals() const { return m_closedModals; }
+    void RemoveEntered(const Control* control);
+    // The control is going away.
+    void Forget(const Control* control);
+    static bool Exists();
+
+    Vec2 mouse;
+    // Those under the mouse that watch it: as of the last message, and those that know it. What makes the second list
+    // from the first (00686ab0) isn't decompiled yet.
+    std::vector<Control*> hovered, entered;
+    Control* tipControl = nullptr; // under the mouse
+
     int GetWidth() const { return m_width; }
     int GetHeight() const { return m_height; }
     // Kinds of controls that files asked for and that aren't ported, with how many of each.
@@ -578,6 +632,7 @@ private:
     void (*m_log)(const char* text);
     std::vector<Context*> m_screens;
     std::vector<Control*> m_followers;
+    std::vector<Control*> m_modals, m_closedModals;
     // By the interface that brings them, the last one first, then by kind
     typedef std::pair<int, int> Rank;
     std::map<Rank, std::unique_ptr<XmlDocument_004fed30>> m_skinStyles;

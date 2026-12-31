@@ -57,6 +57,7 @@
 | `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
 | `interface_drawing` | Drawing pictures and grids into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` were read from the original |
 | `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, … `006a8190`, `0069ae00`, `0069afb0`, `0068cca0`, `0068cf60`, `006b2d40` and `006b30c0` have no source and were read from the original |
+| `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, part of `f_00681d00` |
 
 Known differences:
 - The map scripts of mods aren't read (`f_007b46f0`), as mods can't be switched on yet.
@@ -80,8 +81,12 @@ Known differences:
   so a stack that holds labels is too small. The main menu's own stack holds none.
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read (`0082f580` has no source).
 - `FlipAnim`, `Line`, `ReplayMap`, `Meter`, `WorldAnchor` and `ToolTipType` are left out and counted.
-- Check boxes, radio buttons, sliders, scroll panels, edit boxes and text buttons don't react to the mouse or the keyboard. Checking a radio button doesn't uncheck the others yet.
-- Pull-downs don't open yet (`f_006adb20`, `f_006adf40`), and have no entries: scripts make those (`f_006afd30`).
+- Input works from a control down, but these have no source in civ5-decomp, so buttons can't be pressed yet:
+  `00686ab0` (hands the window's messages to the screens and finds what the mouse enters and leaves), `00693c60`, `00695240` and `00693cf0` (pressing buttons),
+  `006b6270` (dragging sliders), `006b01c0` and `006b01e0` (radio buttons), `006a2940` and `006a2cb0` (typing), `00699d40` and `0068bf30` (start animations again).
+- Edit boxes don't take the focus (`f_006a00b0`, `f_006a08c0`), as that needs the size of their text. Clicks make no sound, and tips aren't shown (`f_0067c520`).
+- Pull-downs have no entries: scripts make those (`f_006afd30`), and are told of a choice (`f_006adb20`).
+- A control that goes away is forgotten by the lists of what is under the mouse and of modals; in the original only buttons do that, and only for one list.
 - A pull-down without a button is logged; the original shows a message box and crashes.
 - The interface follows a change of the window's size once the program says so (`Manager::SetScreenSize`, the end of `00681580`); the window itself isn't there yet. Fades don't move (`0068bf80`).
 - In the original, a control that asked twice to follow the window's size is still called after it is gone. The port forgets it.

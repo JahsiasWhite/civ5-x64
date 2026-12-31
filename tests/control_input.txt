@@ -1,0 +1,1138 @@
+record 100 512 71
+record 256 128 74
+record 4 128 77
+record 100 4 87
+record 4 512 28
+record 4 4 10
+record 100 4 2
+record 100 4 61
+record 1000 4 54
+record 64 128 0
+record 2048 48 98
+record 64 512 265
+record 4 900 71
+record 256 48 74
+record 2048 4 77
+record 4 48 87
+record 100 128 28
+record 100 128 10
+record 4 512 2
+record 4 4 61
+record 100 128 54
+record 256 900 0
+record 2048 900 98
+record 2048 900 265
+texture 256 16 21 21 0
+texture 100 256 12 12 0
+texture 100 1024 1 23 16
+texture 333 1024 7 7 0
+texture 1024 1024 5 5 0
+texture 333 16 18 18 0
+texture 16 256 20 20 0
+texture 100 16 6 20 8
+texture 16 256 4 20 8
+texture 256 256 7 7 0
+texture 1024 77 21 21 0
+texture 16 256 5 5 0
+view 0.001953125 0 0 0 0 -0.00260416667 0 0 0 0 1 0 -1 1 0 1 -0.75 -0.5 -1.5 -0.890625 -1.5 -1 1 -0.71875 -1.5 1.5 1 0.28125 1 1 1 8.5 0.65625 -0.0703125 0.28125 0.453125 0.75 -0.140625 1 2 -2 0.796875 -1.75 1.5 -1.75 0.515625 -0.25 -0.25 -1.75 -0.796875 -1.5 0.75 0.25 7 0.8515625 0.5078125 -0.828125 0.5390625 -0.0234375 0.5234375
+control -1 2 155.25 1.75 <X Offset="14,29" WrapGrowth="Left" Padding="-17,118" />
+control 0 16 73.75 21.5 <X RTexStart="210,16" Offset="50,-4" VKerning="12,5" LRSize="5,30" TextureOffset="71,102" Length="27" Size="Full,Full" BranchAlpha="0" LCTexStart="242,51" StateOffsetIncrement="31,-18" LLSize="60,56" NoStateChange="1" RSize="67,34" Value=".5" HKerning="19,12" LCSize="109,6" Hidden="1" CSize="44,18" CTexStart="296,41" UCTexStart="74,186"><Shuttle ULSize="50,36" VKerning="-6,-1" CSize="65,38" TextureOffset="-6,62" BranchAlpha=".75" Offset="29,0" CTexStart="40,87" URSize="25,5" RSize="111,21" LLTexStart="25,0" LRSize="118,16" RTexStart="215,163" /></X>
+flags 1 400
+control 1 17 130.5 11.0 <X Vertical="1" Size="Full,50" HideScrollBar="0" BranchAlpha="1" FullClip="0"><UpButton Offset="-10,30" Size="192,160" BranchAlpha=".5" Color="140,13,0" StateOffsetIncrement="182,58" TextureOffset="150,99" Anchor="R,B" /><DownButton Size="30,11" BranchAlpha="0" Color="146,157,255,0" /><ScrollBar Value=".37" Anchor="L,B" Size="Full,0" RSize="78,51" Gutter="29" Color="255,178,223" Length="50" NoStateChange="0" Offset="30,24" LSize="36,14" TextureOffset="132,-54" RTexStart="69,176" LCSize="101,45" UCSize="42,14" LCTexStart="79,118" CTexStart="194,20" Vertical="0" URTexStart="238,171" ULTexStart="245,192" LRSize="105,12" LLSize="55,43" HKerning="-6,18" BranchAlpha="1"><Shuttle ULTexStart="78,38" Offset="51,-6" NoStateChange="1" LRTexStart="113,197" LSize="120,23" AutoSize="1" RSize="51,11" CSize="79,51" URSize="46,43" UCTexStart="113,200" BranchAlpha="1" LLTexStart="60,81" LTexStart="260,177" ULSize="56,45" Size="183,163" StateOffsetIncrement="192,-39" /></ScrollBar></X>
+flags 2 800
+layout
+listen 1 152
+scroll 2 1.0
+mouse 171.0 0
+pass 2 20a 120 0 0 0
+mouse 88.0 0
+pass 2 200 27 0 0 0
+mouse 148.0 80.25
+pass 2 200 13 0 -2.0 2.5
+mouse 0 0
+pass 2 20a 120 0 0 17.25
+mouse 0 115.5
+pass 2 201 13 0 0 30.0
+mouse 156.25 221.75
+pass 0 203 37 347 0 0
+mouse 111.75 97.75
+pass 0 100 13 85 60.0 39.25
+modal 0 1
+disable 0 0
+modal 0 0
+mouse 54.0 156.75
+pass 0 201 37 605 20.5 53.0
+mouse 56.5 232.75
+pass 0 20a -120 72 0 51.75
+end
+control -1 18 13.75 17.75 <X AnchorSide="I,O" AutoSizePopUp="1" Anchor="R,B" Size="142,23" Offset="51,21"><ButtonData><Button TextureOffset="-30,151" Offset="3,49" Size="152,176" /></ButtonData><GridData URSize="69,13" LCTexStart="145,80" UCSize="59,40" HKerning="-1,0" LLSize="95,53" CTexStart="232,166" Offset="51,43" Size="210,173" AutoSize="0" RTexStart="215,51" RSize="23,11" NoStateChange="0" TextureOffset="82,145" Anchor="R,B" ULSize="82,6" StateOffsetIncrement="14,69" BranchAlpha=".75" /><ScrollPanelData Vertical="1" Anchor="C,C" Disabled="0" Size="59,169" FullClip="1" HideScrollBar="0" BranchAlpha=".5"><UpButton TextureOffset="74,-1" NoStateChange="1" Size="218,156" BranchAlpha=".75" Offset="43,56"/><DownButton StateOffsetIncrement="-6,6" Size="129,100"/><ScrollBar RTexStart="207,191" UCSize="86,44" Offset="-2,9" LRTexStart="81,124" RSize="34,17" Gutter="26" CTexStart="41,70" StateOffsetIncrement="162,73" LCSize="30,8" URTexStart="127,109" Size="123,199" LLTexStart="276,60" LSize="113,18" LRSize="103,13" BranchAlpha="0" CSize="14,51" ULSize="27,40" Value=".5" Vertical="0" AutoSize="0" Color="255,0,255" LCTexStart="7,185"><Shuttle RTexStart="238,26" StateOffsetIncrement="149,-7" RSize="56,7" Size="Full,Full" LCSize="105,1" URTexStart="269,60" Offset="11,46" ULSize="5,35" LLSize="105,37" ULTexStart="54,70" CTexStart="260,11" LTexStart="287,177" AutoSize="0" URSize="45,24" LRTexStart="293,67" LSize="84,35" CSize="104,6" LRSize="5,6"/></ScrollBar></ScrollPanelData><StackData Offset="32,19" Anchor="R,B" Size="178,40" Padding="-57,113" WrapWidth="100" /></X>
+flags 0 800
+control -1 18 109.75 27.5 <X Size="176,201" SpaceForScroll="0" Offset="10,55"><ButtonData><GridButton Offset="-10,-9" LSize="32,16" UCSize="20,19" HKerning="5,17" NoClip="1" StateOffsetIncrement="149,110" URTexStart="178,176" LCSize="42,36" LRTexStart="158,104" VKerning="20,-5" URSize="54,27" LLSize="42,37" LLTexStart="84,54" /></ButtonData><GridData LSize="1,60" AutoSize="0" RSize="64,23" LLSize="19,60" CTexStart="134,171" CSize="71,37" URTexStart="76,84" NoStateChange="1" URSize="110,27" Offset="17,25" HKerning="4,-1" LCSize="51,1" LRSize="111,34" Anchor="R,C" RTexStart="240,163" LLTexStart="244,148" UCSize="83,56" Size="11,5" BranchAlpha="1" /><ScrollPanelData Hidden="0" Offset="5,27" Size="22,86" AnchorSide="I,I"><DownButton Color="109,227,255,121" TextureOffset="131,184" Offset="11,39" Size="149,201" NoStateChange="1" StateOffsetIncrement="117,83"/><ScrollBar Size="22,172" LRSize="9,40" Vertical="0" Length="281" RTexStart="161,7" LRTexStart="148,193" ULSize="10,14" LLTexStart="174,81" RSize="13,16" TextureOffset="2,66" CSize="112,11" AnchorSide="I,I" LCTexStart="23,154" VKerning="19,-1" LSize="26,16" UCTexStart="239,15" URSize="5,35" Offset="13,56" StateOffsetIncrement="67,-20" HKerning="12,16" LLSize="27,17" LTexStart="204,43"><Shuttle CSize="79,4" Size="33,75" LRTexStart="0,183" LLTexStart="56,15" LCSize="9,18" CTexStart="78,196" Offset="-3,15" LLSize="30,40" URSize="80,8" RTexStart="38,35" HKerning="3,1"/></ScrollBar></ScrollPanelData><StackData Anchor="R,T" WrapWidth="100" Size="Full,0" BranchAlpha="0" StackGrowth="Right" Padding="35,22" /></X>
+entry 0 1
+flags 1 1c00
+control -1 5 183.0 47.75 <X TextureOffset="182,163" Size="227,180" />
+entry 0 2
+control 0 16 2.75 51.75 <X CTexStart="168,109" Offset="36,13" VKerning="-9,-4" Length="50" UCTexStart="118,139" LCTexStart="103,54" Gutter="30" AutoSize="0" ULTexStart="132,57" LTexStart="39,179" WheelSteps="1" BranchAlpha="1" Size="Full,Full" LRTexStart="212,139" HKerning="15,1" Vertical="0" NoStateChange="0"><Shuttle TextureOffset="141,184" RTexStart="52,60" AutoSize="0" UCSize="16,34" StateOffsetIncrement="120,72" Offset="26,22" NoStateChange="1" LRSize="85,9" Hidden="0" VKerning="11,-6" LCTexStart="251,89" HKerning="12,15" Size="120,119" RSize="117,42" ULSize="100,6" ULTexStart="100,74" URTexStart="178,37" /></X>
+flags 3 1c00
+control 0 4 95.25 27.0 <X BranchAlpha=".75" StateOffsetIncrement="14,0" LRSize="9,27" RSize="41,18" LCTexStart="151,194" TextureOffset="59,164" URSize="100,29" CSize="18,59" LSize="103,46" AutoSize="1" ULTexStart="54,29" UCTexStart="93,10" UCSize="108,49" Anchor="R,T" HKerning="2,20" NoStateChange="0" URTexStart="69,153" Size="171,136" ULSize="97,23" />
+control -1 2 153.5 9.0 <X WrapGrowth="Bottom" Offset="5,27" Size="Full,Full" WrapWidth="0" />
+entry 1 5
+flags 5 dc00
+control 1 3 53.0 36.5 <X BranchAlpha="0" TextureOffset="142,23" LRTexStart="126,120" Offset="-2,53" NoStateChange="1" LLSize="92,59" Size="164,120" StateOffsetIncrement="183,174" RSize="46,48" VKerning="2,-5" LCTexStart="98,53" NoClip="0" LLTexStart="199,163" LRSize="22,55" UCSize="31,35" />
+flags 6 c000
+layout
+fit 1
+underlist 0 0 3
+listen 2 60
+listen 3 140
+underlist 6 1 2
+toggle 0
+mouse 40.75 78.25
+pass 0 200 13 0 0 11.75
+mouse 13.0 93.0
+pass 0 202 13 0 36.0 27.5
+mouse 0 0
+pass 0 101 27 0 0 0
+mouse 0 6.0
+pass 0 202 13 0 -6.5 -8.25
+mouse 68.0 99.5
+pass 0 200 13 0 0 0
+mouse 80.25 0
+pass 0 201 13 0 1.5 14.0
+mouse 0 102.0
+pass 0 200 27 0 0 -7.75
+toggle 1
+mouse 0 32.0
+pass 1 202 13 0 0 9.0
+mouse 4.0 0
+pass 1 101 13 0 31.5 0
+mouse 0 0
+pass 1 202 27 0 0 0
+mouse 0 139.0
+pass 1 205 27 0 23.75 0
+listen 2 13
+flags 2 400000
+enter 2
+disable 2 1
+leave 2
+listen 3 8
+flags 3 400000
+underlist 3 0 1
+enter 3
+modal 0 0
+modal 1 2
+modal 0 0
+mouse 91.25 57.75
+pass 0 20a 120 925 0 0
+end
+control -1 18 139.75 22.25 <X AnchorSide="I,O" Size="70,Full" BranchAlpha="0" Offset="17,45" SpaceForScroll="1"><ButtonData><BoxButton Color="0,91,0,255" Offset="1,-1" Size="52,35" Anchor="L,B" HideBox="1" NoClip="0" /></ButtonData><GridData URSize="23,16" RTexStart="185,109" ULTexStart="22,61" LLSize="27,18" StateOffsetIncrement="159,124" CSize="118,16" NoStateChange="1" LSize="29,43" LCTexStart="148,52" Disabled="0" Size="138,120" TextureOffset="42,-38" URTexStart="240,178" LLTexStart="160,96" LTexStart="56,135" /><ScrollPanelData BranchAlpha=".75" AutoScrollBar="1" FullClip="1" Vertical="0" Size="162,199"><UpButton Color="0,255,0,0" Size="70,Full" TextureOffset="161,116" StateOffsetIncrement="-52,38" Anchor="R,T" Offset="25,26" BranchAlpha=".5"/><DownButton Size="69,173" Anchor="R,T" Offset="20,31" NoStateChange="0"/><ScrollBar VKerning="8,7" URTexStart="277,175" Color="255,69,255" TextureOffset="119,87" LCSize="113,30" Offset="-10,-10" LLTexStart="178,95" LLSize="82,35" Vertical="0" LRSize="2,24" BranchAlpha=".5" StateOffsetIncrement="-52,65" UCTexStart="81,97" HKerning="17,-2" CTexStart="222,118" WheelSteps="1" RTexStart="72,88" NoStateChange="0" LTexStart="46,150" LSize="30,31" Length="50" AutoSize="1" UCSize="18,30" LRTexStart="222,104" URSize="2,39"/></ScrollPanelData></X>
+control -1 0 55.0 31.25 <X Color="0,0,0" Offset="35,-4" />
+entry 0 1
+control 0 0 3.75 20.75 <X BranchAlpha=".5" HideBox="1" Offset="59,15" Hidden="0" Size="150,87" />
+flags 2 1c00
+flags 2 2000
+control 1 5 116.25 10.25 <X NoStateChange="0" Size="217,29" Offset="7,-3" StateOffsetIncrement="12,63" />
+flags 3 800
+layout
+listen 3 245
+underlist 3 0 0
+toggle 0
+mouse 54.25 0
+pass 0 201 27 0 -3.75 0
+mouse 78.5 58.25
+pass 0 202 27 0 0 0
+mouse 0 49.25
+pass 0 20a -120 0 0 -13.25
+mouse 0 0
+pass 0 101 13 0 0 0
+mouse 169.0 84.25
+pass 0 205 27 0 0 -2.0
+mouse 28.75 0
+pass 0 202 13 0 0 -7.0
+mouse 0 176.0
+pass 0 205 13 0 0 30.25
+slide 0 3 -0.875
+mouse 173.25 -0.75
+pass 0 207 37 807 0 23.0
+mouse 210.75 144.25
+pass 0 247 27 69 54.5 0
+mouse 205.5 -6.25
+pass 0 100 27 848 -10.0 0
+mouse 81.0 115.75
+pass 0 202 37 142 44.75 0
+end
+control -1 18 93.5 23.75 <X Offset="48,52" Anchor="C,T" Size="71,21"><ButtonData><TextButton Size="136,211" BranchAlpha="0" Offset="7,35" Void1="0" /></ButtonData><ScrollPanelData AutoScrollBar="1" Vertical="0" HideScrollBar="0" Offset="2,22" BranchAlpha="0"><UpButton Offset="40,0" Color="0,0,255,146" StateOffsetIncrement="6,138" Size="108,48" Anchor="C,B"/><DownButton StateOffsetIncrement="1,176" TextureOffset="103,164" BranchAlpha="1" Hidden="1" NoClip="0" Color="70,255,255,47" Offset="32,58"/></ScrollPanelData><StackData Padding="116,-16" BranchAlpha="0" Offset="-7,32" Size="44,164" StackGrowth="Bottom" WrapGrowth="Down" /></X>
+control 0 9 30.25 39.25 <X Anchor="C,T" Void1="0" Size="Full,0" BranchAlpha="0" />
+control 0 17 80.0 50.75 <X Vertical="1" HideScrollBar="0" Size="70,218" Offset="52,13" FullClip="1"><UpButton Color="255,255,89" Size="186,21" StateOffsetIncrement="-53,139" Offset="37,49" BranchAlpha=".75" TextureOffset="13,73" /><DownButton StateOffsetIncrement="-59,145" NoStateChange="0" TextureOffset="191,-19" Anchor="L,B" /><ScrollBar BranchAlpha="1" LCTexStart="137,164" URTexStart="282,116" LLSize="19,52" Value=".5" Offset="35,32" CSize="80,2" Length="345" Size="170,26" LRTexStart="297,112" Anchor="C,T" VKerning="1,-8" Gutter="2" Vertical="0" UCTexStart="10,12" AutoSize="0" LCSize="56,48" LRSize="110,0" WheelSteps="0" LTexStart="123,115" URSize="26,7"><Shuttle LTexStart="129,143" UCTexStart="98,179" Size="30,211" URSize="42,38" LSize="63,55" CTexStart="18,104" NoStateChange="1" LCTexStart="239,31" CSize="7,41" AnchorSide="I,O" HKerning="10,16" LRSize="9,59" LLSize="58,40" AutoSize="0" ULTexStart="260,97" VKerning="6,7" Offset="3,0" /></ScrollBar></X>
+control -1 0 86.0 15.0 <X Color="255,0,255,255" BranchAlpha="1" Size="228,249" Hidden="1" Offset="44,40" />
+entry 0 3
+flags 3 1c00
+control 0 10 191.25 55.0 <X Size="115,9" BranchAlpha="1" ButtonSize="28,136" IsChecked="0" Offset="-9,-8" CheckSize="0,279" TextOffset="48,-21" />
+flags 4 4000
+control 1 2 17.0 24.75 <X Padding="-48,56" Offset="17,57" Size="62,59" WrapGrowth="Top" StackGrowth="Right" BranchAlpha=".75" Anchor="R,B" />
+flags 5 4000
+control 0 13 99.0 43.0 <X HideBox="1" Color="0,255,0,255" BranchAlpha=".75" Size="229,245" />
+flags 6 4000
+control 6 16 9.0 40.0 <X LTexStart="50,32" CSize="36,6" TextureOffset="177,-53" Length="20" ULTexStart="122,68" LRTexStart="95,86" LCSize="118,0" LRSize="105,56" UCTexStart="15,133" Size="76,226" WheelSteps="0" AnchorSide="I,I" URSize="80,28" ULSize="68,22" LLSize="11,1" RTexStart="86,144" HKerning="11,13" Value=".5" CTexStart="19,71" AutoSize="0" LCTexStart="286,55" LSize="82,39" URTexStart="290,119"><Shuttle LTexStart="276,6" LCSize="14,6" ULSize="73,13" URSize="117,17" UCTexStart="140,9" LCTexStart="66,50" TextureOffset="85,20" HKerning="4,2" LLTexStart="95,98" CTexStart="162,23" VKerning="17,16" URTexStart="153,173" UCSize="63,45" CSize="27,60" Size="Full,Full" /></X>
+flags 7 4000
+layout
+underlist 3 0 1
+listen 4 152
+underlist 4 0 4
+listen 6 247
+underlist 6 0 2
+listen 7 138
+underlist 7 0 6
+listen 1 255
+flags 1 800000
+underlist 1 0 4
+enter 1
+disable 1 1
+leave 1
+listen 4 255
+flags 4 1000000
+enter 4
+disable 4 1
+flags 4 9c00
+mouse 0 0
+pass 4 20a 120 0 0 37.75
+mouse 0 0
+pass 4 201 27 0 14.25 -8.25
+mouse 0 0
+pass 4 200 13 0 0 0
+mouse 115.5 78.0
+pass 4 201 27 0 0 0
+mouse 0 0
+pass 5 200 27 0 22.0 0
+mouse 91.75 0
+pass 5 200 13 0 32.5 28.25
+enter 4
+mouse 151.5 178.25
+pass 0 201 27 328 -12.75 23.5
+frame
+mouse 231.75 127.0
+pass 0 204 37 86 -2.25 0
+mouse 201.5 16.5
+pass 6 245 27 346 0 0
+enter 5
+mouse 127.5 80.5
+pass 0 20a 120 506 0 49.25
+mouse 203.0 87.25
+pass 0 209 37 992 0 0
+mouse 76.5 196.25
+pass 0 20a -120 607 0 7.0
+mouse 27.25 13.25
+pass 0 203 27 59 -0.5 0
+end
+control -1 2 171.75 22.25 <X AnchorSide="O,I" Size="70,Full" Offset="23,-7" />
+flags 0 8000
+control 0 3 59.25 23.0 <X RSize="28,32" LTexStart="112,90" Size="80,225" URTexStart="261,115" UCSize="44,37" NoStateChange="0" HKerning="-4,17" Offset="31,57" URSize="120,32" ULSize="32,47" ULTexStart="284,13" CTexStart="47,140" CSize="55,47" LSize="44,45" LLSize="86,56" />
+control 0 14 8.75 53.75 <X IsChecked="0" Size="Full,Full" CheckSize="227,0" TextAnchorSide="I,I" RadioGroup="one" CheckTextureOffset="-5,190" Offset="44,55" ButtonSize="41,221" />
+flags 2 8000
+flags 2 20000
+control 2 18 194.25 49.75 <X Offset="53,51" AutoSizePopUp="0" ScrollThreshold="400" BranchAlpha=".5" SpaceForScroll="1"><ButtonData><BoxButton HideBox="1" BranchAlpha="0" Hidden="1" Offset="24,9" Size="44,113" Anchor="C,C" /></ButtonData><GridData ULTexStart="145,129" URSize="11,13" LRSize="75,58" HKerning="15,9" NoStateChange="1" Size="179,246" CTexStart="21,124" UCTexStart="184,58" LTexStart="84,118" CSize="42,31" RTexStart="286,64" Anchor="R,B" RSize="16,31" BranchAlpha="0" /><ScrollPanelData Vertical="0" AutoScrollBar="1"><UpButton StateOffsetIncrement="22,23" Size="36,13" Disabled="1"/><DownButton Size="Full,0" StateOffsetIncrement="157,165" Disabled="0"/><ScrollBar UCSize="69,33" UCTexStart="173,43" Vertical="0" LCTexStart="268,137" HKerning="12,3" AutoSize="0" WheelSteps="0" Value="-1" LRSize="89,44" Offset="53,33" LTexStart="158,177" NoStateChange="1" Color="0,150,255,255" ULSize="75,55" URTexStart="64,167" RSize="109,21" Size="168,83" Gutter="-1" RTexStart="11,92" ULTexStart="199,165" Anchor="L,C"><Shuttle NoStateChange="0" VKerning="-7,6" UCSize="82,55" URSize="65,22" LTexStart="85,100" StateOffsetIncrement="36,117" URTexStart="263,188" LRTexStart="132,86" RSize="93,54" HKerning="0,14" LLTexStart="265,18" LCSize="91,26" BranchAlpha="0" LSize="120,60" LLSize="68,39" LCTexStart="76,86" Offset="56,-5" Size="16,131"/></ScrollBar></ScrollPanelData><StackData Size="39,34" Padding="192,59" WrapGrowth="Right" /></X>
+flags 3 400
+layout
+fit 3
+underlist 1 0 2
+underlist 3 1 3
+leave 0
+mouse 228.75 120.0
+pass 0 20a -120 309 24.5 27.0
+click 3 1 3
+click 3 2 0
+leave 1
+mouse 239.5 154.75
+pass 0 204 37 545 56.5 50.0
+slide 3 3 0.5
+mouse 147.5 199.0
+pass 0 247 13 777 -10.75 0
+mouse 194.25 214.25
+pass 0 207 27 348 25.5 37.0
+end
+control -1 17 73.75 5.75 <X Offset="-1,28" Anchor="C,B" AutoScrollBar="0" FullClip="1" Size="28,131"><UpButton BranchAlpha="1" Color="255,63,42,0" Offset="14,12" /><DownButton Anchor="R,B" NoStateChange="1" TextureOffset="-12,173" Offset="38,24" Size="151,110" BranchAlpha=".5" /><ScrollBar URTexStart="17,151" LRTexStart="149,22" Color="0,255,255,195" TextureOffset="71,-49" Length="50" Value=".37" HKerning="7,16" LRSize="105,8" UCTexStart="92,85" ULSize="104,39" CTexStart="171,80" Size="178,30" WheelSteps="1" BranchAlpha="0" Offset="54,43" CSize="13,8" LTexStart="37,75" NoStateChange="0" Gutter="-8" RSize="69,53" Anchor="L,B"><Shuttle AutoSize="0" RSize="31,3" VKerning="16,16" LCSize="10,24" LLTexStart="127,112" UCTexStart="21,137" LCTexStart="136,88" BranchAlpha=".5" LTexStart="131,30" CSize="113,55" ULSize="72,28" LLSize="57,40" LRSize="24,38" URSize="7,38" HKerning="19,3" URTexStart="78,15" LSize="110,50" /></ScrollBar></X>
+flags 0 8000
+control 0 0 159.25 7.0 <X Anchor="L,B" BranchAlpha="0" Offset="-10,5" Size="112,75" Color="0,228,255,255" HideBox="1" />
+flags 1 4000
+control 0 9 82.5 37.5 <X Offset="32,41" BranchAlpha=".5" Void1="0" Anchor="R,C" Size="236,191" />
+flags 2 800
+layout
+listen 2 65
+scroll 0 0.875
+mouse 0 90.5
+pass 0 200 27 0 0 0
+mouse 156.0 0
+pass 0 201 13 0 0 -18.25
+mouse 0 0
+pass 0 20a 120 0 0 0
+mouse 0 195.0
+pass 0 201 27 0 0 36.75
+mouse 0 0
+pass 0 200 13 0 0 0
+flags 2 800000
+underlist 2 1 0
+enter 2
+leave 2
+enter 2
+click 2 0 0
+mouse 85.5 79.25
+pass 0 202 27 210 0 0
+mouse 18.5 208.5
+pass 0 204 27 104 0 2.0
+mouse 179.75 220.75
+pass 0 204 37 977 0 0
+mouse 68.0 43.0
+pass 0 20a 240 622 0 0
+mouse 243.75 10.25
+pass 0 245 13 49 19.25 54.75
+enter 1
+mouse 113.5 86.25
+pass 1 201 27 56 36.0 0
+mouse 137.5 75.75
+pass 0 200 27 547 20.75 50.75
+click 0 1 2
+leave 2
+leave 0
+end
+control -1 17 97.25 40.25 <X AnchorSide="O,O" Size="112,199" Vertical="1" BranchAlpha=".75" Anchor="R,T" NoClip="1"><DownButton Size="230,186" StateOffsetIncrement="68,-3" Color="167,0,0" BranchAlpha="0" /><ScrollBar Length="50" Size="70,Full" URTexStart="175,189" UCTexStart="200,31" WheelSteps="0" Color="0,73,0" Offset="56,51" StateOffsetIncrement="98,22" Gutter="-7" CSize="118,17" AutoSize="0" UCSize="85,45" TextureOffset="30,59" LCSize="105,35" LRTexStart="29,181" URSize="3,33" VKerning="6,8" Hidden="1" Disabled="1" BranchAlpha="0" LSize="47,27" LLTexStart="52,141" /></X>
+control 0 2 176.25 8.0 <X WrapGrowth="Top" Offset="-4,39" Padding="171,69" Disabled="0" WrapWidth="300" Size="Full,Full" />
+flags 1 1c00
+control 1 0 52.25 39.25 <X Offset="2,56" Size="26,80" Color="255,150,0" HideBox="0" />
+control 1 3 39.75 57.0 <X URSize="73,2" LTexStart="153,94" LLTexStart="142,48" AutoSize="0" CTexStart="96,153" Anchor="C,B" LCSize="49,47" HKerning="0,18" LLSize="3,9" UCTexStart="260,17" LSize="39,26" TextureOffset="174,115" LCTexStart="23,12" URTexStart="161,171" NoStateChange="0" LRSize="51,58" VKerning="4,9" BranchAlpha="0" Offset="-2,-4" />
+flags 3 dc00
+control 0 13 127.25 22.5 <X Disabled="0" Color="255,0,73,0" Size="70,Full" BranchAlpha="1" />
+control 4 3 162.0 31.25 <X UCSize="28,58" URTexStart="271,101" CTexStart="290,166" UCTexStart="220,21" ULSize="12,12" Size="Full,Full" LSize="113,28" CSize="65,57" BranchAlpha="0" ULTexStart="118,88" Offset="16,43" AutoSize="0" LRTexStart="46,63" LLSize="111,46" StateOffsetIncrement="-29,-21" LRSize="71,22" />
+flags 5 dc00
+control 4 18 139.0 32.5 <X AutoSizePopUp="0" SpaceForScroll="0" Offset="15,37" Anchor="C,T" ScrollThreshold="110" AnchorSide="O,I" Size="70,Full" BranchAlpha="0"><ButtonData><GridButton Color="255,255,0,255" Offset="46,35" HKerning="15,14" AutoSize="0" NoStateChange="0" CSize="56,28" ULTexStart="8,23" LRSize="89,21" RSize="69,51" UCTexStart="260,134" UCSize="80,4" StateOffsetIncrement="173,145" URSize="105,29" TextureOffset="82,90" LLTexStart="0,151" RTexStart="152,199" VKerning="-4,6" Size="32,243" LRTexStart="14,137" LSize="107,20" /></ButtonData><GridData LTexStart="24,55" CTexStart="109,18" RTexStart="22,58" UCSize="13,48" LLSize="113,55" LCTexStart="129,64" UCTexStart="168,10" ULSize="68,41" Size="186,94" ULTexStart="225,161" RSize="4,33" LSize="45,36" TextureOffset="136,-13" LLTexStart="132,127" AutoSize="0" StateOffsetIncrement="-52,124" Anchor="C,T" URTexStart="177,95" LCSize="26,11" Offset="48,-2" /><ScrollPanelData FullClip="0" Offset="60,27" Vertical="0" Size="69,145" BranchAlpha="1" NoClip="1"><UpButton Offset="60,11" StateOffsetIncrement="-19,4" NoStateChange="1" Color="0,255,0,86"/><DownButton TextureOffset="-26,-55" StateOffsetIncrement="42,141" Size="66,68" Offset="44,13"/><ScrollBar URTexStart="185,80" StateOffsetIncrement="100,-50" LCSize="19,30" Size="162,135" Length="300" LRTexStart="286,119" Color="80,21,255" NoStateChange="0" HKerning="1,-3" LTexStart="35,61" WheelSteps="0" UCTexStart="91,200" CTexStart="69,126" ULSize="99,13" TextureOffset="146,153" Offset="7,45" RSize="16,4" ULTexStart="2,64" LLTexStart="239,137" URSize="0,50"/></ScrollPanelData><StackData WrapWidth="0" Offset="20,23" StackGrowth="Top" WrapGrowth="Left" Padding="94,-19" /></X>
+flags 6 c000
+control -1 2 190.75 21.5 <X AnchorSide="I,O" Offset="48,24" WrapGrowth="Down" BranchAlpha="1" Hidden="0" Size="15,136" WrapWidth="0" />
+entry 6 7
+control -1 9 76.5 59.25 <X Size="91,179" Offset="40,25" Anchor="C,B" Void1="1" />
+entry 6 8
+layout
+fit 6
+underlist 0 1 2
+underlist 5 0 4
+mouse 0 0
+pass 1 201 13 0 0 0
+mouse 3.0 0
+pass 1 20a -120 0 0 0
+mouse 38.0 -6.75
+pass 7 200 27 0 9.0 -5.75
+mouse 38.0 0
+pass 7 201 27 0 39.0 0
+disable 4 0
+toggle 6
+flags 6 0
+toggle 6
+flags 6 0
+enter 2
+mouse 94.75 47.5
+pass 0 209 37 240 46.5 0
+end
+control -1 2 78.25 39.75 <X WrapWidth="0" WrapGrowth="Up" />
+control 0 18 74.5 10.75 <X AnchorSide="O,I" ScrollThreshold="0" Size="150,55" SpaceForScroll="0" Disabled="0" Offset="-9,31"><ButtonData><Button BranchAlpha=".5" NoStateChange="0" Offset="40,-1" /></ButtonData><GridData LLSize="14,37" TextureOffset="152,77" CSize="10,14" ULSize="44,32" CTexStart="21,19" Anchor="R,T" UCSize="20,54" RSize="1,52" Offset="-7,36" LSize="2,27" Size="Full,50" LRSize="1,7" LTexStart="140,43" /></X>
+layout
+underlist 1 1 1
+mouse 66.75 152.0
+pass 0 20a -120 0 0 0
+mouse 22.0 0
+pass 0 200 13 0 0 0
+click 1 4 2
+leave 0
+mouse 52.5 78.25
+pass 0 200 27 697 0 0
+slide 1 3 0.0
+end
+control -1 0 102.5 56.75 <X Anchor="L,C" Color="0,255,168,255" Offset="31,38" Size="Full,50" />
+flags 0 800
+control 0 2 178.25 50.75 <X AnchorSide="O,O" Anchor="C,C" WrapGrowth="Left" Padding="186,94" Offset="27,11" BranchAlpha=".75" Size="195,103" />
+flags 1 4000
+control 0 3 134.75 29.5 <X Anchor="C,B" CTexStart="300,31" CSize="63,41" NoStateChange="1" UCSize="42,29" LLSize="43,17" Offset="55,39" LTexStart="132,49" URTexStart="210,128" RSize="58,34" BranchAlpha=".75" ULTexStart="33,110" VKerning="11,4" RTexStart="200,163" AutoSize="0" ULSize="43,27" TextureOffset="163,22" Size="84,190" StateOffsetIncrement="12,84" />
+flags 2 4000
+control 1 2 42.25 26.75 <X Size="169,217" WrapGrowth="Down" WrapWidth="300" Offset="47,-8" StackGrowth="Bottom" />
+flags 3 dc00
+layout
+underlist 0 1 0
+mouse 0 117.5
+pass 1 20a -120 0 0 0
+mouse 43.0 68.25
+pass 1 200 13 0 0 0
+mouse 64.0 16.25
+pass 0 245 27 375 38.5 51.75
+mouse 148.0 24.75
+pass 1 20a 240 265 35.75 0
+frame
+mouse 119.25 83.25
+pass 0 247 13 603 43.5 43.0
+disable 0 1
+end
+control -1 0 41.5 6.25 <X HideBox="1" />
+flags 0 800
+control 0 16 135.0 46.25 <X AnchorSide="O,O" UCTexStart="195,128" Color="197,255,247,0" URTexStart="189,8" Length="858" LCTexStart="97,180" CTexStart="256,42" AutoSize="0" BranchAlpha="0" Gutter="26" Size="Full,Full" URSize="35,53" WheelSteps="1" LLSize="109,60" LLTexStart="56,182" RTexStart="129,98" RSize="17,0" LTexStart="107,184" LRTexStart="295,194" TextureOffset="123,154" CSize="36,29" ULSize="103,1" ULTexStart="152,124" VKerning="0,18" StateOffsetIncrement="69,173" LSize="51,39" HKerning="14,11" LRSize="7,0" UCSize="110,38"><Shuttle RSize="30,39" ULSize="101,8" CTexStart="147,43" BranchAlpha=".75" Size="102,162" LRTexStart="220,26" ULTexStart="54,114" URSize="68,23" StateOffsetIncrement="126,-25" LTexStart="138,26" VKerning="4,-9" LCTexStart="259,137" LLSize="75,37" LCSize="117,59" UCSize="34,12" LSize="67,45" LLTexStart="104,83" HKerning="-5,-2" /></X>
+flags 1 800
+control 0 10 168.5 19.5 <X TextOffset="-47,170" CheckOffset="61,131" CheckTextureOffset="26,95" ButtonSize="36,99" IsChecked="1" Offset="14,10" Size="140,3" />
+flags 2 4000
+control 0 3 41.5 22.75 <X HKerning="11,-6" URTexStart="94,145" CSize="51,46" LRTexStart="46,148" ULTexStart="263,130" RTexStart="293,33" TextureOffset="21,60" NoStateChange="1" Offset="6,55" LCSize="39,26" LTexStart="44,48" URSize="115,22" CTexStart="131,4" ULSize="94,55" LRSize="91,33" BranchAlpha="0" />
+flags 3 1c00
+layout
+listen 1 92
+disable 1 1
+leave 1
+mouse 44.5 243.0
+pass 3 20a 120 744 58.75 0
+enter 0
+mouse 119.75 180.5
+pass 0 209 27 601 0 22.0
+mouse 130.0 227.75
+pass 0 205 27 230 -19.25 10.5
+check 2 0
+mouse 234.0 77.75
+pass 2 20a 240 5 42.75 0
+click 2 0 3
+end
+control -1 17 139.25 8.75 <X HideScrollBar="0" Vertical="1" BranchAlpha=".5" Offset="7,47" FullClip="1"><UpButton Disabled="1" Size="Full,50" Offset="13,4" StateOffsetIncrement="21,-42" /><DownButton Size="138,48" Offset="-2,48" NoStateChange="0" StateOffsetIncrement="196,-58" /><ScrollBar LRSize="8,25" Offset="28,24" Size="36,130" LSize="107,44" LTexStart="183,54" LLTexStart="18,25" StateOffsetIncrement="-19,-8" NoStateChange="0" Color="0,0,255" WheelSteps="0" ULTexStart="80,12" Value=".37" RTexStart="272,171" UCTexStart="47,167" VKerning="12,-9" TextureOffset="171,10" HKerning="-7,13" LCTexStart="202,124" Gutter="17" Vertical="0" LRTexStart="196,62" CTexStart="124,59"><Shuttle RSize="27,20" AutoSize="0" VKerning="1,-7" Anchor="C,B" AnchorSide="I,I" RTexStart="226,127" Size="245,220" ULSize="85,5" LCSize="101,58" StateOffsetIncrement="170,83" UCTexStart="178,17" URTexStart="128,85" Offset="13,11" LTexStart="10,114" URSize="74,43" LSize="65,18" NoStateChange="1" /></ScrollBar></X>
+control 0 16 141.75 45.0 <X LTexStart="152,19" Size="50,70" LLTexStart="202,7" BranchAlpha="0" LSize="60,9" URSize="33,50" LLSize="40,40" NoStateChange="0" URTexStart="214,145" AnchorSide="O,O" TextureOffset="-58,73" Vertical="0" Color="0,164,49,174" LRSize="111,19" UCSize="18,38" CSize="84,17" StateOffsetIncrement="97,110" HKerning="-4,19" ULTexStart="114,20" Value=".37" CTexStart="49,27" LRTexStart="200,125"><Shuttle UCSize="3,40" CSize="44,18" Size="73,125" NoStateChange="0" URTexStart="66,76" RSize="111,19" UCTexStart="32,86" LTexStart="259,1" CTexStart="1,29" LLTexStart="178,81" Anchor="C,C" RTexStart="65,129" LSize="107,28" LRSize="17,12" ULTexStart="283,163" HKerning="13,3" LRTexStart="92,148" AutoSize="0" StateOffsetIncrement="162,-1" URSize="45,15" LLSize="112,11" ULSize="119,36" LCTexStart="137,21" /></X>
+control 1 13 109.5 34.25 <X Offset="5,27" HideBox="0" Size="Full,50" Disabled="0" Color="0,81,255" />
+flags 2 dc00
+control 2 0 31.0 53.5 <X Offset="11,38" Anchor="L,T" />
+control 0 15 67.0 24.25 <X Size="241,11" MaxLength="32" BranchAlpha="1" Offset="59,20" CursorColor="108,255,0,0" />
+control 0 17 54.0 5.75 <X Offset="51,11" HideScrollBar="0" Anchor="C,T" Vertical="0" AutoScrollBar="0" Hidden="1"><UpButton Offset="18,52" BranchAlpha="0" Size="70,Full" /><DownButton NoClip="1" TextureOffset="-2,144" Color="160,0,255,21" Size="91,75" StateOffsetIncrement="57,133" BranchAlpha=".75" Offset="25,11" /><ScrollBar CTexStart="42,86" Hidden="0" URTexStart="136,68" LCTexStart="284,191" WheelSteps="0" VKerning="-5,19" Gutter="10" LCSize="92,50" LRTexStart="7,152" Anchor="L,T" Vertical="0" Length="300" LLSize="77,22" Color="255,255,0,255" Offset="7,-6" LSize="116,28" Size="Full,Full" UCSize="17,35" LRSize="14,35" /></X>
+control 0 5 35.75 11.0 <X NoStateChange="0" Offset="21,46" StateOffsetIncrement="186,89" Color="255,255,0,0" Size="90,126" Anchor="L,C" TextureOffset="137,-15" />
+control 5 18 17.75 38.75 <X ScrollThreshold="400" AutoSizePopUp="0" Anchor="R,C" BranchAlpha=".75" Disabled="0" Offset="-5,52" Size="88,130" SpaceForScroll="1" NoClip="1"><ButtonData><Button Color="255,255,255" NoStateChange="0" Size="239,143" TextureOffset="128,56" AnchorSide="I,O" /></ButtonData><GridData ULSize="59,54" AutoSize="0" Offset="17,4" ULTexStart="172,94" LSize="110,29" Hidden="1" RTexStart="291,62" URSize="49,38" Size="242,136" UCSize="25,33" TextureOffset="132,-3" CSize="27,15" StateOffsetIncrement="182,128" RSize="64,2" VKerning="7,9" LCTexStart="192,200" BranchAlpha=".75" /><ScrollPanelData HideScrollBar="0" Vertical="1" Offset="52,27" BranchAlpha=".5" AutoScrollBar="1"><UpButton StateOffsetIncrement="188,170" Offset="10,38" Color="255,0,93" NoStateChange="1" Size="243,192" TextureOffset="135,51" BranchAlpha=".75"/><DownButton Color="0,0,0,255" Offset="44,11" NoStateChange="0" Size="Full,50"/><ScrollBar LCSize="65,51" LLTexStart="295,103" NoStateChange="0" Length="300" RSize="116,13" LCTexStart="217,87" StateOffsetIncrement="30,30" Gutter="3" LRTexStart="200,12" Offset="43,59" Size="8,127" LRSize="115,49" Hidden="0" Color="211,0,0,255" LTexStart="256,159" ULSize="108,42" UCSize="44,25" VKerning="15,15" URSize="119,51" TextureOffset="49,110"/></ScrollPanelData><StackData Offset="37,39" WrapGrowth="Bottom" WrapWidth="300" StackGrowth="Up" Anchor="R,T" Size="45,17" BranchAlpha=".5" /></X>
+flags 7 c000
+layout
+fit 7
+underlist 1 0 5
+listen 2 200
+underlist 3 1 0
+underlist 4 1 7
+underlist 5 1 3
+scroll 5 0.5
+listen 6 109
+underlist 7 0 3
+scroll 0 0.625
+mouse 0 0
+pass 0 201 13 0 0 15.25
+mouse 49.0 0
+pass 0 200 13 0 2.0 11.5
+mouse 0 0
+pass 0 20a 120 0 -3.75 0
+mouse 114.0 19.0
+pass 0 20a -120 0 0 0
+mouse 0 113.0
+pass 0 20a 120 0 5.0 0
+mouse 107.0 -3.25
+pass 5 20a 120 0 1.25 0
+mouse -8.75 0
+pass 5 20a 120 0 0 0
+mouse 114.75 0
+pass 5 20a 120 0 -13.0 6.75
+mouse 12.0 9.0
+pass 5 201 27 0 0 0
+mouse 46.0 0
+pass 5 201 13 0 -11.0 0
+listen 6 4
+underlist 6 1 0
+enter 6
+enter 6
+toggle 7
+mouse 0 0
+pass 7 201 27 0 0 0
+mouse 32.0 0
+pass 7 200 27 0 0 10.5
+mouse 0 -8.0
+pass 7 201 27 0 0 -18.25
+mouse 0 0
+pass 7 101 27 0 17.75 14.0
+mouse 0 122.0
+pass 7 20a 120 0 -17.5 12.0
+modal 0 0
+mouse 237.0 212.75
+pass 4 200 37 480 0 39.25
+mouse 132.75 7.75
+pass 5 204 37 116 0 0
+mouse 213.75 113.75
+pass 0 200 37 131 53.25 17.75
+toggle 7
+mouse 71.75 1.25
+pass 0 200 13 995 0 -12.75
+enter 2
+mouse 139.25 25.0
+pass 0 100 37 330 0 0
+mouse 106.25 241.5
+pass 0 200 27 540 49.75 0
+end
+control -1 17 128.0 28.5 <X AnchorSide="I,O" Vertical="0" Size="45,49" FullClip="1" NoClip="1" HideScrollBar="0" Offset="43,60"><UpButton Size="208,19" BranchAlpha=".5" NoStateChange="1" Color="255,252,66,255" /><DownButton NoStateChange="0" Size="4,214" StateOffsetIncrement="117,-10" Offset="30,-10" /><ScrollBar LTexStart="67,199" Size="223,81" UCTexStart="47,176" NoStateChange="1" Offset="36,39" LCSize="93,17" LRTexStart="64,149" ULTexStart="191,96" URSize="68,56" WheelSteps="1" HKerning="-5,11" Length="300" Value="1" ULSize="120,40" LCTexStart="264,44" RTexStart="110,77" CSize="56,44" RSize="8,1" LSize="112,24" UCSize="22,1" Anchor="C,B" LLSize="109,32" LRSize="52,17" VKerning="14,-8" CTexStart="241,184" /></X>
+flags 0 4000
+control 0 2 13.75 55.75 <X Size="53,149" AnchorSide="I,O" Anchor="L,B" Padding="189,120" BranchAlpha="1" WrapWidth="300" />
+flags 1 1c00
+layout
+scroll 0 0.875
+mouse 33.0 0
+pass 0 20a -120 0 11.75 0
+mouse 105.0 73.75
+pass 0 20a 120 0 0 -7.25
+mouse 87.5 46.0
+pass 0 20a 120 0 0 12.75
+mouse 0 3.5
+pass 0 20a 120 0 0 0
+mouse 107.0 117.0
+pass 0 200 13 0 30.25 0
+mouse 0 42.5
+pass 1 20a -120 0 0 0
+mouse 66.75 96.0
+pass 1 20a -120 0 23.75 0
+enter 0
+enter 1
+click 0 2 0
+click 0 2 0
+modal 0 2
+mouse 194.0 167.0
+pass 0 209 27 661 0 0
+enter 0
+mouse 40.75 12.75
+pass 1 101 27 707 0 0
+modal 0 2
+end
+control -1 2 187.0 34.25 <X WrapGrowth="Up" WrapWidth="300" Offset="40,58" Anchor="L,C" Padding="84,93" />
+control 0 16 20.25 54.75 <X Color="0,30,0" AutoSize="1" BranchAlpha=".75" CSize="100,14" ULSize="31,53" Value=".5" LTexStart="205,75" HKerning="19,8" AnchorSide="I,O" TextureOffset="120,31" LRTexStart="26,12" VKerning="5,11" Gutter="5" LRSize="36,21" Anchor="C,T" URTexStart="278,106" RSize="57,16" URSize="8,12" Length="653" LCSize="111,6" Size="70,Full"><Shuttle RSize="75,27" Offset="56,-3" LRTexStart="224,105" URTexStart="70,175" CSize="12,34" LLTexStart="139,132" StateOffsetIncrement="109,121" VKerning="14,9" Anchor="L,C" URSize="117,53" ULTexStart="144,46" Size="38,163" LCTexStart="83,130" RTexStart="63,87" ULSize="81,28" NoStateChange="1" LRSize="36,40" UCSize="39,46" LCSize="94,9" /></X>
+flags 1 400
+control 0 15 82.5 16.5 <X CursorColor="0,0,0,160" Size="239,196" BranchAlpha="0" Offset="9,53" MaxLength="32" Anchor="R,C" />
+control 1 3 137.5 1.25 <X LCSize="71,39" NoStateChange="1" RSize="53,22" Anchor="R,C" BranchAlpha="1" ULTexStart="201,86" LCTexStart="53,162" URTexStart="245,53" LLTexStart="103,172" HKerning="-9,11" LSize="91,45" VKerning="8,-1" AutoSize="1" Size="209,127" Offset="51,10" CSize="115,57" UCTexStart="154,34" />
+control 3 1 151.5 41.75 <X Color="255,0,0" BranchAlpha="0" AnchorSide="I,I" Sampler="Linear" StretchMode="UniformToFill" Offset="39,0" />
+flags 4 800
+control 1 4 146.75 52.0 <X ULSize="11,27" LCTexStart="145,170" RSize="35,20" UCTexStart="261,120" URSize="68,44" UCSize="92,15" Size="130,12" BranchAlpha=".5" ULTexStart="121,8" RTexStart="293,14" HKerning="3,17" TextureOffset="135,167" VKerning="8,7" NoStateChange="1" LRTexStart="191,104" LLSize="95,55" Offset="60,0" AutoSize="1" />
+flags 5 4000
+control 1 5 196.75 18.5 <X Size="Full,50" StateOffsetIncrement="8,178" Offset="-10,59" NoClip="0" Color="0,121,255" />
+flags 6 4000
+layout
+listen 1 223
+underlist 2 1 4
+listen 5 27
+underlist 5 1 3
+listen 6 49
+flags 1 1000000
+underlist 1 1 4
+enter 1
+mouse 56.0 4.0
+pass 3 200 27 0 0 0
+mouse 60.0 0
+pass 3 20a 120 0 0 28.0
+leave 5
+listen 6 255
+flags 6 1000000
+underlist 6 0 5
+enter 6
+leave 6
+mouse 174.0 21.25
+pass 0 20a 120 20 44.5 0
+frame
+click 6 0 0
+disable 4 0
+leave 5
+mouse 95.0 -2.0
+pass 0 202 27 624 0 0
+mouse 106.75 75.5
+pass 0 200 27 107 52.0 0
+end
+control -1 2 112.75 52.75 <X NoClip="0" />
+flags 0 1c00
+control 0 3 199.5 16.75 <X CSize="86,28" LTexStart="18,80" LSize="103,5" StateOffsetIncrement="128,-43" URSize="25,19" NoStateChange="0" LCSize="71,46" LLSize="27,32" URTexStart="4,94" TextureOffset="156,-12" LLTexStart="134,196" ULTexStart="293,71" LRSize="81,59" Size="116,221" UCSize="38,3" ULSize="72,44" />
+control 0 2 23.5 3.25 <X StackGrowth="Bottom" BranchAlpha=".5" WrapWidth="300" AnchorSide="I,I" />
+flags 2 2
+control 1 9 156.75 52.25 <X AnchorSide="I,O" Offset="28,60" Anchor="L,C" Size="104,241" />
+flags 3 4000
+control 1 18 61.75 19.0 <X ScrollThreshold="0" Offset="26,56" AutoSizePopUp="1" Size="Full,0" Anchor="C,B"><ButtonData><BoxButton Size="Full,0" Color="255,0,255" HideBox="1" BranchAlpha="0" /></ButtonData><GridData AutoSize="0" LCSize="22,54" StateOffsetIncrement="13,156" URTexStart="34,131" LLSize="7,46" RSize="87,21" Offset="54,-9" CSize="25,17" HKerning="18,9" URSize="62,48" Size="34,119" ULSize="31,28" LLTexStart="69,34" BranchAlpha="1" Anchor="C,C" TextureOffset="147,-9" LCTexStart="51,162" VKerning="3,-4" ULTexStart="138,74" /><ScrollPanelData NoClip="0" FullClip="0" BranchAlpha=".75" AutoScrollBar="1" Size="114,137"><DownButton Size="3,105" BranchAlpha="0" StateOffsetIncrement="191,-59" Color="255,0,255,0" NoStateChange="0" Offset="46,-10" TextureOffset="4,15"/><ScrollBar UCTexStart="290,84" TextureOffset="51,175" Offset="10,56" Length="50" LLSize="57,49" ULTexStart="145,37" UCSize="28,32" Vertical="0" RTexStart="253,111" LLTexStart="101,3" URTexStart="138,175" Color="0,0,0,0" VKerning="-7,16" RSize="102,38" Value="1" Size="57,58" CSize="65,26" LRTexStart="223,6" NoStateChange="0" URSize="12,20"/></ScrollPanelData><StackData Disabled="0" Size="Full,Full" WrapGrowth="Bottom" WrapWidth="100" Padding="96,160" Offset="32,23" StackGrowth="Left" BranchAlpha=".5" /></X>
+control 4 14 58.25 30.25 <X CheckSize="107,273" Size="Full,0" TextAnchorSide="I,O" RadioGroup="one" ButtonSize="0,399" TextOffset="142,-33" IsChecked="0" />
+control 3 2 94.5 58.25 <X Size="173,211" Anchor="R,T" WrapWidth="0" />
+layout
+fit 4
+listen 3 28
+listen 5 112
+underlist 5 0 6
+underlist 6 0 4
+mouse 54.75 193.0
+pass 2 201 13 0 0 -14.5
+mouse 0 10.5
+pass 2 20a 120 0 0 0
+listen 3 255
+flags 3 1000000
+enter 3
+leave 3
+listen 5 1
+disable 5 1
+flags 5 9c00
+mouse 0 0
+pass 5 20a -120 0 0 21.0
+mouse 0 0
+pass 5 201 27 0 0 0
+mouse 0 0
+pass 5 201 27 0 0 9.5
+mouse 60.25 0
+pass 5 20a -120 0 0 0
+mouse 68.75 95.25
+pass 6 20a 120 0 27.0 0
+mouse 0 89.0
+pass 6 201 27 0 -5.75 0
+enter 6
+disable 3 0
+disable 1 1
+click 3 0 3
+end
+control -1 18 102.25 21.0 <X Offset="46,-5" ScrollThreshold="110" BranchAlpha=".75" Size="Full,50"><ButtonData><BoxButton Color="24,0,186,255" Hidden="1" BranchAlpha=".75" Size="52,19" AnchorSide="I,I" /></ButtonData><GridData URTexStart="224,56" Disabled="0" NoStateChange="0" Offset="30,47" LLSize="68,3" UCSize="34,32" CSize="22,47" Size="169,77" ULSize="65,42" LCTexStart="203,194" LRTexStart="211,175" HKerning="8,10" URSize="50,30" RSize="96,40" CTexStart="112,78" AutoSize="1" /><ScrollPanelData Size="29,63" Offset="4,14" Anchor="R,T" AutoScrollBar="0"><UpButton Anchor="R,T" BranchAlpha=".5" Size="Full,0" StateOffsetIncrement="96,42" Color="0,0,180" Offset="-7,14" NoStateChange="1"/><DownButton NoClip="0" NoStateChange="1" StateOffsetIncrement="31,55" Size="Full,Full" Color="255,0,255,79" BranchAlpha="1"/><ScrollBar LLTexStart="166,200" Length="156" LCSize="91,34" AutoSize="0" LLSize="120,43" ULSize="115,43" ULTexStart="12,143" Offset="7,-7" CSize="58,16" Size="112,250" URTexStart="14,122" LRTexStart="298,184" URSize="16,49" RTexStart="286,100" BranchAlpha="1" Value=".5" UCSize="65,1"><Shuttle RSize="27,25" URTexStart="57,179" TextureOffset="99,52" Offset="-7,19" LTexStart="172,21" Anchor="L,T" URSize="105,14" LRSize="15,33" VKerning="5,13" LSize="105,35" LLSize="58,0" RTexStart="85,117" LLTexStart="221,138" NoStateChange="1" UCSize="24,0" LCTexStart="124,78" StateOffsetIncrement="49,90" CSize="116,19" Size="70,Full" AutoSize="0" LCSize="36,3" BranchAlpha=".5"/></ScrollBar></ScrollPanelData></X>
+control -1 0 35.0 20.5 <X HideBox="0" Offset="30,8" Size="56,81" />
+entry 0 1
+flags 1 4000
+control 0 17 8.75 8.25 <X FullClip="0" Vertical="1" AutoScrollBar="1" Size="112,143" HideScrollBar="0" Anchor="R,B" Offset="34,44"><DownButton TextureOffset="146,122" Offset="45,45" Size="150,68" StateOffsetIncrement="-22,-47" /><ScrollBar RSize="2,29" CSize="111,21" UCTexStart="121,57" BranchAlpha="0" LCSize="94,54" Gutter="-6" Size="Full,0" RTexStart="101,100" LLSize="19,11" AutoSize="0" URSize="10,25" URTexStart="20,44" WheelSteps="0" ULTexStart="2,116" LRTexStart="275,158" HKerning="7,-4" Offset="13,9" VKerning="-2,17"><Shuttle LRTexStart="81,123" URTexStart="56,56" RTexStart="77,28" LCTexStart="196,14" Anchor="L,T" CTexStart="48,119" URSize="70,46" RSize="83,29" Size="219,13" CSize="45,38" VKerning="5,-6" UCTexStart="173,81" UCSize="111,24" ULTexStart="199,74" LLSize="10,14" /></ScrollBar></X>
+flags 2 4000
+layout
+fit 0
+toggle 0
+mouse 42.25 170.0
+pass 0 201 27 0 0 0
+mouse 92.25 0
+pass 0 202 27 0 0 0
+mouse 91.0 76.5
+pass 0 202 13 0 -15.0 0
+mouse 0 0
+pass 0 202 27 0 0 -7.75
+mouse 92.0 0
+pass 0 20a -120 0 0 -15.5
+mouse -3.25 153.0
+pass 0 101 13 0 29.25 0
+mouse 71.0 0
+pass 0 20a -120 0 34.5 24.0
+mouse 0 0
+pass 0 201 13 0 0 0
+mouse 0 191.0
+pass 2 20a -120 0 27.25 0
+mouse 0 0
+pass 2 20a 120 0 18.5 0
+mouse 0 0
+pass 2 20a -120 0 0 0
+mouse 17.25 0
+pass 2 200 27 0 0 0
+mouse 0 54.5
+pass 2 200 27 0 0 0
+leave 0
+enter 0
+leave 2
+leave 1
+mouse 15.25 -2.25
+pass 0 204 27 461 0 -14.0
+enter 2
+mouse 50.0 104.25
+pass 1 204 27 521 0 26.75
+mouse 69.5 130.5
+pass 0 245 13 258 7.0 0
+slide 0 3 0.875
+end
+control -1 18 18.5 32.25 <X AutoSizePopUp="1" BranchAlpha="1" Offset="-8,-9" SpaceForScroll="1" Anchor="R,T" ScrollThreshold="110" Size="129,143"><ButtonData><GridButton CTexStart="57,180" Hidden="0" LRTexStart="156,191" Color="0,0,83,34" StateOffsetIncrement="159,176" URSize="103,26" ULSize="22,2" NoStateChange="1" Offset="-8,6" VKerning="-1,11" UCTexStart="207,174" LLSize="115,18" RTexStart="269,96" TextureOffset="74,-36" LTexStart="90,5" /></ButtonData><GridData LCSize="87,18" UCTexStart="78,23" RTexStart="170,26" Size="169,9" URSize="56,24" LRSize="90,30" UCSize="26,25" ULTexStart="291,121" Offset="26,11" LLTexStart="186,36" TextureOffset="93,18" URTexStart="21,151" LLSize="31,21" NoStateChange="1" /><ScrollPanelData Vertical="1" HideScrollBar="0" Anchor="C,T" Offset="41,18" Size="27,12" FullClip="0"><UpButton Color="106,0,0" NoClip="0" Anchor="C,B" Hidden="0" Size="176,14" NoStateChange="1" Offset="52,50" TextureOffset="53,146"/><DownButton NoStateChange="1" TextureOffset="126,54" Anchor="L,T" BranchAlpha="1" Size="65,250" Disabled="1" Offset="3,50"/><ScrollBar LTexStart="189,194" ULTexStart="48,198" CTexStart="122,166" VKerning="-1,18" Value="-1" AnchorSide="I,I" Color="0,248,0" UCTexStart="82,189" ULSize="96,5" WheelSteps="1" Vertical="0" LLSize="27,9" Size="26,213" LCSize="119,12" BranchAlpha=".5" Length="300" AutoSize="0" Anchor="L,B" StateOffsetIncrement="-16,97" LRSize="50,12" LRTexStart="281,36" CSize="61,31" Gutter="15"><Shuttle LSize="51,26" ULTexStart="49,18" UCSize="116,13" TextureOffset="80,103" ULSize="111,18" Offset="4,7" LRSize="42,26" LLSize="21,60" LLTexStart="117,187" LCTexStart="127,86" CTexStart="137,173" Size="70,Full" RSize="85,27" NoStateChange="1" VKerning="10,15" HKerning="-3,-6" Anchor="L,T" URSize="92,38" UCTexStart="106,65" LTexStart="260,67" StateOffsetIncrement="57,-57"/></ScrollBar></ScrollPanelData><StackData Hidden="0" StackGrowth="Left" WrapWidth="300" BranchAlpha="0" WrapGrowth="Bottom" Padding="156,163" /></X>
+flags 0 8000
+control -1 14 185.25 42.75 <X CheckSize="0,324" IsChecked="1" AnchorSide="I,O" ButtonSize="0,50" TextOffset="38,25" Size="Full,Full" Offset="24,27" CheckTextureOffset="-46,25" RadioGroup="one" TextAnchorSide="I,I" />
+entry 0 1
+flags 1 4000
+control -1 17 128.75 54.25 <X BranchAlpha=".75" HideScrollBar="1" Size="126,161" FullClip="1" Anchor="L,B" AutoScrollBar="0" Offset="15,8"><UpButton Offset="8,-3" Color="0,255,0,255" BranchAlpha=".75" Size="28,199" TextureOffset="112,-28" NoStateChange="0" StateOffsetIncrement="143,88" /><DownButton Offset="40,30" StateOffsetIncrement="-26,40" TextureOffset="95,112" Disabled="0" /><ScrollBar ULSize="90,60" RTexStart="90,165" StateOffsetIncrement="56,108" Offset="9,-8" LLTexStart="128,132" Size="70,Full" URTexStart="240,114" UCTexStart="116,27" LCTexStart="126,197" LRTexStart="17,64" NoStateChange="1" WheelSteps="0" Vertical="0" LSize="52,18" AnchorSide="I,I" AutoSize="0" BranchAlpha="0" Color="0,0,0" LRSize="51,24" LTexStart="2,28"><Shuttle ULSize="5,9" CTexStart="214,102" RSize="120,9" UCTexStart="177,189" StateOffsetIncrement="186,-39" LCTexStart="284,181" UCSize="33,6" TextureOffset="90,69" LCSize="57,3" BranchAlpha=".5" RTexStart="192,169" Size="82,7" URTexStart="115,63" CSize="26,40" VKerning="-3,0" LLTexStart="229,98" AutoSize="0" Offset="17,5" /></ScrollBar></X>
+entry 0 2
+flags 2 800
+control 0 4 192.0 15.25 <X Anchor="C,B" AutoSize="0" AnchorSide="I,I" CTexStart="12,173" LSize="41,44" Size="221,233" UCTexStart="269,29" LLSize="30,4" RTexStart="86,50" LLTexStart="229,178" Disabled="1" LRSize="99,56" Offset="15,31" RSize="34,54" LCTexStart="218,89" URSize="102,21" />
+flags 3 2000
+control 2 17 77.25 14.75 <X FullClip="1" Anchor="R,C" Offset="32,32" AutoScrollBar="0" Vertical="1" Size="1,132" BranchAlpha="1"><UpButton Size="24,53" Color="110,255,0,130" TextureOffset="148,78" NoStateChange="0" BranchAlpha="1" Offset="60,12" /><ScrollBar HKerning="-4,7" LLTexStart="294,189" CSize="45,18" UCTexStart="248,28" VKerning="19,8" Anchor="R,C" Color="0,0,68,6" LRTexStart="89,80" RSize="36,20" AutoSize="0" URSize="22,54" TextureOffset="173,57" Value=".37" Size="217,206" ULTexStart="76,16" LLSize="119,41" Gutter="13" WheelSteps="1" URTexStart="174,132" LTexStart="192,185"><Shuttle UCSize="87,47" Offset="30,27" LLSize="63,26" LSize="66,6" HKerning="6,4" URTexStart="156,127" ULSize="26,53" LRSize="35,48" LCTexStart="128,156" UCTexStart="242,27" LCSize="40,41" CTexStart="211,18" Anchor="C,B" ULTexStart="85,176" VKerning="17,0" /></ScrollBar></X>
+control 0 17 51.75 48.5 <X Size="87,161" Vertical="0" Offset="16,44" AutoScrollBar="1"><UpButton BranchAlpha="1" Offset="9,23" Size="155,215" /><DownButton NoStateChange="1" StateOffsetIncrement="142,62" Offset="15,34" BranchAlpha="1" Size="Full,50" Color="0,255,235,255" Anchor="R,T" /><ScrollBar ULTexStart="158,168" StateOffsetIncrement="-8,-51" LTexStart="251,100" LLSize="95,1" LLTexStart="89,110" URSize="91,15" ULSize="118,12" RTexStart="193,7" HKerning="-8,-3" CTexStart="286,115" Anchor="C,C" RSize="44,3" AutoSize="1" Offset="33,16" URTexStart="275,11" Size="74,216" BranchAlpha="1" Color="0,0,0,40" TextureOffset="200,65" Value=".37"><Shuttle ULTexStart="298,142" LCSize="3,3" Offset="29,54" UCSize="38,5" StateOffsetIncrement="-17,130" TextureOffset="146,132" LSize="21,24" LRTexStart="155,149" AutoSize="0" LLSize="62,60" BranchAlpha=".5" Size="217,0" LTexStart="40,111" LRSize="42,54" LCTexStart="256,103" NoStateChange="0" UCTexStart="178,0" VKerning="1,-1" Anchor="C,T" /></ScrollBar></X>
+flags 5 4000
+layout
+fit 0
+listen 1 213
+scroll 2 1.0
+underlist 3 1 5
+toggle 0
+mouse 87.0 0
+pass 0 101 13 0 0 0
+mouse 0 0
+pass 0 202 13 0 11.0 0
+mouse 0 121.0
+pass 0 201 27 0 0 0
+mouse 0 161.0
+pass 0 202 27 0 -20.0 0
+mouse 0 35.0
+pass 0 202 13 0 6.0 0
+mouse 175.0 0
+pass 0 200 13 0 0 25.0
+mouse 168.0 4.0
+pass 0 101 13 0 0 0
+mouse 0 0
+pass 0 101 13 0 0 0
+listen 1 8
+flags 1 400000
+underlist 1 0 0
+leave 1
+flags 1 9c00
+mouse 0 51.0
+pass 1 200 13 0 24.25 0
+mouse 25.0 80.0
+pass 1 201 27 0 0 0
+mouse 0 0
+pass 1 200 13 0 -1.5 -5.0
+mouse 109.0 0
+pass 1 20a 120 0 0 31.0
+mouse 0 108.75
+pass 2 20a -120 0 0 3.25
+mouse 0 37.0
+pass 2 20a 120 0 -16.5 0
+mouse 0 0
+pass 2 200 27 0 0 0
+mouse 104.25 0
+pass 2 20a 120 0 -8.5 0
+mouse 151.0 38.0
+pass 2 20a 120 0 0 38.25
+mouse 39.0 193.0
+pass 4 201 27 0 1.25 0
+mouse -2.25 16.0
+pass 4 20a 120 0 0 0
+mouse 174.0 90.0
+pass 4 201 13 0 0 0
+mouse 0 0
+pass 4 20a 120 0 0 0
+mouse 54.75 0
+pass 4 20a 120 0 -11.5 0
+mouse 88.75 0
+pass 5 20a 120 0 0 1.25
+mouse 32.25 0
+pass 5 201 13 0 0 25.75
+mouse 0 0
+pass 5 200 27 0 0 0
+mouse 0 181.0
+pass 5 20a 120 0 13.25 0
+mouse 31.0 0
+pass 5 20a -120 0 0 0
+modal 0 1
+disable 4 1
+leave 2
+mouse 187.25 224.0
+pass 0 207 37 967 0 0
+leave 5
+mouse 195.75 172.5
+pass 2 207 27 651 43.5 31.0
+mouse 110.75 88.0
+pass 3 204 27 490 0 0
+mouse 92.75 233.25
+pass 5 201 27 133 0 0
+enter 1
+mouse 124.75 29.25
+pass 0 207 13 687 0 0
+end
+control -1 18 16.75 22.5 <X SpaceForScroll="1" Anchor="R,B" Size="172,32"><ButtonData><BoxButton Color="255,0,0,0" BranchAlpha="0" Size="219,223" HideBox="0" Anchor="C,C" /></ButtonData><GridData RSize="118,40" HKerning="8,-8" TextureOffset="-18,190" Offset="42,10" LRSize="104,51" VKerning="8,18" LRTexStart="149,88" CTexStart="218,157" UCTexStart="104,99" UCSize="72,41" NoStateChange="1" LCSize="97,30" StateOffsetIncrement="148,199" ULTexStart="290,2" ULSize="96,45" LLSize="42,17" RTexStart="156,19" AutoSize="0" URSize="10,35" /><ScrollPanelData Hidden="0" FullClip="0" BranchAlpha=".5" Size="Full,50" Offset="44,23"><UpButton Size="181,212" Offset="17,57" Color="255,0,0,36" StateOffsetIncrement="76,182" NoStateChange="1"/><DownButton NoStateChange="1" Offset="55,-10" StateOffsetIncrement="63,158" BranchAlpha=".75"/></ScrollPanelData><StackData BranchAlpha="0" StackGrowth="Top" WrapGrowth="Down" Offset="-5,42" Size="56,175" NoClip="0" /></X>
+flags 0 1c00
+control -1 9 15.25 52.25 <X Size="95,237" Void1="0" BranchAlpha="1" Offset="40,5" />
+entry 0 1
+control -1 17 134.0 35.25 <X Vertical="1" Offset="9,7" Anchor="L,B"><UpButton NoStateChange="0" Color="0,255,0" BranchAlpha=".5" Offset="11,0" Anchor="L,B" /><ScrollBar BranchAlpha=".75" LLSize="32,3" LSize="61,46" Value="-1" UCTexStart="237,180" HKerning="0,-2" Offset="-4,16" Vertical="0" LCTexStart="234,38" CTexStart="162,159" LRSize="107,22" Anchor="R,T" LCSize="113,50" Length="300" LTexStart="184,131" LRTexStart="101,32" Color="107,0,143,106" ULTexStart="42,139"><Shuttle UCTexStart="150,155" AutoSize="0" Size="12,101" UCSize="19,51" ULSize="6,39" Anchor="C,T" TextureOffset="178,116" VKerning="4,-5" LSize="36,37" ULTexStart="161,96" RTexStart="161,130" StateOffsetIncrement="199,134" LCTexStart="48,117" CTexStart="147,166" Offset="47,32" LCSize="30,54" LLSize="107,0" LLTexStart="7,45" LTexStart="33,70" /></ScrollBar></X>
+entry 0 2
+flags 2 400
+control 1 15 43.0 41.75 <X Anchor="C,B" BranchAlpha=".5" HighlightColor="0,108,0" Offset="47,-5" Size="177,154" />
+flags 3 800
+layout
+fit 0
+listen 1 195
+underlist 2 1 3
+scroll 2 0.1875
+toggle 0
+mouse 0 0
+pass 0 20a -120 0 1.75 0
+mouse 96.0 0
+pass 0 20a 120 0 0 0
+mouse 72.5 0
+pass 0 202 13 0 0 23.75
+mouse 5.5 158.0
+pass 0 20a -120 0 39.5 0
+mouse 59.0 8.0
+pass 0 20a 120 0 0 13.0
+mouse 0 14.75
+pass 0 101 13 0 30.75 0
+mouse 121.0 65.0
+pass 0 202 13 0 0 5.75
+listen 1 1
+flags 1 1000000
+underlist 1 1 0
+enter 1
+disable 1 1
+leave 1
+scroll 2 0.25
+mouse 0 0
+pass 2 20a -120 0 0 -18.25
+mouse 97.0 95.25
+pass 2 20a 120 0 0 0
+mouse 30.0 0
+pass 2 201 27 0 0 0
+mouse 0 129.0
+pass 2 201 27 0 39.25 -9.25
+mouse 153.0 0
+pass 2 201 27 0 0 0
+leave 0
+mouse 190.75 231.25
+pass 2 207 13 985 0 0
+mouse 151.0 139.0
+pass 2 20a 240 136 0 -19.75
+frame
+modal 0 0
+mouse 235.0 234.75
+pass 0 209 27 230 0 0
+mouse 215.0 40.25
+pass 0 100 27 796 0 0
+end
+control -1 2 61.5 57.25 <X Size="10,164" Offset="43,5" BranchAlpha=".5" WrapWidth="100" Disabled="0" StackGrowth="Left" Padding="99,187" WrapGrowth="Top" />
+control 0 16 43.75 7.5 <X ULSize="99,41" Anchor="C,T" VKerning="-6,8" BranchAlpha="0" LSize="81,42" LCSize="109,20" URTexStart="93,57" Offset="12,21" LTexStart="114,107" Length="483" Value="2" LLTexStart="161,38" Color="143,0,89,255" UCTexStart="67,65" CTexStart="104,181" RSize="10,37" UCSize="96,48" LCTexStart="135,120" StateOffsetIncrement="96,187"><Shuttle UCSize="14,50" RSize="113,56" LTexStart="256,52" AutoSize="1" ULSize="81,30" Offset="40,-2" LRTexStart="89,85" HKerning="0,-4" UCTexStart="94,163" StateOffsetIncrement="-2,151" LRSize="116,41" Size="29,206" URTexStart="33,185" LCSize="59,51" RTexStart="155,51" TextureOffset="119,-57" CTexStart="192,187" /></X>
+flags 1 400
+control 1 9 16.75 15.0 <X AnchorSide="O,I" Void1="0" Offset="60,18" Size="70,Full" BranchAlpha=".75" />
+flags 2 4000
+control 2 1 132.0 20.75 <X Color="0,255,0,255" Size="184,116" BranchAlpha="0" Offset="35,24" />
+control 1 0 169.0 6.25 <X AnchorSide="O,O" Size="95,56" Offset="38,42" Color="143,107,229" BranchAlpha=".75" Hidden="1" />
+control 1 16 178.25 43.25 <X Value="0" Length="300" Gutter="3" CSize="47,11" NoStateChange="1" StateOffsetIncrement="58,131" AutoSize="1" ULSize="6,5" Size="Full,0" LLSize="21,27" Color="0,0,177" Offset="13,42" LRSize="69,35" LLTexStart="20,155" ULTexStart="295,104" LSize="103,10" LCSize="80,11" CTexStart="163,38" LTexStart="85,43"><Shuttle HKerning="-2,10" RTexStart="51,48" LRSize="22,48" Offset="9,2" CTexStart="86,3" UCTexStart="272,125" VKerning="14,11" Size="70,Full" LLSize="4,53" URTexStart="295,92" ULTexStart="180,42" LLTexStart="273,21" TextureOffset="-13,109" LCTexStart="133,69" CSize="15,24" ULSize="101,60" LRTexStart="51,199" LTexStart="94,131" UCSize="108,18" StateOffsetIncrement="60,-8" /></X>
+control 2 17 82.75 48.5 <X Size="49,82" HideScrollBar="0" Offset="-1,15" FullClip="1"><UpButton StateOffsetIncrement="95,-56" Size="Full,Full" Color="255,255,255,0" Offset="36,-3" TextureOffset="-29,126" NoClip="1" NoStateChange="0" /><ScrollBar Color="0,133,0" WheelSteps="1" LTexStart="164,155" URSize="111,0" ULSize="19,12" HKerning="15,4" CTexStart="84,162" LLTexStart="199,178" Offset="14,-1" LRTexStart="285,53" RTexStart="278,60" ULTexStart="32,92" LLSize="81,9" Vertical="0" Gutter="22" LCTexStart="214,117" NoClip="0" NoStateChange="1" Value="2" URTexStart="59,70" BranchAlpha="1" LRSize="69,19" RSize="46,18" StateOffsetIncrement="-27,178"><Shuttle BranchAlpha="0" Size="Full,Full" NoClip="1" ULTexStart="60,141" UCSize="75,48" LLTexStart="86,125" LRSize="83,37" Anchor="R,C" RTexStart="296,145" TextureOffset="155,175" CSize="81,17" AutoSize="0" LLSize="40,48" HKerning="6,18" LRTexStart="259,141" URSize="106,52" UCTexStart="247,137" RSize="38,22" Offset="60,-4" /></ScrollBar></X>
+flags 6 1c00
+control 4 17 98.0 8.25 <X Size="194,83" Anchor="L,B" HideScrollBar="0" Vertical="0" Offset="56,7" FullClip="0"><UpButton Size="148,45" Anchor="C,B" NoStateChange="0" Offset="26,39" Color="0,194,219,197" TextureOffset="21,-18" /><DownButton StateOffsetIncrement="-55,-56" Size="160,145" TextureOffset="42,84" NoStateChange="0" Anchor="C,B" /></X>
+control 3 17 144.0 7.0 <X BranchAlpha="1" HideScrollBar="0" Size="Full,Full" FullClip="0"><UpButton Size="231,194" TextureOffset="-2,32" NoStateChange="0" Color="128,0,255,0" Offset="-1,-3" /><DownButton StateOffsetIncrement="79,-37" TextureOffset="177,191" Hidden="0" NoStateChange="0" Size="91,143" Offset="24,27" BranchAlpha=".5" Color="255,0,255" /><ScrollBar UCTexStart="178,200" RTexStart="203,138" LCTexStart="11,20" LCSize="50,30" Anchor="R,C" Offset="42,9" LLSize="77,53" WheelSteps="1" ULSize="61,54" Vertical="1" LTexStart="29,179" LLTexStart="65,176" HKerning="19,-9" CTexStart="32,5" ULTexStart="240,165" BranchAlpha=".5" Value=".5" StateOffsetIncrement="69,82" LSize="43,47" NoStateChange="0" LRSize="54,12" URSize="95,20" Gutter="3" Size="246,237"><Shuttle LLTexStart="125,14" LRTexStart="62,40" StateOffsetIncrement="143,130" ULSize="53,40" URSize="21,58" URTexStart="14,113" LTexStart="1,146" RSize="60,45" BranchAlpha="0" Offset="5,7" LSize="114,36" NoStateChange="1" LRSize="61,44" VKerning="6,-4" RTexStart="145,7" UCTexStart="294,81" AutoSize="0" ULTexStart="36,31" /></ScrollBar></X>
+layout
+listen 1 20
+underlist 6 1 6
+scroll 6 0.8125
+mouse 23.0 119.0
+pass 0 20a 120 0 5.0 0
+mouse 0 0
+pass 0 200 13 0 0 -13.75
+flags 2 800000
+underlist 2 1 7
+enter 2
+disable 2 1
+mouse 0 44.5
+pass 6 20a 120 0 0 0
+mouse 0 0
+pass 6 20a 120 0 0 -14.75
+mouse 8.0 0
+pass 6 20a -120 0 32.5 -13.75
+mouse 33.0 0
+pass 6 200 27 0 0 37.25
+mouse 0 34.25
+pass 6 20a 120 0 -9.25 0
+frame
+mouse 235.0 133.25
+pass 0 100 27 569 0 52.25
+mouse 199.75 11.25
+pass 8 246 27 837 0 0
+mouse 137.25 220.25
+pass 2 209 27 556 0 58.0
+mouse 189.5 225.0
+pass 4 209 27 327 -14.75 0
+end
+control -1 18 55.0 31.75 <X BranchAlpha=".5" SpaceForScroll="0" AutoSizePopUp="1" ScrollThreshold="400" Offset="32,11" Size="99,15"><ButtonData><TextButton Size="Full,0" Offset="44,-7" NoClip="1" /></ButtonData><ScrollPanelData Vertical="0" FullClip="0" Size="Full,Full" BranchAlpha=".5" AutoScrollBar="0" Offset="25,-8" HideScrollBar="0"><UpButton Anchor="R,C" Color="0,100,255,0" Offset="28,9" Size="21,40" TextureOffset="72,-58"/><DownButton NoStateChange="0" Color="156,225,255,255" StateOffsetIncrement="125,114" Offset="4,-9" TextureOffset="-18,13" Size="59,59"/><ScrollBar ULSize="88,35" Value="2" LTexStart="186,103" Color="0,255,177,0" Gutter="7" ULTexStart="247,56" TextureOffset="184,-27" Size="Full,50" StateOffsetIncrement="-25,93" AutoSize="0" Offset="60,-9" UCTexStart="203,148" CSize="87,39" URTexStart="280,182" UCSize="68,16"/></ScrollPanelData><StackData BranchAlpha=".75" Size="122,233" Offset="58,13" Anchor="L,C" WrapGrowth="Top" Padding="140,95" /></X>
+control 0 15 135.75 37.5 <X CursorColor="0,255,53,19" HighlightColor="255,0,255,0" Size="Full,Full" />
+control 0 10 130.25 53.5 <X CheckSize="32,35" Size="130,22" Anchor="L,C" ButtonSize="223,48" CheckTextureOffset="149,104" TextAnchor="R,T" />
+flags 2 8000
+control 2 3 22.0 59.75 <X BranchAlpha="0" LLTexStart="185,110" RTexStart="207,9" CTexStart="19,46" Size="Full,50" LTexStart="151,60" Offset="40,10" VKerning="10,12" LSize="44,24" UCSize="46,34" LRTexStart="57,57" ULTexStart="97,89" StateOffsetIncrement="34,48" AnchorSide="I,I" HKerning="-6,-3" LCSize="37,52" Disabled="0" UCTexStart="277,127" URSize="120,2" />
+flags 3 4000
+control -1 14 114.5 1.75 <X Offset="5,-1" BranchAlpha="0" CheckSize="27,34" Anchor="L,B" CheckTextureOffset="116,116" Size="70,Full" ButtonSize="2,77" IsChecked="0" />
+entry 0 4
+control 1 3 35.75 38.0 <X URSize="66,40" LSize="43,42" RTexStart="86,161" LLTexStart="102,130" LCSize="88,35" UCSize="7,44" Offset="-1,-10" ULTexStart="71,111" HKerning="-5,19" LLSize="13,48" VKerning="7,1" Disabled="0" AutoSize="0" Size="Full,0" CTexStart="60,148" />
+flags 5 8000
+control 2 16 194.25 9.75 <X Vertical="1" Value="-1" RSize="20,27" UCTexStart="22,142" LTexStart="113,95" WheelSteps="0" ULSize="65,22" Disabled="1" Gutter="-9" NoStateChange="0" Color="255,255,180,221" VKerning="14,-7" URSize="50,10" RTexStart="44,114" LCSize="49,33" LLSize="26,48" Hidden="1" LSize="11,18" LCTexStart="51,32" BranchAlpha=".75" StateOffsetIncrement="173,164" HKerning="14,2" ULTexStart="208,81" Offset="38,55" LRTexStart="202,186" />
+control -1 16 147.25 54.5 <X Offset="-1,29" CSize="98,21" CTexStart="79,80" LRSize="104,20" StateOffsetIncrement="170,58" NoStateChange="0" VKerning="16,-8" Vertical="1" ULTexStart="18,112" LLSize="14,46" LSize="94,40" Value=".5" RTexStart="115,121" URTexStart="274,16" LCSize="69,39" UCSize="20,11" URSize="25,0" Length="300"><Shuttle ULSize="72,27" LTexStart="126,163" Offset="-7,0" Size="129,117" AutoSize="1" NoStateChange="1" CSize="65,49" URSize="24,59" TextureOffset="22,139" LLSize="84,34" StateOffsetIncrement="6,34" VKerning="10,16" LRSize="24,35" LSize="113,4" /></X>
+entry 0 7
+layout
+fit 0
+underlist 1 0 1
+underlist 4 1 5
+listen 6 251
+mouse 0 38.0
+pass 3 200 27 0 0 0
+mouse 100.0 0
+pass 3 20a -120 0 0 0
+listen 4 8
+enter 4
+disable 4 1
+enter 4
+flags 4 9c00
+mouse 181.0 0
+pass 4 201 13 0 0 0
+mouse 35.0 52.0
+pass 4 201 27 0 0 25.75
+mouse 67.0 0
+pass 4 201 27 0 27.0 0
+mouse -1.5 0
+pass 4 20a 120 0 0 25.0
+mouse 79.0 0
+pass 5 201 13 0 0 0
+mouse 33.25 125.0
+pass 5 201 27 0 0 0
+frame
+slide 6 0 -0.25
+mouse 128.25 245.5
+pass 0 247 27 111 -2.75 15.0
+leave 4
+slide 7 0 -1.0
+end
+control -1 17 7.25 10.75 <X AnchorSide="O,I" Offset="39,11" Vertical="0" HideScrollBar="0" FullClip="0" AutoScrollBar="0" BranchAlpha=".75" Anchor="R,B"><UpButton Size="60,4" Offset="25,37" Anchor="L,T" Color="255,255,255,255" AnchorSide="I,O" StateOffsetIncrement="-18,110" NoStateChange="0" BranchAlpha=".5" TextureOffset="-58,89" /><DownButton Offset="22,32" StateOffsetIncrement="72,70" /><ScrollBar CTexStart="129,50" UCSize="35,20" Color="0,147,51,0" LRTexStart="108,61" LLTexStart="223,7" WheelSteps="0" Offset="-9,-9" LCSize="35,15" AutoSize="0" Gutter="28" NoStateChange="1" ULSize="25,1" BranchAlpha="1" Size="50,28" LCTexStart="36,71" URTexStart="23,7" Anchor="C,C" ULTexStart="60,153" Length="50" CSize="29,14" /></X>
+control 0 9 180.5 4.5 <X AnchorSide="O,I" NoClip="0" Size="221,103" Offset="28,5" Anchor="C,T" Disabled="0" BranchAlpha="0" Void1="1" />
+control 0 16 169.0 19.75 <X AnchorSide="O,I" RSize="33,57" CSize="31,1" Length="50" Value="-1" Size="Full,50" BranchAlpha="1" HKerning="18,11" URTexStart="198,148" LSize="74,5" LCSize="54,43" Gutter="11" URSize="14,37" WheelSteps="1" LRSize="64,32" Offset="39,1" RTexStart="225,47" Vertical="0" ULTexStart="213,128" Color="191,255,255" UCTexStart="241,77" />
+flags 2 400
+control 0 13 142.25 41.0 <X AnchorSide="I,O" Color="106,0,22,52" Anchor="L,B" Size="25,73" Offset="46,-3" />
+flags 3 8000
+control 1 16 46.5 15.75 <X AnchorSide="O,I" Size="173,124" LSize="36,30" RTexStart="294,99" Vertical="1" UCSize="106,18" LRTexStart="139,168" LRSize="4,13" LCSize="17,18" ULSize="108,10" Offset="27,13" TextureOffset="99,188" URSize="9,37" Anchor="L,C" UCTexStart="35,190" LCTexStart="222,90" HKerning="11,8"><Shuttle LTexStart="24,190" Size="191,28" LRTexStart="170,44" Offset="46,40" RSize="120,39" LCTexStart="175,192" BranchAlpha=".75" LCSize="0,51" HKerning="13,2" AutoSize="0" CSize="4,7" CTexStart="291,36" LSize="30,36" RTexStart="297,62" /></X>
+control 0 10 27.5 11.25 <X Size="133,56" TextAnchor="L,B" TextAnchorSide="I,I" Offset="53,6" CheckSize="0,340" CheckTextureOffset="27,-38" />
+control 1 4 153.25 56.25 <X AnchorSide="O,O" UCTexStart="32,70" Size="15,59" URTexStart="104,40" URSize="104,47" CSize="72,12" NoStateChange="1" TextureOffset="-7,-13" StateOffsetIncrement="70,118" Offset="-7,42" LTexStart="115,84" RTexStart="83,187" ULSize="17,11" Anchor="R,B" LCTexStart="236,101" RSize="10,24" BranchAlpha=".5" ULTexStart="80,139" />
+control 0 14 30.25 7.0 <X IsChecked="1" Size="Full,50" TextAnchorSide="O,I" RadioGroup="one" ButtonSize="23,307" Offset="54,30" />
+flags 7 400
+control 6 3 74.5 24.25 <X LCTexStart="59,79" Size="145,42" LRSize="37,57" LRTexStart="175,123" LLSize="76,45" CTexStart="154,62" URTexStart="283,191" RSize="110,46" Anchor="L,C" ULSize="103,32" RTexStart="203,113" />
+flags 8 4000
+layout
+listen 1 46
+listen 2 151
+listen 3 50
+underlist 3 1 2
+listen 4 180
+underlist 4 0 2
+listen 5 201
+listen 6 33
+underlist 6 1 0
+underlist 8 0 5
+scroll 0 0.375
+mouse 0 0
+pass 0 20a 120 0 0 0
+mouse 0 0
+pass 0 200 13 0 36.75 0
+mouse 0 0
+pass 0 20a -120 0 -10.5 0
+mouse 0 0
+pass 0 20a -120 0 0 36.0
+mouse 0 0
+pass 0 20a 120 0 0 0
+listen 3 255
+flags 3 800000
+disable 3 1
+enter 3
+listen 4 13
+flags 4 1000000
+underlist 4 1 1
+disable 4 1
+leave 4
+mouse 243.75 238.0
+pass 0 100 37 510 0 51.5
+slide 0 3 0.75
+mouse 73.75 30.25
+pass 0 20a 120 426 0 0
+mouse 182.75 27.75
+pass 0 247 27 776 14.75 -10.25
+mouse 71.0 249.25
+pass 0 246 27 421 43.5 53.75
+mouse 44.0 158.25
+pass 0 204 27 168 13.5 0
+mouse 24.75 187.0
+pass 0 20a -120 154 -10.75 0
+end
+control -1 18 32.5 26.0 <X Size="216,233" Offset="7,46" Anchor="C,T" AutoSizePopUp="1" BranchAlpha="1" AnchorSide="O,O"><ButtonData><GridButton ULTexStart="54,152" Color="0,115,255,255" LLSize="79,0" LCTexStart="34,101" VKerning="-5,14" LCSize="75,13" Size="215,179" NoStateChange="1" UCTexStart="252,55" TextureOffset="98,-42" Offset="12,47" CSize="100,8" AutoSize="0" RTexStart="263,77" LRSize="60,8" /></ButtonData><GridData CTexStart="84,11" AutoSize="1" Size="37,36" LTexStart="223,12" VKerning="-2,1" Anchor="C,B" LLSize="73,31" UCSize="76,13" URSize="74,32" CSize="86,5" TextureOffset="112,147" HKerning="18,11" LCTexStart="91,199" StateOffsetIncrement="60,188" URTexStart="36,163" LRSize="53,43" /><ScrollPanelData Vertical="1" Anchor="R,B" AutoScrollBar="0" Size="64,129" HideScrollBar="0" Offset="38,1"><UpButton Hidden="0" Disabled="1" Size="Full,Full" TextureOffset="171,111" Offset="55,5"/><DownButton Size="70,Full" TextureOffset="26,104" Offset="-1,39" Color="16,255,255,108"/><ScrollBar RTexStart="177,82" RSize="64,28" Vertical="1" Value="-1" CSize="80,60" BranchAlpha="1" Size="214,123" LRTexStart="67,30" StateOffsetIncrement="80,-54" Offset="36,16" Gutter="9" ULSize="106,53" UCTexStart="109,13" VKerning="20,0" WheelSteps="1" LLSize="16,4" Length="300" LSize="75,26" LTexStart="137,195" LLTexStart="66,18" LCTexStart="98,195" LCSize="20,38" TextureOffset="153,50"><Shuttle LSize="73,23" Offset="-6,57" Size="104,56" HKerning="-5,10" AutoSize="0" CSize="36,6" Anchor="R,T" ULTexStart="116,108" TextureOffset="49,93" NoStateChange="0" URSize="91,3" LLSize="48,13" LCSize="81,44" LCTexStart="27,79"/></ScrollBar></ScrollPanelData><StackData WrapGrowth="Down" Offset="51,15" Padding="61,-56" Size="43,60" /></X>
+flags 0 4000
+control 0 10 197.5 39.0 <X Size="13,245" ButtonSize="0,13" CheckSize="53,6" CheckTextureOffset="147,97" TextAnchorSide="O,I" Anchor="C,B" Offset="-8,13" TextAnchor="C,T" />
+control 1 1 134.5 57.75 <X BranchAlpha="0" Anchor="R,C" Offset="45,23" />
+flags 2 1c00
+control 2 17 38.0 59.25 <X FullClip="1" Size="175,159" Vertical="0" Offset="43,26"><UpButton BranchAlpha=".5" Size="70,222" StateOffsetIncrement="7,140" Color="0,0,0,255" Offset="46,-2" /><DownButton BranchAlpha="1" Color="0,34,255,255" Offset="4,31" Size="114,233" StateOffsetIncrement="117,194" /><ScrollBar ULSize="69,17" LTexStart="117,92" UCSize="42,46" URSize="17,6" TextureOffset="70,151" Gutter="13" StateOffsetIncrement="-39,-29" LCTexStart="234,9" RTexStart="161,79" LRSize="118,19" Offset="26,56" Length="50" Vertical="0" Size="Full,Full" CTexStart="299,175" RSize="83,0" LLTexStart="54,108" AutoSize="1" LSize="26,7" WheelSteps="1" NoStateChange="1"><Shuttle URTexStart="34,131" LSize="91,10" HKerning="-8,9" AutoSize="0" RTexStart="257,139" CTexStart="238,167" LTexStart="158,77" VKerning="6,-5" TextureOffset="-50,171" LRSize="55,42" Offset="19,55" UCSize="91,23" LCSize="109,13" URSize="98,17" Size="231,233" NoStateChange="0" /></ScrollBar></X>
+flags 3 1c00
+control 3 5 172.5 27.25 <X Color="0,84,255,0" TextureOffset="123,102" Size="86,142" BranchAlpha=".75" Disabled="0" StateOffsetIncrement="80,26" NoStateChange="0" />
+control 1 1 98.0 20.5 <X Color="255,255,255,255" Anchor="C,B" Size="75,200" Offset="1,-4" StretchMode="UniformToFill" />
+control -1 14 28.25 37.75 <X TextOffset="29,12" CheckSize="0,90" Size="Full,50" ButtonSize="355,5" Offset="44,59" />
+entry 0 6
+layout
+listen 1 101
+listen 4 79
+underlist 6 0 5
+toggle 0
+mouse 0 0
+pass 0 20a 120 0 0 0
+mouse 0 43.0
+pass 0 201 13 0 0 -7.25
+mouse 94.0 98.0
+pass 0 202 13 0 0 -19.5
+mouse 0 0
+pass 0 201 13 0 36.75 0
+mouse 0 0
+pass 0 101 13 0 0 0
+mouse 0 55.5
+pass 0 201 13 0 0 0
+mouse 0 0
+pass 0 201 13 0 0 0
+mouse 156.0 0
+pass 0 101 13 0 0 0
+mouse 0 0
+pass 3 200 27 0 0 10.5
+mouse 110.0 0
+pass 3 200 13 0 35.75 0
+mouse 0 83.25
+pass 3 201 27 0 0 0
+mouse 0 74.75
+pass 3 20a -120 0 0 36.25
+mouse 0 0
+pass 3 20a 120 0 0 0
+enter 4
+toggle 0
+flags 0 0
+disable 5 0
+modal 2 0
+mouse 241.25 223.0
+pass 6 245 27 613 0 0
+mouse 183.75 195.25
+pass 0 207 27 38 50.0 53.25
+mouse 158.25 181.5
+pass 0 200 27 396 18.5 -12.75
+mouse 209.25 223.25
+pass 0 209 27 174 0 31.25
+mouse 47.0 75.5
+pass 0 20a -120 579 0 -8.25
+end
+control -1 17 103.25 57.5 <X Size="176,212" BranchAlpha="0" HideScrollBar="0" AutoScrollBar="1" Offset="60,37"><UpButton Anchor="L,C" TextureOffset="184,84" Size="246,9" Color="138,0,81,225" BranchAlpha=".75" NoStateChange="1" /><DownButton Anchor="L,B" BranchAlpha="0" Offset="60,28" TextureOffset="147,82" /></X>
+flags 0 dc00
+control 0 10 33.0 26.75 <X TextAnchor="C,T" CheckTextureOffset="73,94" Size="216,39" TextOffset="13,184" ButtonSize="7,318" TextAnchorSide="I,I" IsChecked="1" Anchor="C,T" CheckSize="34,15" CheckOffset="-42,65" />
+control 1 17 132.5 41.25 <X Size="115,199" Offset="42,11" FullClip="1" Anchor="C,C" Disabled="0"><DownButton NoStateChange="0" Size="11,8" BranchAlpha="0" Offset="60,56" /><ScrollBar LLTexStart="9,167" UCSize="43,5" WheelSteps="1" RTexStart="46,31" Hidden="0" Size="144,89" LCSize="61,20" ULTexStart="55,135" HKerning="-9,8" URSize="92,24" ULSize="6,54" CSize="19,60" AutoSize="0" LRSize="87,50" Color="0,0,71" LTexStart="192,90" LCTexStart="120,74" RSize="42,59" LRTexStart="178,98"><Shuttle UCSize="86,15" LCSize="93,10" RSize="4,12" AutoSize="1" LSize="73,14" LRTexStart="40,158" CSize="51,58" LRSize="90,23" Offset="2,-1" URTexStart="239,92" ULTexStart="144,17" URSize="93,45" BranchAlpha="1" HKerning="-4,15" Anchor="L,T" VKerning="12,-3" LCTexStart="22,165" LTexStart="220,185" UCTexStart="138,1" /></ScrollBar></X>
+flags 2 c000
+control 0 17 174.75 15.5 <X FullClip="1" Offset="26,15" HideScrollBar="0"><DownButton NoStateChange="0" BranchAlpha=".5" Offset="31,51" Color="0,255,125,255" Size="174,120" StateOffsetIncrement="-36,42" /><ScrollBar Offset="58,1" StateOffsetIncrement="-36,22" LCSize="68,30" RTexStart="251,152" URSize="0,6" URTexStart="64,107" RSize="87,3" ULTexStart="106,0" Value="0" ULSize="116,36" BranchAlpha=".75" UCSize="61,45" TextureOffset="121,141" Size="204,50" Disabled="1" LRSize="46,22" UCTexStart="127,169" HKerning="17,20" LRTexStart="31,158" LLSize="63,25" NoStateChange="0" Vertical="1" LTexStart="73,61" LCTexStart="250,97" AutoSize="1" /></X>
+flags 3 400
+control 3 3 5.5 20.25 <X NoStateChange="0" StateOffsetIncrement="141,-59" LCTexStart="199,96" Offset="-1,42" VKerning="20,12" Disabled="0" LSize="49,20" CSize="13,53" LTexStart="283,176" ULTexStart="191,63" RTexStart="51,54" URTexStart="150,78" URSize="102,17" LCSize="102,39" UCSize="9,57" />
+control 4 2 144.75 40.0 <X Size="Full,0" BranchAlpha=".75" Padding="162,37" />
+flags 5 4000
+layout
+underlist 0 1 1
+scroll 3 0.9375
+underlist 5 0 0
+scroll 0 0.125
+mouse 0 172.0
+pass 0 20a 120 0 0 0
+mouse 34.25 0
+pass 0 20a -120 0 0 0
+mouse 0 -9.25
+pass 0 200 13 0 1.75 0
+mouse 19.75 80.0
+pass 0 20a -120 0 0 0
+mouse 137.0 0
+pass 0 200 13 0 0 0
+listen 1 1
+flags 1 400000
+enter 1
+disable 1 1
+flags 1 9c00
+mouse 13.0 0
+pass 1 200 27 0 0 0
+mouse 0 0
+pass 1 20a -120 0 0 0
+mouse 0 30.75
+pass 1 201 13 0 35.0 40.0
+mouse 0 97.75
+pass 1 20a -120 0 0 0
+mouse 0 0
+pass 3 20a -120 0 0 0
+mouse 0 0
+pass 3 200 27 0 0 0
+mouse -5.5 0
+pass 3 201 13 0 0 0
+mouse 37.25 0
+pass 3 200 13 0 0 0
+mouse 0 154.0
+pass 3 200 13 0 0 15.0
+mouse 135.0 -7.0
+pass 4 200 27 0 0 22.5
+mouse 0 0
+pass 4 200 13 0 -16.5 0
+mouse 220.25 42.5
+pass 4 245 13 582 47.75 54.5
+click 0 1 0
+mouse 143.0 181.0
+pass 0 20a 120 467 0 0
+mouse 222.25 11.5
+pass 0 200 27 119 0 27.75
+mouse 63.5 53.5
+pass 0 203 13 849 -17.0 0
+frame
+click 1 0 0
+enter 0
+end
+control -1 0 6.0 19.75 <X HideBox="1" Anchor="C,B" BranchAlpha="1" Size="224,12" Color="255,164,0,0" />
+flags 0 800
+control 0 10 106.5 36.0 <X IsChecked="0" Offset="58,20" TextAnchor="L,C" Size="16,185" TextAnchorSide="I,O" ButtonSize="400,13" CheckSize="345,22" />
+flags 1 1c00
+control 1 4 194.25 21.25 <X LCSize="55,58" LSize="48,51" ULSize="69,58" UCTexStart="150,140" LRSize="32,45" URTexStart="244,80" LLTexStart="51,53" StateOffsetIncrement="102,-40" LRTexStart="13,2" LLSize="100,59" UCSize="37,46" BranchAlpha="0" Size="228,138" LCTexStart="233,28" VKerning="-1,-3" HKerning="16,10" />
+control 1 14 46.75 34.5 <X Offset="35,53" CheckTextureOffset="-50,64" ButtonSize="205,282" RadioGroup="one" Hidden="1" TextAnchorSide="I,O" TextOffset="-55,88" />
+flags 3 1c00
+control 0 13 130.25 42.5 <X Offset="59,46" Size="217,137" Color="0,255,32,255" />
+flags 4 4000
+control 2 3 124.25 1.5 <X RSize="76,5" AutoSize="1" StateOffsetIncrement="133,30" LSize="19,16" LCTexStart="218,55" LLSize="120,36" Size="61,248" UCTexStart="196,131" CTexStart="84,139" Offset="38,45" CSize="103,16" LCSize="80,6" RTexStart="136,188" LTexStart="42,35" LLTexStart="41,113" />
+flags 5 4000
+control 1 17 30.5 27.5 <X AnchorSide="I,O" Size="5,42" HideScrollBar="1" Anchor="R,C" Offset="54,10" Vertical="1" FullClip="1" Disabled="0"><ScrollBar Vertical="0" TextureOffset="-50,148" Gutter="0" ULSize="81,49" CTexStart="203,200" HKerning="-1,18" ULTexStart="91,196" StateOffsetIncrement="-23,-55" RSize="44,58" LRTexStart="135,181" LCSize="52,55" BranchAlpha="0" LCTexStart="77,118" WheelSteps="0" UCTexStart="248,43" LTexStart="239,130" CSize="5,17" Offset="1,41" /></X>
+control 1 10 135.0 13.25 <X BranchAlpha="0" TextAnchor="R,B" Anchor="L,B" ButtonSize="54,20" TextOffset="67,77" CheckSize="4,10" TextAnchorSide="O,O" Offset="10,7" />
+control 5 17 79.25 48.0 <X Offset="-4,1" Disabled="1" Vertical="1" Anchor="L,T" AutoScrollBar="0" HideScrollBar="0" BranchAlpha="1"><UpButton BranchAlpha=".75" StateOffsetIncrement="144,21" Size="233,208" NoClip="1" NoStateChange="1" Offset="55,50" Color="255,0,18" /><DownButton Anchor="C,C" Size="128,94" Color="211,102,217,35" BranchAlpha="0" StateOffsetIncrement="-23,68" Offset="2,30" NoStateChange="1" AnchorSide="I,I" /></X>
+flags 8 dc00
+flags 8 20000
+layout
+underlist 0 1 7
+listen 1 138
+underlist 1 1 1
+listen 2 196
+underlist 2 1 5
+listen 4 59
+scroll 6 0.375
+listen 7 173
+flags 1 1000000
+flags 1 9c00
+mouse 0 84.0
+pass 1 201 27 0 0 -12.0
+mouse 1.0 96.0
+pass 1 200 13 0 0 27.75
+mouse 0 28.0
+pass 1 20a -120 0 0 0
+mouse 83.0 0
+pass 1 201 27 0 -17.0 11.25
+listen 3 13
+underlist 3 1 6
+enter 3
+leave 3
+flags 3 9c00
+mouse 0 0
+pass 3 200 27 0 0 40.0
+mouse 2.0 0
+pass 3 20a -120 0 -15.75 16.5
+mouse 0 34.25
+pass 3 20a 120 0 0 0
+mouse 0 0
+pass 3 20a -120 0 8.75 3.25
+mouse 175.0 0
+pass 5 201 13 0 0 0
+mouse 0 0
+pass 5 20a 120 0 -1.0 24.0
+scroll 6 0.5
+mouse 62.25 128.0
+pass 6 20a -120 0 0 0
+mouse 130.0 -7.75
+pass 6 201 27 0 0 0
+mouse 0 58.75
+pass 6 200 13 0 0 20.5
+mouse 76.0 19.75
+pass 6 20a -120 0 0 0
+mouse 198.0 63.5
+pass 6 201 13 0 40.0 -1.75
+scroll 8 0.875
+mouse 115.75 0
+pass 8 201 27 0 0 0
+mouse 0 15.25
+pass 8 200 27 0 0 0
+mouse 45.75 0
+pass 8 200 13 0 33.25 0
+mouse 0 0
+pass 8 20a 120 0 0 -12.25
+mouse 120.0 19.5
+pass 8 20a 120 0 0 19.25
+mouse 137.75 242.0
+pass 0 209 27 807 59.75 0
+mouse 215.25 143.5
+pass 4 245 27 520 15.0 11.5
+mouse 198.75 19.75
+pass 0 209 27 968 32.75 15.75
+mouse 245.25 178.25
+pass 4 101 27 346 0 54.25
+mouse 156.75 59.0
+pass 0 201 13 637 43.0 0
+end

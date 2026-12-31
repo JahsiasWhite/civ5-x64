@@ -13,6 +13,7 @@ namespace UI {
 static Manager* s_manager;
 
 Manager& Manager::Get() { return *s_manager; }
+bool Manager::Exists() { return s_manager != nullptr; }
 
 // 006811b0, 00629b50, 00685340
 Manager::Manager(int width, int height, const Database::Connection* rules, void (*log)(const char*))

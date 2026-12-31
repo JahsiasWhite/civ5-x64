@@ -131,6 +131,8 @@ Control::~Control()
 {
     if (flags & (FLAG_FULL_WIDTH | FLAG_FULL_HEIGHT))
         Manager::Get().StopFollowing(this);
+    if (Manager::Exists())
+        Manager::Get().Forget(this);
     for (Control* child : children)
         delete child;
 }
@@ -237,12 +239,6 @@ void Control::SetName(const char* value)
 void Control::SetHidden(bool hidden)
 {
     flags = hidden ? flags | FLAG_HIDDEN : flags & ~FLAG_HIDDEN;
-}
-
-// 0069aaa0, without the mouse
-void Control::SetDisabled(bool disabled)
-{
-    flags = disabled ? flags | FLAG_DISABLED : flags & ~FLAG_DISABLED;
 }
 
 // 0069a120
@@ -1230,12 +1226,18 @@ void ScrollPanel::Load(const Node& node, Context* context)
 // 006b48c0
 void ScrollPanel::Layout()
 {
-    if (upButton)
+    if (upButton) {
         upButton->Layout();
-    if (downButton)
+        upButton->handlers[ButtonBase::EVENT_LEFT_CLICK] = [this](int, int) { SetScrollValue(scrollValue - step); }; // f_006b3e40
+    }
+    if (downButton) {
         downButton->Layout();
-    if (scrollBar)
+        downButton->handlers[ButtonBase::EVENT_LEFT_CLICK] = [this](int, int) { SetScrollValue(scrollValue + step); }; // f_006b3e60
+    }
+    if (scrollBar) {
         scrollBar->Layout();
+        scrollBar->valueHandler = [this](float value, int, int) { SetScrollValue(value); }; // f_006b3e80
+    }
     Control::Layout();
     CalculateInternalSize();
     ReprocessAnchoring();
@@ -1409,6 +1411,8 @@ void PullDown::Layout()
     if (button) {
         button->size = size;
         button->Layout();
+        if (ButtonBase* const base = dynamic_cast<ButtonBase*>(button.get()))
+            base->handlers[ButtonBase::EVENT_LEFT_CLICK] = base->handlers[ButtonBase::EVENT_RIGHT_CLICK] = [this](int, int) { Toggle(); }; // f_006adb20
     }
     panel.size.x = entryWidth;
     grid.size = size;

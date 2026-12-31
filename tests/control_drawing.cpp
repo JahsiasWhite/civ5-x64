@@ -1,4 +1,5 @@
-// Draws made-up trees of controls and prints what goes to the renderer, to compare with the original's answers.
+// Draws made-up trees of controls and gives them input. Prints what goes to the renderer and what the controls did, to compare
+// with the original's answers.
 // Floats are printed as their bits.
 // usage: control_drawing <script> [expected output]
 #include "Engine/Interface.h"
@@ -15,7 +16,7 @@ using namespace Engine::UI;
 static std::string s_out;
 static void Print(const char* format, ...)
 {
-    char text[256];
+    char text[512];
     va_list args;
     va_start(args, format);
     std::vsnprintf(text, sizeof(text), format, args);
@@ -27,7 +28,8 @@ static void PrintFloats(const void* data, int count)
     for (int i = 0; i < count; ++i) {
         unsigned int bits;
         std::memcpy(&bits, (const char*)data + i * 4, 4);
-        Print(" %x", bits == 0x80000000u ? 0 : bits);
+        const bool isNumber = (bits & 0x7fffffff) <= 0x7f800000;
+        Print(" %x", bits == 0x80000000u ? 0 : isNumber ? bits : 0x7fc00000);
     }
 }
 
@@ -255,6 +257,179 @@ static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
     }
 }
 
+static std::vector<Control*> s_controls;
+
+static void GetParts(Control* control, Control* parts[3])
+{
+    auto* panel = dynamic_cast<ScrollPanel*>(control);
+    if (auto* const pullDown = dynamic_cast<PullDown*>(control))
+        panel = &pullDown->panel;
+    parts[0] = panel ? panel->upButton.get() : nullptr;
+    parts[1] = panel ? panel->downButton.get() : nullptr;
+    parts[2] = panel ? panel->scrollBar.get() : nullptr;
+}
+
+static Control* GetPart(Control* control, int number)
+{
+    if (number == 0)
+        return control;
+    if (number == 4)
+        return dynamic_cast<PullDown&>(*control).button.get();
+    Control* parts[3];
+    GetParts(control, parts);
+    return parts[number - 1];
+}
+
+static void PrintNames(const char* title, const std::vector<Control*>& list)
+{
+    Print("%s", title);
+    for (const Control* control : list) {
+        std::string found = control ? " unknown" : " none";
+        for (size_t i = 0; control && i < s_controls.size(); ++i) {
+            const auto check = [&](const Control* other, const std::string& part) {
+                if (other == control)
+                    found = " " + std::to_string(i) + part;
+            };
+            check(s_controls[i], "");
+            Control* parts[3];
+            GetParts(s_controls[i], parts);
+            for (int j = 0; j < 3; ++j)
+                check(parts[j], ".part" + std::to_string(j));
+            if (auto* const pullDown = dynamic_cast<PullDown*>(s_controls[i])) {
+                check(pullDown->button.get(), ".button");
+                check(&pullDown->grid, ".grid");
+                check(&pullDown->panel, ".panel");
+                check(&pullDown->stack, ".stack");
+            }
+        }
+        Print("%s", found.c_str());
+    }
+}
+
+static void PrintPart(const Control* part)
+{
+    if (part)
+        Print(" part %x %d", part->flags, dynamic_cast<const ButtonBase&>(*part).state);
+}
+
+static void PrintInput(const Manager& manager)
+{
+    for (size_t i = 0; i < s_controls.size(); ++i) {
+        Control* const control = s_controls[i];
+        Print("control %d %x", (int)i, control->flags);
+        if (auto* const button = dynamic_cast<ButtonBase*>(control))
+            Print(" state %d", button->state);
+        if (auto* const slider = dynamic_cast<Slider*>(control))
+            PrintFloats(&slider->value, 1);
+        auto* panel = dynamic_cast<ScrollPanel*>(control);
+        if (auto* const pullDown = dynamic_cast<PullDown*>(control)) {
+            PrintPart(pullDown->button.get());
+            PrintFloats(&pullDown->GetKeptPoint(), 2);
+            Print(" %x %x", pullDown->grid.flags, pullDown->panel.flags);
+            panel = &pullDown->panel;
+        }
+        if (panel) {
+            PrintFloats(&panel->scroll, 2);
+            PrintFloats(&panel->scrollValue, 1);
+            PrintPart(panel->upButton.get());
+            PrintPart(panel->downButton.get());
+            PrintPart(panel->scrollBar.get());
+            if (panel->scrollBar)
+                PrintFloats(&panel->scrollBar->value, 1);
+        }
+        Print("\n");
+    }
+    PrintNames("hovered", manager.hovered);
+    PrintNames(" entered", manager.entered);
+    PrintNames(" tip", {manager.tipControl});
+    PrintNames(" modals", manager.GetModals());
+    PrintNames(" closed", manager.GetClosedModals());
+    Print("\n");
+}
+
+// The bits of `events` are the button's events. The last one is for a new check or value.
+static void Listen(ButtonBase& button, int number, int events)
+{
+    button.void1 = 100 + number;
+    button.void2 = 200 + number;
+    for (int i = 0; i < ButtonBase::EVENTS; ++i) {
+        if (events >> i & 1)
+            button.handlers[i] = [=](int a, int b) { Print("told %d event %d %d %d\n", number, i, a, b); };
+    }
+    if (!(events >> 7 & 1))
+        return;
+    if (auto* const box = dynamic_cast<CheckBox*>(&button))
+        box->checkHandler = [=](bool checked, int a, int b) { Print("told %d check %d %d %d\n", number, checked, a, b); };
+    if (auto* const slider = dynamic_cast<Slider*>(&button)) {
+        slider->valueHandler = [=](float value, int a, int b) {
+            Print("told %d value", number);
+            PrintFloats(&value, 1);
+            Print(" %d %d\n", a, b);
+        };
+    }
+}
+
+// False if the word isn't about input.
+static bool RunInput(Manager& manager, const std::string& what, Control* control, int number)
+{
+    if (what == "listen") {
+        Listen(dynamic_cast<ButtonBase&>(*control), number, ReadInt());
+        return true;
+    }
+    if (what == "underlist") { // what is shown or hidden while the mouse is over the control
+        const bool shown = ReadInt() != 0;
+        Control* const other = s_controls[ReadInt()];
+        (shown ? control->shownUnderMouse : control->hiddenUnderMouse).push_back(other);
+        if (shown)
+            other->flags |= FLAG_ONLY_UNDER_MOUSE;
+        return true;
+    }
+    if (what == "pass") {
+        const unsigned int message = ReadFlags();
+        const int wide = ReadInt(), extra = ReadInt();
+        const bool taken = control->PassInput(message, message == 0x20a ? (int)((unsigned int)wide << 16) : wide, extra, ReadVec2());
+        Print("pass %d %x taken %d\n", number, message, taken);
+    } else if (what == "enter") {
+        if (control->flags & FLAG_WATCHES_MOUSE)
+            manager.entered.push_back(control);
+        control->MouseEnter();
+        Print("enter %d\n", number);
+    } else if (what == "leave") {
+        manager.RemoveEntered(control);
+        control->MouseLeave();
+        Print("leave %d\n", number);
+    } else if (what == "click") {
+        Control* const part = GetPart(control, ReadInt());
+        const int event = ReadInt();
+        Print("click %d\n", number);
+        if (part)
+            dynamic_cast<ButtonBase&>(*part).Click((ButtonBase::Event)event);
+    } else if (what == "check") {
+        Print("check %d\n", number);
+        dynamic_cast<CheckBox&>(*control).SetCheckAndTell(ReadInt() != 0);
+    } else if (what == "slide") {
+        Control* const part = GetPart(control, ReadInt());
+        const float value = ReadFloat();
+        Print("slide %d\n", number);
+        if (part)
+            dynamic_cast<Slider&>(*part).SetValueAndTell(value);
+    } else if (what == "toggle") {
+        Print("toggle %d\n", number);
+        dynamic_cast<PullDown&>(*control).Toggle();
+    } else if (what == "modal") { // 2 takes it away
+        const int kind = ReadInt();
+        Print("modal %d\n", number);
+        if (kind == 2)
+            manager.PopModal(control);
+        else
+            manager.PushModal(control, kind != 0);
+    } else {
+        return false;
+    }
+    PrintInput(manager);
+    return true;
+}
+
 int main(int argc, char** argv)
 {
     s_file = argc > 1 ? std::fopen(argv[1], "rb") : nullptr;
@@ -272,7 +447,7 @@ int main(int argc, char** argv)
     queue.gridTarget = 33;
     queue.gridIndices = 44;
     queue.gridVertices = 55;
-    std::vector<Control*> controls;
+    std::vector<Control*>& controls = s_controls;
     char word[32];
     while (std::fscanf(s_file, "%31s", word) == 1) {
         const std::string what = word;
@@ -309,6 +484,14 @@ int main(int argc, char** argv)
         } else if (what == "screen") {
             const int width = ReadInt();
             manager.SetScreenSize(width, ReadInt());
+        } else if (what == "mouse") {
+            manager.mouse = ReadVec2();
+        } else if (what == "frame") {
+            Print("frame\n");
+            manager.hovered.clear();
+            manager.tipControl = nullptr;
+            manager.DropClosedModals();
+            PrintInput(manager);
         } else if (what == "end") {
             delete controls[0];
             controls.clear();
@@ -355,7 +538,7 @@ int main(int argc, char** argv)
                 dynamic_cast<Animation&>(*control).SetProgress(ReadFloat());
             } else if (what == "size") {
                 control->SetSize(ReadVec2());
-            } else {
+            } else if (!RunInput(manager, what, control, number)) {
                 const bool queued = what[0] == 'q';
                 const std::string kind = queued ? what.substr(1) : what;
                 DrawPass pass = queued ? DrawPass(queue) : DrawPass(batch);

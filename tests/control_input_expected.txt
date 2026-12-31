@@ -1,0 +1,3118 @@
+pass 2 20a taken 1
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+pass 2 200 taken 1
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+pass 2 200 taken 0
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+pass 2 20a taken 0
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+pass 2 201 taken 0
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+pass 0 203 taken 0
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+pass 0 100 taken 0
+control 0 9
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals closed
+modal 0
+control 0 8200d
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals 0 closed
+modal 0
+control 0 82009
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals 0 0 closed
+pass 0 201 taken 0
+control 0 82009
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals 0 0 closed
+pass 0 20a taken 0
+control 0 82009
+control 1 30840b state 0 3f000000
+control 2 1500809 0 0 3f000000 part 30008129 0 part 10008009 0 part 108109 0 3f000000
+hovered entered tip none modals 0 0 closed
+toggle 0
+control 0 4482b29 part 10008009 0 0 0 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 0 0 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered entered tip none modals 0 closed
+pass 0 200 taken 1
+control 0 4482b29 part 10008009 0 0 0 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 entered tip 6 modals 0 closed
+pass 0 202 taken 0
+control 0 4000b29 part 10008009 0 0 0 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 entered tip 6 modals 0 closed 0
+pass 0 101 taken 0
+control 0 4000b29 part 10008009 0 0 0 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 entered tip 6 modals 0 closed 0
+pass 0 202 taken 0
+control 0 4000b29 part 10008009 0 c0d00000 c1040000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 entered tip 6 modals 0 closed 0
+pass 0 200 taken 0
+control 0 4000b29 part 10008009 0 0 0 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 closed 0
+pass 0 201 taken 0
+control 0 4000b29 part 10008009 0 3fc00000 41600000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 closed 0
+pass 0 200 taken 0
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 closed 0
+toggle 1
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 483c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 1 closed 0
+pass 1 202 taken 0
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 483c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 1 closed 0
+pass 1 101 taken 0
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 483c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 1 closed 0
+pass 1 202 taken 0
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 483c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 1 closed 0
+pass 1 205 taken 1
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1000a009 state 0
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 1 closed 0 1
+told 2 event 5 102 202
+enter 2
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1041a009 state 2
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered 2 tip 6 modals 0 1 closed 0 1
+leave 2
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 1c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1042a009 state 3
+control 3 309c09 state 0 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered tip 6 modals 0 1 closed 0 1
+enter 3
+control 0 4000b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 3c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1042a009 state 3
+control 3 719c09 state 1 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered 3 tip 6 modals 0 1 closed 0 1
+modal 0
+control 0 4082b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 3c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1042a009 state 3
+control 3 719c09 state 1 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered 3 tip 6 modals 0 1 0 closed 0 1
+modal 1
+control 0 4082b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 3c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1042a009 state 3
+control 3 719c09 state 1 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered 3 tip 6 modals 0 1 0 closed 0 1
+modal 0
+control 0 4082b29 part 10008009 0 0 c0f80000 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 3c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1042a009 state 3
+control 3 719c09 state 1 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered 3 tip 6 modals 0 1 0 0 closed 0 1
+pass 0 20a taken 1
+control 0 4082b29 part 10008009 0 0 0 121 4400091 0 0 0 part 90008009 0 part 30008009 0 part 8009 0 0
+control 1 3c09 part 48009 0 c2980000 c2a68000 8000a1 1000091 0 0 0 part b0008009 0 part 8009 0 0
+control 2 1042a009 state 3
+control 3 719c09 state 1 0
+control 4 8029 state 0
+control 5 30dc09
+control 6 80c009
+hovered 0.part2 1.button 6 4 entered 3 tip 6 modals 0 1 0 0 closed 0 1
+toggle 0
+control 0 2682209 part 8109 0 0 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed
+pass 0 201 taken 1
+control 0 3682209 part 8109 0 0 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed
+pass 0 202 taken 0
+control 0 2682209 part 8109 0 0 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed
+pass 0 20a taken 1
+control 0 2200209 part 8109 0 0 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 2200209 part 8109 0 0 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 205 taken 0
+control 0 2200209 part 8109 0 0 c0000000 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 202 taken 0
+control 0 2200209 part 8109 0 0 c0e00000 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 205 taken 0
+control 0 2200209 part 8109 0 0 41f20000 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+slide 0
+control 0 2200209 part 8109 0 0 41f20000 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 207 taken 0
+control 0 2200209 part 8109 0 0 41b80000 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 247 taken 0
+control 0 2200209 part 8109 0 425a0000 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 100 taken 0
+control 0 2200209 part 8109 0 c1200000 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 202 taken 0
+control 0 2200209 part 8109 0 42330000 0 800001 4000091 0 0 0 part 30208029 0 part 10008029 0 part 8009 0 0
+control 1 9
+control 2 403c09
+control 3 30008809 state 0
+hovered entered tip none modals 0 closed 0
+told 1 event 5 101 201
+enter 1
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 918019 state 2
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 e009 state 0
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered 1 tip none modals closed
+told 1 event 6 101 201
+leave 1
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 c009 state 0
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered tip none modals closed
+told 4 event 5 104 204
+enter 4
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 101e009 state 2
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 4 20a taken 0
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 102dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered tip none modals closed
+pass 4 201 taken 0
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 102dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered tip none modals closed
+pass 4 200 taken 1
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 102dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 4 entered tip 4 modals closed
+pass 4 201 taken 0
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 102dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 4 entered tip 4 modals closed
+pass 5 200 taken 0
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 102dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 4 entered tip 4 modals closed
+pass 5 200 taken 0
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 102dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 4 entered tip 4 modals closed
+told 4 event 5 104 204
+enter 4
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 4 entered 4 tip 4 modals closed
+pass 0 201 taken 0
+control 0 19 part 8009 0 c14c0000 41bc0000 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 4 entered 4 tip 4 modals closed
+frame
+control 0 19 part 8009 0 c14c0000 41bc0000 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 0 204 taken 0
+control 0 19 part 8009 0 c0100000 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 6 245 taken 0
+control 0 19 part 8009 0 c0100000 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 4129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 6 entered 4 tip 6 modals closed
+enter 5
+control 0 19 part 8009 0 c0100000 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 14129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 6 entered 4 tip 6 modals closed
+pass 0 20a taken 0
+control 0 19 part 8009 0 0 42450000 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 14129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 6 entered 4 tip 6 modals closed
+pass 0 209 taken 0
+control 0 19 part 8009 0 0 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 14129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 6 entered 4 tip 6 modals closed
+pass 0 20a taken 0
+control 0 19 part 8009 0 0 40e00000 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 14129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 6 entered 4 tip 6 modals closed
+pass 0 203 taken 0
+control 0 19 part 8009 0 bf000000 0 1 1000091 0 0 0 part 30008119 0 part 3000800b 0
+control 1 928019 state 3
+control 2 5400009 0 0 0 part 30008009 0 part 30008109 0 part 8019 0 0
+control 3 1c0b
+control 4 103dc09 state 3
+control 5 14129
+control 6 c009 state 0
+control 7 c009 state 0 3f000000
+hovered 6 entered 4 tip 6 modals closed
+leave 0
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 0 0 0 part 30028009 0 part 30108009 0 part 8089 0 0
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 0 0 0 part 30028009 0 part 30108009 0 part 8089 0 0
+hovered entered tip none modals closed
+click 3
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 0 0 0 part 30028009 0 part 30108009 0 part 8089 0 0
+hovered entered tip none modals closed
+click 3
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 7fc00000 0 7fc00000 part 30028009 0 part 30108009 0 part 8089 0 7fc00000
+hovered entered tip none modals closed
+leave 1
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 7fc00000 0 7fc00000 part 30028009 0 part 30108009 0 part 8089 0 7fc00000
+hovered entered tip none modals closed
+pass 0 204 taken 0
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 7fc00000 0 7fc00000 part 30028009 0 part 30108009 0 part 8089 0 7fc00000
+hovered entered tip none modals closed
+slide 3
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 0 0 3f000000 part 30028009 0 part 30108009 0 part 8089 0 3f000000
+hovered entered tip none modals closed
+pass 0 247 taken 0
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 0 0 3f000000 part 30028009 0 part 30108009 0 part 8089 0 3f000000
+hovered entered tip none modals closed
+pass 0 207 taken 0
+control 0 208049
+control 1 9
+control 2 328009 state 0
+control 3 2002409 part 809b 0 0 0 800121 1000091 0 0 3f000000 part 30028009 0 part 30108009 0 part 8089 0 3f000000
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 88a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+pass 0 201 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 88a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+pass 0 20a taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 88a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+pass 0 201 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 88a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+pass 0 200 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 88a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+enter 2
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+told 2 event 6 102 202
+leave 2
+control 0 480a119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8088a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+enter 2
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+click 2
+told 2 event 0 102 202
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 0 202 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 0 204 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 0 204 taken 0
+control 0 4808119 c2a60000 0 3f600000 part 10008009 0 part 90008129 0 part 8109 0 3f600000
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 0 20a taken 1
+control 0 4808119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 0 245 taken 0
+control 0 4808119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 404109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+enter 1
+control 0 4808119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 414109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 1 201 taken 0
+control 0 4808119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 414109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+pass 0 200 taken 0
+control 0 4808119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 414109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+click 0
+control 0 4808119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 414109
+control 2 8188a9 state 1
+hovered 0.part1 entered 2 tip 1 modals closed
+told 2 event 6 102 202
+leave 2
+control 0 480a119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 414109
+control 2 8088a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+leave 0
+control 0 480a119 c2a20000 0 3f5a1fe5 part 10008009 0 part 90008129 0 part 8109 0 3f5a1fe5
+control 1 414109
+control 2 8088a9 state 0
+hovered 0.part1 entered tip 1 modals closed
+pass 1 201 taken 0
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 2009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 2009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals closed
+pass 7 200 taken 0
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 2009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals closed
+pass 7 201 taken 0
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 2009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals closed
+toggle 6
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 2009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 68e059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals 6 closed
+toggle 6
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 2009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals 6 closed 6
+enter 2
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 12009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 0 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals 6 closed 6
+pass 0 209 taken 1
+control 0 440269 0 0 0 part 30008009 0 part 22800b 0 0
+control 1 301c09
+control 2 12009
+control 3 dc19
+control 4 208009 state 0
+control 5 30dc09
+control 6 20c059 part 8009 0 423a0000 0 11 40091 0 0 0 part b0008009 0 part 30008009 0 part 8009 0 0
+control 7 209
+control 8 8019 state 0
+hovered entered tip none modals 6 closed 6
+pass 0 20a taken 0
+control 0 9
+control 1 2049 part 10008009 0 0 0 100021 1000091 0 0 0
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 9
+control 1 2049 part 10008009 0 0 0 100021 1000091 0 0 0
+hovered entered tip none modals closed
+click 1
+control 0 9
+control 1 482049 part 10008009 0 0 0 100021 1000091 0 0 0
+hovered entered tip none modals 1 closed
+leave 0
+control 0 9
+control 1 482049 part 10008009 0 0 0 100021 1000091 0 0 0
+hovered entered tip none modals 1 closed
+pass 0 200 taken 0
+control 0 9
+control 1 482049 part 10008009 0 0 0 100021 1000091 0 0 0
+hovered entered tip none modals 1 closed
+slide 1
+control 0 9
+control 1 482049 part 10008009 0 0 0 100021 1000091 0 0 0
+hovered entered tip none modals 1 closed
+pass 1 20a taken 0
+control 0 102889
+control 1 42d9
+control 2 804119
+control 3 dc09
+hovered entered tip none modals closed
+pass 1 200 taken 0
+control 0 102889
+control 1 42d9
+control 2 804119
+control 3 dc09
+hovered entered tip none modals closed
+pass 0 245 taken 0
+control 0 102889
+control 1 42d9
+control 2 804119
+control 3 dc09
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 102889
+control 1 42d9
+control 2 804119
+control 3 dc09
+hovered entered tip none modals closed
+frame
+control 0 102889
+control 1 42d9
+control 2 804119
+control 3 dc09
+hovered entered tip none modals closed
+pass 0 247 taken 1
+control 0 102889
+control 1 42d9
+control 2 804119
+control 3 dc09
+hovered entered tip none modals closed
+told 1 event 6 101 201
+leave 1
+control 0 400809
+control 1 328a49 state 3 0
+control 2 800c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+pass 3 20a taken 0
+control 0 400809
+control 1 328a49 state 3 0
+control 2 800c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+enter 0
+control 0 410809
+control 1 328a49 state 3 0
+control 2 800c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+pass 0 209 taken 0
+control 0 410809
+control 1 328a49 state 3 0
+control 2 800c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+pass 0 205 taken 0
+control 0 410809
+control 1 328a49 state 3 0
+control 2 800c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+check 2
+control 0 410809
+control 1 328a49 state 3 0
+control 2 c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+pass 2 20a taken 0
+control 0 410809
+control 1 328a49 state 3 0
+control 2 c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+click 2
+control 0 410809
+control 1 328a49 state 3 0
+control 2 c009 state 0
+control 3 801c09
+hovered entered tip none modals closed
+pass 0 201 taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 0 20a taken 1
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 5 20a taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 5 20a taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 5 20a taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 5 201 taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+pass 5 201 taken 0
+control 0 7402009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30008089 state 0
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered tip none modals closed
+told 6 event 5 106 206
+enter 6
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered 6 tip none modals closed
+told 6 event 5 106 206
+enter 6
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 204e0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered 6 6 tip none modals closed
+toggle 7
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 24ce0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered 6 6 tip none modals 7 closed
+pass 7 201 taken 1
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered entered 6 6 tip none modals 7 closed
+pass 7 200 taken 0
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 closed
+pass 7 201 taken 1
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 closed
+pass 7 101 taken 1
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 304c0a9 part 10008209 0 0 0 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 closed 7
+pass 7 20a taken 0
+control 0 7400009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 304c0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 closed 7
+modal 0
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 304c0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 0 closed 7
+pass 4 200 taken 0
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 304c0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 0 closed 7
+pass 5 204 taken 0
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 304c0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 0 closed 7
+pass 0 200 taken 0
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 304c0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 0 closed 7
+toggle 7
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 entered 6 6 tip 7 modals 7 0 7 closed 7
+pass 0 200 taken 1
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 10dc09 state 0
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 2 entered 6 6 tip 7 modals 7 0 7 closed 7
+enter 2
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 11dc09 state 1
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 2 entered 6 6 2 tip 7 modals 7 0 7 closed 7
+pass 0 100 taken 0
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 11dc09 state 1
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 2 entered 6 6 2 tip 7 modals 7 0 7 closed 7
+pass 0 200 taken 0
+control 0 7482009 0 c2d80000 3f200000 part 30128009 0 part 30008009 0 part 8009 0 3f200000
+control 1 8249 state 0 3ebd70a4
+control 2 11dc09 state 1
+control 3 2009
+control 4 9
+control 5 80001b c23c0000 0 3f000000 part 10228009 3 part 30068009 3 part 328009 3 3f000000
+control 6 30018089 state 1
+control 7 34ce0a9 part 10008209 0 c18c0000 41400000 3 1400091 0 0 0 part b0008009 0 part 10108009 0 part 8009 0 0
+hovered 7 2 entered 6 6 2 tip 7 modals 7 0 7 closed 7
+pass 0 20a taken 1
+control 0 7044209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 1f09
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 7044209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 1f09
+hovered entered tip none modals closed
+pass 0 20a taken 1
+control 0 7044209 0 0 3f000000 part 90008009 0 part 30008009 0 part 8119 0 3f000000
+control 1 1f09
+hovered entered tip none modals closed
+pass 0 20a taken 1
+control 0 7044209 0 0 0 part 90008009 0 part 30008009 0 part 8119 0 0
+control 1 1f09
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 7044209 0 0 0 part 90008009 0 part 30008009 0 part 8119 0 0
+control 1 1f09
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 7044209 0 0 0 part 90008009 0 part 30008009 0 part 8119 0 0
+control 1 1f09
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 7044209 0 0 0 part 90008009 0 part 30008009 0 part 8119 0 0
+control 1 1f09
+hovered entered tip none modals closed
+enter 0
+control 0 7054209 0 0 0 part 90008009 0 part 30008009 0 part 8119 0 0
+control 1 1f09
+hovered entered tip none modals closed
+enter 1
+control 0 7054209 0 0 0 part 90008009 0 part 30008009 0 part 8119 0 0
+control 1 11f09
+hovered entered tip none modals closed
+click 0
+control 0 7054209 0 0 3f000000 part 90008009 0 part 30008009 0 part 8119 0 3f000000
+control 1 11f09
+hovered entered tip none modals closed
+click 0
+control 0 7054209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 11f09
+hovered entered tip none modals closed
+modal 0
+control 0 7054209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 11f09
+hovered entered tip none modals closed
+pass 0 209 taken 0
+control 0 7054209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 11f09
+hovered entered tip none modals closed
+enter 0
+control 0 7054209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 11f09
+hovered entered tip none modals closed
+pass 1 101 taken 0
+control 0 7054209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 11f09
+hovered entered tip none modals closed
+modal 0
+control 0 7054209 0 0 3f800000 part 90008009 0 part 30008009 0 part 8119 0 3f800000
+control 1 11f09
+hovered entered tip none modals closed
+enter 1
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3010c009 state 0
+hovered entered 1 tip none modals closed
+pass 3 200 taken 0
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3010c009 state 0
+hovered entered 1 tip none modals closed
+pass 3 20a taken 0
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3010c009 state 0
+hovered entered 1 tip none modals closed
+leave 5
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3010c009 state 0
+hovered entered 1 tip none modals closed
+told 6 event 5 106 206
+enter 6
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 e009 state 0
+control 6 3111c009 state 2
+hovered entered 1 6 tip none modals closed
+told 6 event 6 106 206
+leave 6
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+pass 0 20a taken 0
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+frame
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+click 6
+told 6 event 0 106 206
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+leave 5
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+pass 0 202 taken 1
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+pass 0 200 taken 0
+control 0 89
+control 1 1218619 state 2 3f000000
+control 2 29
+control 3 c020a9
+control 4 400809
+control 5 c009 state 0
+control 6 3110c009 state 0
+hovered entered 1 tip none modals closed
+pass 2 201 taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 108009 state 0
+control 6 29
+hovered entered tip none modals closed
+pass 2 20a taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 108009 state 0
+control 6 29
+hovered entered tip none modals closed
+told 3 event 5 103 203
+enter 3
+control 0 1c09
+control 1 9
+control 2 b
+control 3 101c289 state 2
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 108009 state 0
+control 6 29
+hovered entered 3 tip none modals closed
+told 3 event 6 103 203
+leave 3
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 108009 state 0
+control 6 29
+hovered entered tip none modals closed
+pass 5 20a taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 29
+hovered entered tip none modals closed
+pass 5 201 taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 29
+hovered entered tip none modals closed
+pass 5 201 taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 29
+hovered entered tip none modals closed
+pass 5 20a taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 29
+hovered entered tip none modals closed
+pass 6 20a taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 29
+hovered entered tip none modals closed
+pass 6 201 taken 0
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4100119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 29
+hovered entered tip none modals closed
+enter 6
+control 0 1c09
+control 1 9
+control 2 b
+control 3 100c289 state 0
+control 4 4102119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 10029
+hovered entered tip none modals closed
+click 3
+told 3 event 3 103 203
+control 0 1c09
+control 1 20009
+control 2 b
+control 3 100c289 state 0
+control 4 4102119 part 108009 0 0 0 91 1000091 0 0 0 part 30008009 0 part 8009 0 0
+control 5 129c09 state 3
+control 6 10029
+hovered entered tip none modals closed
+toggle 0
+control 0 582009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed
+pass 0 201 taken 1
+control 0 1582009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed
+pass 0 202 taken 0
+control 0 582009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed
+pass 0 202 taken 0
+control 0 582009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed
+pass 0 202 taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 20a taken 0
+control 0 100009 part 800b 0 0 c1780000 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 100009 part 800b 0 41ea0000 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 20a taken 0
+control 0 100009 part 800b 0 420a0000 41c00000 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 201 taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 200 taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 200 taken 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+leave 0
+control 0 100009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+enter 0
+control 0 110009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+leave 2
+control 0 110009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+leave 1
+control 0 110009 part 800b 0 0 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 204 taken 0
+control 0 110009 part 800b 0 0 c1600000 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1404129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+enter 2
+control 0 110009 part 800b 0 0 c1600000 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1414129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 1 204 taken 0
+control 0 110009 part 800b 0 0 c1600000 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1414129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 245 taken 0
+control 0 110009 part 800b 0 40e00000 0 400001 800091 0 0 0 part b0128029 3 part b0328009 3 part 28009 3 0
+control 1 4009
+control 2 1414129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+slide 0
+control 0 110009 part 800b 0 40e00000 0 400001 800091 0 0 3f600000 part b0128029 3 part b0328009 3 part 28009 3 3f600000
+control 1 4009
+control 2 1414129 0 0 0 part 30008009 0 part 108009 0 0
+hovered entered tip none modals 0 closed 0
+toggle 0
+control 0 648a029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed
+pass 0 101 taken 0
+control 0 648a029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed
+pass 0 202 taken 0
+control 0 648a029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed
+pass 0 201 taken 0
+control 0 648a029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed
+pass 0 202 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 202 taken 0
+control 0 6008029 part 8009 0 40c00000 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 200 taken 0
+control 0 6008029 part 8009 0 0 41c80000 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 830c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+told 1 event 6 101 201
+leave 1
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870c209 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 1 200 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 1 201 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 1 200 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 1 20a taken 1
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f800000 part 30028009 3 part 30028009 3 part 228009 3 3f800000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 1
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f000000 part 30028009 3 part 30028009 3 part 228009 3 3f000000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 200 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 3f000000 part 30028009 3 part 30028009 3 part 228009 3 3f000000
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 1
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 4 201 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 4 20a taken 1
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 4 201 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 4 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 4 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 5 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 5 201 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 5 200 taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 5 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+pass 5 20a taken 0
+control 0 6008029 part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 closed 0
+modal 0
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c000a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+leave 2
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+pass 0 207 taken 0
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+leave 5
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+pass 2 207 taken 0
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+pass 3 204 taken 0
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+pass 5 201 taken 0
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 870de09 state 0
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered tip none modals 0 0 closed 0
+enter 1
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 871de09 state 2
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered 1 tip none modals 0 0 closed 0
+pass 0 207 taken 0
+control 0 608a02d part 8009 0 0 0 800001 400091 0 0 0 part 90008119 0 part 90028009 0 part 8109 0 0
+control 1 871de09 state 2
+control 2 5800909 0 0 0 part 30028009 3 part 30028009 3 part 228009 3 0
+control 3 2a119 state 0
+control 4 4c200a9 0 0 0 part 10028009 3 part 280a9 3 0
+control 5 1006009 0 0 0 part 10008009 0 part b0108029 0 part 8099 0 0
+hovered entered 1 tip none modals 0 0 closed 0
+toggle 0
+control 0 2483d29 part 8099 0 0 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed
+pass 0 20a taken 1
+control 0 2001d29 part 8099 0 0 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 0 20a taken 1
+control 0 2001d29 part 8099 0 0 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 0 202 taken 0
+control 0 2001d29 part 8099 0 0 41be0000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 0 20a taken 0
+control 0 2001d29 part 8099 0 421e0000 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 0 20a taken 0
+control 0 2001d29 part 8099 0 0 41500000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 2001d29 part 8099 0 41f60000 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 0 202 taken 0
+control 0 2001d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 8009 state 0
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+enter 1
+control 0 2001d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1018009 state 1
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered 1 tip none modals 0 closed 0
+told 1 event 6 101 201
+leave 1
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e400000 part 10008109 0 part 8029 0 3e400000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 201 taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 201 taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 201 taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+leave 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 207 taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+pass 2 20a taken 0
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed 0
+frame
+control 0 2003d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals closed
+modal 0
+control 0 2083d29 part 8099 0 0 40b80000 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed
+pass 0 209 taken 0
+control 0 2083d29 part 8099 0 0 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed
+pass 0 100 taken 0
+control 0 2083d29 part 8099 0 0 0 800001 100091 0 0 0 part b0008009 0 part b0008009 0
+control 1 1028009 state 3
+control 2 1400409 0 0 3e800000 part 10008109 0 part 8029 0 3e800000
+control 3 2919
+hovered entered tip none modals 0 closed
+pass 0 20a taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 20c049 state 0
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3f500000 part 30348009 0 part 8009 0 3f500000
+control 7 1000109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 20c049 state 0
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3f500000 part 30348009 0 part 8009 0 3f500000
+control 7 1000109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+enter 2
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a1c049 state 1
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3f500000 part 30348009 0 part 8009 0 3f500000
+control 7 1000109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered 2 tip none modals closed
+pass 6 20a taken 1
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3ea00000 part 30348009 0 part 8009 0 3ea00000
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 6 20a taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3ea00000 part 30348009 0 part 8009 0 3ea00000
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 6 20a taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3ea00000 part 30348009 0 part 8009 0 3ea00000
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 6 200 taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 3ea00000 part 30348009 0 part 8009 0 3ea00000
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 6 20a taken 1
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 0 part 30348009 0 part 8009 0 0
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+frame
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 0 part 30348009 0 part 8009 0 0
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 0 100 taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 0 part 30348009 0 part 8009 0 0
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 8 246 taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 0 part 30348009 0 part 8009 0 0
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 2 209 taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 0 part 30348009 0 part 8009 0 0
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 4 209 taken 0
+control 0 9
+control 1 8409 state 0 3f800000
+control 2 a2c049 state 3
+control 3 9
+control 4 24b
+control 5 108009 state 0 0
+control 6 5003c09 0 0 0 part 30348009 0 part 8009 0 0
+control 7 1002109 0 0 0 part 10008119 0 part 30008119 0
+control 8 1300009 0 0 0 part 10008009 0 part 30008009 0 part 100080a9 0 0
+hovered entered tip none modals closed
+pass 3 200 taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 208009 state 0
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered tip none modals closed
+pass 3 20a taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 208009 state 0
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered tip none modals closed
+enter 4
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 218009 state 1
+control 5 108009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+enter 4
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 238009 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 4 201 taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 4 201 taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 4 201 taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 4 20a taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 5 201 taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 5 201 taken 0
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+frame
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+slide 6
+told 6 value 0 106 206
+control 0 4000009 part 148009 0 0 0 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+pass 0 247 taken 0
+control 0 4000009 part 148009 0 c0300000 41700000 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 239c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered 4 tip none modals closed
+leave 4
+control 0 4000009 part 148009 0 c0300000 41700000 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 229c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 3f000000
+hovered entered tip none modals closed
+slide 7
+control 0 4000009 part 148009 0 c0300000 41700000 1 b00091 0 0 0 part 100280a9 3 part 30028009 3 part 128009 3 0
+control 1 300009
+control 2 8089 state 0
+control 3 104009
+control 4 229c09 state 3
+control 5 10a009
+control 6 1002800b state 0 0
+control 7 10008009 state 0 0
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 8059 state 0
+control 2 10a449 state 0 0
+control 3 8309 state 0
+control 4 100080c9 state 0 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 8059 state 0
+control 2 10a449 state 0 0
+control 3 8309 state 0
+control 4 100080c9 state 0 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 8059 state 0
+control 2 10a449 state 0 0
+control 3 8309 state 0
+control 4 100080c9 state 0 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 8059 state 0
+control 2 10a449 state 0 0
+control 3 8309 state 0
+control 4 100080c9 state 0 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 8059 state 0
+control 2 10a449 state 0 0
+control 3 8309 state 0
+control 4 100080c9 state 0 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered tip none modals closed
+told 3 event 5 103 203
+enter 3
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 8059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 100080c9 state 0 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+leave 4
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+pass 0 100 taken 0
+control 0 2802169 c2000000 0 3ec00000 part 30028209 3 part 30028009 3 part 28099 3 3ec00000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+slide 0
+control 0 2802169 c2800000 0 3f400000 part 30028209 3 part 30028009 3 part 28099 3 3f400000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+pass 0 20a taken 0
+control 0 2802169 c2800000 0 3f400000 part 30028209 3 part 30028009 3 part 28099 3 3f400000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+pass 0 247 taken 0
+control 0 2802169 c2800000 0 3f400000 part 30028209 3 part 30028009 3 part 28099 3 3f400000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+pass 0 246 taken 0
+control 0 2802169 c2800000 0 3f400000 part 30028209 3 part 30028009 3 part 28099 3 3f400000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+pass 0 204 taken 0
+control 0 2802169 c2800000 0 3f400000 part 30028209 3 part 30028009 3 part 28099 3 3f400000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+pass 0 20a taken 0
+control 0 2802169 c2800000 0 3f400000 part 30028209 3 part 30028009 3 part 28099 3 3f400000
+control 1 a059 state 0
+control 2 10a449 state 0 0
+control 3 838309 state 3
+control 4 110280c9 state 3 0
+control 5 8009 state 0
+control 6 8369 state 0
+control 7 8108409 state 0
+control 8 4089
+hovered entered 3 tip none modals closed
+toggle 0
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed
+pass 0 20a taken 1
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 201 taken 0
+control 0 4004259 part 8009 0 0 c0e80000 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 202 taken 0
+control 0 4004259 part 8009 0 0 c19c0000 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 201 taken 0
+control 0 4004259 part 8009 0 42130000 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 201 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 201 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 0 101 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 3 200 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 3 200 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 3 201 taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 3 20a taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+pass 3 20a taken 0
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30008009 state 0
+control 5 119
+control 6 108009 state 0
+hovered entered tip none modals 0 closed 0
+enter 4
+control 0 4004259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered entered 4 tip none modals 0 closed 0
+toggle 0
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 1ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered entered 4 tip none modals 0 0 closed 0
+modal 2
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 83ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered entered 4 tip none modals 0 0 2 closed 0
+pass 6 245 taken 0
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 83ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered entered 4 tip none modals 0 0 2 closed 0
+pass 0 207 taken 0
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 83ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered entered 4 tip none modals 0 0 2 closed 0
+pass 0 200 taken 0
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 83ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered 0.button 0.button 0.part2 0.part0 entered 4 tip 0 modals 0 0 2 closed 0
+pass 0 209 taken 0
+control 0 4486259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 83ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered 0.button 0.button 0.part2 0.part0 entered 4 tip 0 modals 0 0 2 closed 0
+pass 0 20a taken 1
+control 0 4086259 part 8009 0 0 0 400111 c00091 0 0 0 part 10328009 0 part 10228009 3 part 10028009 3 0
+control 1 8119 state 0
+control 2 83ca9
+control 3 5001c09 0 0 0 part 30008009 0 part 30008009 0 part 308009 0 0
+control 4 30018009 state 1
+control 5 119
+control 6 108009 state 0
+hovered 0.button 0.button 0.part2 0.part0 entered 4 tip 0 modals 0 0 2 closed 0
+pass 0 20a taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 800a019 state 0
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 800a019 state 0
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 800a019 state 0
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 800a019 state 0
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 800a019 state 0
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+enter 1
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 841a019 state 2
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered 1 tip none modals closed
+pass 1 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 1 201 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 3 20a taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 3 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 3 201 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 3 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 3 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 4 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 4 200 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 4 245 taken 0
+control 0 100dc09 0 0 3e000000 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+click 0
+control 0 100dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 20a taken 1
+control 0 100dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 100dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+pass 0 203 taken 1
+control 0 100dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+frame
+control 0 100dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 842bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+click 1
+told 1 event 0 101 201
+control 0 100dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 42bc19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered tip none modals closed
+enter 0
+control 0 101dc09 0 0 0 part 90008089 0 part 10008109 0
+control 1 429c19 state 3
+control 2 500c099 0 0 0 part 10008009 0 part 8009 0 0
+control 3 5000409 bf800000 0 3f700000 part 30008009 0 part 10028009 0 3f700000
+control 4 9
+control 5 104009
+hovered entered 0 tip none modals closed
+pass 1 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54002a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 1 200 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54002a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54002a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 1 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54002a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+enter 3
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 19c0b state 1
+control 4 c009 state 0
+control 5 406009
+control 6 54002a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered 3 tip none modals closed
+leave 3
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 3 200 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 3 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 3 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 3 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 5 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 5 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3ec00000 part 8009 0 3ec00000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 6 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 6 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 6 200 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 6 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 6 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 0 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 8 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 8 200 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 8 200 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 8 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 8 20a taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 0 209 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered entered tip none modals closed
+pass 4 245 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered 4 entered tip 4 modals closed
+pass 0 209 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered 4 entered tip 4 modals closed
+pass 4 101 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered 4 entered tip 4 modals closed
+pass 0 201 taken 0
+control 0 400919
+control 1 100bc09 state 0
+control 2 8009 state 0
+control 3 9c0b state 0
+control 4 c009 state 0
+control 5 406009
+control 6 54022a9 0 0 3f000000 part 8009 0 3f000000
+control 7 a109 state 0
+control 8 c2dc09 0 0 3f600000 part b0068009 3 part b0028099 3
+hovered 4 entered tip 4 modals closed
