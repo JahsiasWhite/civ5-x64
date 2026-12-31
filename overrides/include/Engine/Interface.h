@@ -51,6 +51,7 @@ enum ControlFlags : unsigned int {
     SLIDER_VERTICAL = 0x10000000,
     PANEL_VERTICAL = 0x400000, PANEL_DISABLES_BAR = 0x800000, PANEL_BAR_HIDDEN = 0x1000000, PANEL_HAS_FIXED = 0x2000000,
     PANEL_FULL_CLIP = 0x4000000,
+    PULL_DOWN_OPEN = 0x400000, PULL_DOWN_SCROLL_SPACE = 0x2000000, PULL_DOWN_AUTO_SIZE = 0x4000000,
     EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
@@ -195,6 +196,8 @@ public:
     void LoadParts(const Node& node);
     // For the current size, once the grid is laid out
     void UpdateParts();
+    // As big as its children need
+    void UpdateGrid();
 
 private:
     void SizeToChildren();
@@ -362,6 +365,34 @@ public:
     float scrollValue = 0, ratio = 1; // the ratio is how much of the inside shows
     float scrollStart = 0, scrollEnd = 0;
     float step = 0; // for one click or one turn of the wheel
+};
+
+// A button that opens a list: a stack in a scroll panel in a grid.
+class PullDown : public Control {
+public:
+    ~PullDown() override;
+    ControlType GetType() const override { return TYPE_PULL_DOWN; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void RegisterNames(Context& context) override;
+    void SetDisabled(bool disabled) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    // After a change of the entries
+    void CalculateInternals();
+    std::unique_ptr<Control> button;
+    Grid grid;
+    ScrollPanel panel;
+    Stack stack; // the entries
+    unsigned int scrollThreshold = 100; // the list's largest height
+    float entryWidth = 0, scrollSpace = 0;
+    std::map<std::string, Node> templates; // what the entries are made from
+
+private:
+    // Where the list was when it was last drawn closed. It stays there while it is open.
+    mutable Vec2 m_keptPoint;
+    mutable float m_keptUnknown54 = 1, m_keptDepth = 0;
+    mutable Rect m_keptClip;
+    mutable bool m_hasClip = false;
 };
 
 class EditBox : public Control {

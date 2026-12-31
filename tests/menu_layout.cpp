@@ -28,7 +28,8 @@ static int Fail(const std::string& what)
 static const char* NameOf(ControlType type)
 {
     static const char* const names[] = {"Container", "Button", "Image", "Label", "Scroll", "Flip", "Slide", "Alpha", "Context", "Stack",
-        "Grid", "CheckBox", "ScrollPanel", "Bar", "Box", "BoxButton", "Meter", "TextButton", "WorldAnchor", "Radio", "Slider", "GridButton"};
+        "Grid", "CheckBox", "ScrollPanel", "Bar", "Box", "BoxButton", "Meter", "TextButton", "WorldAnchor", "Radio", "Slider", "GridButton",
+        "EditBox", "PullDown", "TextureBar"};
     return names[type];
 }
 
@@ -81,6 +82,11 @@ static bool CheckInner(const Control& control, int* counts)
         // The menu's lists are empty, so the shuttle fills the bar.
         const Slider* const bar = panel->scrollBar.get();
         if (bar && (!bar->track.texture || !bar->shuttle.texture || bar->size.y <= 0 || bar->shuttle.size.y != bar->size.y * panel->ratio))
+            return false;
+    } else if (const PullDown* const list = dynamic_cast<const PullDown*>(&control)) {
+        // Every one of the game's has a button, a list and what its entries are made from.
+        if (!list->button || list->button->size.x != list->size.x || list->button->size.y != list->size.y || !list->grid.texture ||
+            list->grid.size.x != list->size.x || list->entryWidth <= 0 || list->panel.size.x != list->entryWidth || list->templates.empty())
             return false;
     }
     for (const Control* child : control.children) {
@@ -153,10 +159,10 @@ int main(int argc, char** argv)
 
     int counts[32] = {};
     if (!CheckInner(*front, counts) || !counts[TYPE_CHECK_BOX] || !counts[TYPE_EDIT_BOX] || !counts[TYPE_TEXT_BUTTON] || !counts[TYPE_SLIDER] ||
-        !counts[TYPE_SCROLL_PANEL])
+        !counts[TYPE_SCROLL_PANEL] || !counts[TYPE_PULL_DOWN])
         return Fail("the screens behind the menu");
-    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d, sliders: %d, scroll panels: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON],
-        counts[TYPE_SLIDER], counts[TYPE_SCROLL_PANEL]);
+    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d, sliders: %d, scroll panels: %d, pull-downs: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON],
+        counts[TYPE_SLIDER], counts[TYPE_SCROLL_PANEL], counts[TYPE_PULL_DOWN]);
 
     std::printf("Not ported yet, on the screens behind the menu:");
     for (const auto& kind : manager.GetMissing())

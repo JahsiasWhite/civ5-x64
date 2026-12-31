@@ -105,7 +105,8 @@ static Control* Make(int kind)
     case 14: return new RadioButton;
     case 15: return new EditBox;
     case 16: return new Slider;
-    default: return new ScrollPanel;
+    case 17: return new ScrollPanel;
+    default: return new PullDown;
     }
 }
 
@@ -123,29 +124,31 @@ static Label* GetLabel(Control* control)
 }
 
 static Context s_context;
-static Control* ReadControl(int kind)
+static void LoadControl(Control& control)
 {
-    const Vec2 labelSize = ReadVec2();
-    char text[2000] = "";
+    char text[4000] = "";
     if (!std::fgets(text, sizeof(text), s_file))
         std::printf("No XML in the script\n");
-    Control* const control = Make(kind);
     XmlDoc_1000afe0 document;
     document.Document().Parse(std::strchr(text, '<'));
     XmlNode_1000b080* const first = document.Document().m_firstNode;
     Node node;
     std::memcpy((void*)&node, &first, sizeof(first));
-    control->Load(node, &s_context);
+    control.Load(node, &s_context);
+}
+
+static Control* ReadControl(int kind)
+{
+    const Vec2 labelSize = ReadVec2();
+    Control* const control = Make(kind);
+    LoadControl(*control);
     if (Label* const label = GetLabel(control))
         label->size = labelSize;
     return control;
 }
 
-// Gives a control what its textures' files would.
-static void SetLook(Control* control)
+static void SetLook(Control* control, const Texture* texture, const Texture* mask)
 {
-    const Texture* const texture = ReadTexture();
-    const Texture* const mask = ReadTexture();
     const auto set = [&](Picture& picture) {
         picture.texture = texture;
         picture.mask = mask;
@@ -180,10 +183,21 @@ static void SetLook(Control* control)
             panel->scrollBar->track.texture = texture;
             panel->scrollBar->shuttle.texture = mask;
         }
+    } else if (auto* const pullDown = dynamic_cast<PullDown*>(control)) {
+        SetLook(pullDown->button.get(), texture, mask);
+        SetLook(&pullDown->grid, mask, texture);
+        SetLook(&pullDown->panel, texture, mask);
     } else if (auto* const bar = dynamic_cast<TextureBar*>(control)) {
         bar->picture.texture = texture;
         set(bar->shadow);
     }
+}
+
+// Gives a control what its textures' files would.
+static void ReadLook(Control* control)
+{
+    const Texture* const texture = ReadTexture();
+    SetLook(control, texture, ReadTexture());
     control->SetColor(ReadColor());
 }
 
@@ -302,7 +316,7 @@ int main(int argc, char** argv)
             const int number = ReadInt();
             Control* const control = controls[number];
             if (what == "look") {
-                SetLook(control);
+                ReadLook(control);
             } else if (what == "flags") {
                 control->flags |= ReadFlags();
             } else if (what == "bar") {
@@ -331,6 +345,12 @@ int main(int argc, char** argv)
                 dynamic_cast<ScrollPanel&>(*control).SetScrollValue(ReadFloat());
             } else if (what == "inside") {
                 dynamic_cast<ScrollPanel&>(*control).CalculateInternalSize();
+            } else if (what == "again") { // as with a style
+                LoadControl(*control);
+            } else if (what == "entry") {
+                dynamic_cast<PullDown&>(*control).stack.AddChild(controls[ReadInt()]);
+            } else if (what == "fit") {
+                dynamic_cast<PullDown&>(*control).CalculateInternals();
             } else if (what == "progress") {
                 dynamic_cast<Animation&>(*control).SetProgress(ReadFloat());
             } else if (what == "size") {

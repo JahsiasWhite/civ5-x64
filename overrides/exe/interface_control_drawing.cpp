@@ -302,6 +302,51 @@ void Slider::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
     DrawChildren(pass, point, alpha);
 }
 
+// f_006ae180, f_006ae530, f_006ae370, f_006ae720. In the world it is drawn as a plain control.
+void PullDown::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (pass.world) {
+        DrawChildren(pass, point, alpha);
+        return;
+    }
+    const bool open = flags & PULL_DOWN_OPEN;
+    const float childAlpha = branchAlpha * alpha;
+    DrawPass inside = pass;
+    Vec2 place = Place(point), base = point;
+    if (open) {
+        // Clipped, the original adds both places.
+        if (pass.clip) {
+            place = place + m_keptPoint;
+        } else {
+            place = Place(m_keptPoint);
+            base = m_keptPoint;
+        }
+        inside.unknown54 = m_keptUnknown54;
+        inside.depth = m_keptDepth;
+    } else {
+        // Without a clip, the original passes on the value from the time before.
+        if (!pass.clip)
+            inside.unknown54 = m_keptUnknown54;
+        m_keptPoint = point;
+        m_keptUnknown54 = pass.unknown54;
+        m_keptDepth = pass.depth;
+    }
+    if (pass.clip) {
+        m_keptClip = *pass.clip;
+        m_hasClip = true;
+    }
+    DrawPass unclipped = inside;
+    unclipped.clip = nullptr;
+    if (open)
+        grid.Draw(unclipped, place, childAlpha);
+    DrawPass buttonPass = inside;
+    if (!pass.clip && open && m_hasClip)
+        buttonPass.clip = &m_keptClip;
+    if (button)
+        button->Draw(buttonPass, place, childAlpha);
+    DrawChildren(inside, base, alpha);
+}
+
 // 006b2780, 006b2a60, 006b2d40, 006b30c0. In the world it is drawn as a plain control.
 void ScrollPanel::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
 {

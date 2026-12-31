@@ -690,6 +690,13 @@ void Grid::Layout()
     UpdateTexture();
 }
 
+// 006a8180
+void Grid::UpdateGrid()
+{
+    SizeToChildren();
+    UpdateParts();
+}
+
 // 006a5ff0
 void Grid::SizeToChildren()
 {
@@ -1328,6 +1335,116 @@ void ScrollPanel::SetScrollValue(float wanted)
     (flags & PANEL_VERTICAL ? scroll.y : scroll.x) = place;
     if (scrollBar)
         scrollBar->SetValue(wanted);
+}
+
+PullDown::~PullDown()
+{
+    // These are the pull-down's own, not on the heap.
+    const auto remove = [](Control& parent, const Control* child) {
+        parent.children.erase(std::remove(parent.children.begin(), parent.children.end(), child), parent.children.end());
+    };
+    remove(grid, &panel);
+    remove(panel, &stack);
+}
+
+// f_006af960. With a style it runs twice, so the list is in the grid twice, as in the original.
+void PullDown::Load(const Node& node, Context* context)
+{
+    Manager& manager = Manager::Get();
+    LoadStyle(node, context);
+    ReadNumber(node, "ScrollThreshold", &scrollThreshold);
+    std::string text;
+    if ((node.GetAttribute(&text, "AutoSizePopUp") || node.GetAttribute(&text, "AutoSizePopup")) && IsTrueText(text))
+        flags |= PULL_DOWN_AUTO_SIZE;
+    if (IsTrue(node, "SpaceForScroll"))
+        flags |= PULL_DOWN_SCROLL_SPACE;
+    Node child;
+    if (node.FirstChild(&child, "ButtonData", 10) && child.FirstChild(&child, nullptr, 0)) {
+        // The original shows a message box, and crashes if there is no control at all.
+        Control* const control = manager.MakeControl(child, context);
+        const ControlType type = control ? control->GetType() : TYPE_BASE;
+        if (type != TYPE_BUTTON && type != TYPE_GRID_BUTTON && type != TYPE_TEXT_BUTTON && type != TYPE_BOX_BUTTON)
+            manager.Log("The button of a pull-down isn't a button");
+        button.reset(control);
+        if (control)
+            control->parent = this;
+    }
+    if (node.FirstChild(&child, "GridData", 8)) {
+        grid.Load(child, context);
+        grid.flags &= ~FLAG_LOADED;
+    }
+    grid.parent = this;
+    if (node.FirstChild(&child, "ScrollPanelData", 15)) {
+        panel.Load(child, context);
+        panel.flags &= ~FLAG_LOADED;
+    }
+    grid.AddChild(&panel);
+    if (node.FirstChild(&child, "StackData", 9)) {
+        stack.Load(child, context);
+        stack.flags &= ~FLAG_LOADED;
+    }
+    panel.AddChild(&stack);
+    if (node.FirstChild(&child, "InstanceData", 12)) {
+        do {
+            Node first;
+            if (child.GetAttribute(&text, "Name") && child.FirstChild(&first, nullptr, 0))
+                templates[text] = first;
+        } while (child.NextSibling(&child, "InstanceData", 12));
+    }
+    Control::Load(node, context);
+}
+
+// f_006aed70
+void PullDown::Layout()
+{
+    scrollSpace = 0;
+    panel.flags = (panel.flags & ~(FLAG_RIGHT | FLAG_BOTTOM)) | FLAG_CENTER_X | FLAG_CENTER_Y;
+    if (flags & PULL_DOWN_SCROLL_SPACE) {
+        // The original takes the up button's width, not the bar's.
+        if (const Button* const up = panel.upButton.get())
+            scrollSpace = std::fabs(up->offset.x) + up->size.x;
+        panel.SetOffset(Vec2((float)(std::floor(scrollSpace * 0.5f) * -1.0), 0));
+    }
+    entryWidth = size.x - grid.padding.x * 2.0f - scrollSpace;
+    if (button) {
+        button->size = size;
+        button->Layout();
+    }
+    panel.size.x = entryWidth;
+    grid.size = size;
+    grid.Layout();
+    Control::Layout();
+}
+
+// f_006adb60
+void PullDown::CalculateInternals()
+{
+    const bool autoSize = flags & PULL_DOWN_AUTO_SIZE;
+    stack.CalculateSize();
+    panel.SetSize(Vec2(autoSize ? entryWidth : stack.size.x, std::min(stack.size.y, (float)scrollThreshold)));
+    panel.CalculateInternalSize();
+    grid.UpdateGrid();
+    grid.SetSize(Vec2(autoSize ? size.x : scrollSpace + grid.size.x - grid.padding.x * 2.0f, grid.size.y));
+    grid.ReprocessAnchoring();
+}
+
+// f_006ad840
+void PullDown::RegisterNames(Context& owner)
+{
+    if (button)
+        button->RegisterNames(owner);
+    grid.RegisterNames(owner);
+    panel.RegisterNames(owner);
+    stack.RegisterNames(owner);
+    Control::RegisterNames(owner);
+}
+
+// f_006ad8b0
+void PullDown::SetDisabled(bool disabled)
+{
+    if (button)
+        button->SetDisabled(disabled);
+    Control::SetDisabled(disabled);
 }
 
 // 006a12b0
