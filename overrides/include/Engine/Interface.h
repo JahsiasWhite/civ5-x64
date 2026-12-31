@@ -1,5 +1,5 @@
 // The engine's interface: its controls, the XML files that describe them, and where everything goes on the screen.
-// Grids, text and the interface's scripts aren't drawn or run yet.
+// Text and the interface's scripts aren't drawn or run yet.
 #pragma once
 #include "../../exe/art_xml.h"
 #include "Drawing.h"
@@ -177,7 +177,10 @@ public:
     void SetSize(Vec2 size) override;
     // The state moves the texture, as when the mouse is over a button.
     void SetState(unsigned int state);
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Vec2 partPosition[PARTS], partSize[PARTS], partStart[PARTS], partEnd[PARTS];
+    // Of the whole texture
+    Vec2 startPart[PARTS], sizePart[PARTS];
     Vec2 padding, kerningX, kerningY, stateOffset, textureOffset, stateStart;
     Color color;
     const Texture* texture = nullptr;
@@ -185,6 +188,9 @@ public:
 private:
     void SizeToChildren();
     void UpdateParts();
+    void UpdateTexture();
+    void FillConstants(const DrawPass& pass, const Vec2& point, float alpha) const;
+    unsigned int MakeRecord(DrawQueue& queue) const;
 };
 
 class ButtonBase : public Control {

@@ -16,7 +16,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Gameplay DLL | Source released by Firaxis | 🟡 Reads all the rules; starts a new game with a map, civilizations, city states and first units; plays turns; reads and saves map files; saves and loads single player games | 🟡 Same as x64 |
 | Lua | Stock 5.1.5 | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions; most engine libraries are missing | 🟡 Same as x64 |
 | Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, start the gameplay DLL, start a new game, run its turns, save and load it, its Lua, files, `.fpk` archives, expansions and DLC, logs and `config.ini`; places the main menu's controls and reads the fonts, without drawing | 🟡 Same as x64 |
-| Renderer | Part of the engine | 🟡 Interface controls are prepared for drawing, without grids and text; nothing is on screen | 🟡 Same as x64 |
+| Renderer | Part of the engine | 🟡 Interface controls are prepared for drawing, without text; nothing is on screen | 🟡 Same as x64 |
 | Audio, input, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 
 ## Build (x64, Windows)

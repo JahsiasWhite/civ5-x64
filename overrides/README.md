@@ -55,8 +55,8 @@
 | `interface` | The interface's styles, colours and screens (`f_006282a0`, `f_00627550`, `f_00681aa0`, `f_006855a0`, `f_006799f0`, `f_00679100`, part of `f_0067a690`) |
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006a0790`, …) |
 | `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
-| `interface_drawing` | Drawing pictures into batches and queues: `f_006c3690` to `f_006c4a70`, and what they call (`f_00688820`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` have no source and were read from the original |
-| `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, … `0069ae00`, `0069afb0`, `006a96e0`, `006a95b0`, `006a9770`, `0068cca0`, `0068cf60`, `006973c0` and `006c2950` have no source and were read from the original |
+| `interface_drawing` | Drawing pictures and grids into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` have no source and were read from the original |
+| `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, … `006a8190`, `006a8330`, `0069ae00`, `0069afb0`, `006a96e0`, `006a95b0`, `006a9770`, `0068cca0`, `0068cf60`, `006973c0` and `006c2950` have no source and were read from the original |
 
 Known differences:
 - The map scripts of mods aren't read (`f_007b46f0`), as mods can't be switched on yet.
@@ -70,7 +70,8 @@ Known differences:
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - Package names are always the English ones.
 - Controls put their pictures and boxes into lists of things to draw, with the same results as the original's code, but nothing puts the lists on the screen. What goes through the screens in order (`00682d80`) has no source and isn't ported.
-- Grids (`006a6ed0`) and text (`006bf2a0`) aren't drawn, only what is in them: these have no source.
+- Text (`006bf2a0`) isn't drawn, only what is in it: this has no source.
+- The shape of a grid's nine parts and its shader (`f_006a5300`) aren't made yet, nor is the code that sets the cameras for what is drawn in the world.
 - The option that outlines every control (`f_0067d4b0`) isn't there, and nothing sets how full a texture bar is yet.
 - Textures have no format yet (`0082f580`, which reads it, has no source), so the largest value the shader gets for them is 0. Textures split into an index and its tiles aren't read.
 - Textures stay loaded as long as the interface; the original drops those that nothing uses.
@@ -85,7 +86,7 @@ Known differences:
 - These have no source in civ5-decomp; the port's versions were read from the original. Those that place controls were also run against its code, with the same results:
   `004d3cc0`, `00675b60`, `00675b90`, `0067a490`, `0068c2b0`, `0068c380`, `0068c3c0`, `0068cb20`, `0068d000`, `0068d140`, `00690ab0`,
   `00691da0`, `00692330`, `00697c80`, `00698450`, `0069a120`, `0069a930`, `0069b350`, `006a12b0`, `006a36e0`, `006a3840`, `006a3cd0`,
-  `006a5ff0`, `006a76d0`, `006a8890`, `006a8e90`, `006a8f90`, `006a92f0`, `006b04a0`, `006b67c0`, `006b6bb0`, `006b6fd0`, `006b75c0`,
+  `006a5ff0`, `006a60c0`, `006a76d0`, `006a8890`, `006a8e90`, `006a8f90`, `006a92f0`, `006b04a0`, `006b67c0`, `006b6bb0`, `006b6fd0`, `006b75c0`,
   `006bcc60`, `006c24b0`
 - Mods aren't found or turned on yet. Only the step that lists their files is there, tested with a made-up database.
 - Scripts don't get `ArtInfo`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,

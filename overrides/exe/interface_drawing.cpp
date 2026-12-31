@@ -1,5 +1,6 @@
 // Draws pictures into batches and queues. Read from the original.
 #include "Engine/Drawing.h"
+#include <algorithm>
 
 int GetFlag82ee30(unsigned int code); // bits of a DXGI_FORMAT
 
@@ -25,29 +26,26 @@ const TextureRecord* GetTextureRecord(unsigned int number)
     return number < TextureRecords().size() ? &TextureRecords()[number] : nullptr;
 }
 
-// 00688820
-PictureConstants& DrawBatch::Allocate()
+unsigned short DrawBatch::AddRange(const Rect& rect)
 {
-    constants.emplace_back();
-    return constants.back();
+    Range range;
+    range.rect = rect;
+    range.owner = owner;
+    range.offset = constants.LastOffset();
+    range.size = constants.LastSize();
+    ranges.push_back(range);
+    return (unsigned short)(ranges.size() - 1);
 }
 
 // 006888e0
 void DrawBatch::AddCommand(const Rect& rect, const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags)
 {
-    Range range;
-    range.rect = rect;
-    range.owner = owner;
-    range.offset = (unsigned int)((constants.size() - 1) * sizeof(PictureConstants));
-    range.size = sizeof(PictureConstants);
-    ranges.push_back(range);
-
     Command command;
     command.texture = texture;
     command.mask = mask;
     command.record = (short)record;
     command.sampler = (short)sampler;
-    command.range = (unsigned short)(ranges.size() - 1);
+    command.range = AddRange(rect);
     command.flags = flags;
     commands.push_back(command);
 }
@@ -89,38 +87,84 @@ static bool ClipToScreen(Rect& rect)
     return rect.left < rect.right && rect.top < rect.bottom;
 }
 
-// 00688e80, 00688ab0
+// 00688ab0
+Rect DrawBatch::ProjectOnScreen(const GridConstants::Part& place) const
+{
+    return Project(Transform(place.x, place.y, 0, viewProjection),
+        Transform(place.width + place.x, place.height + place.y, 0, viewProjection), 0);
+}
+
+// 00689010
+Rect DrawBatch::ProjectInWorld(const WorldView& view, const GridConstants::Part& place, const float (&world)[3], float depth)
+{
+    const auto corner = [&](float x, float y) {
+        return Transform(world[0] + view.right.x * x - view.up.x * y, world[1] + view.right.y * x - view.up.y * y,
+            world[2] + view.right.z * x - view.up.z * y, view.viewProjection);
+    };
+    return Project(corner(place.x, place.y), corner(place.width + place.x, place.height + place.y), depth);
+}
+
+// 00688e80
 void DrawBatch::Submit(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags)
 {
-    const PictureConstants& last = constants.back();
-    Rect rect = Project(Transform(last.x, last.y, 0, viewProjection),
-        Transform(last.width + last.x, last.height + last.y, 0, viewProjection), 0);
+    const PictureConstants& last = constants.Last<PictureConstants>();
+    Rect rect = ProjectOnScreen({last.width, last.height, last.x, last.y});
     if (ClipToScreen(rect))
         AddCommand(rect, texture, mask, record, sampler, flags);
     else
         ++skipped;
 }
 
-// 00689260, 00689010
+// 00689260
 void DrawBatch::SubmitInWorld(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags)
 {
-    const PictureConstants& last = constants.back();
-    const auto corner = [&](float x, float y) {
-        return Transform(last.world[0] + right.x * x - up.x * y, last.world[1] + right.y * x - up.y * y,
-            last.world[2] + right.z * x - up.z * y, worldViewProjection);
-    };
-    Rect rect = Project(corner(last.x, last.y), corner(last.width + last.x, last.height + last.y), last.depth);
+    const PictureConstants& last = constants.Last<PictureConstants>();
+    Rect rect = ProjectInWorld(pictureView, {last.width, last.height, last.x, last.y}, last.world, last.depth);
     if (ClipToScreen(rect))
         AddCommand(rect, texture, mask, record, sampler, flags);
     else
         ++skipped;
 }
 
-// 007e14d0, 00835e40
-PictureConstants& DrawQueue::Allocate()
+// 00688b80: what all nine parts cover.
+static GridConstants::Part GetBounds(const GridConstants& constants)
 {
-    constants.emplace_back();
-    return constants.back();
+    const GridConstants::Part& first = constants.places[0];
+    float left = first.x, top = first.y, right = first.width + first.x, bottom = first.height + first.y;
+    for (const GridConstants::Part& part : constants.places) {
+        left = std::min(left, part.x);
+        top = std::min(top, part.y);
+        right = std::max(right, part.width + part.x);
+        bottom = std::max(bottom, part.height + part.y);
+    }
+    return {right - left, bottom - top, left, top};
+}
+
+// 00688990
+void DrawBatch::AddGrid(Rect rect, const Texture* texture, unsigned char flags)
+{
+    if (!ClipToScreen(rect)) {
+        ++skipped;
+        return;
+    }
+    GridCommand command;
+    command.texture = texture;
+    command.range = AddRange(rect);
+    command.flags = flags;
+    grids.push_back(command);
+}
+
+// 00688f10
+void DrawBatch::SubmitGrid(const Texture* texture, unsigned char flags)
+{
+    AddGrid(ProjectOnScreen(GetBounds(constants.Last<GridConstants>())), texture, flags);
+}
+
+// 00689340
+void DrawBatch::SubmitGridInWorld(const Texture* texture, unsigned char flags)
+{
+    const GridConstants& last = constants.Last<GridConstants>();
+    AddGrid(ProjectInWorld(gridView, GetBounds(last), last.world, last.depth), texture, flags);
 }
 
 // 00832e00
@@ -130,8 +174,8 @@ void DrawQueue::Push(unsigned int record, int entryTarget, short flags)
     entry.record = record;
     entry.target = entryTarget;
     entry.flags = flags;
-    entry.offset = (unsigned int)((constants.size() - 1) * sizeof(PictureConstants));
-    entry.size = sizeof(PictureConstants);
+    entry.offset = constants.LastOffset();
+    entry.size = constants.LastSize();
     entries.push_back(entry);
 }
 
@@ -260,7 +304,7 @@ static void SetWorld(PictureConstants& constants, float alpha, const Vec3& world
 // 006c4400
 void Picture::Draw(DrawBatch& batch, const Vec2& place, float alpha, float unknown54, float depth) const
 {
-    PictureConstants& constants = batch.Allocate();
+    PictureConstants& constants = batch.constants.Add<PictureConstants>();
     FillPlace(constants, place);
     SetValues(constants, alpha, unknown54, depth);
     if (FillSources(constants))
@@ -270,7 +314,7 @@ void Picture::Draw(DrawBatch& batch, const Vec2& place, float alpha, float unkno
 // 006c4720
 void Picture::DrawClipped(DrawBatch& batch, const Vec2& place, float alpha, float unknown54, float depth, const Rect& clip) const
 {
-    PictureConstants& constants = batch.Allocate();
+    PictureConstants& constants = batch.constants.Add<PictureConstants>();
     FillPlace(constants, place);
     SetValues(constants, alpha, unknown54, depth);
     SetClip(constants, clip);
@@ -281,7 +325,7 @@ void Picture::DrawClipped(DrawBatch& batch, const Vec2& place, float alpha, floa
 // 006c4a70
 void Picture::DrawInWorld(DrawBatch& batch, const Vec2& place, float alpha, const Vec3& world, float depth) const
 {
-    PictureConstants& constants = batch.Allocate();
+    PictureConstants& constants = batch.constants.Add<PictureConstants>();
     FillPlace(constants, place);
     SetWorld(constants, alpha, world, depth);
     if (FillSources(constants))
@@ -329,7 +373,7 @@ void Picture::Push(DrawQueue& queue, PictureConstants& constants, short flags) c
 // 006c3960
 void Picture::Draw(DrawQueue& queue, const Vec2& place, float alpha, float unknown54, float depth) const
 {
-    PictureConstants& constants = queue.Allocate();
+    PictureConstants& constants = queue.constants.Add<PictureConstants>();
     FillPlace(constants, place);
     SetValues(constants, alpha, unknown54, depth);
     Push(queue, constants, (short)mode);
@@ -338,7 +382,7 @@ void Picture::Draw(DrawQueue& queue, const Vec2& place, float alpha, float unkno
 // 006c3cd0
 void Picture::DrawClipped(DrawQueue& queue, const Vec2& place, float alpha, float unknown54, float depth, const Rect& clip) const
 {
-    PictureConstants& constants = queue.Allocate();
+    PictureConstants& constants = queue.constants.Add<PictureConstants>();
     FillPlace(constants, place);
     SetValues(constants, alpha, unknown54, depth);
     SetClip(constants, clip);
@@ -348,7 +392,7 @@ void Picture::DrawClipped(DrawQueue& queue, const Vec2& place, float alpha, floa
 // 006c4070
 void Picture::DrawInWorld(DrawQueue& queue, const Vec2& place, float alpha, const Vec3& world, float depth) const
 {
-    PictureConstants& constants = queue.Allocate();
+    PictureConstants& constants = queue.constants.Add<PictureConstants>();
     FillPlace(constants, place);
     SetWorld(constants, alpha, world, depth);
     Push(queue, constants, s_worldMode);

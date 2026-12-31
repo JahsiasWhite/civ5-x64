@@ -88,8 +88,8 @@ int main(int argc, char** argv)
     DrawQueue queue;
     batch.owner = 77;
     queue.target = 88;
-    queue.vertices = 99;
-    queue.indices = 111;
+    queue.indices = 99;
+    queue.vertices = 111;
     Picture picture;
     PrintPicture(picture);
     Print("\n");
@@ -114,9 +114,9 @@ int main(int argc, char** argv)
             for (int i = 0; i < 16; ++i)
                 batch.viewProjection[i / 4][i % 4] = ReadFloat();
             for (int i = 0; i < 16; ++i)
-                batch.worldViewProjection[i / 4][i % 4] = ReadFloat();
-            batch.right = ReadVec3();
-            batch.up = ReadVec3();
+                batch.pictureView.viewProjection[i / 4][i % 4] = ReadFloat();
+            batch.pictureView.right = ReadVec3();
+            batch.pictureView.up = ReadVec3();
         } else if (what == "picture") {
             picture = Picture();
             for (float& value : picture.transform)
@@ -174,7 +174,7 @@ int main(int argc, char** argv)
                 return 1;
             }
             Print("%s", word);
-            PrintFloats(queued ? &queue.constants.back() : &batch.constants.back(), sizeof(PictureConstants) / 4);
+            PrintFloats(&(queued ? queue.constants : batch.constants).Last<PictureConstants>(), sizeof(PictureConstants) / 4);
             if (!queued) {
                 Print(" skipped %d", batch.skipped);
                 if (batch.commands.size() > commands) {
@@ -187,7 +187,7 @@ int main(int argc, char** argv)
                 }
             } else {
                 const DrawRecord& record = queue.records.back();
-                Print(" record %d %d %d %d", record.type, record.vertices, record.indices, record.count);
+                Print(" record %d %d %d %d", record.type, record.indices, record.vertices, record.count);
                 for (int i = 0; i < 4; ++i)
                     Print(" %d,%d", record.textures[i], record.samplers[i]);
                 Print(" %d users %d", record.textureCount, queue.users.back());

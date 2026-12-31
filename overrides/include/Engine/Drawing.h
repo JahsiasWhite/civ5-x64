@@ -1,6 +1,7 @@
 // The interface's pictures and the lists of things to draw that they go into. Nothing puts the lists on the screen yet.
 #pragma once
 #include <deque>
+#include <new>
 #include <string>
 #include <vector>
 
@@ -64,7 +65,45 @@ struct PictureConstants {
 };
 static_assert(sizeof(PictureConstants) == 0xf0, "The shader's layout");
 
-// Pictures to draw together. Those off the screen are left out.
+// And for each grid, whose nine parts are drawn at once
+struct GridConstants {
+    struct Part {
+        float width, height, x, y;
+    };
+    enum { PARTS = 9 };
+    Part places[PARTS];
+    Part textures[PARTS]; // parts of the whole texture
+    float color[4];
+    float world[3]; // the original never sets it
+    float alpha;
+    float depth;
+    float unknown144;
+    float unused148[2];
+    float clipLeft, clipRight, clipTop, clipBottom;
+};
+static_assert(sizeof(GridConstants) == 0x160, "The shader's layout");
+
+// The constants of everything in a list, one after the other: 00688820, 00835e40
+class ConstantsBuffer {
+public:
+    // Valid until the next call
+    template <class T> T& Add()
+    {
+        start = (unsigned int)bytes.size();
+        bytes.resize(start + sizeof(T));
+        return *new (&bytes[start]) T();
+    }
+    template <class T> const T& Last() const { return *reinterpret_cast<const T*>(&bytes[start]); }
+    unsigned int LastOffset() const { return start; }
+    unsigned short LastSize() const { return (unsigned short)(bytes.size() - start); }
+
+    std::vector<unsigned char> bytes;
+
+private:
+    unsigned int start = 0;
+};
+
+// Pictures and grids to draw together. Those off the screen are left out.
 class DrawBatch {
 public:
     struct Range {
@@ -80,38 +119,51 @@ public:
         unsigned short range = 0, flags = 0;
     };
 
-    // Room for one picture's constants, until the next call.
-    PictureConstants& Allocate();
+    struct GridCommand {
+        const Texture* texture = nullptr;
+        unsigned short range = 0, flags = 0;
+    };
+
     // Draws what was put there last.
     void Submit(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
     void SubmitInWorld(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
+    void SubmitGrid(const Texture* texture, unsigned char flags);
+    void SubmitGridInWorld(const Texture* texture, unsigned char flags);
 
     int owner = 0;
     float viewProjection[4][4] = {};
-    // For pictures in the world: these always face the viewer.
-    float worldViewProjection[4][4] = {};
-    Vec3 right, up;
+    // For things in the world: these always face the viewer.
+    struct WorldView {
+        float viewProjection[4][4] = {};
+        Vec3 right, up;
+    };
+    WorldView pictureView, gridView;
 
-    std::vector<PictureConstants> constants;
+    ConstantsBuffer constants;
     std::vector<Range> ranges;
     std::vector<Command> commands;
+    std::vector<GridCommand> grids;
     int skipped = 0;
 
 private:
+    unsigned short AddRange(const Rect& rect);
     void AddCommand(const Rect& rect, const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
+    void AddGrid(Rect rect, const Texture* texture, unsigned char flags);
+    Rect ProjectOnScreen(const GridConstants::Part& place) const;
+    static Rect ProjectInWorld(const WorldView& view, const GridConstants::Part& place, const float (&world)[3], float depth);
 };
 
 // What the renderer binds for one draw.
 struct DrawRecord {
     short type = 0;
-    int vertices = 0, indices = 0;
-    int count = 0;
+    int indices = 0, vertices = 0;
+    int count = 0; // of triangles
     unsigned short textures[4] = {};
     short samplers[4] = {};
     unsigned char textureCount = 0;
 };
 
-// Pictures to draw one at a time, in order.
+// Pictures and grids to draw one at a time, in order.
 class DrawQueue {
 public:
     struct Entry {
@@ -122,7 +174,6 @@ public:
         unsigned short size = 0;
     };
 
-    PictureConstants& Allocate();
     // Uses what was put there last.
     void Push(unsigned int record, int target, short flags);
     // 0 if there is no room for more. It starts with one user.
@@ -131,9 +182,12 @@ public:
     int ReleaseRecord(unsigned int number);
 
     int target = 0;
-    int vertices = 0, indices = 0; // of the shape that all pictures share
+    int indices = 0, vertices = 0; // of the shape that all pictures share
+    // The same for grids
+    int gridTarget = 0;
+    int gridIndices = 0, gridVertices = 0;
 
-    std::vector<PictureConstants> constants;
+    ConstantsBuffer constants;
     std::vector<Entry> entries;
     std::deque<DrawRecord> records;
     std::vector<int> users;
@@ -147,6 +201,7 @@ struct DrawPass {
     explicit DrawPass(DrawQueue& queue) : queue(&queue) {}
     DrawBatch* batch = nullptr;
     DrawQueue* queue = nullptr;
+    ConstantsBuffer& GetConstants() const { return batch ? batch->constants : queue->constants; }
     const Rect* clip = nullptr;
     const Vec3* world = nullptr; // never with a clip
     float unknown54 = 1; // not used in the world

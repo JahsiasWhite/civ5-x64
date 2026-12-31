@@ -4,6 +4,7 @@
 #include "Engine/Interface.h"
 #include "XmlDoc_1000afe0.h"
 #include "XmlParser_1000b080.h"
+#include <algorithm>
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
@@ -161,6 +162,10 @@ static void SetLook(Control* control)
     } else if (auto* const box = dynamic_cast<CheckBox*>(control)) {
         box->button.picture.texture = texture;
         box->check.texture = mask;
+    } else if (auto* const grid = dynamic_cast<Grid*>(control)) {
+        grid->texture = texture;
+    } else if (auto* const gridButton = dynamic_cast<GridButton*>(control)) {
+        gridButton->grid.texture = texture;
     } else if (auto* const bar = dynamic_cast<TextureBar*>(control)) {
         bar->picture.texture = texture;
         set(bar->shadow);
@@ -177,33 +182,45 @@ static void AddBox(Control& parent)
     parent.AddChild(box);
 }
 
-static void PrintBatch(const DrawBatch& batch, size_t constants, size_t commands)
+// 60 numbers in a line: as many as a picture has.
+static void PrintConstants(const ConstantsBuffer& constants, size_t start)
 {
-    for (; constants < batch.constants.size(); ++constants) {
-        PrintFloats(&batch.constants[constants], sizeof(PictureConstants) / 4);
+    for (; start < constants.bytes.size(); start += 240) {
+        PrintFloats(&constants.bytes[start], (int)std::min<size_t>(constants.bytes.size() - start, 240) / 4);
         Print("\n");
     }
+}
+
+static void PrintRange(const DrawBatch::Range& range)
+{
+    PrintFloats(&range.rect, 4);
+    Print(" %d %u %d %d\n", range.owner, range.offset, range.size, range.flags);
+}
+
+static void PrintBatch(const DrawBatch& batch, size_t constants, size_t commands, size_t grids)
+{
+    PrintConstants(batch.constants, constants);
     for (; commands < batch.commands.size(); ++commands) {
         const DrawBatch::Command& command = batch.commands[commands];
-        const DrawBatch::Range& range = batch.ranges[command.range];
         Print("command %d %d %d %d %d %d range", NumberOf(command.texture), NumberOf(command.mask), command.record,
             command.sampler, command.range, command.flags);
-        PrintFloats(&range.rect, 4);
-        Print(" %d %u %d %d\n", range.owner, range.offset, range.size, range.flags);
+        PrintRange(batch.ranges[command.range]);
+    }
+    for (; grids < batch.grids.size(); ++grids) {
+        const DrawBatch::GridCommand& grid = batch.grids[grids];
+        Print("grid %d %d %d range", NumberOf(grid.texture), grid.range, grid.flags);
+        PrintRange(batch.ranges[grid.range]);
     }
 }
 
 static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
 {
-    for (; constants < queue.constants.size(); ++constants) {
-        PrintFloats(&queue.constants[constants], sizeof(PictureConstants) / 4);
-        Print("\n");
-    }
+    PrintConstants(queue.constants, constants);
     for (; entries < queue.entries.size(); ++entries) {
         const DrawQueue::Entry& entry = queue.entries[entries];
         const DrawRecord& record = queue.records[entry.record];
         Print("entry %u %d %d %u %d", entry.record, entry.target, entry.flags, entry.offset, entry.size);
-        Print(" record %d %d %d %d", record.type, record.vertices, record.indices, record.count);
+        Print(" record %d %d %d %d", record.type, record.indices, record.vertices, record.count);
         for (int i = 0; i < 4; ++i)
             Print(" %d,%d", record.textures[i], record.samplers[i]);
         Print(" %d users %d\n", record.textureCount, queue.users[entry.record]);
@@ -222,8 +239,11 @@ int main(int argc, char** argv)
     DrawQueue queue;
     batch.owner = 77;
     queue.target = 88;
-    queue.vertices = 99;
-    queue.indices = 111;
+    queue.indices = 99;
+    queue.vertices = 111;
+    queue.gridTarget = 33;
+    queue.gridIndices = 44;
+    queue.gridVertices = 55;
     std::vector<Control*> controls;
     char word[32];
     while (std::fscanf(s_file, "%31s", word) == 1) {
@@ -245,10 +265,12 @@ int main(int argc, char** argv)
         } else if (what == "view") {
             for (int i = 0; i < 16; ++i)
                 batch.viewProjection[i / 4][i % 4] = ReadFloat();
-            for (int i = 0; i < 16; ++i)
-                batch.worldViewProjection[i / 4][i % 4] = ReadFloat();
-            batch.right = ReadVec3();
-            batch.up = ReadVec3();
+            for (DrawBatch::WorldView* const view : {&batch.pictureView, &batch.gridView}) {
+                for (int i = 0; i < 16; ++i)
+                    view->viewProjection[i / 4][i % 4] = ReadFloat();
+                view->right = ReadVec3();
+                view->up = ReadVec3();
+            }
         } else if (what == "control") {
             const int parent = ReadInt(), kind = ReadInt();
             controls.push_back(ReadControl(kind));
@@ -309,14 +331,15 @@ int main(int argc, char** argv)
                     std::printf("Unknown word in the script: %s\n", word);
                     return 1;
                 }
-                const size_t constants = queued ? queue.constants.size() : batch.constants.size();
+                const size_t constants = queued ? queue.constants.bytes.size() : batch.constants.bytes.size();
                 const size_t draws = queued ? queue.entries.size() : batch.commands.size();
+                const size_t grids = batch.grids.size();
                 control->Draw(pass, point, alpha);
                 Print("%s %d skipped %d\n", word, number, batch.skipped);
                 if (queued)
                     PrintQueue(queue, constants, draws);
                 else
-                    PrintBatch(batch, constants, draws);
+                    PrintBatch(batch, constants, draws, grids);
             }
         }
     }

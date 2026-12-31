@@ -85,7 +85,7 @@ void Box::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
             }
         }
         if (pass.batch || number != 0) {
-            PictureConstants& constants = pass.batch ? pass.batch->Allocate() : pass.queue->Allocate();
+            PictureConstants& constants = pass.GetConstants().Add<PictureConstants>();
             const Vec2 place = Place(point);
             constants.width = size.x;
             constants.height = size.y;
@@ -131,6 +131,69 @@ void Button::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
     DrawChildren(pass, point, alpha);
     if (!pass.world && flags & BUTTON_HAS_TEXT && label)
         label->Draw(pass, Place(point), branchAlpha * alpha);
+}
+
+// 006a6ed0, 006a6910
+void Grid::FillConstants(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    const Vec2 place = Place(point);
+    GridConstants& constants = pass.GetConstants().Add<GridConstants>();
+    for (int i = 0; i < PARTS; ++i) {
+        const Vec2 at = place + partPosition[i];
+        constants.places[i] = {partSize[i].x, partSize[i].y, at.x, at.y};
+        constants.textures[i] = {sizePart[i].x, sizePart[i].y, startPart[i].x, startPart[i].y};
+    }
+    constants.color[0] = color.r;
+    constants.color[1] = color.g;
+    constants.color[2] = color.b;
+    constants.color[3] = color.a;
+    constants.alpha = alpha * branchAlpha;
+    constants.depth = pass.depth;
+    constants.unknown144 = pass.world ? 1 : pass.unknown54;
+    if (pass.clip) {
+        constants.clipLeft = pass.clip->left;
+        constants.clipRight = pass.clip->right;
+        constants.clipTop = pass.clip->top;
+        constants.clipBottom = pass.clip->bottom;
+    }
+}
+
+// 006a50e0
+unsigned int Grid::MakeRecord(DrawQueue& queue) const
+{
+    DrawRecord* record;
+    const unsigned int number = queue.AcquireRecord(&record, 0x3a);
+    if (number == 0)
+        return 0;
+    record->indices = queue.gridIndices;
+    record->vertices = queue.gridVertices;
+    record->count = 18;
+    record->textureCount = 4;
+    if (texture) {
+        record->textures[2] = record->textures[3] = (unsigned short)texture->index;
+        record->samplers[2] = 10;
+        record->samplers[3] = 5;
+    }
+    return number;
+}
+
+// 006a8190, 006a8230, 006a82b0, 006a8330, 006a8390, 006a8440
+void Grid::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    const unsigned char mode = pass.world ? 2 : pass.clip ? 1 : 0;
+    if (pass.batch) {
+        FillConstants(pass, point, alpha);
+        if (pass.world)
+            pass.batch->SubmitGridInWorld(texture, mode);
+        else
+            pass.batch->SubmitGrid(texture, mode);
+        DrawChildren(pass, point, alpha);
+    } else if (const unsigned int number = MakeRecord(*pass.queue)) {
+        FillConstants(pass, point, alpha);
+        pass.queue->Push(number, pass.queue->gridTarget, mode);
+        DrawChildren(pass, point, alpha);
+        pass.queue->ReleaseRecord(number);
+    }
 }
 
 // 006a3e90, 006a4080, 006a3f80, 006a4170

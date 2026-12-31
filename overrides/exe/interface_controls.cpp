@@ -656,6 +656,7 @@ void Grid::Layout()
     UpdateParts();
     if (flags & GRID_ONE_STATE)
         stateStart = textureOffset;
+    UpdateTexture();
 }
 
 // 006a5ff0
@@ -701,13 +702,28 @@ void Grid::UpdateParts()
     p[LOWER_LEFT] = Vec2(0, size.y - s[LOWER_LEFT].y);
     p[LOWER_CENTER] = Vec2(s[LOWER_LEFT].x - left, size.y - s[LOWER_CENTER].y);
     p[LOWER_RIGHT] = Vec2(size.x - s[LOWER_RIGHT].x, size.y - s[LOWER_RIGHT].y);
+    UpdateTexture();
+}
+
+// 006a60c0
+void Grid::UpdateTexture()
+{
+    if (!texture)
+        return;
+    const float x = 1 / (float)(unsigned int)texture->width, y = 1 / (float)(unsigned int)texture->height;
+    for (int i = 0; i < PARTS; ++i) {
+        startPart[i] = Vec2((partStart[i].x + stateStart.x) * x, (partStart[i].y + stateStart.y) * y);
+        sizePart[i] = Vec2((partEnd[i].x - partStart[i].x) * x, (partEnd[i].y - partStart[i].y) * y);
+    }
 }
 
 // 006a7e90
 void Grid::SetState(unsigned int state)
 {
-    if (!(flags & GRID_ONE_STATE))
-        stateStart = stateOffset * (float)state + textureOffset;
+    if (flags & GRID_ONE_STATE)
+        return;
+    stateStart = stateOffset * (float)state + textureOffset;
+    UpdateTexture();
 }
 
 // 00694010
