@@ -5,6 +5,7 @@
 #include "Database/XMLSerializer.h"
 #include "art_files.h"
 #include <windows.h>
+#include <algorithm>
 
 bool LoadStrategicViewArt_004a5200(Database::Connection* database, const char* file, const char* tileType);
 bool ReadLandmarkTypes_004a5100(Database::Connection* database, XmlDocument_004fed30& document);
@@ -164,6 +165,9 @@ std::vector<std::string> FindMapScripts(const std::string& userMaps)
         const std::vector<std::string> found = ListFolder(folder, "*.lua");
         scripts.insert(scripts.end(), found.begin(), found.end());
     }
+    // f_004d6600: Windows cleans the paths, which leaves only backslashes.
+    for (std::string& script : scripts)
+        std::replace(script.begin(), script.end(), '/', '\\');
     return scripts;
 }
 

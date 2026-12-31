@@ -44,7 +44,8 @@
 | `f_0047b130` | Reads numbers like `0.5f`, which the game's files have; the web's streams reject them |
 | `f_0047b1a0`, `f_0047b280` | Text that isn't a number leaves the value as it was; newer libraries set it to 0 |
 | `text_databases` | One text database for the base game and for each package, then all of them merged; those that are up to date stay (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
-| `lua_host` | The main Lua state, and a thread with its own globals for each script |
+| `lua_host` | The main Lua state, and a thread with its own globals for each script; what the interface's scripts may use (`f_00777b00`) |
+| `map_scripts` | Runs each map script to read its name, options and needed packages (`f_007b05c0`, `f_007af9e0`; `007aedc0` and `004d6730` have no source and were read from the original) |
 | `lua_errors` | The script log, and calls that keep errors in; the decomp keeps pointers in 32 bits (`f_0086a120`, `f_0086a180`, `f_0086ac00`, `f_0077cb70`) |
 | `lua_include` | Running script files, and `include` (`f_0086a750`) |
 | `lua_database`, `f_006e41d0` | `GameInfo`, `GameDefines` and `DB` |
@@ -58,7 +59,8 @@
 | `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, … `0069ae00`, `0069afb0`, `006a96e0`, `006a95b0`, `006a9770`, `0068cca0`, `0068cf60`, `006973c0` and `006c2950` have no source and were read from the original |
 
 Known differences:
-- `MapScripts` and its two option tables stay empty: the function that runs each script to read them (`007af9e0`) has no source yet. The list of scripts is there.
+- The map scripts of mods aren't read (`f_007b46f0`), as mods can't be switched on yet.
+- `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
 - Loading the rules database again after a change of packages (`f_004a7e70`) isn't there; changing them during a game isn't ported.
 - `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.

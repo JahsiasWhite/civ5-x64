@@ -201,6 +201,8 @@ decomp_sources(engine_sources exe
   0076e070 0076e100 0076e260 0076e330 0076e3b0 0077c960 007587a0
   # GameInfo, GameDefines and DB
   006e3b80 006e3e40 006e3f70 006e40e0 006e41d0
+  # The name of a map script
+  004d66f0 004d67a0
   # Drawing
   0082ee30
   # Locale

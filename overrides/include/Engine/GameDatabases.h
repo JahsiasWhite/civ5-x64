@@ -7,6 +7,8 @@
 
 namespace Engine {
 
+class LuaHost;
+
 // Gets every message of the databases. Level 2 is an error.
 typedef void (*LogFunction)(const char* message, int level);
 
@@ -22,6 +24,9 @@ std::vector<std::string> GetCoreFiles();
 std::vector<std::string> FindMapScripts(const std::string& userMaps);
 // Adds what the active packages list in their manifests.
 bool LoadPackages(Database::Connection& database, LogFunction log);
+
+// Runs the map scripts, and adds their names, options and the packages they need. Comes after LoadPackages.
+bool ParseMapScripts(LuaHost& lua, Database::Connection& database, const std::vector<std::string>& scripts);
 
 // Localization-BaseGame.db, one database for each package with texts, and Localization-Merged.db.
 // Those that are up to date stay.

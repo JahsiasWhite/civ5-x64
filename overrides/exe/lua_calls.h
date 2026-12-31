@@ -16,12 +16,16 @@ void RegisterLuaLib_0077cb70(lua_State* L, lua_State* thread, const char* name, 
 
 bool ToBoolOr_00596c00(lua_State* L, int index, bool defaultValue);
 void ClearLuaTable_0077c8a0(lua_State* L, int index);
+// False if the file can't be read, or has an error.
+bool RunFile_0086a750(lua_State* L, const char* path);
 void CopyFields_006d36a0(lua_State* L, int index, const char** names);
 // Pushes the thread and its globals.
 void FindThreadKey_0077c9d0(lua_State* L, lua_State* thread);
 
 // Threads with their own globals, and what they share
 lua_State* NewLuaThread(lua_State* L);
+// Gives a thread what the interface's scripts may use.
+int OpenInterfaceThread_007781b0(lua_State* L);
 void DestroyLuaThread(lua_State* L, lua_State* thread);
 void GiveLuaEvents_0076e410(lua_State* L, lua_State* thread);
 void GiveGameCore_00758820(lua_State* L, lua_State* thread);

@@ -7,7 +7,8 @@ void RegisterDatabaseLibs_006e41d0(lua_State* L, lua_State* thread);
 int RegisterLocaleLib_00731960(lua_State* L);
 void RegisterInclude_00777f70(lua_State* L);
 void SetTracebackField_00777a70(lua_State* L);
-bool RunFile_0086a750(lua_State* L, const char* path);
+
+void WrapReadOnlyTable_0049b410(lua_State* L);
 
 int luaTableCount_00776740(lua_State* L);
 int lNextIndex_00776850(lua_State* L);
@@ -157,7 +158,7 @@ static int OpenMainState(lua_State* L)
     return 0;
 }
 
-// 00778000: what the gameplay DLL's scripts may use. Those of the interface get less (007781b0, not ported).
+// 00778000: what the gameplay DLL's scripts may use. Those of the interface get less.
 static int OpenThread(lua_State* L)
 {
     static const char* names[] = {
@@ -172,6 +173,67 @@ static int OpenThread(lua_State* L)
     CopyFields_006d36a0(L, LUA_GLOBALSINDEX, names);
     RegisterInclude_00777f70(L);
     SetTracebackField_00777a70(L);
+    lua_gc(L, LUA_GCRESTART, 0);
+    return 0;
+}
+
+// 00777b00: loadstring without compiled code.
+static int LoadString(lua_State* L)
+{
+    size_t length = 0;
+    const char* text = luaL_checklstring(L, 1, &length);
+    const char* name = luaL_optstring(L, 2, text);
+    if (length > 0 && text[0] == 0x1b) {
+        lua_pushnil(L);
+        lua_pushstring(L, "invalid");
+        return 2;
+    }
+    if (luaL_loadbuffer(L, text, length, name) == 0)
+        return 1;
+    lua_pushnil(L);
+    lua_insert(L, -2);
+    return 2;
+}
+
+// Without the debug library, which the engine adds if config.ini has EnableLuaDebugLibrary.
+int OpenInterfaceThread_007781b0(lua_State* L)
+{
+    static const char* globals[] = {
+        "assert", "collectgarbage", "error", "getmetatable", "ipairs", "next", "pairs", "pcall", "print", "select",
+        "setmetatable", "tonumber", "tostring", "type", "unpack", "_VERSION", "where", "xpcall", nullptr,
+    };
+    static const char* coroutine[] = {"create", "resume", "running", "status", "wrap", "yield", nullptr};
+    static const char* string[] = {
+        "byte", "char", "find", "format", "gmatch", "gsub", "len", "lower", "match", "rep", "reverse", "sub", "upper", nullptr,
+    };
+    static const char* table[] = {"concat", "count", "fill", "insert", "maxn", "remove", "sort", nullptr};
+    static const char* math[] = {
+        "abs", "acos", "asin", "atan", "atan2", "ceil", "cos", "cosh", "clamp", "deg", "exp", "floor", "fmod", "frexp",
+        "huge", "ldexp", "log", "log10", "max", "min", "modf", "pi", "pow", "rad", "random", "randomseed", "sin", "sinh",
+        "sqrt", "tan", "tanh", nullptr,
+    };
+    static const char* os[] = {"clock", "date", "difftime", "time", "tmpname", nullptr};
+    static const struct {
+        const char* name;
+        const char** fields;
+    } libraries[] = {{"coroutine", coroutine}, {"string", string}, {"table", table}, {"math", math}, {"os", os}};
+
+    lua_State* thread = static_cast<lua_State*>(lua_touserdata(L, 1));
+    lua_gc(L, LUA_GCSTOP, 0);
+    FindThreadKey_0077c9d0(L, thread);
+    CopyFields_006d36a0(L, LUA_GLOBALSINDEX, globals);
+    for (const auto& library : libraries) {
+        lua_getglobal(L, library.name);
+        lua_newtable(L);
+        CopyFields_006d36a0(L, -2, library.fields);
+        lua_remove(L, -2);
+        WrapReadOnlyTable_0049b410(L);
+        lua_setfield(L, -2, library.name);
+    }
+    RegisterInclude_00777f70(L);
+    SetTracebackField_00777a70(L);
+    lua_pushcfunction(L, LoadString);
+    lua_setfield(L, -2, "loadstring");
     lua_gc(L, LUA_GCRESTART, 0);
     return 0;
 }

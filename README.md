@@ -11,7 +11,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Piece | Decompiled | x64 | Web |
 |---|---|---|---|
 | Build setup | n/a | ✅ Working | ✅ Working |
-| Database | 🟡 355 of 356 functions matched | 🟡 Queries and XML loading work; builds the same databases as the game, except the map scripts' names and options | 🟡 Same as x64 |
+| Database | 🟡 355 of 356 functions matched | 🟡 Queries and XML loading work; builds the same databases as the game | 🟡 Same as x64 |
 | Localization | 🟡 347 of 383 functions matched | 🟡 Gives the same text as the original DLL in all ten languages; dates are untested | 🟡 Same as x64, without dates |
 | Gameplay DLL | Source released by Firaxis | 🟡 Reads all the rules; starts a new game with a map, civilizations, city states and first units; plays turns; reads and saves map files; saves and loads single player games | 🟡 Same as x64 |
 | Lua | Stock 5.1.5 | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions; most engine libraries are missing | 🟡 Same as x64 |
@@ -36,7 +36,7 @@ cmake --build --preset win64
 ctest --preset win64
 ```
 
-With the game installed, `ctest` also builds the rules and text databases, checks how a saved one counts as up to date, starts the gameplay DLL with them, starts a new game, plays 100 turns and ends it, saves a game, loads it and checks that it goes on the same, runs a map script, reads the fonts, lays out the main menu, loads and saves every map, checks its packages and which files they replace, and checks the text code against
+With the game installed, `ctest` also builds the rules and text databases, reads the map scripts' options, checks how a saved one counts as up to date, starts the gameplay DLL with them, starts a new game, plays 100 turns and ends it, saves a game, loads it and checks that it goes on the same, runs a map script, reads the fonts, lays out the main menu, loads and saves every map, checks its packages and which files they replace, and checks the text code against
 the original's answers. If the game isn't found, set `CIV5_GAME_DIR`; without it, the engine is skipped.
 
 ## Build (web)

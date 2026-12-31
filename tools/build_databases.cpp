@@ -4,6 +4,7 @@
 // Makes Civ5CoreDatabase.db, Civ5DebugDatabase.db (the finished rules) and the Localization-*.db files.
 // The output folder is a full path. "all" also opens packages that aren't the game's own, as the engine does. The result holds game data, so keep it out of the repo.
 #include "Engine/GameDatabases.h"
+#include "Engine/LuaHost.h"
 #include "Engine/Packages.h"
 #include "Database/BinaryIO.h"
 #include <cstdio>
@@ -17,6 +18,8 @@ static void Log(const char* message, int level)
     std::printf("%s\n", message);
     g_errors += level == 2;
 }
+
+static void LogScript(const char* text) { Log(text, 2); }
 
 static bool Save(Database::Connection& database, const std::string& path)
 {
@@ -69,6 +72,10 @@ int main(int argc, char** argv)
         return 1;
     }
     Engine::LoadPackages(rules, Log);
+    {
+        Engine::LuaHost lua(rules, LogScript);
+        Engine::ParseMapScripts(lua, rules, Engine::FindMapScripts(output + "/Maps"));
+    }
     if (!Save(rules, output + "/Civ5DebugDatabase.db") || !Engine::CreateTextDatabases(output, Log)) {
         std::printf("FAILED: can't write the databases to %s\n", argv[2]);
         return 1;
