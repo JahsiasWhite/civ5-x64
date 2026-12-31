@@ -88,6 +88,13 @@ std::vector<Package>& GetPackages();
 // Switches the gameplay of these packages on and the others' off, and picks the interface that goes with them.
 void SetActivePackages(const std::vector<std::string>& ids);
 const std::vector<std::string>& GetActivePackages();
+// The files that the interfaces in use name with a tag, such as "Style" or "Color", in the order they were switched on.
+struct InterfaceFiles {
+    size_t place;
+    int kind; // 0 during a game, 1 before it
+    std::vector<std::string> files;
+};
+std::vector<InterfaceFiles> GetInterfaceFiles(const char* tag);
 
 void SetSpokenLanguage(const char* language, bool force);
 // The files that active mods import; the database is the mods' own.

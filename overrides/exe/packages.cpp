@@ -638,7 +638,7 @@ bool Package::SwitchOn(int set, bool on)
     return changed;
 }
 
-// An interface that a package brings. Styles and colours aren't ported.
+// An interface that a package brings. The interface reads its styles and colours.
 struct Skin {
     // 006295b0
     Skin(size_t package, int place) : m_package(package), m_place(place)
@@ -766,6 +766,19 @@ static void PickSkins()
                 SwitchSkinsOn(set, platform, kind);
         }
     }
+}
+
+std::vector<InterfaceFiles> GetInterfaceFiles(const char* tag)
+{
+    std::vector<InterfaceFiles> found;
+    for (int kind = 0; kind < 2; ++kind) {
+        for (size_t i = 0; i < s_skins.size(); ++i) {
+            InterfaceFiles files = {i, kind, {}};
+            if (s_skins[i].m_on[kind] && s_skins[i].GetFiles(kind, tag, &files.files, FILES_IN_SET) > 0)
+                found.push_back(files);
+        }
+    }
+    return found;
 }
 
 std::vector<Package>& GetPackages() { return s_packages; }

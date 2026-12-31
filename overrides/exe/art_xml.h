@@ -20,6 +20,9 @@ public:
     bool FirstChild(XmlNode_004a5200* child, const char* name, unsigned int length) const;
     bool NextSibling(XmlNode_004a5200* next, const char* name, unsigned int length) const;
     bool FirstAttribute(XmlAttribute_004a4ff0* attribute, const char* name, unsigned int length) const;
+    // False if there is no such attribute or it isn't all ASCII; the value stays as it was.
+    bool GetAttribute(std::string* value, const char* name) const;
+    std::string GetName() const;
     bool GetText(const char** text, unsigned int* length);
     // Only text that is all ASCII.
     bool GetAscii(const char** text, unsigned int* length);

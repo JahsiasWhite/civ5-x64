@@ -114,17 +114,40 @@ bool XmlNode_004a5200::GetText(const char** text, unsigned int* length)
     return GetValue(Get<XmlNode_1000b080>(this), text, length);
 }
 
+static bool IsAscii(const char* text, unsigned int length)
+{
+    for (unsigned int i = 0; i < length; ++i) {
+        if (text[i] & 0x80)
+            return false;
+    }
+    return true;
+}
+
+// f_004e2b70, f_0047a370
+bool XmlNode_004a5200::GetAttribute(std::string* value, const char* name) const
+{
+    XmlAttribute_004a4ff0 attribute;
+    const char* text;
+    unsigned int length;
+    if (!FirstAttribute(&attribute, name, (unsigned int)std::strlen(name)) || !attribute.GetText(&text, &length) || !IsAscii(text, length))
+        return false;
+    value->assign(text, length);
+    return true;
+}
+
+std::string XmlNode_004a5200::GetName() const
+{
+    const XmlNode_1000b080* const node = Get<XmlNode_1000b080>(this);
+    return node && node->m_name ? std::string(node->m_name, node->m_nameSize) : std::string();
+}
+
 // f_0047a400
 bool XmlNode_004a5200::GetAscii(const char** text, unsigned int* length)
 {
     const char* value;
     unsigned int size;
-    if (!GetText(&value, &size))
+    if (!GetText(&value, &size) || !IsAscii(value, size))
         return false;
-    for (unsigned int i = 0; i < size; ++i) {
-        if (value[i] & 0x80)
-            return false;
-    }
     *text = value;
     *length = size;
     return true;

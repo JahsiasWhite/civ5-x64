@@ -1,0 +1,904 @@
+// The interface's controls: what their XML says, and where they go. Read from the original.
+#include "Engine/Interface.h"
+#include "interface_text.h"
+#include "Localization/StringDictionary.h"
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+
+template <class T> bool ParseValue(T& out, const char* text, int length);
+
+namespace Engine {
+namespace UI {
+
+static Vec2 operator+(Vec2 a, Vec2 b) { return Vec2(a.x + b.x, a.y + b.y); }
+static Vec2 operator*(Vec2 a, float f) { return Vec2(a.x * f, a.y * f); }
+static float Dot(Vec2 a, Vec2 b) { return a.x * b.x + a.y * b.y; }
+
+static bool operator==(const Rect& a, const Rect& b)
+{
+    return a.left == b.left && a.top == b.top && a.right == b.right && a.bottom == b.bottom;
+}
+
+// 006b6990
+static void Include(Rect& rect, const Rect& other, Vec2 at)
+{
+    rect.left = std::min(rect.left, other.left + at.x);
+    rect.top = std::min(rect.top, other.top + at.y);
+    rect.right = std::max(rect.right, other.right + at.x);
+    rect.bottom = std::max(rect.bottom, other.bottom + at.y);
+}
+
+static float Round(float f) { return (float)(f >= 0 ? std::floor(f + 0.5f) : std::ceil(f - 0.5f)); }
+
+// 0069b510
+static void Split(const std::string& value, std::string* first, std::string* second)
+{
+    const std::string text = Trim(value);
+    int at = 0;
+    if (!text.empty()) {
+        *first = CutToken(text, &at);
+        *second = CutToken(text, &at);
+    }
+}
+
+// 0069b600. Returns the flags for "Full".
+static unsigned int ReadPoint(const std::string& value, Vec2* point)
+{
+    const std::string text = Trim(value);
+    unsigned int full = 0;
+    int at = 0;
+    if (text.empty())
+        return 0;
+    std::string part = CutToken(text, &at);
+    if (StartsWith(part, 'F')) {
+        point->x = (float)Manager::Get().GetWidth();
+        full |= FLAG_FULL_WIDTH;
+    } else {
+        point->x = ToFloat(part);
+    }
+    do
+        part = CutToken(text, &at);
+    while (part.empty());
+    if (StartsWith(part, 'F')) {
+        point->y = (float)Manager::Get().GetHeight();
+        full |= FLAG_FULL_HEIGHT;
+    } else {
+        point->y = ToFloat(part);
+    }
+    return full;
+}
+
+static bool ReadPoint(const Node& node, const char* name, Vec2* point)
+{
+    std::string text;
+    if (!node.GetAttribute(&text, name))
+        return false;
+    ReadPoint(text, point);
+    return true;
+}
+
+// 0069d8a0
+static unsigned int ReadAnchor(const std::string& text)
+{
+    std::string x, y;
+    Split(text, &x, &y);
+    return (StartsWith(x, 'R') ? FLAG_RIGHT : StartsWith(x, 'C') ? FLAG_CENTER_X : 0)
+        | (StartsWith(y, 'B') ? FLAG_BOTTOM : StartsWith(y, 'C') ? FLAG_CENTER_Y : 0);
+}
+
+// 0069da60
+static unsigned int ReadAnchorSide(const std::string& text)
+{
+    std::string x, y;
+    Split(text, &x, &y);
+    return (StartsWith(x, 'O') ? FLAG_OUTSIDE_X : 0) | (StartsWith(y, 'O') ? FLAG_OUTSIDE_Y : 0);
+}
+
+static bool IsTrue(const Node& node, const char* name)
+{
+    std::string text;
+    return node.GetAttribute(&text, name) && IsTrueText(text);
+}
+
+// 004865e0
+template <class T> static bool ReadNumber(const Node& node, const char* name, T* value)
+{
+    std::string text;
+    return node.GetAttribute(&text, name) && ParseValue<T>(*value, text.c_str(), (int)text.size());
+}
+
+static bool ReadColor(const Node& node, const char* name, Color* color)
+{
+    std::string text;
+    if (!node.GetAttribute(&text, name))
+        return false;
+    Manager::Get().ReadColor(text, color);
+    return true;
+}
+
+static bool ReadTexture(const Node& node, const char* name, const Texture** texture)
+{
+    std::string text;
+    if (!node.GetAttribute(&text, name))
+        return false;
+    *texture = Manager::Get().LoadTexture(text.c_str());
+    return true;
+}
+
+Control::~Control()
+{
+    for (Control* child : children)
+        delete child;
+}
+
+// 0069b350
+void Control::LoadStyle(const Node& node, Context* context)
+{
+    std::string style;
+    if (!node.GetAttribute(&style, "Style"))
+        return;
+    Node found;
+    if (!(context && context->FindStyle(style.c_str(), &found)) && !Manager::Get().FindStyle(style.c_str(), &found)) {
+        Manager::Get().Log("Unidentified style: [" + style + "] in [" + (context ? context->file : std::string()) + "] [" + name + "]");
+        return;
+    }
+    // A style that has a style of its own isn't used.
+    std::string other;
+    if (!found.GetAttribute(&other, "Style"))
+        Load(found, context);
+}
+
+// 0069f8a0
+void Control::Load(const Node& node, Context* owner)
+{
+    Manager& manager = Manager::Get();
+    std::string text;
+    context = owner;
+    ReadPoint(node, "Offset", &offset);
+    if (node.GetAttribute(&text, "Size"))
+        flags |= ReadPoint(text, &size);
+    if (node.GetAttribute(&text, "Anchor"))
+        flags |= ReadAnchor(text);
+    if (node.GetAttribute(&text, "AnchorSide"))
+        flags |= ReadAnchorSide(text);
+    Color color;
+    if (ReadColor(node, "Color", &color))
+        SetColor(color);
+    if (node.GetAttribute(&text, "ID"))
+        SetName(text.c_str());
+    static const struct {
+        const char* name;
+        unsigned int flags;
+    } switches[] = {
+        {"Hidden", FLAG_HIDDEN}, {"NeedsMouseOver", FLAG_WATCHES_MOUSE}, {"NoClip", FLAG_NO_CLIP},
+        {"ConsumeMouse", FLAG_TAKES_BUTTONS | FLAG_TAKES_MOVES | FLAG_TAKES_WHEEL}, {"ConsumeMouseButton", FLAG_TAKES_BUTTONS},
+        {"ConsumeMouseOver", FLAG_TAKES_MOVES}, {"ConsumeMouseWheel", FLAG_TAKES_WHEEL}, {"Disabled", FLAG_DISABLED},
+    };
+    for (const auto& s : switches) {
+        if (IsTrue(node, s.name))
+            flags |= s.flags;
+    }
+    if (node.GetAttribute(&text, "BranchAlpha"))
+        branchAlpha = ToFloat(text);
+    if (node.GetAttribute(&text, "ToolTip"))
+        tip = Localization::Lookup(text.c_str()).toUTF8();
+    if (node.GetAttribute(&text, "ToolTipType")) {
+        tipType = text;
+        flags |= FLAG_TIP_TYPE;
+    }
+
+    Node child;
+    for (int hide = 0; hide < 2; ++hide) {
+        const char* const list = hide ? "HideOnMouseOver" : "ShowOnMouseOver";
+        if (!node.FirstChild(&child, list, 15) || !child.FirstChild(&child, nullptr, 0))
+            continue;
+        do {
+            if (Control* const control = manager.MakeControl(child, owner)) {
+                AddChild(control);
+                (hide ? hiddenUnderMouse : shownUnderMouse).push_back(control);
+                if (!hide)
+                    control->flags |= FLAG_ONLY_UNDER_MOUSE;
+            }
+        } while (child.NextSibling(&child, nullptr, 0));
+        flags |= FLAG_WATCHES_MOUSE;
+    }
+    if (node.FirstChild(&child, nullptr, 0)) {
+        do
+            AddChild(manager.MakeControl(child, owner));
+        while (child.NextSibling(&child, nullptr, 0));
+    }
+    flags |= FLAG_LOADED;
+}
+
+// 0069ec30
+void Control::AddChild(Control* child)
+{
+    if (!child)
+        return;
+    child->parent = this;
+    child->context = context;
+    children.push_back(child);
+}
+
+// 0069aa30
+void Control::SetName(const char* value)
+{
+    name.assign(value, strnlen(value, 32));
+}
+
+// 00699280
+void Control::SetHidden(bool hidden)
+{
+    flags = hidden ? flags | FLAG_HIDDEN : flags & ~FLAG_HIDDEN;
+}
+
+// 0069a120
+void Control::RegisterNames(Context& owner)
+{
+    if (!name.empty())
+        owner.Register(name.c_str(), this);
+    for (Control* child : children)
+        child->RegisterNames(owner);
+}
+
+void Control::UpdateExtent()
+{
+    extent = Vec2(std::fabs(offset.x) + size.x, std::fabs(offset.y) + size.y);
+}
+
+// 0069a930
+void Control::Layout()
+{
+    flags |= FLAG_LAID_OUT;
+    UpdatePosition();
+    UpdateExtent();
+    bounds = {position.x, position.y, position.x + size.x, position.y + size.y};
+    for (Control* child : children) {
+        child->Layout();
+        Include(bounds, child->bounds, Vec2());
+    }
+}
+
+// 00699b10. ScrollPanel, whose inside has its own size, isn't ported.
+void Control::UpdatePosition()
+{
+    position = offset;
+    if (!parent)
+        return;
+    const Vec2 room = parent->size;
+    if (flags & FLAG_RIGHT) {
+        if (flags & FLAG_OUTSIDE_X)
+            position.x += room.x;
+        else
+            position.x = room.x - size.x - position.x;
+    } else if (flags & FLAG_CENTER_X) {
+        position.x += Round((room.x - size.x) * 0.5f);
+    } else if (flags & FLAG_OUTSIDE_X) {
+        position.x = position.x * -1.0f - size.x;
+    }
+    if (flags & FLAG_BOTTOM) {
+        if (flags & FLAG_OUTSIDE_Y)
+            position.y += room.y;
+        else
+            position.y = room.y - size.y - position.y;
+    } else if (flags & FLAG_CENTER_Y) {
+        position.y += Round((room.y - size.y) * 0.5f);
+    } else if (flags & FLAG_OUTSIDE_Y) {
+        position.y = position.y * -1.0f - size.y;
+    }
+}
+
+// 00699ac0
+void Control::ReprocessAnchoring()
+{
+    UpdatePosition();
+    UpdateBounds();
+    for (Control* child : children)
+        child->ReprocessAnchoring();
+}
+
+// 0069baa0
+void Control::UpdateBounds()
+{
+    const Rect old = bounds;
+    bounds = {position.x, position.y, position.x + size.x, position.y + size.y};
+    for (Control* child : children)
+        Include(bounds, child->bounds, Vec2());
+    if (!(bounds == old) && parent)
+        parent->UpdateBounds();
+}
+
+// 00699ee0
+void Control::SetSize(Vec2 value)
+{
+    size = value;
+    UpdateExtent();
+    ReprocessAnchoring();
+    UpdateBounds();
+}
+
+// 00699f50
+void Control::SetOffset(Vec2 value)
+{
+    if (offset.x == value.x && offset.y == value.y)
+        return;
+    offset = Vec2(std::floor(value.x), std::floor(value.y));
+    UpdateExtent();
+    UpdatePosition();
+    UpdateBounds();
+}
+
+// 00698450
+void Box::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadColor(node, "Color", &color);
+    if (IsTrue(node, "HideBox"))
+        flags |= BOX_HIDDEN;
+    Control::Load(node, context);
+}
+
+// 006a92f0
+void Image::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadTexture(node, "Texture", &picture.texture);
+    ReadPoint(node, "TextureOffset", &picture.start);
+    ReadTexture(node, "MaskTexture", &mask);
+    std::string text;
+    if (node.GetAttribute(&text, "StretchMode")) {
+        static const char* const modes[] = {"None", "Uniform", "Fill", "UniformToFill"};
+        for (int i = 0; i < 4; ++i) {
+            if (SameText(text, modes[i]))
+                stretch = (Stretch)(i + 1);
+        }
+    }
+    if (node.GetAttribute(&text, "Sampler") && StartsWith(text, 'L'))
+        flags |= IMAGE_SHARP;
+    if (picture.texture)
+        textureSize = Vec2((float)picture.texture->width, (float)picture.texture->height);
+    Control::Load(node, context);
+}
+
+// 006a9280
+void Image::Layout()
+{
+    Control::Layout();
+    if (stretch == STRETCH_NOT_SET)
+        picture.size = picture.textureSize = size;
+    else
+        Resize(size);
+}
+
+// 006a8e90
+void Image::SetSize(Vec2 value)
+{
+    picture.size = value;
+    Control::SetSize(value);
+}
+
+// 006a8f90
+void Image::Resize(Vec2 value)
+{
+    SetSize(value);
+    switch (stretch) {
+    case STRETCH_NONE:
+        picture.textureSize = Vec2(size.x > textureSize.x ? textureSize.x : size.x, size.y > textureSize.y ? textureSize.y : size.y);
+        picture.size = picture.textureSize;
+        break;
+    case STRETCH_UNIFORM: {
+        const float height = size.x / textureSize.x * textureSize.y;
+        picture.size = size.y >= height ? Vec2(size.x, height) : Vec2(size.y / textureSize.y * textureSize.x, size.y);
+        picture.textureSize = textureSize;
+        break;
+    }
+    case STRETCH_FILL:
+        picture.size = size;
+        picture.textureSize = textureSize;
+        break;
+    case STRETCH_UNIFORM_TO_FILL: {
+        const float height = size.x / textureSize.x * textureSize.y;
+        picture.textureSize = height >= size.y ? Vec2(textureSize.x, size.y / height * textureSize.y)
+                                               : Vec2(size.x / (size.y / textureSize.y * textureSize.x) * textureSize.x, textureSize.y);
+        picture.size = size;
+        break;
+    }
+    default:
+        break;
+    }
+}
+
+// 006bea20
+void Label::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    LoadText(node, context);
+    Control::Load(node, context);
+}
+
+// 006be650
+void Label::LoadText(const Node& node, Context* owner)
+{
+    flags |= LABEL_LOADED;
+    context = owner;
+    std::string value;
+    node.GetAttribute(&font, "Font");
+    if (node.GetAttribute(&value, "ColorSet")) {
+        flags |= LABEL_OWN_COLORS;
+        owner->FindColorSet(value.c_str(), &colors);
+    }
+    static const struct {
+        const char* name;
+        int color;
+    } names[] = {{"Color", 0}, {"Color0", 0}, {"Color1", 1}, {"Color2", 2}};
+    for (const auto& n : names) {
+        if (ReadColor(node, n.name, &colors.colors[n.color]))
+            flags |= LABEL_OWN_COLORS;
+    }
+    // Only a font has styles.
+    if (node.GetAttribute(&value, "FontStyle") && !font.empty())
+        fontStyle = value;
+    if (node.GetAttribute(&value, "WrapWidth")) {
+        wrapWidth = (short)ToInt(value);
+        truncateWidth = -1;
+    }
+    if (node.GetAttribute(&value, "TruncateWidth")) {
+        truncateWidth = (short)ToInt(value);
+        wrapWidth = -1;
+    }
+    if (IsTrue(node, "ForceIME"))
+        flags |= LABEL_ALWAYS_IME;
+    if (IsTrue(node, "ForceNonIME"))
+        flags |= LABEL_NEVER_IME;
+    if (IsTrue(node, "ReduceOnTruncate"))
+        flags |= LABEL_REDUCE;
+    if (node.GetAttribute(&value, "LeadingOffset"))
+        leadingOffset = (short)ToInt(value);
+    if (node.GetAttribute(&value, "String"))
+        text = value.empty() ? value : std::string(Localization::Lookup(value.c_str()).toUTF8());
+}
+
+// 006bf1a0, without measuring the text (006bb640, 006bdb20)
+void Label::Layout()
+{
+    if (font.empty())
+        font = context && !context->font.empty() ? context->font : "TwCenMT14";
+    if (fontStyle.empty() && context)
+        fontStyle = context->fontStyle;
+    if (!(flags & LABEL_OWN_COLORS) && context)
+        colors = context->colors;
+    Control::Layout();
+}
+
+static const Vec2 s_directions[] = {{0, 1}, {0, -1}, {-1, 0}, {1, 0}}; // 00b23c94
+
+static void ReadGrowth(const Node& node, const char* name, Stack::Growth* growth)
+{
+    std::string text;
+    if (!node.GetAttribute(&text, name))
+        return;
+    if (StartsWith(text, 'B') || StartsWith(text, 'D'))
+        *growth = Stack::GROW_DOWN;
+    else if (StartsWith(text, 'T') || StartsWith(text, 'U'))
+        *growth = Stack::GROW_UP;
+    else if (StartsWith(text, 'L'))
+        *growth = Stack::GROW_LEFT;
+    else if (StartsWith(text, 'R'))
+        *growth = Stack::GROW_RIGHT;
+}
+
+static bool IsVertical(Stack::Growth growth) { return growth == Stack::GROW_DOWN || growth == Stack::GROW_UP; }
+
+// 006b6bb0
+void Stack::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadGrowth(node, "StackGrowth", &growth);
+    std::string text;
+    if (node.GetAttribute(&text, "WrapWidth"))
+        wrapWidth = (short)ToInt(text);
+    ReadGrowth(node, "WrapGrowth", &wrapGrowth);
+    ReadNumber(node, "Padding", IsVertical(growth) ? &padding.y : &padding.x);
+    if (node.GetAttribute(&text, "WrapPadding") && wrapGrowth != growth)
+        (IsVertical(wrapGrowth) ? padding.y : padding.x) = ToFloat(text);
+    Control::Load(node, context);
+}
+
+// 006b67c0: the stack decides where they go in its direction.
+void Stack::AddChild(Control* child)
+{
+    if (child) {
+        if (IsVertical(growth)) {
+            if (!(child->flags & FLAG_OUTSIDE_Y))
+                child->flags &= ~(FLAG_CENTER_Y | FLAG_BOTTOM);
+        } else if (!(child->flags & FLAG_OUTSIDE_X)) {
+            child->flags &= ~(FLAG_CENTER_X | FLAG_RIGHT);
+        }
+    }
+    Control::AddChild(child);
+}
+
+void Stack::UpdateStart()
+{
+    const Vec2 along = s_directions[growth], across = s_directions[wrapGrowth];
+    start = position;
+    const float length = Dot(size, along), width = Dot(size, across);
+    if (length < 0)
+        start = start + along * length;
+    if (wrapWidth > 0 && width < 0)
+        start = start + across * width;
+}
+
+// 006b8680
+void Stack::Layout()
+{
+    Control::Layout();
+    if (!children.empty()) {
+        CalculateSize();
+        ReprocessAnchoring();
+    }
+    UpdateStart();
+}
+
+// 006b6ea0
+void Stack::UpdatePosition()
+{
+    Control::UpdatePosition();
+    UpdateStart();
+}
+
+// 006b87c0
+void Stack::UpdateBounds()
+{
+    CalculateSize();
+    Control::UpdateBounds();
+}
+
+// 006b6fd0. The original keeps the line in static variables, so all stacks share it.
+Vec2 Stack::PlaceChild(const Control& child, Vec2& next) const
+{
+    static Vec2 s_line, s_nextLine;
+    if (next.x == 0 && next.y == 0)
+        s_line = s_nextLine = Vec2();
+    Vec2 place;
+    if ((child.flags & (FLAG_HIDDEN | FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y)) || child.size.x == 0 || child.size.y == 0)
+        return place;
+    const Vec2 along = s_directions[growth], across = s_directions[wrapGrowth];
+    const Vec2 room(padding.x + child.size.x + child.position.x, padding.y + child.size.y + child.position.y);
+    const float length = room.y * along.y + room.x * along.x;
+    const Vec2 step = along * std::fabs(length);
+    place = next;
+    if (wrapWidth > 0) {
+        if ((float)wrapWidth < std::fabs((next.y + step.y) * along.y + (next.x + step.x) * along.x))
+            place = next = s_line = s_nextLine;
+        const float width = room.y * across.y + room.x * across.x;
+        if (width < 0) {
+            const float at = along.y * next.y + next.x * along.x;
+            next = Vec2(along.x * at + s_line.x + -width * across.x, along.y * at + s_line.y + across.y * -width);
+            place = next;
+        }
+    }
+    next = Vec2(step.x + next.x, step.y + next.y);
+    if (length < 0)
+        place = next;
+    if (wrapWidth > 0) {
+        const float end = (padding.y + place.y + child.extent.y) * across.y + (padding.x + place.x + child.extent.x) * across.x;
+        const float begin = across.y * place.y + place.x * across.x;
+        const float line = across.y * s_nextLine.y + across.x * s_nextLine.x;
+        float furthest = begin <= end ? end : begin;
+        if (furthest <= line)
+            furthest = line;
+        s_nextLine = across * furthest;
+    }
+    return place;
+}
+
+// 006b75c0
+void Stack::CalculateSize()
+{
+    const Rect old = bounds;
+    Rect area;
+    size = Vec2();
+    bounds.left = bounds.right = std::fabs(position.x);
+    bounds.top = bounds.bottom = std::fabs(position.y);
+    Vec2 next;
+    for (const Control* child : children) {
+        const Vec2 place = PlaceChild(*child, next);
+        if ((child->flags & FLAG_HIDDEN) || child->size.x == 0 || child->size.y == 0)
+            continue;
+        if (!(child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y)))
+            Include(area, {0, 0, child->extent.x, child->extent.y}, place);
+        Include(bounds, child->bounds, place);
+    }
+    size = Vec2(std::fabs(area.right - area.left), std::fabs(area.bottom - area.top));
+    UpdateExtent();
+    bounds = {0, 0, std::fabs(bounds.right - bounds.left), std::fabs(bounds.bottom - bounds.top)};
+    if (!(bounds == old) && parent)
+        parent->UpdateBounds();
+}
+
+// 006a7dd0, 006a59c0
+void Grid::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadPoint(node, "TextureOffset", &textureOffset);
+    static const char* const names[PARTS] = {"C", "UC", "LC", "L", "R", "UL", "UR", "LL", "LR"};
+    for (int i = 0; i < PARTS; ++i) {
+        ReadPoint(node, (std::string(names[i]) + "Size").c_str(), &partSize[i]);
+        ReadPoint(node, (std::string(names[i]) + "TexStart").c_str(), &partStart[i]);
+    }
+    ReadPoint(node, "HKerning", &kerningX);
+    ReadPoint(node, "VKerning", &kerningY);
+    ReadTexture(node, "Texture", &texture);
+    ReadPoint(node, "StateOffsetIncrement", &stateOffset);
+    if (IsTrue(node, "NoStateChange"))
+        flags |= GRID_ONE_STATE;
+    if (IsTrue(node, "AutoSize"))
+        flags |= GRID_AUTO_SIZE;
+    ReadPoint(node, "Padding", &padding);
+    Control::Load(node, context);
+}
+
+// 006a76d0. The texture's offset is added each time, as in the original.
+void Grid::Layout()
+{
+    Control::Layout();
+    if (flags & GRID_AUTO_SIZE)
+        SizeToChildren();
+    for (int i = 0; i < PARTS; ++i) {
+        partStart[i] = textureOffset + partStart[i];
+        partEnd[i] = partStart[i] + partSize[i];
+    }
+    UpdateParts();
+    if (flags & GRID_ONE_STATE)
+        stateStart = textureOffset;
+}
+
+// 006a5ff0
+void Grid::SizeToChildren()
+{
+    size = Vec2();
+    for (const Control* child : children) {
+        if (child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y))
+            continue;
+        size = Vec2(std::max(size.x, child->extent.x), std::max(size.y, child->extent.y));
+    }
+    size = size + padding * 2.0f;
+    UpdateExtent();
+    ReprocessAnchoring();
+    UpdateBounds();
+}
+
+// 006a8890
+void Grid::SetSize(Vec2 value)
+{
+    Control::SetSize(value);
+    if (flags & FLAG_LAID_OUT)
+        UpdateParts();
+}
+
+// 006a7f20: the corners keep their size, and the rest fills what is left.
+void Grid::UpdateParts()
+{
+    Vec2* const s = partSize;
+    const float left = kerningX.x, right = kerningX.y, top = kerningY.x, bottom = kerningY.y;
+    s[UPPER_CENTER].x = size.x - s[UPPER_RIGHT].x + left - s[UPPER_LEFT].x + right;
+    s[LEFT].y = size.y - s[UPPER_LEFT].y + top - s[LOWER_LEFT].y + bottom;
+    s[CENTER] = Vec2(size.x - s[LEFT].x - s[RIGHT].x + left + right, size.y - s[UPPER_CENTER].y - s[LOWER_CENTER].y + top + bottom);
+    s[RIGHT].y = size.y - s[UPPER_RIGHT].y + top - s[LOWER_RIGHT].y + bottom;
+    s[LOWER_CENTER].x = size.x - s[LOWER_RIGHT].x + left - s[LOWER_LEFT].x + right;
+    Vec2* const p = partPosition;
+    p[UPPER_LEFT] = Vec2(0, 0);
+    p[UPPER_CENTER] = Vec2(s[UPPER_LEFT].x - left, 0);
+    p[UPPER_RIGHT] = Vec2(size.x - s[UPPER_RIGHT].x, 0);
+    p[LEFT] = Vec2(0, s[UPPER_LEFT].y - top);
+    p[CENTER] = Vec2(s[LEFT].x - left, s[UPPER_CENTER].y - top);
+    p[RIGHT] = Vec2(size.x - s[RIGHT].x, s[UPPER_RIGHT].y - top);
+    p[LOWER_LEFT] = Vec2(0, size.y - s[LOWER_LEFT].y);
+    p[LOWER_CENTER] = Vec2(s[LOWER_LEFT].x - left, size.y - s[LOWER_CENTER].y);
+    p[LOWER_RIGHT] = Vec2(size.x - s[LOWER_RIGHT].x, size.y - s[LOWER_RIGHT].y);
+}
+
+// 006a7e90
+void Grid::SetState(unsigned int state)
+{
+    if (!(flags & GRID_ONE_STATE))
+        stateStart = stateOffset * (float)state + textureOffset;
+}
+
+// 00694010
+void ButtonBase::LoadButton(const Node& node, Context* context)
+{
+    ReadNumber(node, "Void1", &void1);
+    ReadNumber(node, "Void2", &void2);
+    if (IsTrue(node, "NoDefaultSound"))
+        flags |= BUTTON_NO_SOUND;
+    Control::Load(node, context);
+}
+
+// 00693c40
+void ButtonBase::Layout()
+{
+    Control::Layout();
+    SetState(state);
+}
+
+// 00692330
+void Button::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    std::string text;
+    if (node.GetAttribute(&text, "String")) {
+        flags |= BUTTON_HAS_TEXT;
+        if (!label)
+            label.reset(new Label);
+        label->LoadText(node, context);
+        if (node.GetAttribute(&text, "TextAnchor")) {
+            flags |= BUTTON_TEXT_ANCHOR;
+            label->flags |= ReadAnchor(text);
+        }
+        Vec2 at;
+        if (ReadPoint(node, "TextOffset", &at))
+            label->SetOffset(at);
+    }
+    ReadTexture(node, "Texture", &picture.texture);
+    ReadPoint(node, "TextureOffset", &textureOffset);
+    ReadColor(node, "Color", &color);
+    if (ReadPoint(node, "StateOffsetIncrement", &stateOffset))
+        flags |= BUTTON_OWN_STEP;
+    if (IsTrue(node, "NoStateChange"))
+        flags |= BUTTON_ONE_STATE;
+    LoadButton(node, context);
+}
+
+// 00691ae0
+void Button::Layout()
+{
+    if (!picture.texture)
+        flags |= BUTTON_NO_TEXTURE;
+    if (!(flags & BUTTON_OWN_STEP))
+        stateOffset.y = size.y;
+    picture.size = picture.textureSize = size;
+    picture.start = textureOffset;
+    if (label) {
+        label->parent = this;
+        label->context = context;
+        if (!(flags & BUTTON_TEXT_ANCHOR))
+            label->flags |= FLAG_CENTER_X | FLAG_CENTER_Y;
+        label->Layout();
+    }
+    ButtonBase::Layout();
+}
+
+// 00691da0
+void Button::SetSize(Vec2 value)
+{
+    picture.size = value;
+    Control::SetSize(value);
+}
+
+// 006929d0
+void Button::SetState(unsigned int value)
+{
+    ButtonBase::SetState(value);
+    if (!(flags & BUTTON_ONE_STATE))
+        picture.start = stateOffset * (float)value + textureOffset;
+}
+
+// 006a3cd0
+void GridButton::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    std::string text;
+    if (node.GetAttribute(&text, "String")) {
+        flags |= BUTTON_HAS_TEXT;
+        if (!label)
+            label.reset(new Label);
+        label->LoadText(node, context);
+        Vec2 at;
+        if (ReadPoint(node, "TextOffset", &at))
+            label->SetOffset(at);
+    }
+    Node data;
+    if (node.FirstChild(&data, "GridData", 8)) {
+        grid.Load(data, context);
+        grid.parent = this;
+    }
+    Color color;
+    if (ReadColor(node, "Color", &color))
+        grid.SetColor(color);
+    LoadButton(node, context);
+}
+
+// 006a3960
+void GridButton::Layout()
+{
+    grid.SetSize(size);
+    grid.Layout();
+    if (label) {
+        label->parent = this;
+        label->context = context;
+        label->flags |= FLAG_CENTER_X | FLAG_CENTER_Y;
+        label->Layout();
+    }
+    ButtonBase::Layout();
+}
+
+// 006a3840
+void GridButton::SetSize(Vec2 value)
+{
+    size = value;
+    grid.SetSize(value);
+}
+
+// 006a36e0
+void GridButton::SetState(unsigned int value)
+{
+    ButtonBase::SetState(value);
+    grid.SetState(value);
+}
+
+// 0068d140, 0068c930
+void AlphaAnimation::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadNumber(node, "AlphaStart", &alphaStart);
+    ReadNumber(node, "AlphaBegin", &alphaStart);
+    ReadNumber(node, "AlphaEnd", &alphaEnd);
+    std::string text;
+    if (node.GetAttribute(&text, "Texture")) {
+        picture.reset(new Picture);
+        picture->texture = Manager::Get().LoadTexture(text.c_str());
+    }
+    if (picture)
+        ReadPoint(node, "TextureOffset", &picture->start);
+    ReadNumber(node, "Speed", &speed);
+    ReadNumber(node, "Pause", &pause);
+    ReadNumber(node, "EndPause", &endPause);
+    if (node.GetAttribute(&text, "Cycle")) {
+        if (SameText(text, "Once"))
+            cycle = CYCLE_ONCE;
+        else if (SameText(text, "Bounce"))
+            cycle = CYCLE_BOUNCE;
+        else if (SameText(text, "OneBounce"))
+            cycle = CYCLE_ONE_BOUNCE;
+    }
+    if (node.GetAttribute(&text, "Function")) {
+        if (StartsWith(text, 'S'))
+            curve = CURVE_POWER;
+        else if (StartsWith(text, 'R'))
+            curve = CURVE_ROOT;
+    }
+    if (IsTrue(node, "Stopped"))
+        flags |= ANIMATION_STOPPED;
+    ReadNumber(node, "FunctionPower", &power);
+    Control::Load(node, context);
+}
+
+// 0068b850
+void AlphaAnimation::Layout()
+{
+    if (picture)
+        picture->size = picture->textureSize = size;
+    Control::Layout();
+    pauseLeft = pause;
+    SetProgress(0);
+}
+
+// 0068c3c0
+void AlphaAnimation::SetSize(Vec2 value)
+{
+    if (picture)
+        picture->size = value;
+    Control::SetSize(value);
+}
+
+// 0068c380
+void AlphaAnimation::SetProgress(float value)
+{
+    branchAlpha = (1 - value) * alphaStart + alphaEnd * value;
+}
+
+}
+}
