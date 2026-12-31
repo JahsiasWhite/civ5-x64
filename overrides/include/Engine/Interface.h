@@ -48,6 +48,7 @@ enum ControlFlags : unsigned int {
     BUTTON_TEXT_ANCHOR = 0x40000000, BUTTON_ONE_STATE = 0x80000000u,
     BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
     CHECK_BOX_CHECKED = 0x8000000,
+    SLIDER_VERTICAL = 0x10000000,
     EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
@@ -185,9 +186,13 @@ public:
     Color color;
     const Texture* texture = nullptr;
 
+    // Its texture and the nine parts
+    void LoadParts(const Node& node);
+    // For the current size, once the grid is laid out
+    void UpdateParts();
+
 private:
     void SizeToChildren();
-    void UpdateParts();
     void UpdateTexture();
     void FillConstants(const DrawPass& pass, const Vec2& point, float alpha) const;
     unsigned int MakeRecord(DrawQueue& queue) const;
@@ -305,6 +310,29 @@ public:
     ControlType GetType() const override { return TYPE_RADIO; }
     void Load(const Node& node, Context* context) override;
     std::string group;
+};
+
+// A shuttle that moves along a track.
+class Slider : public ButtonBase {
+public:
+    ControlType GetType() const override { return TYPE_SLIDER; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetColor(const Color& value) override { track.SetColor(value); }
+    // Only its length changes.
+    void SetSize(Vec2 size) override;
+    void SetState(unsigned int value) override;
+    void SetValue(float value); // from 0 to 1
+    // How much of the slider the shuttle takes up
+    void SetShuttleRatio(float ratio);
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    Grid shuttle, track;
+    float value = -1, wheelSteps = 15;
+    short range = 0; // how far the shuttle can go
+    short gutter = 0; // room at each end
+
+private:
+    void UpdateRange();
 };
 
 class EditBox : public Control {

@@ -68,6 +68,12 @@ static bool CheckInner(const Control& control, int* counts)
     } else if (const EditBox* const edit = dynamic_cast<const EditBox*>(&control)) {
         if (edit->size.x <= 0 || edit->cursor.size.y != edit->size.y)
             return false;
+    } else if (const Slider* const slider = dynamic_cast<const Slider*>(&control)) {
+        const bool vertical = slider->flags & SLIDER_VERTICAL;
+        const float length = vertical ? slider->size.y : slider->size.x;
+        const float end = vertical ? slider->shuttle.position.y + slider->shuttle.size.y : slider->shuttle.position.x + slider->shuttle.size.x;
+        if (!slider->track.texture || !slider->shuttle.texture || length <= 0 || slider->range <= 0 || end > length - slider->gutter)
+            return false;
     }
     for (const Control* child : control.children) {
         if (!CheckInner(*child, counts))
@@ -125,9 +131,10 @@ int main(int argc, char** argv)
         return Fail("the menu's size");
 
     int counts[32] = {};
-    if (!CheckInner(*front, counts) || !counts[TYPE_CHECK_BOX] || !counts[TYPE_EDIT_BOX] || !counts[TYPE_TEXT_BUTTON])
+    if (!CheckInner(*front, counts) || !counts[TYPE_CHECK_BOX] || !counts[TYPE_EDIT_BOX] || !counts[TYPE_TEXT_BUTTON] || !counts[TYPE_SLIDER])
         return Fail("the screens behind the menu");
-    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON]);
+    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d, sliders: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON],
+        counts[TYPE_SLIDER]);
 
     std::printf("Not ported yet, on the screens behind the menu:");
     for (const auto& kind : manager.GetMissing())

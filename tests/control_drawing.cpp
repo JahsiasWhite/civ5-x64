@@ -103,7 +103,8 @@ static Control* Make(int kind)
     case 12: return new TextureBar;
     case 13: return new BoxButton;
     case 14: return new RadioButton;
-    default: return new EditBox;
+    case 15: return new EditBox;
+    default: return new Slider;
     }
 }
 
@@ -166,6 +167,9 @@ static void SetLook(Control* control)
         grid->texture = texture;
     } else if (auto* const gridButton = dynamic_cast<GridButton*>(control)) {
         gridButton->grid.texture = texture;
+    } else if (auto* const slider = dynamic_cast<Slider*>(control)) {
+        slider->track.texture = texture;
+        slider->shuttle.texture = mask;
     } else if (auto* const bar = dynamic_cast<TextureBar*>(control)) {
         bar->picture.texture = texture;
         set(bar->shadow);
@@ -304,6 +308,10 @@ int main(int argc, char** argv)
                 AddBox(dynamic_cast<GridButton&>(*control).grid);
             } else if (what == "state") {
                 dynamic_cast<ButtonBase&>(*control).SetState(ReadInt());
+            } else if (what == "value") {
+                dynamic_cast<Slider&>(*control).SetValue(ReadFloat());
+            } else if (what == "ratio") {
+                dynamic_cast<Slider&>(*control).SetShuttleRatio(ReadFloat());
             } else if (what == "progress") {
                 dynamic_cast<Animation&>(*control).SetProgress(ReadFloat());
             } else if (what == "size") {

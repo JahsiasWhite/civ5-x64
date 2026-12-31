@@ -292,6 +292,16 @@ void AlphaAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha) 
     DrawChildren(pass, point, alpha);
 }
 
+// 006b53f0, 006b55e0, 006b54e0, 006b56d0
+void Slider::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world) {
+        track.Draw(pass, Place(point), branchAlpha * alpha);
+        shuttle.Draw(pass, Place(point), branchAlpha * alpha);
+    }
+    DrawChildren(pass, point, alpha);
+}
+
 // 0068cc10, 0068cd40, 0068cca0, 0068cf60
 void ScrollAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
 {

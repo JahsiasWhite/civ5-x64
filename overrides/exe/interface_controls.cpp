@@ -621,10 +621,17 @@ void Stack::CalculateSize()
         parent->UpdateBounds();
 }
 
-// 006a7dd0, 006a59c0
+// 006a7dd0
 void Grid::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
+    LoadParts(node);
+    Control::Load(node, context);
+}
+
+// 006a59c0
+void Grid::LoadParts(const Node& node)
+{
     ReadPoint(node, "TextureOffset", &textureOffset);
     static const char* const names[PARTS] = {"C", "UC", "LC", "L", "R", "UL", "UR", "LL", "LR"};
     for (int i = 0; i < PARTS; ++i) {
@@ -640,7 +647,6 @@ void Grid::Load(const Node& node, Context* context)
     if (IsTrue(node, "AutoSize"))
         flags |= GRID_AUTO_SIZE;
     ReadPoint(node, "Padding", &padding);
-    Control::Load(node, context);
 }
 
 // 006a76d0. The texture's offset is added each time, as in the original.
@@ -678,13 +684,14 @@ void Grid::SizeToChildren()
 void Grid::SetSize(Vec2 value)
 {
     Control::SetSize(value);
-    if (flags & FLAG_LAID_OUT)
-        UpdateParts();
+    UpdateParts();
 }
 
 // 006a7f20: the corners keep their size, and the rest fills what is left.
 void Grid::UpdateParts()
 {
+    if (!(flags & FLAG_LAID_OUT))
+        return;
     Vec2* const s = partSize;
     const float left = kerningX.x, right = kerningX.y, top = kerningY.x, bottom = kerningY.y;
     s[UPPER_CENTER].x = size.x - s[UPPER_RIGHT].x + left - s[UPPER_LEFT].x + right;
@@ -1055,6 +1062,94 @@ void RadioButton::Load(const Node& node, Context* context)
     if (node.GetAttribute(&value, "RadioGroup"))
         group = value.substr(0, 32);
     CheckBox::Load(node, context);
+}
+
+// 006b5230
+void Slider::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadNumber(node, "WheelSteps", &wheelSteps);
+    ReadNumber(node, "Gutter", &gutter);
+    track.LoadParts(node);
+    Node child;
+    if (node.FirstChild(&child, "Shuttle", 7)) {
+        shuttle.Load(child, context);
+        shuttle.parent = this;
+    }
+    if (IsTrue(node, "Vertical")) {
+        flags |= SLIDER_VERTICAL;
+        track.flags |= SLIDER_VERTICAL;
+        shuttle.flags |= SLIDER_VERTICAL;
+    }
+    LoadButton(node, context);
+    std::string text;
+    if (node.GetAttribute(&text, "Length"))
+        (flags & SLIDER_VERTICAL ? size.y : size.x) = ToFloat(text);
+    track.size = size;
+    ReadNumber(node, "Value", &value);
+}
+
+void Slider::UpdateRange()
+{
+    const float room = flags & SLIDER_VERTICAL ? size.y - shuttle.size.y : size.x - shuttle.size.x;
+    range = (short)(int)(room - (float)(gutter * 2));
+}
+
+// 006b4fe0
+void Slider::Layout()
+{
+    track.flags &= ~(FLAG_CENTER_X | FLAG_RIGHT | FLAG_OUTSIDE_X | FLAG_CENTER_Y | FLAG_BOTTOM | FLAG_OUTSIDE_Y);
+    track.Layout();
+    if (flags & SLIDER_VERTICAL)
+        shuttle.flags = (shuttle.flags & ~(FLAG_RIGHT | FLAG_OUTSIDE_X)) | FLAG_CENTER_X;
+    else
+        shuttle.flags = (shuttle.flags & ~(FLAG_BOTTOM | FLAG_OUTSIDE_Y)) | FLAG_CENTER_Y;
+    shuttle.Layout();
+    UpdateRange();
+    SetValue(value);
+    ButtonBase::Layout();
+}
+
+// 006b4c20
+void Slider::SetSize(Vec2 wanted)
+{
+    if (flags & SLIDER_VERTICAL)
+        size.y = wanted.y;
+    else
+        size.x = wanted.x;
+    UpdateRange();
+    track.size = size;
+    track.UpdateParts();
+    UpdateExtent();
+    UpdatePosition();
+    UpdateBounds();
+}
+
+// 006b4e10
+void Slider::SetState(unsigned int wanted)
+{
+    ButtonBase::SetState(wanted);
+    shuttle.SetState(wanted);
+}
+
+// 006b4b50
+void Slider::SetValue(float wanted)
+{
+    value = 0 > wanted ? 0 : wanted > 1 ? 1 : wanted;
+    const float place = std::floor((float)range * value + (float)gutter);
+    shuttle.SetOffset(flags & SLIDER_VERTICAL ? Vec2(0, place) : Vec2(place, 0));
+}
+
+// 006b4d60
+void Slider::SetShuttleRatio(float ratio)
+{
+    if (flags & SLIDER_VERTICAL)
+        shuttle.size.y = size.y * ratio;
+    else
+        shuttle.size.x = size.x * ratio;
+    shuttle.UpdateParts();
+    UpdateRange();
+    SetValue(value);
 }
 
 // 006a12b0
