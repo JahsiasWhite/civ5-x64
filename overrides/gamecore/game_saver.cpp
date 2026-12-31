@@ -314,6 +314,30 @@ void AutoSave(bool initial, bool post)
     Save(start + Wide(time) + g_extension);
 }
 
+bool SaveReplay()
+{
+    static const wchar_t s_extension[] = L".Civ5Replay"; // 004a4a60
+    const std::wstring folder = Folder(L"Replays");
+    const size_t count = FindFiles(folder, "*.Civ5Replay").size();
+    const Ref<ICvGame1> game = Game();
+    char time[256] = "";
+    game->SetTimeStr(time, game->GetGameTurn(), true);
+    const std::string name = std::string(Own(game->GetPlayer(game->GetActivePlayer()))->GetName()) + "_" + time;
+
+    FFileStream stream;
+    if (!stream.Open((folder + Wide(name.c_str()) + L"_" + std::to_wstring(count) + s_extension).c_str(), FIFile::modeWrite))
+        return false;
+    WriteReplayHeader(stream);
+    const bool onGameThread = gDLL->IsGameCoreThread();
+    if (onGameThread)
+        gDLL->ReleaseGameCoreLock();
+    game->WriteReplay(stream);
+    if (onGameThread)
+        gDLL->GetGameCoreLock();
+    stream.Close();
+    return true;
+}
+
 // 006c8c10, 006c8c60
 void OpenSaveMenu()
 {

@@ -33,5 +33,7 @@ struct SaveHeader {
 // 007988d0: from the running game
 void FillSaveHeader(SaveHeader& header);
 void WriteSaveHeader(FDataStream& stream, const SaveHeader& header);
+// A replay's own start, from the running game
+void WriteReplayHeader(FDataStream& stream);
 // False if it isn't a saved game.
 bool ReadSaveHeader(FDataStream& stream, SaveHeader& header);

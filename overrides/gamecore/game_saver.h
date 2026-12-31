@@ -12,6 +12,8 @@ void Load(const std::wstring& path);
 void QuickSave();
 void QuickLoad();
 void AutoSave(bool initial, bool post);
+// 006d1570: how the game went, for the hall of fame's replays
+bool SaveReplay();
 void OpenSaveMenu();
 void OpenLoadMenu();
 }

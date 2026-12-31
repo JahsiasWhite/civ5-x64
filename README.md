@@ -36,7 +36,7 @@ cmake --build --preset win64
 ctest --preset win64
 ```
 
-With the game installed, `ctest` also builds the rules and text databases, checks how a saved one counts as up to date, starts the gameplay DLL with them, starts a new game and plays 100 turns, saves a game, loads it and checks that it goes on the same, runs a map script, reads the fonts, lays out the main menu, loads and saves every map, checks its packages and which files they replace, and checks the text code against
+With the game installed, `ctest` also builds the rules and text databases, checks how a saved one counts as up to date, starts the gameplay DLL with them, starts a new game, plays 100 turns and ends it, saves a game, loads it and checks that it goes on the same, runs a map script, reads the fonts, lays out the main menu, loads and saves every map, checks its packages and which files they replace, and checks the text code against
 the original's answers. If the game isn't found, set `CIV5_GAME_DIR`; without it, the engine is skipped.
 
 ## Build (web)

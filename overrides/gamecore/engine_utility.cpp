@@ -7,6 +7,7 @@
 #include "engine_ref.h"
 #include "game_core.h"
 #include "game_saver.h"
+#include "hall_of_fame.h"
 #include "not_ported.h"
 #include "turn_state.h"
 #include "../include/Engine/Packages.h"
@@ -529,7 +530,7 @@ public:
     void SaveGame(SaveGameTypes) override { Saves::OpenSaveMenu(); }
     void LoadGame() override { Saves::OpenLoadMenu(); }
     void AutoSave(bool bInitial, bool bPostTurn) override { Saves::AutoSave(bInitial, bPostTurn); }
-    bool saveReplay() override { NotPorted("saveReplay"); }
+    bool saveReplay() override { return Saves::SaveReplay(); }
     void QuickSave() override { Saves::QuickSave(); }
     void QuickLoad() override { Saves::QuickLoad(); }
     void sendPbemTurn(PlayerTypes) override {}
@@ -588,9 +589,9 @@ public:
     void GameplayWonderCreated(PlayerTypes, ICvPlot1*, BuildingTypes, int) override { MessageInGame("GameplayWonderCreated"); }
     void GameplayWonderEdited(PlayerTypes, ICvPlot1*, BuildingTypes, int) override { MessageInGame("GameplayWonderEdited"); }
     void GameplayWonderRemoved(PlayerTypes, ICvPlot1*, BuildingTypes) override { MessageNotPorted("GameplayWonderRemoved"); }
-    void GameplaySpaceshipCreated(ICvPlot1*, int) override { NotPorted("GameplaySpaceshipCreated"); }
-    void GameplaySpaceshipEdited(ICvPlot1*, int) override { NotPorted("GameplaySpaceshipEdited"); }
-    void GameplaySpaceshipRemoved(ICvPlot1*) override { NotPorted("GameplaySpaceshipRemoved"); }
+    void GameplaySpaceshipCreated(ICvPlot1*, int) override { MessageNotPorted("GameplaySpaceshipCreated"); }
+    void GameplaySpaceshipEdited(ICvPlot1*, int) override { MessageNotPorted("GameplaySpaceshipEdited"); }
+    void GameplaySpaceshipRemoved(ICvPlot1*) override { MessageNotPorted("GameplaySpaceshipRemoved"); }
     void GameplayOpenOptionsScreen() override { NotPorted("GameplayOpenOptionsScreen"); }
     void GameplaySearchForPediaEntry(const char *) override { NotPorted("GameplaySearchForPediaEntry"); }
     void GameplayOpenInfoCorner(int) override { MessageNotPorted("GameplayOpenInfoCorner"); }
@@ -618,8 +619,8 @@ public:
     void ReseatPlayer(PlayerTypes, bool) const override { NotPorted("ReseatPlayer"); }
     bool IsNetPlayer(PlayerTypes) const override { return false; }
     void SendGameDoTurnProcessed() const override { SendAICivsProcessed(); }
-    bool RecordVictoryInformation(int) override { NotPorted("RecordVictoryInformation"); }
-    bool RecordLeaderboardScore(int) override { NotPorted("RecordLeaderboardScore"); }
+    bool RecordVictoryInformation(int iScore) override { return AddToHallOfFame(iScore); }
+    bool RecordLeaderboardScore(int) override { return true; } // as the original does without Steam
     bool TunerConnected() override { return false; }
     bool TunerEverConnected() override { return false; }
     void PublishEraChanges() override { MessageNotPorted("PublishEraChanges"); }

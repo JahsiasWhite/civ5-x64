@@ -106,12 +106,11 @@ void FillSaveHeader(SaveHeader& header)
 static void Write(FDataStream& stream, const GUID& id) { stream.WriteIt(sizeof(id), &id); }
 static void Read(FDataStream& stream, GUID& id) { stream.ReadIt(sizeof(id), &id); }
 
-// 007978b0
-void WriteSaveHeader(FDataStream& stream, const SaveHeader& header)
+static void WriteStart(FDataStream& stream, const SaveHeader& header, int version, char type)
 {
     for (int i = 0; i < 4; ++i)
         stream << g_magic[i];
-    stream << header.fileVersion << header.appVersion << header.appBuild << header.turn << static_cast<char>(header.gameType);
+    stream << version << header.appVersion << header.appBuild << header.turn << type;
     stream << header.civilization << header.handicap << header.startEra << header.currentEra << header.gameSpeed
         << header.worldSize << header.mapScript;
     stream << static_cast<unsigned int>(header.packages.size());
@@ -123,10 +122,26 @@ void WriteSaveHeader(FDataStream& stream, const SaveHeader& header)
     for (const SavedMod& mod : header.mods)
         stream << mod.id << mod.version << mod.name;
     stream << header.civilizationName << header.leaderName << header.playerColor;
+}
+
+// 007978b0
+void WriteSaveHeader(FDataStream& stream, const SaveHeader& header)
+{
+    WriteStart(stream, header, header.fileVersion, static_cast<char>(header.gameType));
     Write(stream, header.dll);
     stream << header.dllVersion;
     Write(stream, header.other);
     stream << header.last;
+}
+
+// 007965e0 and 00795e10
+void WriteReplayHeader(FDataStream& stream)
+{
+    SaveHeader header;
+    FillSaveHeader(header);
+    const Ref<ICvPreGame1> pregame = Own(DllGetGameContext()->GetPreGame());
+    header.turn = pregame->gameTurn();
+    WriteStart(stream, header, 1, !pregame->isNetworkMultiplayerGame());
 }
 
 // 007992e0

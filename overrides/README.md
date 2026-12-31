@@ -121,7 +121,8 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `game_starter` | Starting a new single player game (`CvInitMgr`): random settings, players, civilizations and city states, then the DLL's own start |
 | `turn_state` | Who has ended their turn, and the player's commands to the DLL, for one player |
 | `game_view` | One frame of a running game: when the DLL updates and when the turn ends; leaving the game |
-| `game_saver` | Saving and loading a game, quick saves and automatic saves |
+| `game_saver` | Saving and loading a game, quick saves and automatic saves, and the replay of a finished game |
+| `hall_of_fame` | Adding a finished game to `HallOfFameDatabase.db` |
 | `save_header` | The start of a saved game: versions 1 to 8 |
 | `save_stream` | The packed part of a saved game |
 | `engine_ref.h` | Holds one of the DLL's objects |
@@ -134,7 +135,7 @@ Known differences:
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
 - The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
 - `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.
-- About 40 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
+- About 30 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
 - Messages to the interface and the graphics go nowhere; the tests list them.
 - `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. It isn't shown here, so from then on a game differs from the original's.
 - A talking leader isn't shown. The game waits, as the original's does, until the program leaves the leader.
@@ -144,8 +145,8 @@ Known differences:
 - Leaving a game doesn't bring back the choices of the last setup.
 - A save isn't put off while a fight is shown, as no fight is.
 - Loading a second game in one run can change what the other civilizations do: the DLL keeps the last game's battle stances. That is its own code, not the port's.
-- None of the port's saves have been opened in the original.
-- Steam is never there, so no achievements or statistics, as in the original without Steam.
+- None of the port's saves or replays have been opened in the original.
+- Steam is never there, so no achievements, statistics or leaderboards, as in the original without Steam.
 - A new game starts as on the machine of its one player. Nothing is sent to other machines, and the player's name isn't read from Steam.
 - Starting a game from a map file, with random settings or as a scenario is untested.
 - Neither a new game nor its turns have been compared with the original's with the same seeds.

@@ -424,6 +424,36 @@ inline DWORD GetLastError() { return ERROR_FILE_NOT_FOUND; }
 // Dates and times go by the Windows user's settings, which the web doesn't have: no text.
 #define LOCALE_USER_DEFAULT 0x0400
 #define TIME_NOSECONDS 2
+inline void GetSystemTime(SYSTEMTIME* time)
+{
+    struct timespec now;
+    clock_gettime(CLOCK_REALTIME, &now);
+    struct tm utc;
+    gmtime_r(&now.tv_sec, &utc);
+    time->wYear = static_cast<WORD>(utc.tm_year + 1900);
+    time->wMonth = static_cast<WORD>(utc.tm_mon + 1);
+    time->wDayOfWeek = static_cast<WORD>(utc.tm_wday);
+    time->wDay = static_cast<WORD>(utc.tm_mday);
+    time->wHour = static_cast<WORD>(utc.tm_hour);
+    time->wMinute = static_cast<WORD>(utc.tm_min);
+    time->wSecond = static_cast<WORD>(utc.tm_sec);
+    time->wMilliseconds = static_cast<WORD>(now.tv_nsec / 1000000);
+}
+inline BOOL SystemTimeToFileTime(const SYSTEMTIME* time, FILETIME* file)
+{
+    struct tm utc = {};
+    utc.tm_year = time->wYear - 1900;
+    utc.tm_mon = time->wMonth - 1;
+    utc.tm_mday = time->wDay;
+    utc.tm_hour = time->wHour;
+    utc.tm_min = time->wMinute;
+    utc.tm_sec = time->wSecond;
+    // 100 ns steps since 1601
+    const unsigned long long ticks = (timegm(&utc) + 11644473600ull) * 10000000ull + time->wMilliseconds * 10000ull;
+    file->dwLowDateTime = static_cast<DWORD>(ticks);
+    file->dwHighDateTime = static_cast<DWORD>(ticks >> 32);
+    return TRUE;
+}
 inline BOOL SystemTimeToTzSpecificLocalTime(const void*, SYSTEMTIME*, SYSTEMTIME*) { return FALSE; }
 inline int GetDateFormatW(DWORD, DWORD, const SYSTEMTIME*, LPCWSTR, LPWSTR, int) { return 0; }
 inline int GetTimeFormatW(DWORD, DWORD, const SYSTEMTIME*, LPCWSTR, LPWSTR, int) { return 0; }

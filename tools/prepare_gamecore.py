@@ -67,6 +67,8 @@ FIXES = [
     # The string's buffer was gone before the string, which then freed it from the stack.
     (FIREWORKS + "FString.h", r"(FString[AW]?) varname; (\S+<size>) FStringFixedBuffer_##varname\(varname\);",
      r"alignas(\2) char varname##_buffer[sizeof(\2)]; \1 varname; new (varname##_buffer) \2(varname);"),
+    # Team -1 is asked for when nobody is winning. In 32 bits that is the byte before the array; here it was 4 GB after it.
+    (FIREWORKS + "FArray.h", r"\bm_akItems\[ i \]", "m_akItems[ static_cast<int>(i) ]"),
     # Map keys are const.
     (FIREWORKS + "FInputDevice.h", r"std::pair<uint, uint>", "std::pair<const uint, uint>"),
     # std::sort may compare const objects.
