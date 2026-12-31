@@ -206,6 +206,47 @@ void GridButton::Draw(const DrawPass& pass, const Vec2& point, float alpha) cons
         label->Draw(pass, Place(point), branchAlpha * alpha);
 }
 
+// f_006aa900, f_006aaab0, 006aaa20, 006aabf0
+void Line::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (pass.world) {
+        DrawChildren(pass, point, alpha);
+        return;
+    }
+    unsigned int number = 0;
+    if (pass.queue) {
+        DrawRecord* record;
+        number = pass.queue->AcquireRecord(&record, 0x50);
+        if (number == 0)
+            return;
+        record->line = corners;
+        record->indices = pass.queue->indices;
+        record->count = 2;
+    }
+    LineConstants& constants = pass.GetConstants().Add<LineConstants>();
+    const Vec2 place = Place(point);
+    constants.color[0] = color.r;
+    constants.color[1] = color.g;
+    constants.color[2] = color.b;
+    constants.color[3] = color.a;
+    constants.x = place.x;
+    constants.y = place.y;
+    constants.alpha = alpha;
+    if (pass.clip) {
+        constants.clipLeft = pass.clip->left;
+        constants.clipRight = pass.clip->right;
+        constants.clipTop = pass.clip->top;
+        constants.clipBottom = pass.clip->bottom;
+    }
+    const unsigned char mode = pass.clip ? 1 : 0;
+    if (pass.batch) {
+        pass.batch->SubmitLine(corners, start, end, width, mode);
+    } else {
+        pass.queue->Push(number, pass.queue->lineTarget, mode);
+        pass.queue->ReleaseRecord(number);
+    }
+}
+
 // 00690c10, 00690dc0, 00690ce0, 00690e90
 void Bar::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
 {

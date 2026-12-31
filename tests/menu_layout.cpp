@@ -29,7 +29,7 @@ static const char* NameOf(ControlType type)
 {
     static const char* const names[] = {"Container", "Button", "Image", "Label", "Scroll", "Flip", "Slide", "Alpha", "Context", "Stack",
         "Grid", "CheckBox", "ScrollPanel", "Bar", "Box", "BoxButton", "Meter", "TextButton", "WorldAnchor", "Radio", "Slider", "GridButton",
-        "EditBox", "PullDown", "TextureBar"};
+        "EditBox", "PullDown", "TextureBar", "Line"};
     return names[type];
 }
 

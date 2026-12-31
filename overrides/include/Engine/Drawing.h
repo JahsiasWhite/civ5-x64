@@ -83,6 +83,25 @@ struct GridConstants {
 };
 static_assert(sizeof(GridConstants) == 0x160, "The shader's layout");
 
+// And for each line
+struct LineConstants {
+    float color[4];
+    float x, y;
+    float unused18;
+    float alpha;
+    float clipLeft, clipRight, clipTop, clipBottom;
+};
+static_assert(sizeof(LineConstants) == 0x30, "The shader's layout");
+
+// A corner of a line
+struct LineVertex {
+    Vec3 place;
+    Vec2 texture;
+    float unused14[2] = {};
+    unsigned int color = 0xffffffff;
+};
+static_assert(sizeof(LineVertex) == 0x20, "The shader's layout");
+
 // The constants of everything in a list, one after the other: 00688820, 00835e40
 class ConstantsBuffer {
 public:
@@ -124,11 +143,17 @@ public:
         unsigned short range = 0, flags = 0;
     };
 
+    struct LineCommand {
+        const LineVertex* vertices = nullptr; // four; they belong to the control
+        unsigned short range = 0, flags = 0;
+    };
+
     // Draws what was put there last.
     void Submit(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
     void SubmitInWorld(const Texture* texture, const Texture* mask, int record, int sampler, unsigned char flags);
     void SubmitGrid(const Texture* texture, unsigned char flags);
     void SubmitGridInWorld(const Texture* texture, unsigned char flags);
+    void SubmitLine(const LineVertex* vertices, const Vec2& start, const Vec2& end, float width, unsigned char flags);
 
     int owner = 0;
     float viewProjection[4][4] = {};
@@ -143,6 +168,7 @@ public:
     std::vector<Range> ranges;
     std::vector<Command> commands;
     std::vector<GridCommand> grids;
+    std::vector<LineCommand> lines;
     int skipped = 0;
 
 private:
@@ -157,6 +183,7 @@ private:
 struct DrawRecord {
     short type = 0;
     int indices = 0, vertices = 0;
+    const LineVertex* line = nullptr; // in place of `vertices`
     int count = 0; // of triangles
     unsigned short textures[4] = {};
     short samplers[4] = {};
@@ -186,6 +213,7 @@ public:
     // The same for grids
     int gridTarget = 0;
     int gridIndices = 0, gridVertices = 0;
+    int lineTarget = 0;
 
     ConstantsBuffer constants;
     std::vector<Entry> entries;

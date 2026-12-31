@@ -1085,3 +1085,59 @@ world 0 19.0 -14.75 0.375 0.0 0.625 2.0 2.25 -2.5
 qclipped 0 0 145.0 0.5 0.0 -0.8125 2.0 50.0 479.75 543.25
 qworld 0 -17.0 -11.0 0.0 1.0 0.25 2.25 -2.5 0.75
 end
+control -1 16 45.5 18.25 <X ULTexStart="76,151" LRSize="84,51" LLSize="37,6" RTexStart="154,26" LRTexStart="84,166" Size="203,43" LSize="69,57" WheelSteps="0" AutoSize="0" LTexStart="0,89" Vertical="1" CTexStart="225,74" NoStateChange="1" LLTexStart="160,119" URTexStart="125,81" Offset="63,98" UCSize="20,46" LCTexStart="85,118" LCSize="32,57" StateOffsetIncrement="126,118" HKerning="-3,1" TextureOffset="200,22" ULSize="17,23"><Shuttle CTexStart="150,145" VKerning="-5,3" Size="8,364" ULTexStart="107,0" LCSize="79,27" URSize="73,36" UCTexStart="203,168" Offset="120,107" HKerning="3,12" LLSize="35,49" LLTexStart="272,2" LRSize="93,4" RSize="0,18" UCSize="38,9" NoStateChange="0" LCTexStart="70,18" URTexStart="135,188" RTexStart="244,191" /></X>
+look 0 0 -1 0.875 0.3125 1.0 0.6875
+control 0 17 50.0 53.75 <X AutoScrollBar="1" Vertical="1" HideScrollBar="0" FullClip="0"><UpButton TextureOffset="66,82" Size="Full,Full" Color="0,129,255,255" Offset="33,186" StateOffsetIncrement="-44,-14" /><DownButton Color="255,255,0,255" Offset="15,86" Size="Full,0" /><ScrollBar LCTexStart="179,116" RSize="6,17" URSize="37,22" NoStateChange="1" LRSize="67,59" RTexStart="152,123" Offset="128,66" LLTexStart="193,196" LCSize="94,46" Length="328" UCTexStart="267,143" Color="56,255,255,194" AutoSize="0" Anchor="L,T" URTexStart="176,21" StateOffsetIncrement="195,-45" LSize="96,24" Size="full,full"><Shuttle LLTexStart="170,87" AutoSize="0" LRTexStart="295,162" UCTexStart="240,148" NoStateChange="0" RSize="4,59" LCTexStart="277,193" LCSize="112,24" VKerning="-4,14" Anchor="R,C" CSize="27,52" ULTexStart="101,47" CTexStart="39,123" LTexStart="192,104" Offset="151,39" LLSize="61,37" ULSize="41,15" UCSize="77,50" StateOffsetIncrement="69,-52" LSize="45,53" TextureOffset="-13,188" RTexStart="194,11" Size="130,60" URSize="18,43" /></ScrollBar></X>
+look 1 7 5 0.75 0.75 0.0625 0.9375
+control 1 20 135.0 32.5 <X Offset="51,97" Start="856,10" BranchAlpha=".75" Color="255,0,255" End="-40,-25" Size="23,25" />
+look 2 8 6 0.75 0.5625 0.6875 0.5625
+flags 2 40000
+layout
+size 0 331.75 596.75
+value 0 0.37
+screen 1920 1200
+screen 1920 1200
+clipped 0 0 0 0.875 1.0 1.0 69.75 -93.25 488.5 379.75
+world 0 13.5 -3.5 1.0 0.625 0.5625 -3.0 1.5 -1.75
+qdraw 1 0 214.5 0.25 0.625 -0.875
+end
+control -1 6 70.5 12.0 <X AlphaEnd=".25" Speed=".25" Pause=".5" Size="278,16" BranchAlpha=".75" />
+control 0 20 101.25 4.5 <X Start="-40,296" Color="255,255,255,246" BranchAlpha="0" Offset="-30,72" Size="45,18" Width="0" Hidden="0" />
+look 1 1 -1 0.125 0.75 0.0625 0.625
+control 0 2 154.25 19.5 <X WrapWidth="100" NoClip="0" Size="16,325" Offset="178,-11" />
+look 2 2 11 0.3125 0.375 0.0 0.625
+control 2 20 85.5 26.5 <X Size="full,full" Color="188,98,71,0" End="200,77.25" BranchAlpha=".5" Offset="-49,-19" />
+look 3 7 5 0.1875 0.6875 0.375 0.625
+control 2 8 138.5 57.5 <X Speed=".5" Size="Full,50" />
+look 4 7 4 0.0 1.0 0.625 0.75
+control 2 6 25.0 20.25 <X AlphaEnd=".25" Speed="1" Pause=".25" Anchor="R,B" Cycle="OneBounce" />
+look 5 4 -1 0.625 0.375 0.0 0.9375
+flags 5 2000
+control 2 19 165.5 27.25 <X Texture="a.dds" Columns="15" MaskTexture="a.dds" Function="Linear" NoClip="0" Offset="100,114" Size="57,122" />
+look 6 3 8 0.125 0.0625 0.3125 0.4375
+layout
+size 1 15.25 146.75
+progress 5 0.3
+clipped 0 -86.75 390.75 0.875 0.0 -0.875 -99.0 40.5 -53.75 102.5
+qdraw 1 680.0 0 0.625 0.25 0.1875
+qclipped 0 0 0 1.0 0.0 0.1875 126.5 -28.0 133.0 274.75
+end
+control -1 13 152.5 9.5 <X Size="11,48" Color="0,0,66" Offset="-26,102" BranchAlpha=".5" />
+look 0 2 -1 0.875 0.4375 0.4375 0.3125
+flags 0 40000
+control 0 20 81.25 25.0 <X Color="255,0,255,242" BranchAlpha="0" Width="0" Size="70,Full" />
+look 1 4 5 0.625 1.0 0.6875 0.5
+control 1 20 6.0 11.75 <X Size="0,49" Start="10,90" Anchor="C,C" Color="82,109,212,255" />
+control 1 20 80.25 27.5 <X Offset="72,21" Color="0,0,255,101" Anchor="R,T" Size="28,58" Start="200,10" BranchAlpha="1" />
+flags 3 40000
+control 2 20 176.5 37.75 <X Offset="54,109" Start="0,492" Color="0,221,0,61" End="0,0" />
+control 2 3 170.25 5.25 <X LRTexStart="13,181" HKerning="7,-6" CTexStart="104,124" Size="212,256" BranchAlpha="1" UCTexStart="83,1" Offset="58,35" RSize="71,35" ULSize="65,26" AutoSize="0" UCSize="32,60" LLSize="6,58" LRSize="5,28" LTexStart="240,72" LCSize="92,60" RTexStart="170,144" ULTexStart="118,146" CSize="84,6" />
+look 5 2 4 1.0 0.3125 0.9375 0.9375
+layout
+line 1 685.0 560.75 568.25 585.75 0.5
+line 3 236.25 366.5 200.0 -72.0 0.5
+screen 1366 768
+draw 0 -109.0 0 0.25 0.5 -0.3125
+world 0 8.75 7.0 1.0 0.875 -0.1875 1.75 -2.5 -2.5
+qclipped 4 877.25 0 0.75 0.375 0.5625 88.0 181.0 441.0 650.5
+end

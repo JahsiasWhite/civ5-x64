@@ -23,7 +23,7 @@ struct ColorSet {
 enum ControlType {
     TYPE_BASE, TYPE_BUTTON, TYPE_IMAGE, TYPE_TEXT, TYPE_SCROLL, TYPE_FLIP, TYPE_SLIDE, TYPE_ALPHA, TYPE_LUA, TYPE_STACK, TYPE_GRID,
     TYPE_CHECK_BOX, TYPE_SCROLL_PANEL, TYPE_BAR, TYPE_COLOR_BOX, TYPE_BOX_BUTTON, TYPE_METER, TYPE_TEXT_BUTTON, TYPE_WORLD_ANCHOR,
-    TYPE_RADIO, TYPE_SLIDER, TYPE_GRID_BUTTON, TYPE_EDIT_BOX, TYPE_PULL_DOWN, TYPE_TEXTURE_BAR,
+    TYPE_RADIO, TYPE_SLIDER, TYPE_GRID_BUTTON, TYPE_EDIT_BOX, TYPE_PULL_DOWN, TYPE_TEXTURE_BAR, TYPE_LINE,
 };
 
 enum ControlFlags : unsigned int {
@@ -141,6 +141,27 @@ public:
     void SetColor(const Color& value) override { color = value; }
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Color color;
+};
+
+class Line : public Control {
+public:
+    ControlType GetType() const override { return TYPE_LINE; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetColor(const Color& value) override { color = value; }
+    // These change the size too.
+    void SetStart(Vec2 value);
+    void SetEnd(Vec2 value);
+    void SetWidth(float value);
+    // Outside the world, what is in it isn't drawn.
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    Vec2 start, end; // from its own place
+    Color color;
+    float width = 1;
+    LineVertex corners[4];
+
+private:
+    void UpdateCorners();
 };
 
 class Image : public Control {

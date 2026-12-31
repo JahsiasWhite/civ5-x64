@@ -109,7 +109,8 @@ static Control* Make(int kind)
     case 16: return new Slider;
     case 17: return new ScrollPanel;
     case 18: return new PullDown;
-    default: return new FlipAnimation;
+    case 19: return new FlipAnimation;
+    default: return new Line;
     }
 }
 
@@ -230,7 +231,15 @@ static void PrintRange(const DrawBatch::Range& range)
     Print(" %d %u %d %d\n", range.owner, range.offset, range.size, range.flags);
 }
 
-static void PrintBatch(const DrawBatch& batch, size_t constants, size_t commands, size_t grids)
+static void PrintCorners(const LineVertex* corners)
+{
+    for (int i = 0; i < 4; ++i) {
+        PrintFloats(&corners[i], 5);
+        Print(" %x", corners[i].color);
+    }
+}
+
+static void PrintBatch(const DrawBatch& batch, size_t constants, size_t commands, size_t grids, size_t lines)
 {
     PrintConstants(batch.constants, constants);
     for (; commands < batch.commands.size(); ++commands) {
@@ -244,6 +253,13 @@ static void PrintBatch(const DrawBatch& batch, size_t constants, size_t commands
         Print("grid %d %d %d range", NumberOf(grid.texture), grid.range, grid.flags);
         PrintRange(batch.ranges[grid.range]);
     }
+    for (; lines < batch.lines.size(); ++lines) {
+        const DrawBatch::LineCommand& line = batch.lines[lines];
+        Print("line");
+        PrintCorners(line.vertices);
+        Print(" %d %d range", line.range, line.flags);
+        PrintRange(batch.ranges[line.range]);
+    }
 }
 
 static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
@@ -256,7 +272,10 @@ static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
         Print(" record %d %d %d %d", record.type, record.indices, record.vertices, record.count);
         for (int i = 0; i < 4; ++i)
             Print(" %d,%d", record.textures[i], record.samplers[i]);
-        Print(" %d users %d\n", record.textureCount, queue.users[entry.record]);
+        Print(" %d users %d", record.textureCount, queue.users[entry.record]);
+        if (record.line)
+            PrintCorners(record.line);
+        Print("\n");
     }
 }
 
@@ -433,6 +452,12 @@ static bool RunInput(Manager& manager, const std::string& what, Control* control
     } else if (what == "restart") {
         control->Restart();
         Print("restart %d\n", number);
+    } else if (what == "line") {
+        Line& line = dynamic_cast<Line&>(*control);
+        line.SetStart(ReadVec2());
+        line.SetEnd(ReadVec2());
+        line.SetWidth(ReadFloat());
+        Print("line %d\n", number);
     } else if (what == "showframe") {
         dynamic_cast<FlipAnimation&>(*control).SetFrame(ReadInt());
         Print("showframe %d\n", number);
@@ -483,6 +508,7 @@ int main(int argc, char** argv)
     queue.indices = 99;
     queue.vertices = 111;
     queue.gridTarget = 33;
+    queue.lineTarget = 66;
     queue.gridIndices = 44;
     queue.gridVertices = 55;
     std::vector<Control*>& controls = s_controls;
@@ -608,13 +634,13 @@ int main(int argc, char** argv)
                 }
                 const size_t constants = queued ? queue.constants.bytes.size() : batch.constants.bytes.size();
                 const size_t draws = queued ? queue.entries.size() : batch.commands.size();
-                const size_t grids = batch.grids.size();
+                const size_t grids = batch.grids.size(), lines = batch.lines.size();
                 control->Draw(pass, point, alpha);
                 Print("%s %d skipped %d\n", word, number, batch.skipped);
                 if (queued)
                     PrintQueue(queue, constants, draws);
                 else
-                    PrintBatch(batch, constants, draws, grids);
+                    PrintBatch(batch, constants, draws, grids, lines);
             }
         }
     }

@@ -367,6 +367,70 @@ void Box::Load(const Node& node, Context* context)
     Control::Load(node, context);
 }
 
+// f_006aadb0
+void Line::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadColor(node, "Color", &color);
+    ReadPoint(node, "Start", &start);
+    ReadPoint(node, "End", &end);
+    ReadNumber(node, "Width", &width);
+    SetSize(Vec2(end.x - start.x, end.y - start.y));
+    Control::Load(node, context);
+}
+
+// 006ab750
+void Line::Layout()
+{
+    UpdateCorners();
+    Control::Layout();
+}
+
+// 006ab580
+void Line::SetStart(Vec2 value)
+{
+    start = value;
+    SetSize(Vec2(end.x - start.x, end.y - start.y));
+    UpdateCorners();
+}
+
+// 006ab600
+void Line::SetEnd(Vec2 value)
+{
+    end = value;
+    SetSize(Vec2(end.x - start.x, end.y - start.y));
+    UpdateCorners();
+}
+
+// f_006aa8c0
+void Line::SetWidth(float value)
+{
+    width = value;
+    UpdateCorners();
+}
+
+// 006aaf10. A quad that goes past both ends by the width, and as far to each side.
+void Line::UpdateCorners()
+{
+    const float x = end.x - start.x, y = end.y - start.y;
+    size = Vec2(std::fabs(x), std::fabs(y));
+    const float scale = 1.0f / (float)std::sqrt((double)(y * y) + (double)(x * x));
+    const float alongX = x * scale, alongY = y * scale;
+    // Across the line: the cross product with the z axis
+    const float z = alongX * 0.0f - alongY * 0.0f;
+    const float acrossScale = 1.0f / (float)std::sqrt((double)z * z + (double)alongY * alongY + (double)alongX * alongX);
+    const float acrossX = acrossScale * alongY, acrossY = acrossScale * -alongX;
+    const auto set = [&](LineVertex& corner, const Vec2& from, float moreX, float moreY, float u, float v) {
+        corner.place.x = moreX * width + from.x;
+        corner.place.y = moreY * width + from.y;
+        corner.texture = Vec2(u, v);
+    };
+    set(corners[0], end, alongX - acrossX, alongY - acrossY, 1, 1);
+    set(corners[1], start, -acrossX - alongX, -acrossY - alongY, 0, 1);
+    set(corners[2], end, alongX + acrossX, alongY + acrossY, 1, 0);
+    set(corners[3], start, acrossX - alongX, acrossY - alongY, 0, 0);
+}
+
 // 006a92f0
 void Image::Load(const Node& node, Context* context)
 {

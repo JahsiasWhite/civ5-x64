@@ -1,6 +1,7 @@
 // Draws pictures into batches and queues. Read from the original.
 #include "Engine/Drawing.h"
 #include <algorithm>
+#include <cmath>
 
 int GetFlag82ee30(unsigned int code); // bits of a DXGI_FORMAT
 
@@ -165,6 +166,31 @@ void DrawBatch::SubmitGridInWorld(const Texture* texture, unsigned char flags)
 {
     const GridConstants& last = constants.Last<GridConstants>();
     AddGrid(ProjectInWorld(gridView, GetBounds(last), last.world, last.depth), texture, flags);
+}
+
+// f_00688ce0, f_00688850
+void DrawBatch::SubmitLine(const LineVertex* vertices, const Vec2& start, const Vec2& end, float width, unsigned char flags)
+{
+    const float x = end.x - start.x, y = end.y - start.y;
+    const float scale = (float)(width / std::sqrt((double)y * y + (double)x * x));
+    // The width, along the line
+    const float moreX = scale * x, moreY = scale * y;
+    const float fromX = start.x - moreX, toX = end.x + moreX, fromY = start.y - moreY, toY = end.y + moreY;
+    const float left = toX > fromX ? fromX : toX, right = fromX > toX ? fromX : toX;
+    const float top = toY > fromY ? fromY : toY, bottom = fromY > toY ? fromY : toY;
+    const LineConstants& last = constants.Last<LineConstants>();
+    // The original gives the edges where a size and a place belong, so it can leave out lines that show.
+    Rect rect = ProjectOnScreen({left - std::fabs(moreY) + last.x, top - std::fabs(moreX) + last.y,
+        std::fabs(moreY) + right + last.x, std::fabs(moreX) + bottom + last.y});
+    if (!ClipToScreen(rect)) {
+        ++skipped;
+        return;
+    }
+    LineCommand command;
+    command.vertices = vertices;
+    command.range = AddRange(rect);
+    command.flags = flags;
+    lines.push_back(command);
 }
 
 // 00832e00
