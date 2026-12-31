@@ -108,7 +108,8 @@ static Control* Make(int kind)
     case 15: return new EditBox;
     case 16: return new Slider;
     case 17: return new ScrollPanel;
-    default: return new PullDown;
+    case 18: return new PullDown;
+    default: return new FlipAnimation;
     }
 }
 
@@ -166,6 +167,8 @@ static void SetLook(Control* control, const Texture* texture, const Texture* mas
         set(*alpha->picture);
     } else if (auto* const scroll = dynamic_cast<ScrollAnimation*>(control)) {
         set(scroll->picture);
+    } else if (auto* const flip = dynamic_cast<FlipAnimation*>(control)) {
+        set(flip->picture);
     } else if (auto* const box = dynamic_cast<CheckBox*>(control)) {
         box->button.picture.texture = texture;
         box->check.texture = mask;
@@ -319,8 +322,27 @@ static void PrintInput(const Manager& manager)
         Print("control %d %x", (int)i, control->flags);
         if (auto* const button = dynamic_cast<ButtonBase*>(control))
             Print(" state %d", button->state);
-        if (auto* const slider = dynamic_cast<Slider*>(control))
+        if (auto* const button = dynamic_cast<ButtonBase*>(control))
+            PrintFloats(&button->clickPlace, 2);
+        if (auto* const slider = dynamic_cast<Slider*>(control)) {
             PrintFloats(&slider->value, 1);
+            Print(" %d", slider->grabbed);
+        }
+        if (auto* const edit = dynamic_cast<EditBox*>(control))
+            PrintFloats(&edit->cursorTime, 1);
+        if (auto* const animation = dynamic_cast<Animation*>(control)) {
+            PrintFloats(&animation->progress, 2);
+            PrintFloats(&animation->pauseLeft, 1);
+            PrintFloats(&animation->branchAlpha, 1);
+            PrintFloats(&animation->position, 2);
+        }
+        if (auto* const scroll = dynamic_cast<ScrollAnimation*>(control))
+            PrintFloats(&scroll->picture.start, 2);
+        if (auto* const flip = dynamic_cast<FlipAnimation*>(control)) {
+            PrintFloats(&flip->picture.start, 2);
+            PrintFloats(&flip->picture.startPart, 2);
+            Print(" %d %d %d", flip->frame, flip->lastFrame, flip->columns);
+        }
         auto* panel = dynamic_cast<ScrollPanel*>(control);
         if (auto* const pullDown = dynamic_cast<PullDown*>(control)) {
             PrintPart(pullDown->button.get());
@@ -404,6 +426,22 @@ static bool RunInput(Manager& manager, const std::string& what, Control* control
         Print("click %d\n", number);
         if (part)
             dynamic_cast<ButtonBase&>(*part).Click((ButtonBase::Event)event);
+    } else if (what == "update") {
+        const float seconds = ReadFloat();
+        control->Update(seconds);
+        Print("update %d\n", number);
+    } else if (what == "restart") {
+        control->Restart();
+        Print("restart %d\n", number);
+    } else if (what == "showframe") {
+        dynamic_cast<FlipAnimation&>(*control).SetFrame(ReadInt());
+        Print("showframe %d\n", number);
+    } else if (what == "choose") {
+        PullDown& list = dynamic_cast<PullDown&>(*control);
+        list.selectionHandler = [=](int a, int b) { Print("told %d choice %d %d\n", number, a, b); };
+        const int first = ReadInt();
+        Print("choose %d\n", number);
+        list.Choose(first, ReadInt());
     } else if (what == "check") {
         Print("check %d\n", number);
         dynamic_cast<CheckBox&>(*control).SetCheckAndTell(ReadInt() != 0);
@@ -486,6 +524,13 @@ int main(int argc, char** argv)
             manager.SetScreenSize(width, ReadInt());
         } else if (what == "mouse") {
             manager.mouse = ReadVec2();
+        } else if (what == "buttons") {
+            manager.mouseButtons = ReadInt();
+        } else if (what == "release") {
+            const unsigned int message = ReadFlags();
+            Print("release %x\n", message);
+            manager.ReleaseMouse(message);
+            PrintInput(manager);
         } else if (what == "frame") {
             Print("frame\n");
             manager.hovered.clear();

@@ -3,6 +3,7 @@
 #include "interface_text.h"
 #include "Localization/StringDictionary.h"
 #include <algorithm>
+#include <climits>
 #include <cmath>
 #include <cstring>
 
@@ -124,6 +125,12 @@ static bool ReadTexture(const Node& node, const char* name, const Texture** text
         return false;
     *texture = Manager::Get().LoadTexture(text.c_str());
     return true;
+}
+
+static void ReadMask(const Node& node, Picture* picture)
+{
+    if (ReadTexture(node, "MaskTexture", &picture->mask))
+        picture->mode = 2;
 }
 
 // 0069f5a0
@@ -366,7 +373,7 @@ void Image::Load(const Node& node, Context* context)
     LoadStyle(node, context);
     ReadTexture(node, "Texture", &picture.texture);
     ReadPoint(node, "TextureOffset", &picture.start);
-    ReadTexture(node, "MaskTexture", &picture.mask);
+    ReadMask(node, &picture);
     std::string text;
     if (node.GetAttribute(&text, "StretchMode")) {
         static const char* const modes[] = {"None", "Uniform", "Fill", "UniformToFill"};
@@ -1092,13 +1099,33 @@ void CheckBox::SetState(unsigned int value)
     ButtonBase::SetState(value);
 }
 
+// f_006b0cd0
+void RadioButton::Layout()
+{
+    std::vector<RadioButton*>& all = Manager::Get().radioButtons;
+    if (std::find(all.begin(), all.end(), this) == all.end())
+        all.push_back(this);
+    CheckBox::Layout();
+}
+
+// f_006b0c80
+RadioButton::~RadioButton()
+{
+    if (!Manager::Exists())
+        return;
+    std::vector<RadioButton*>& all = Manager::Get().radioButtons;
+    all.erase(std::remove(all.begin(), all.end(), this), all.end());
+}
+
 // 006b04a0. The original makes one number of the group's name and the context.
 void RadioButton::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
     std::string value;
-    if (node.GetAttribute(&value, "RadioGroup"))
+    if (node.GetAttribute(&value, "RadioGroup")) {
         group = value.substr(0, 32);
+        hasGroup = true;
+    }
     CheckBox::Load(node, context);
 }
 
@@ -1432,6 +1459,31 @@ void PullDown::CalculateInternals()
     grid.ReprocessAnchoring();
 }
 
+// f_006afd30, 00674f90
+Control* PullDown::BuildEntry(const char* name, Context& table)
+{
+    Manager& manager = Manager::Get();
+    const auto found = templates.find(name);
+    if (found == templates.end())
+        return nullptr;
+    Control* const entry = manager.MakeControl(found->second, context);
+    if (entry) {
+        stack.AddChild(entry);
+        entry->RegisterNames(table);
+        entry->Layout();
+    }
+    ButtonBase* const chosen = dynamic_cast<ButtonBase*>(table.LookUpControl("Button"));
+    if (!chosen) {
+        // The original shows a message box.
+        manager.Log(std::string("\"Button\" control not defined in instance ") + name);
+        return entry;
+    }
+    chosen->handlers[ButtonBase::EVENT_LEFT_CLICK] = [this](int void1, int void2) { Choose(void1, void2); };
+    if (flags & PULL_DOWN_AUTO_SIZE)
+        chosen->SetSize(Vec2(entryWidth, chosen->size.y));
+    return entry;
+}
+
 // f_006ad840
 void PullDown::RegisterNames(Context& owner)
 {
@@ -1503,6 +1555,103 @@ void EditBox::Layout()
     highlight.parent = this;
     highlight.flags |= FLAG_CENTER_Y;
     highlight.Layout();
+}
+
+// f_006a0300
+void EditBox::Update(float seconds)
+{
+    if (flags & EDIT_FOCUSED) {
+        cursorTime += seconds;
+        if (cursorTime >= 0.5f) {
+            cursorTime = 0;
+            flags ^= EDIT_SHOWS_CURSOR;
+        }
+    }
+    Control::Update(seconds);
+}
+
+// f_00699cf0
+void Control::Update(float seconds)
+{
+    for (size_t i = 0; i < children.size(); ++i) {
+        if (!(children[i]->flags & (FLAG_HIDDEN | FLAG_ONLY_UNDER_MOUSE)))
+            children[i]->Update(seconds);
+    }
+}
+
+// 00699d40
+void Control::Restart()
+{
+    for (size_t i = 0; i < children.size(); ++i) {
+        if (!(children[i]->flags & (FLAG_HIDDEN | FLAG_ONLY_UNDER_MOUSE)))
+            children[i]->Restart();
+    }
+}
+
+// f_0068b500
+float Animation::ApplyCurve(float value) const
+{
+    if (flags & ANIMATION_REVERSED)
+        value = 1.0f - value;
+    if (curve == CURVE_POWER)
+        return (float)std::pow((double)value, (double)power);
+    if (curve == CURVE_ROOT)
+        return (float)std::pow((double)value, 1.0 / (double)power);
+    return value;
+}
+
+// f_0068bf80. The original also tells a script about each end (f_0068e860).
+void Animation::Update(float seconds)
+{
+    if (!(flags & ANIMATION_STOPPED)) {
+        if (pauseLeft > 0) {
+            pauseLeft -= seconds;
+        } else {
+            progress += speed * seconds;
+            if (progress < 1) {
+                SetProgress(ApplyCurve(progress));
+            } else {
+                SetProgress(ApplyCurve(1));
+                switch (cycle) {
+                case CYCLE_ONCE:
+                    flags = (flags & ~ANIMATION_REVERSED) | ANIMATION_STOPPED;
+                    progress = 1;
+                    break;
+                case CYCLE_LOOP:
+                    progress = 0;
+                    // It stays at the end for the pause there.
+                    SetProgress(ApplyCurve(endPause > 0 ? 1.0f : 0.0f));
+                    pauseLeft = endPause > 0 ? endPause : pause;
+                    break;
+                case CYCLE_BOUNCE:
+                case CYCLE_ONE_BOUNCE:
+                    progress = 0;
+                    flags ^= ANIMATION_REVERSED;
+                    if (flags & ANIMATION_REVERSED) {
+                        pauseLeft = endPause;
+                    } else if (cycle == CYCLE_ONE_BOUNCE) {
+                        progress = 1;
+                        flags |= ANIMATION_STOPPED;
+                    } else {
+                        pauseLeft = pause;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    Control::Update(seconds);
+}
+
+// 0068bf30. This also starts one that was stopped.
+void Animation::Restart()
+{
+    pauseLeft = pause;
+    progress = 0;
+    flags = (flags & ~ANIMATION_REVERSED) | ANIMATION_STOPPED;
+    SetProgress(0);
+    flags &= ~ANIMATION_STOPPED;
+    Control::Restart();
 }
 
 // f_0068c930
@@ -1611,7 +1760,7 @@ void ScrollAnimation::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
     ReadTexture(node, "Texture", &picture.texture);
-    ReadTexture(node, "MaskTexture", &picture.mask);
+    ReadMask(node, &picture);
     LoadAnimation(node, context);
 }
 
@@ -1628,6 +1777,47 @@ void ScrollAnimation::Layout()
 void ScrollAnimation::SetProgress(float value)
 {
     picture.start = picture.startPart = Vec2(0, value);
+}
+
+// 0068ce10. "Speed" is in frames a second, and Layout works out the animation's own.
+void FlipAnimation::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    if (ReadPoint(node, "StepSize", &step)) {
+        ReadNumber(node, "FrameCount", &lastFrame);
+        --lastFrame;
+    }
+    ReadNumber(node, "Speed", &frameRate);
+    ReadTexture(node, "Texture", &picture.texture);
+    ReadMask(node, &picture);
+    ReadNumber(node, "Columns", &columns);
+    LoadAnimation(node, context);
+}
+
+// 0068b680
+void FlipAnimation::Layout()
+{
+    speed = 1.0f / ((float)lastFrame / frameRate);
+    Control::Layout();
+    picture.size = picture.textureSize = size;
+    picture.Update();
+    if (columns == 0)
+        columns = 1;
+}
+
+// 0068b6f0
+void FlipAnimation::SetFrame(int wanted)
+{
+    frame = wanted < 0 ? 0 : wanted > lastFrame ? lastFrame : wanted;
+    picture.start = Vec2((float)(frame % columns) * step.x, (float)(frame / columns) * step.y);
+    picture.Update();
+}
+
+// 0068b750
+void FlipAnimation::SetProgress(float value)
+{
+    const float at = (float)lastFrame * value;
+    SetFrame(at >= -2147483648.0f && at < 2147483648.0f ? (int)std::nearbyint(at) : INT_MIN); // as fistp does
 }
 
 }

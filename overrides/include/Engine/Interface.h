@@ -46,9 +46,11 @@ enum ControlFlags : unsigned int {
     // Each class has its own from here on.
     BOX_HIDDEN = 0x400000,
     IMAGE_SHARP = 0x400000,
-    ANIMATION_STOPPED = 0x800000,
+    ANIMATION_REVERSED = 0x400000, ANIMATION_STOPPED = 0x800000,
     GRID_AUTO_SIZE = 0x400000, GRID_ONE_STATE = 0x800000,
     BUTTON_LEFT_DOWN = 0x400000, BUTTON_RIGHT_DOWN = 0x800000, BUTTON_MIDDLE_DOWN = 0x1000000,
+    BUTTONS_DOWN = BUTTON_LEFT_DOWN | BUTTON_RIGHT_DOWN | BUTTON_MIDDLE_DOWN,
+    BUTTON_LET_GO = 0x4000000, SLIDER_LET_GO = 0x8000000, // no longer waits for the mouse, as of the next update
     BUTTON_NO_SOUND = 0x2000000, BUTTON_HAS_TEXT = 0x8000000, BUTTON_NO_TEXTURE = 0x10000000, BUTTON_OWN_STEP = 0x20000000,
     BUTTON_TEXT_ANCHOR = 0x40000000, BUTTON_ONE_STATE = 0x80000000u,
     BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
@@ -57,7 +59,7 @@ enum ControlFlags : unsigned int {
     PANEL_VERTICAL = 0x400000, PANEL_DISABLES_BAR = 0x800000, PANEL_BAR_HIDDEN = 0x1000000, PANEL_HAS_FIXED = 0x2000000,
     PANEL_FULL_CLIP = 0x4000000,
     PULL_DOWN_OPEN = 0x400000, PULL_DOWN_PRESSED = 0x1000000, PULL_DOWN_SCROLL_SPACE = 0x2000000, PULL_DOWN_AUTO_SIZE = 0x4000000,
-    EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
+    EDIT_FOCUSED = 0x400000, EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
     LABEL_FLAG_24 = 0x1000000, LABEL_FLAG_27 = 0x8000000,
@@ -95,6 +97,10 @@ public:
     virtual bool Contains(const Vec2& point) const;
     virtual void MouseEnter();
     virtual void MouseLeave();
+    // Moves the animations in it on. What is hidden stands still.
+    virtual void Update(float seconds);
+    // Starts the animations in it again.
+    virtual void Restart();
 
     void SetOffset(Vec2 offset);
     // The screen has a new size. A control whose Size says "Full" follows it.
@@ -222,7 +228,6 @@ private:
     unsigned int MakeRecord(DrawQueue& queue) const;
 };
 
-// Pressing a button isn't decompiled yet, so nothing calls Click.
 class ButtonBase : public Control {
 public:
     enum Event { EVENT_LEFT_CLICK, EVENT_RIGHT_CLICK = 2, EVENT_MIDDLE_CLICK, EVENT_MOUSE_ENTER = 5, EVENT_MOUSE_LEAVE, EVENTS };
@@ -232,15 +237,21 @@ public:
     void SetDisabled(bool disabled) override;
     void MouseEnter() override;
     void MouseLeave() override;
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
+    void Update(float seconds) override;
+    // A mouse button went up somewhere after this one was pressed.
+    virtual void OnMouseUp(unsigned int message);
     virtual void Click(Event event);
     // They get the button's two numbers.
     std::function<void(int, int)> handlers[EVENTS];
     int void1 = 0, void2 = 0;
     unsigned int state = 0;
+    Vec2 clickPlace; // where the mouse was on the button at the last click
     std::unique_ptr<Label> label;
 
 protected:
     void Tell(Event event);
+    bool HandleMouse(unsigned int message, bool inside, const Vec2& point);
     void LoadButton(const Node& node, Context* context);
 };
 
@@ -333,6 +344,7 @@ public:
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     bool Contains(const Vec2& point) const override;
     void Click(Event event) override;
+    virtual void SetCheck(bool checked);
     void SetCheckAndTell(bool checked);
     std::function<void(bool, int, int)> checkHandler;
     Picture check;
@@ -345,9 +357,15 @@ public:
 class RadioButton : public CheckBox {
 public:
     ControlType GetType() const override { return TYPE_RADIO; }
+    ~RadioButton() override;
     void Load(const Node& node, Context* context) override;
-    void Click(Event) override {} // 006b01c0 isn't decompiled yet
+    void Layout() override;
+    void Click(Event event) override;
+    void SetCheck(bool checked) override;
+    // Another one was checked.
+    void OnChecked(const RadioButton& other);
     std::string group;
+    bool hasGroup = false; // those without one are a group of their own, in all contexts
 };
 
 // A shuttle that moves along a track.
@@ -362,6 +380,9 @@ public:
     void SetState(unsigned int value) override;
     void SetValue(float value); // from 0 to 1
     void SetValueAndTell(float value);
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
+    void Update(float seconds) override;
+    void OnMouseUp(unsigned int message) override;
     std::function<void(float, int, int)> valueHandler;
     // How much of the slider the shuttle takes up
     void SetShuttleRatio(float ratio);
@@ -370,9 +391,11 @@ public:
     float value = -1, wheelSteps = 15;
     short range = 0; // how far the shuttle can go
     short gutter = 0; // room at each end
+    short grabbed = 0; // where on the shuttle the mouse holds it
 
 private:
     void UpdateRange();
+    void FollowMouse(const Vec2& place);
 };
 
 // Shows a part of what is in it, which two buttons and a slider move.
@@ -412,6 +435,11 @@ public:
     bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
     // Opens or closes the list.
     void Toggle();
+    // Makes an entry from a template. The table gets the names of its controls. Null if there is no such template.
+    Control* BuildEntry(const char* name, Context& table);
+    // An entry was chosen. The numbers are its button's.
+    void Choose(int void1, int void2);
+    std::function<void(int, int)> selectionHandler;
     // After a change of the entries
     void CalculateInternals();
     std::unique_ptr<Control> button;
@@ -437,8 +465,10 @@ public:
     void Load(const Node& node, Context* context) override;
     void Layout() override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    void Update(float seconds) override;
     Label text;
     Box cursor, highlight;
+    float cursorTime = 0; // since the cursor last came or went
     // -1 for no limit in characters
     int maxBytes = 512, maxLength = -1, focusStop = -1;
 };
@@ -448,12 +478,17 @@ public:
     enum Cycle { CYCLE_ONCE, CYCLE_LOOP, CYCLE_BOUNCE, CYCLE_ONE_BOUNCE };
     enum Curve { CURVE_LINEAR, CURVE_POWER, CURVE_ROOT };
     virtual void SetProgress(float value) = 0;
+    void Update(float seconds) override;
+    void Restart() override;
     float progress = 0, speed = 1, pause = 0, endPause = 0, pauseLeft = 0, power = 2;
     int cycle = CYCLE_LOOP, curve = CURVE_LINEAR;
 
 protected:
     void LoadAnimation(const Node& node, Context* context);
     void LayoutAnimation();
+
+private:
+    float ApplyCurve(float value) const;
 };
 
 // Fades what is in it.
@@ -488,6 +523,21 @@ public:
     void SetProgress(float value) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Picture picture;
+};
+
+// Shows one part of its texture after another.
+class FlipAnimation : public Animation {
+public:
+    ControlType GetType() const override { return TYPE_FLIP; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void SetProgress(float value) override;
+    void SetFrame(int frame);
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    Picture picture;
+    Vec2 step; // from one frame to the next, in the texture
+    float frameRate = 30;
+    int lastFrame = 0, frame = 0, columns = 1;
 };
 
 // A screen or a part of one, with an XML file and a script of its own. Its file is read when it is laid out.
@@ -601,6 +651,15 @@ public:
     void FollowScreenSize(Control* control) { m_followers.push_back(control); }
     void StopFollowing(Control* control);
 
+    // One frame: closed modals go away, then animations move on.
+    void Update(float seconds);
+
+    // Tells the buttons that wait for it that a mouse button went up. The message is Windows'.
+    void ReleaseMouse(unsigned int message);
+    void AwaitMouseUp(ButtonBase* button);
+    void StopAwaitingMouseUp(const Control* button);
+    std::vector<RadioButton*> radioButtons; // those that are laid out
+
     // Modals get input before everything else.
     void PushModal(Control* control, bool exclusive);
     // It stays in the list until DropClosedModals, which is for the start of a frame.
@@ -614,6 +673,7 @@ public:
     static bool Exists();
 
     Vec2 mouse;
+    unsigned int mouseButtons = 0; // those that are down, with Windows' numbers
     // Those under the mouse that watch it: as of the last message, and those that know it. What makes the second list
     // from the first (00686ab0) isn't decompiled yet.
     std::vector<Control*> hovered, entered;
@@ -633,6 +693,7 @@ private:
     std::vector<Context*> m_screens;
     std::vector<Control*> m_followers;
     std::vector<Control*> m_modals, m_closedModals;
+    std::vector<ButtonBase*> m_awaitingMouseUp;
     // By the interface that brings them, the last one first, then by kind
     typedef std::pair<int, int> Rank;
     std::map<Rank, std::unique_ptr<XmlDocument_004fed30>> m_skinStyles;

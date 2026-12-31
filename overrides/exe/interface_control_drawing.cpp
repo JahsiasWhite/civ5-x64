@@ -408,5 +408,13 @@ void ScrollAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha)
     DrawChildren(pass, point, alpha);
 }
 
+// f_0068cc10, f_0068cd40, 0068cca0, 0068cf60
+void FlipAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (!pass.world)
+        picture.Draw(pass, Place(point), branchAlpha * alpha);
+    DrawChildren(pass, point, alpha);
+}
+
 }
 }

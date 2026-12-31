@@ -96,6 +96,39 @@ static bool CheckInner(const Control& control, int* counts)
     return true;
 }
 
+// Makes an entry from each of the pull-downs' templates and clicks it.
+static bool CheckEntries(Control& control, int* total)
+{
+    if (PullDown* const list = dynamic_cast<PullDown*>(&control)) {
+        for (const auto& found : list->templates) {
+            Context table;
+            const size_t before = list->stack.children.size();
+            if (!list->BuildEntry(found.first.c_str(), table) || list->stack.children.size() != before + 1)
+                return false;
+            ButtonBase* const button = dynamic_cast<ButtonBase*>(table.LookUpControl("Button"));
+            if (!button || (list->flags & PULL_DOWN_AUTO_SIZE && button->size.x != list->entryWidth))
+                return false;
+            list->CalculateInternals();
+            int first = 0, second = 0;
+            list->selectionHandler = [&](int a, int b) { first = a; second = b; };
+            button->void1 = 3;
+            button->void2 = 4;
+            list->Toggle();
+            const bool opened = list->flags & PULL_DOWN_OPEN;
+            button->Click(ButtonBase::EVENT_LEFT_CLICK);
+            list->selectionHandler = nullptr;
+            if (!opened || first != 3 || second != 4 || list->flags & PULL_DOWN_OPEN)
+                return false;
+            ++*total;
+        }
+    }
+    for (Control* child : control.children) {
+        if (!CheckEntries(*child, total))
+            return false;
+    }
+    return true;
+}
+
 // How many controls of the two trees are at different places
 static int CountDifferent(const Control& a, const Control& b, int* total)
 {
@@ -179,6 +212,11 @@ int main(int argc, char** argv)
     if (CountDifferent(*front, small, &total))
         return Fail("fit the screens to a smaller window");
     std::printf("Resized: %d controls\n", total);
+
+    int entries = 0;
+    if (!CheckEntries(*front, &entries) || !entries || !g_log.empty())
+        return Fail("the pull-downs' entries");
+    std::printf("Pull-down entries: %d\n", entries);
 
     std::printf("Menu layout test: passed\n");
     return 0;

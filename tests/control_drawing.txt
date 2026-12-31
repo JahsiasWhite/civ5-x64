@@ -1025,3 +1025,63 @@ qdraw 0 -174.75 0 0.625 0.125 0.375
 qclipped 0 0 -2.0 0.125 0.875 -0.375 63.25 11.5 603.0 6.5
 qworld 0 8.0 -15.0 0.375 0.625 0.5625 0.75 2.75 2.0
 end
+control -1 5 80.25 58.75 <X Offset="188,165" TextureOffset="76,114" Size="251,58" Color="255,255,255" BranchAlpha=".75" />
+look 0 5 -1 0.5625 0.25 0.125 0.375
+control 0 19 63.75 47.5 <X FrameCount="30" Offset="85,181" Anchor="R,B" Stopped="1" Columns="8" Function="Sine" Size="239,211" EndPause="0" Speed=".25" Disabled="1" Texture="a.dds" FunctionPower=".5" MaskTexture="a.dds" BranchAlpha="0" />
+look 1 0 6 0.6875 0.875 0.625 0.1875
+flags 1 40000
+control 1 4 77.0 14.5 <X UCTexStart="39,106" LLTexStart="73,69" LRSize="28,26" NoStateChange="1" Color="0,255,255,255" ULSize="91,17" Anchor="L,T" LTexStart="204,2" RTexStart="66,169" CSize="97,10" BranchAlpha=".5" LCSize="43,54" LLSize="23,54" Size="0,324" ULTexStart="259,85" StateOffsetIncrement="159,39" />
+layout
+state 0 0
+draw 0 314.5 0 0.0 0.25 0.75
+world 0 -6.0 -15.25 0.375 0.75 1.0 -1.25 -1.75 1.0
+qdraw 0 -69.25 0 0.5 0.625 -0.8125
+end
+control -1 13 153.75 53.0 <X BranchAlpha="1" Offset="36,181" Size="35,33" Hidden="1" Color="255,255,255" />
+look 0 8 3 0.4375 0.5 0.5625 1.0
+control 0 19 63.0 54.0 <X FunctionPower="1.7" Stopped="0" MaskTexture="a.dds" Cycle="Once" Columns="4" Offset="189,157" Size="272,21" Texture="a.dds" Speed="0" Pause="0" BranchAlpha=".75" FrameCount="15" />
+look 1 5 2 0.8125 0.0 0.6875 0.6875
+flags 1 2000
+control 1 9 117.0 53.75 <X Offset="20,15" Size="Full,Full" Anchor="C,C" />
+flags 2 2000
+layout
+state 2 2
+size 2 24.0 12.5
+world 0 -15.0 15.25 0.875 0.75 0.6875 2.0 -0.75 -2.5
+qdraw 0 0 0 0.875 0.625 0.6875
+qclipped 0 0 0 0.25 0.375 0.625 226.0 262.0 726.0 580.5
+qworld 0 16.0 19.5 0.125 0.75 0.0 0.0 -3.0 -1.25
+end
+control -1 17 84.25 33.25 <X Vertical="1" AnchorSide="O,I" Disabled="1" AutoScrollBar="1" FullClip="0" Anchor="L,C" Offset="50,83"><DownButton TextureOffset="193,124" Color="81,76,173,0" NoStateChange="0" /><ScrollBar RTexStart="168,119" ULTexStart="245,32" LCTexStart="58,147" LLTexStart="200,19" LSize="19,23" URSize="10,17" CSize="24,7" StateOffsetIncrement="-4,9" NoStateChange="1" CTexStart="71,84" LCSize="103,32" UCSize="117,1" LTexStart="81,127" URTexStart="12,183" LLSize="93,37" WheelSteps="1" Offset="-19,-54" Length="828" AutoSize="0"><Shuttle URTexStart="132,167" AutoSize="0" LTexStart="62,187" CSize="33,14" URSize="77,9" Offset="143,1" HKerning="-1,-3" Size="0,251" RSize="86,16" NoStateChange="1" ULSize="86,7" LLTexStart="177,199" UCTexStart="142,174" LLSize="31,39" LRSize="60,48" TextureOffset="34,111" /></ScrollBar></X>
+control 0 12 19.0 37.25 <X BranchAlpha=".5" Offset="24,161" Size="0,24" />
+look 1 0 0 0.75 0.6875 0.375 0.75
+bar 1 30.0 27.5 14.75 -17.0
+control 0 19 138.75 39.5 <X Pause="1" NoClip="1" StepSize="64,0" Speed="0" Texture="a.dds" Offset="35,118" EndPause=".25" BranchAlpha="0" MaskTexture="a.dds" FunctionPower=".5" Function="Root" Columns="8" Cycle="OneBounce" />
+control 0 0 174.0 18.75 <X Size="274,49" Anchor="C,T" BranchAlpha="0" Offset="109,46" HideBox="1" />
+layout
+size 0 514.75 327.0
+scroll 0 1
+size 0 279.5 49.5
+screen 2560 1440
+draw 0 226.75 464.75 0.625 0.625 0.25
+clipped 3 735.75 307.0 0.25 0.75 0.9375 -9.75 286.0 284.75 543.25
+world 0 -8.25 2.0 0.75 0.625 -0.125 -2.5 -1.5 2.75
+qdraw 1 0 34.0 1.0 0.125 -0.125
+end
+control -1 5 68.75 58.25 <X Offset="-23,116" StateOffsetIncrement="181,-11" NoStateChange="1" Size="70,Full" TextureOffset="174,125" Color="21,0,255,255" />
+look 0 0 0 1.0 0.25 0.375 0.6875
+inner 0 14.75 21.0 16.5 10.25 0.625 0.25 0.375 0.375
+control 0 19 91.5 42.0 <X Offset="-57,190" Stopped="0" Columns="8" MaskTexture="a.dds" Speed=".5" Size="46,25" Pause=".5" EndPause=".25" Function="Linear" StepSize="64,64" Anchor="R,C" />
+look 1 3 11 0.3125 0.375 0.75 0.75
+control 1 17 4.25 52.25 <X FullClip="0" BranchAlpha="1" Offset="28,142" AutoScrollBar="1" Size="Full,Full" HideScrollBar="1"><UpButton NoStateChange="1" Offset="-51,118" Size="0,3" StateOffsetIncrement="191,90" TextureOffset="147,51" /><DownButton BranchAlpha="1" NoStateChange="1" Anchor="R,T" Size="57,300" Color="0,255,212,0" /><ScrollBar Vertical="1" StateOffsetIncrement="99,63" Size="full,full" RSize="36,39" ULSize="114,1" CTexStart="37,74" LLTexStart="159,55" LRTexStart="14,103" CSize="74,2" UCTexStart="208,26" LTexStart="298,158" LCTexStart="241,186" VKerning="10,18" Length="50" Color="255,255,255,255" Offset="90,183" NoStateChange="0" BranchAlpha="0" Gutter="-6" Value="-1" ULTexStart="23,70" TextureOffset="4,170" UCSize="28,9"><Shuttle AnchorSide="O,O" LLSize="86,58" URSize="74,52" Size="0,360" ULTexStart="118,41" TextureOffset="110,-12" Offset="152,127" ULSize="38,29" CTexStart="67,17" NoStateChange="1" NoClip="1" UCTexStart="43,124" LSize="90,26" HKerning="10,8" RTexStart="103,53" LCSize="63,57" RSize="97,8" /></ScrollBar></X>
+control 2 0 33.5 33.25 <X Size="36,372" Offset="131,-35" Color="255,42,0,65" Anchor="C,T" HideBox="1" />
+layout
+state 0 0
+size 2 329.0 402.0
+inside 2
+scroll 2 1
+clipped 0 0 55.75 0.375 0.125 0.6875 158.0 -62.0 336.75 297.0
+world 0 19.0 -14.75 0.375 0.0 0.625 2.0 2.25 -2.5
+qclipped 0 0 145.0 0.5 0.0 -0.8125 2.0 50.0 479.75 543.25
+qworld 0 -17.0 -11.0 0.0 1.0 0.25 2.25 -2.5 0.75
+end

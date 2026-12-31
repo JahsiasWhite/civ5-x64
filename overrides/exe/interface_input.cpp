@@ -10,9 +10,11 @@ static Vec2 operator+(Vec2 a, Vec2 b) { return Vec2(a.x + b.x, a.y + b.y); }
 enum Message : unsigned int {
     KEY_UP = 0x101,
     MOUSE_MOVE = 0x200, LEFT_DOWN = 0x201, LEFT_UP = 0x202, RIGHT_UP = 0x205, LAST_BUTTON = 0x209, WHEEL = 0x20a,
+    LEFT_AGAIN = 0x203, RIGHT_DOWN = 0x204, RIGHT_AGAIN = 0x206, MIDDLE_DOWN = 0x207, MIDDLE_UP = 0x208, MIDDLE_AGAIN = 0x209,
     POINTER_MOVE = 0x245, POINTER_DOWN = 0x246, POINTER_UP = 0x247,
 };
-static const int KEY_ESCAPE = 0x1b;
+static const int KEY_ESCAPE = 0x1b, KEY_LEFT = 0x25, KEY_DOWN = 0x28;
+static const unsigned int HELD_BUTTONS = 0x13; // left, right and middle
 
 // f_00695150
 bool Control::Contains(const Vec2& point) const
@@ -56,13 +58,18 @@ bool Control::FilterMessage(unsigned int message, const Vec2& point) const
     return false;
 }
 
-// f_00699d80. The original also starts the animations again that are in what it shows or hides (00699d40, 0068bf30).
+// f_00699d80
 void Control::ApplyMouseOver(bool over)
 {
-    for (Control* control : shownUnderMouse)
-        control->flags = over ? control->flags & ~FLAG_ONLY_UNDER_MOUSE : control->flags | FLAG_ONLY_UNDER_MOUSE;
-    for (Control* control : hiddenUnderMouse)
-        control->flags = over ? control->flags | FLAG_ONLY_UNDER_MOUSE : control->flags & ~FLAG_ONLY_UNDER_MOUSE;
+    const auto show = [over](const std::vector<Control*>& controls, bool shown) {
+        for (Control* control : controls) {
+            control->flags = shown ? control->flags & ~FLAG_ONLY_UNDER_MOUSE : control->flags | FLAG_ONLY_UNDER_MOUSE;
+            if (!over)
+                control->Restart();
+        }
+    };
+    show(shownUnderMouse, over);
+    show(hiddenUnderMouse, !over);
 }
 
 // f_0069aaf0
@@ -143,6 +150,100 @@ void ButtonBase::MouseLeave()
     Control::MouseLeave();
 }
 
+// 00693c60
+bool ButtonBase::PassInput(unsigned int message, int wide, int extra, const Vec2& point)
+{
+    if (DispatchInput(message, wide, extra, point))
+        return true;
+    const bool mouse = (message >= MOUSE_MOVE && message <= 0x20e) || (message >= 0x241 && message <= 0x24f);
+    return (mouse && HandleMouse(message, Contains(point), point)) || FilterMessage(message, point);
+}
+
+// 00695240
+bool ButtonBase::HandleMouse(unsigned int message, bool inside, const Vec2& point)
+{
+    if (inside && flags & FLAG_DISABLED && message != WHEEL && message != MOUSE_MOVE)
+        return false;
+    Manager& manager = Manager::Get();
+    Event event;
+    unsigned int down;
+    bool up = false;
+    switch (message) {
+    case LEFT_UP:
+    case POINTER_UP:
+        up = true; // fall through
+    case LEFT_DOWN:
+    case LEFT_AGAIN:
+        event = EVENT_LEFT_CLICK;
+        down = BUTTON_LEFT_DOWN;
+        break;
+    case RIGHT_UP:
+        up = true; // fall through
+    case RIGHT_DOWN:
+    case RIGHT_AGAIN:
+        event = EVENT_RIGHT_CLICK;
+        down = BUTTON_RIGHT_DOWN;
+        break;
+    case MIDDLE_UP:
+        up = true; // fall through
+    case MIDDLE_DOWN:
+    case MIDDLE_AGAIN:
+        event = EVENT_MIDDLE_CLICK;
+        down = BUTTON_MIDDLE_DOWN;
+        break;
+    default:
+        return false;
+    }
+    if (up) {
+        if (!(flags & down))
+            return false;
+        manager.StopAwaitingMouseUp(this);
+        flags &= ~down;
+        if (inside) {
+            clickPlace = Vec2(manager.mouse.x - point.x - position.x, manager.mouse.y - point.y - position.y);
+            MouseEnter();
+            Click(event);
+            return true;
+        }
+        if (!(flags & BUTTONS_DOWN))
+            MouseLeave();
+        return false;
+    }
+    // The left button is taken even if nobody listens.
+    if (!(flags & FLAG_UNDER_MOUSE) || !inside || (event != EVENT_LEFT_CLICK && !handlers[event]))
+        return false;
+    flags |= down;
+    manager.AwaitMouseUp(this);
+    if (handlers[event])
+        SetState(2);
+    return true;
+}
+
+// 00693cf0
+void ButtonBase::OnMouseUp(unsigned int message)
+{
+    if (message == LEFT_UP || message == POINTER_UP)
+        flags &= ~BUTTON_LEFT_DOWN;
+    else if (message == RIGHT_UP)
+        flags &= ~BUTTON_RIGHT_DOWN;
+    else if (message == MIDDLE_UP)
+        flags &= ~BUTTON_MIDDLE_DOWN;
+    if (!(flags & BUTTONS_DOWN)) {
+        flags |= BUTTON_LET_GO;
+        MouseLeave();
+    }
+}
+
+// f_00695150
+void ButtonBase::Update(float seconds)
+{
+    Control::Update(seconds);
+    if (flags & BUTTON_LET_GO) {
+        Manager::Get().StopAwaitingMouseUp(this);
+        flags &= ~BUTTON_LET_GO;
+    }
+}
+
 // f_00695f20
 bool CheckBox::Contains(const Vec2& point) const
 {
@@ -158,12 +259,43 @@ void CheckBox::Click(Event event)
     ButtonBase::Click(event);
 }
 
-// f_006968b0, f_006957e0
+// f_006957e0
+void CheckBox::SetCheck(bool checked) { flags = checked ? flags | CHECK_BOX_CHECKED : flags & ~CHECK_BOX_CHECKED; }
+
+// f_006968b0
 void CheckBox::SetCheckAndTell(bool checked)
 {
-    flags = checked ? flags | CHECK_BOX_CHECKED : flags & ~CHECK_BOX_CHECKED;
+    SetCheck(checked);
     if (checkHandler)
         checkHandler(checked, void1, void2);
+}
+
+// f_006b01c0. One that is checked stays so.
+void RadioButton::Click(Event event)
+{
+    if (flags & CHECK_BOX_CHECKED)
+        SetState(1);
+    else
+        CheckBox::Click(event);
+}
+
+// 006b07a0
+void RadioButton::SetCheck(bool checked)
+{
+    CheckBox::SetCheck(checked);
+    if (!checked)
+        return;
+    const std::vector<RadioButton*>& all = Manager::Get().radioButtons;
+    for (size_t i = 0; i < all.size(); ++i)
+        all[i]->OnChecked(*this);
+}
+
+// f_006b01e0
+void RadioButton::OnChecked(const RadioButton& other)
+{
+    const bool sameGroup = hasGroup == other.hasGroup && (!hasGroup || (group == other.group && context == other.context));
+    if (sameGroup && &other != this && flags & CHECK_BOX_CHECKED)
+        SetCheckAndTell(false);
 }
 
 // f_006b5b50
@@ -172,6 +304,98 @@ void Slider::SetValueAndTell(float wanted)
     SetValue(wanted);
     if (valueHandler)
         valueHandler(value, void1, void2);
+}
+
+// Part of 006b6270
+void Slider::FollowMouse(const Vec2& place)
+{
+    if (range <= 0)
+        return;
+    const Vec2 mouse = Manager::Get().mouse;
+    const float along = flags & SLIDER_VERTICAL ? mouse.y - place.y : mouse.x - place.x;
+    SetValueAndTell((along - (float)grabbed - (float)gutter) / (float)range);
+}
+
+// 006b6270
+bool Slider::PassInput(unsigned int message, int wide, int extra, const Vec2& point)
+{
+    Manager& manager = Manager::Get();
+    const Vec2 place = Place(point);
+    const bool onTrack = track.Contains(place), onShuttle = shuttle.Contains(place);
+    if (flags & FLAG_DISABLED && onTrack)
+        return false;
+    const float step = 1.0f / (100.0f / wheelSteps);
+    switch (message) {
+    case KEY_UP:
+        if (!(flags & FLAG_UNDER_MOUSE) || wide < KEY_LEFT || wide > KEY_DOWN)
+            break;
+        // Left and up, or right and down
+        SetValueAndTell(wide < KEY_LEFT + 2 ? value - step : value + step);
+        return true;
+    case WHEEL:
+        if (!(flags & FLAG_UNDER_MOUSE))
+            break;
+        SetValueAndTell((short)((unsigned int)wide >> 16) > 0 ? value - step : value + step);
+        return true;
+    case MOUSE_MOVE:
+    case POINTER_MOVE:
+        if (flags & BUTTON_LEFT_DOWN)
+            FollowMouse(place);
+        else if (!(onShuttle || onTrack) || manager.mouseButtons & HELD_BUTTONS)
+            break;
+        manager.hovered.push_back(this); // f_00687190
+        break;
+    case LEFT_DOWN:
+    case LEFT_AGAIN:
+    case POINTER_DOWN:
+        if (!(flags & FLAG_UNDER_MOUSE && onTrack) && !onShuttle)
+            break;
+        manager.AwaitMouseUp(this);
+        flags |= BUTTON_LEFT_DOWN;
+        SetState(2);
+        if (onShuttle) {
+            grabbed = (short)(int)(flags & SLIDER_VERTICAL ? manager.mouse.y - place.y - shuttle.position.y
+                                                           : manager.mouse.x - place.x - shuttle.position.x);
+        } else {
+            // The shuttle's middle goes there.
+            grabbed = (short)((short)(int)(flags & SLIDER_VERTICAL ? shuttle.size.y : shuttle.size.x) / 2);
+            FollowMouse(place);
+        }
+        return true;
+    case LEFT_UP:
+    case POINTER_UP:
+        if (!(flags & BUTTON_LEFT_DOWN))
+            break;
+        manager.StopAwaitingMouseUp(this);
+        if (onShuttle || onTrack)
+            MouseEnter();
+        else
+            MouseLeave();
+        flags &= ~BUTTON_LEFT_DOWN;
+        SetValueAndTell(value);
+        return true;
+    }
+    return Control::PassInput(message, wide, extra, point);
+}
+
+// f_006b4d20
+void Slider::OnMouseUp(unsigned int message)
+{
+    if (message == LEFT_UP || message == POINTER_UP) {
+        flags |= SLIDER_LET_GO;
+        MouseLeave();
+        flags &= ~BUTTON_LEFT_DOWN;
+    }
+}
+
+// f_006b6200
+void Slider::Update(float seconds)
+{
+    Control::Update(seconds);
+    if (flags & SLIDER_LET_GO) {
+        Manager::Get().StopAwaitingMouseUp(this);
+        flags &= ~SLIDER_LET_GO;
+    }
 }
 
 // f_006b3a90
@@ -214,6 +438,14 @@ void PullDown::Toggle()
         Manager::Get().PushModal(this, false);
     else
         Manager::Get().PopModal(this);
+}
+
+// 006aeea0, without the script
+void PullDown::Choose(int void1, int void2)
+{
+    if (selectionHandler)
+        selectionHandler(void1, void2);
+    Toggle();
 }
 
 // f_006adf40
@@ -270,6 +502,37 @@ void Manager::PopModal(Control* control)
     }
 }
 
+// f_00681d00. The original also has the window send where the mouse is every 0.4 seconds, and updates the tip and what is dragged.
+void Manager::Update(float seconds)
+{
+    DropClosedModals();
+    for (size_t i = 0; i < m_modals.size(); ++i)
+        m_modals[i]->Update(seconds);
+    for (size_t i = 0; i < m_screens.size(); ++i) {
+        if (!(m_screens[i]->flags & FLAG_HIDDEN))
+            m_screens[i]->Update(seconds);
+    }
+}
+
+// f_006950a0, f_00695220
+void Manager::AwaitMouseUp(ButtonBase* button)
+{
+    StopAwaitingMouseUp(button);
+    m_awaitingMouseUp.push_back(button);
+}
+
+// f_00694f10
+void Manager::StopAwaitingMouseUp(const Control* button)
+{
+    m_awaitingMouseUp.erase(std::remove(m_awaitingMouseUp.begin(), m_awaitingMouseUp.end(), button), m_awaitingMouseUp.end());
+}
+
+void Manager::ReleaseMouse(unsigned int message)
+{
+    for (size_t i = 0; i < m_awaitingMouseUp.size(); ++i)
+        m_awaitingMouseUp[i]->OnMouseUp(message);
+}
+
 // Part of f_00681d00
 void Manager::DropClosedModals()
 {
@@ -293,6 +556,7 @@ void Manager::Forget(const Control* control)
         list->erase(std::remove(list->begin(), list->end(), control), list->end());
     if (tipControl == control)
         tipControl = nullptr;
+    StopAwaitingMouseUp(control);
 }
 
 }
