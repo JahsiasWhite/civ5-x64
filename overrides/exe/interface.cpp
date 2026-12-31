@@ -71,6 +71,13 @@ void Manager::SetScreenSize(int width, int height)
         m_followers[i]->OnScreenSize();
 }
 
+void Manager::SetWorldCamera(const WorldCamera& camera)
+{
+    m_worldCamera = camera;
+    for (size_t i = 0; i < worldAnchors.size(); ++i)
+        worldAnchors[i]->Follow();
+}
+
 // 0049a510. The original takes out one entry, so a control that asked twice is still called after it is gone.
 void Manager::StopFollowing(Control* control)
 {
@@ -87,7 +94,7 @@ void Manager::Log(const std::string& text) const
 Control* Manager::MakeControl(const Node& node, Context* context)
 {
     static const char* const notPorted[] = {
-        "ReplayMap", "Meter", "WorldAnchor", "ToolTipType",
+        "ReplayMap", "Meter", "ToolTipType",
     };
     static const char* const others[] = {
         "ColorSet", "Instance", "Shuttle", "UpButton", "DownButton", "ScrollBar", "ButtonData", "StackData", "GridData", "InstanceData",
@@ -115,6 +122,8 @@ Control* Manager::MakeControl(const Node& node, Context* context)
         control = new Box;
     else if (name == "Line")
         control = new Line;
+    else if (name == "WorldAnchor")
+        control = new WorldAnchor;
     else if (name == "Container")
         control = new Control;
     else if (name == "ScrollAnim")

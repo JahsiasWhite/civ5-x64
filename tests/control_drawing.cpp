@@ -110,7 +110,8 @@ static Control* Make(int kind)
     case 17: return new ScrollPanel;
     case 18: return new PullDown;
     case 19: return new FlipAnimation;
-    default: return new Line;
+    case 20: return new Line;
+    default: return new WorldAnchor;
     }
 }
 
@@ -267,12 +268,12 @@ static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
     PrintConstants(queue.constants, constants);
     for (; entries < queue.entries.size(); ++entries) {
         const DrawQueue::Entry& entry = queue.entries[entries];
-        const DrawRecord& record = queue.records[entry.record];
+        const DrawRecord& record = queue.pool->records[entry.record];
         Print("entry %u %d %d %u %d", entry.record, entry.target, entry.flags, entry.offset, entry.size);
         Print(" record %d %d %d %d", record.type, record.indices, record.vertices, record.count);
         for (int i = 0; i < 4; ++i)
             Print(" %d,%d", record.textures[i], record.samplers[i]);
-        Print(" %d users %d", record.textureCount, queue.users[entry.record]);
+        Print(" %d users %d", record.textureCount, queue.pool->users[entry.record]);
         if (record.line)
             PrintCorners(record.line);
         Print("\n");
@@ -349,6 +350,14 @@ static void PrintInput(const Manager& manager)
         }
         if (auto* const edit = dynamic_cast<EditBox*>(control))
             PrintFloats(&edit->cursorTime, 1);
+        if (auto* const anchor = dynamic_cast<WorldAnchor*>(control)) {
+            PrintFloats(&anchor->position, 2);
+            PrintFloats(&anchor->bounds, 4);
+            PrintFloats(&anchor->extent, 2);
+            PrintFloats(&anchor->distance, 2);
+            PrintFloats(&anchor->reach, 4);
+            PrintFloats(&anchor->place, 3);
+        }
         if (auto* const animation = dynamic_cast<Animation*>(control)) {
             PrintFloats(&animation->progress, 2);
             PrintFloats(&animation->pauseLeft, 1);
@@ -452,6 +461,9 @@ static bool RunInput(Manager& manager, const std::string& what, Control* control
     } else if (what == "restart") {
         control->Restart();
         Print("restart %d\n", number);
+    } else if (what == "worldplace") {
+        dynamic_cast<WorldAnchor&>(*control).SetWorldPosition(ReadVec3());
+        Print("worldplace %d\n", number);
     } else if (what == "line") {
         Line& line = dynamic_cast<Line&>(*control);
         line.SetStart(ReadVec2());
@@ -507,6 +519,16 @@ int main(int argc, char** argv)
     queue.target = 88;
     queue.indices = 99;
     queue.vertices = 111;
+    DrawQueue worldQueue;
+    worldQueue.pool = queue.pool;
+    queue.world = &worldQueue;
+    worldQueue.target = 88;
+    worldQueue.indices = 99;
+    worldQueue.vertices = 111;
+    worldQueue.gridTarget = 33;
+    worldQueue.gridIndices = 44;
+    worldQueue.gridVertices = 55;
+    worldQueue.lineTarget = 66;
     queue.gridTarget = 33;
     queue.lineTarget = 66;
     queue.gridIndices = 44;
@@ -550,6 +572,27 @@ int main(int argc, char** argv)
             manager.SetScreenSize(width, ReadInt());
         } else if (what == "mouse") {
             manager.mouse = ReadVec2();
+        } else if (what == "hideworld") {
+            manager.hideWorldAnchors = ReadInt() != 0;
+        } else if (what == "camera") {
+            WorldCamera camera;
+            camera.mode = (WorldCamera::Mode)ReadInt();
+            camera.copies.resize(ReadInt());
+            camera.zoom = ReadFloat();
+            camera.flatScale = ReadVec2();
+            camera.flatOffset = ReadVec2();
+            camera.flatWidth = ReadInt();
+            camera.flatHeight = ReadInt();
+            for (int i = 0; i < 16; ++i)
+                camera.projection[i / 4][i % 4] = ReadFloat();
+            for (WorldCamera::Copy& copy : camera.copies) {
+                copy.offset = ReadVec3();
+                for (int i = 0; i < 16; ++i)
+                    copy.view[i / 4][i % 4] = ReadFloat();
+            }
+            manager.SetWorldCamera(camera);
+            Print("camera\n");
+            PrintInput(manager);
         } else if (what == "buttons") {
             manager.mouseButtons = ReadInt();
         } else if (what == "release") {
@@ -634,13 +677,19 @@ int main(int argc, char** argv)
                 }
                 const size_t constants = queued ? queue.constants.bytes.size() : batch.constants.bytes.size();
                 const size_t draws = queued ? queue.entries.size() : batch.commands.size();
+                const size_t worldConstants = worldQueue.constants.bytes.size(), worldEntries = worldQueue.entries.size();
                 const size_t grids = batch.grids.size(), lines = batch.lines.size();
                 control->Draw(pass, point, alpha);
                 Print("%s %d skipped %d\n", word, number, batch.skipped);
-                if (queued)
+                if (queued) {
                     PrintQueue(queue, constants, draws);
-                else
+                    if (worldQueue.entries.size() > worldEntries) {
+                        Print("in the world\n");
+                        PrintQueue(worldQueue, worldConstants, worldEntries);
+                    }
+                } else {
                     PrintBatch(batch, constants, draws, grids, lines);
+                }
             }
         }
     }

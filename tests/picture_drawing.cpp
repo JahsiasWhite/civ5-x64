@@ -186,11 +186,11 @@ int main(int argc, char** argv)
                     Print(" %d %u %d %d", range.owner, range.offset, range.size, range.flags);
                 }
             } else {
-                const DrawRecord& record = queue.records.back();
+                const DrawRecord& record = queue.pool->records.back();
                 Print(" record %d %d %d %d", record.type, record.indices, record.vertices, record.count);
                 for (int i = 0; i < 4; ++i)
                     Print(" %d,%d", record.textures[i], record.samplers[i]);
-                Print(" %d users %d", record.textureCount, queue.users.back());
+                Print(" %d users %d", record.textureCount, queue.pool->users.back());
                 if (queue.entries.size() > entries) {
                     const DrawQueue::Entry& entry = queue.entries.back();
                     Print(" entry %u %d %d %u %d", entry.record, entry.target, entry.flags, entry.offset, entry.size);

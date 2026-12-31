@@ -1,6 +1,7 @@
 // The interface's pictures and the lists of things to draw that they go into. Nothing puts the lists on the screen yet.
 #pragma once
 #include <deque>
+#include <memory>
 #include <new>
 #include <string>
 #include <vector>
@@ -190,6 +191,14 @@ struct DrawRecord {
     unsigned char textureCount = 0;
 };
 
+// The renderer's records, which all queues share
+struct DrawRecordPool {
+    std::deque<DrawRecord> records;
+    std::vector<int> users;
+    // Without users. The renderer gives them out again after the frame, which isn't ported.
+    std::vector<unsigned int> released;
+};
+
 // Pictures and grids to draw one at a time, in order.
 class DrawQueue {
 public:
@@ -217,10 +226,8 @@ public:
 
     ConstantsBuffer constants;
     std::vector<Entry> entries;
-    std::deque<DrawRecord> records;
-    std::vector<int> users;
-    // Without users. The renderer gives them out again after the frame, which isn't ported.
-    std::vector<unsigned int> released;
+    std::shared_ptr<DrawRecordPool> pool = std::make_shared<DrawRecordPool>();
+    DrawQueue* world = nullptr; // where world anchors draw. Without one, they use this queue.
 };
 
 // Where a control and everything in it draw: into a batch or a queue, on the screen, clipped or in the world.

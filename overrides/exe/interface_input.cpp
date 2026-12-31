@@ -150,6 +150,12 @@ void ButtonBase::MouseLeave()
     Control::MouseLeave();
 }
 
+// f_006c4f10
+bool WorldAnchor::PassInput(unsigned int message, int wide, int extra, const Vec2& point)
+{
+    return !Manager::Get().hideWorldAnchors && !(flags & FLAG_ONLY_UNDER_MOUSE) && Control::PassInput(message, wide, extra, point);
+}
+
 // 00693c60
 bool ButtonBase::PassInput(unsigned int message, int wide, int extra, const Vec2& point)
 {

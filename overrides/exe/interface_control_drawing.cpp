@@ -206,6 +206,35 @@ void GridButton::Draw(const DrawPass& pass, const Vec2& point, float alpha) cons
         label->Draw(pass, Place(point), branchAlpha * alpha);
 }
 
+// 006c4f40, 006c50b0, 006c5170, 006c5260: all in f_006c4f10
+void WorldAnchor::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (pass.world) {
+        DrawChildren(pass, point, alpha);
+        return;
+    }
+    const Manager& manager = Manager::Get();
+    if (manager.hideWorldAnchors || flags & FLAG_ONLY_UNDER_MOUSE)
+        return;
+    const bool perspective = manager.GetWorldCamera().mode == WorldCamera::PERSPECTIVE;
+    DrawPass inner = pass;
+    inner.depth = perspective ? depth : 0;
+    if (flags & WORLD_ANCHOR_SCALES && !pass.clip)
+        inner.world = &place;
+    else
+        inner.unknown54 = perspective ? distance : 1;
+    if (pass.queue) {
+        if (pass.queue->world)
+            inner.queue = pass.queue->world;
+        DrawChildren(inner, point, alpha);
+        return;
+    }
+    const int owner = pass.batch->owner;
+    pass.batch->owner = 0;
+    DrawChildren(inner, point, alpha);
+    pass.batch->owner = owner;
+}
+
 // f_006aa900, f_006aaab0, 006aaa20, 006aabf0
 void Line::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
 {

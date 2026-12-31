@@ -65,6 +65,7 @@ enum ControlFlags : unsigned int {
     LABEL_FLAG_24 = 0x1000000, LABEL_FLAG_27 = 0x8000000,
     LABEL_LOADED = 0x2000000, LABEL_OWN_COLORS = 0x4000000, LABEL_REDUCE = 0x10000000, LABEL_NEVER_IME = 0x20000000,
     LABEL_ALWAYS_IME = 0x40000000, LABEL_OBSCURED = 0x80000000u,
+    WORLD_ANCHOR_SCALES = 0x400000,
     CONTEXT_DEFERRED = 0x10000000,
 };
 
@@ -640,6 +641,43 @@ private:
     std::map<unsigned int, unsigned int> m_glyphsByCode;
 };
 
+// How the world is seen. As it goes around, it is drawn more than once.
+struct WorldCamera {
+    enum Mode { NONE, PERSPECTIVE, FLAT }; // the last one is the strategic view
+    struct Copy {
+        Vec3 offset; // for the strategic view, what is in the middle of the screen
+        float view[4][4] = {};
+    };
+    Mode mode = NONE;
+    std::vector<Copy> copies;
+    float projection[4][4] = {};
+    // For the strategic view
+    float zoom = 1;
+    Vec2 flatScale{1, 1}, flatOffset;
+    int flatWidth = 0, flatHeight = 0;
+};
+
+// Stays at a point of the world, with what is in it.
+class WorldAnchor : public Control {
+public:
+    ~WorldAnchor() override;
+    ControlType GetType() const override { return TYPE_WORLD_ANCHOR; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    void UpdateBounds() override {}
+    void SetWorldPosition(const Vec3& value);
+    // Finds its place on the screen. It has FLAG_ONLY_UNDER_MOUSE while it is off the screen.
+    void Follow();
+
+    float distance = 1; // from the viewer
+    float depth = 0;
+    Rect reach = {32766, 32766, -32766, -32766}; // of what is in it. It never shrinks.
+    Vec3 worldPosition;
+    Vec3 place; // in the copy that is on the screen, if it gets smaller with the distance
+};
+
 class Manager {
 public:
     // The files come from the engine's list, so OpenGameFiles and OpenPackages come first. The rules' colours are optional.
@@ -665,6 +703,12 @@ public:
     bool smallInterface = false;
     // Sets that whenever the size changes. Screens that are already read keep their files.
     bool autoSmallInterface = false;
+
+    // Moves the anchors.
+    void SetWorldCamera(const WorldCamera& camera);
+    const WorldCamera& GetWorldCamera() const { return m_worldCamera; }
+    bool hideWorldAnchors = false;
+    std::vector<WorldAnchor*> worldAnchors; // those that are laid out
 
     // Fits what fills the screen to its new size.
     void SetScreenSize(int width, int height);
@@ -710,6 +754,7 @@ private:
     bool FindAtlasColor(const std::string& name, Color* color) const;
 
     int m_width, m_height;
+    WorldCamera m_worldCamera;
     void (*m_log)(const char* text);
     std::vector<Context*> m_screens;
     std::vector<Control*> m_followers;

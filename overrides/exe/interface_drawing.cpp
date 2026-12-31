@@ -208,6 +208,8 @@ void DrawQueue::Push(unsigned int record, int entryTarget, short flags)
 // 0082ca50, 0082bca0
 unsigned int DrawQueue::AcquireRecord(DrawRecord** record, short type)
 {
+    std::deque<DrawRecord>& records = pool->records;
+    std::vector<int>& users = pool->users;
     if (records.empty()) {
         records.emplace_back();
         users.push_back(0);
@@ -230,9 +232,9 @@ int DrawQueue::ReleaseRecord(unsigned int number)
 {
     if (number == 0)
         return 0;
-    const int left = --users[number];
+    const int left = --pool->users[number];
     if (left == 0)
-        released.push_back(number);
+        pool->released.push_back(number);
     return left;
 }
 

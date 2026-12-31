@@ -367,6 +367,131 @@ void Box::Load(const Node& node, Context* context)
     Control::Load(node, context);
 }
 
+// f_006c6780
+WorldAnchor::~WorldAnchor()
+{
+    if (!Manager::Exists())
+        return;
+    std::vector<WorldAnchor*>& all = Manager::Get().worldAnchors;
+    all.erase(std::remove(all.begin(), all.end(), this), all.end());
+}
+
+// 006c5d70
+void WorldAnchor::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    if (IsTrue(node, "Scaling"))
+        flags |= WORLD_ANCHOR_SCALES;
+    ReadNumber(node, "DepthAdjust", &depth);
+    Control::Load(node, context);
+}
+
+// f_006c67d0
+void WorldAnchor::Layout()
+{
+    std::vector<WorldAnchor*>& all = Manager::Get().worldAnchors;
+    if (std::find(all.begin(), all.end(), this) == all.end())
+        all.push_back(this);
+    Follow();
+    flags &= ~(FLAG_CENTER_X | FLAG_RIGHT | FLAG_OUTSIDE_X | FLAG_CENTER_Y | FLAG_BOTTOM | FLAG_OUTSIDE_Y);
+    Control::Layout();
+    for (const Control* child : children) {
+        reach.left = std::min(reach.left, child->position.x);
+        reach.right = std::max(reach.right, child->size.x + child->position.x);
+        reach.top = std::min(reach.top, child->position.y);
+        reach.bottom = std::max(reach.bottom, child->size.y + child->position.y);
+    }
+}
+
+// f_006c5c50
+void WorldAnchor::SetWorldPosition(const Vec3& value)
+{
+    worldPosition = value;
+    Follow();
+}
+
+struct WorldPoint {
+    float x, y, z, w;
+};
+
+static WorldPoint operator*(const WorldPoint& p, const float (&m)[4][4])
+{
+    return {
+        p.x * m[0][0] + p.y * m[1][0] + p.z * m[2][0] + p.w * m[3][0],
+        p.x * m[0][1] + p.y * m[1][1] + p.z * m[2][1] + p.w * m[3][1],
+        p.x * m[0][2] + p.y * m[1][2] + p.z * m[2][2] + p.w * m[3][2],
+        p.x * m[0][3] + p.y * m[1][3] + p.z * m[2][3] + p.w * m[3][3],
+    };
+}
+
+// 005d6fc0, 0044ce60
+static Vec2 PlaceOnFlatMap(const WorldCamera& camera, const Vec3& middle, const Vec3& point)
+{
+    const float x = (camera.flatOffset.x - point.x) / -camera.flatScale.x, y = (camera.flatOffset.y - point.y) / -camera.flatScale.y;
+    return Vec2((x - middle.x) * camera.zoom + (float)(unsigned int)camera.flatWidth * 0.5f,
+        (y - middle.y) * camera.zoom + (float)(unsigned int)camera.flatHeight * 0.5f);
+}
+
+static float RoundAway(float value)
+{
+    return (float)(value >= 0 ? std::floor((double)value + 0.5) : std::ceil((double)value - 0.5));
+}
+
+// 006c5730. Without a camera the original crashes; here nothing moves.
+void WorldAnchor::Follow()
+{
+    const Manager& manager = Manager::Get();
+    const WorldCamera& camera = manager.GetWorldCamera();
+    if (camera.mode == WorldCamera::NONE)
+        return;
+    const float width = (float)manager.GetWidth(), height = (float)manager.GetHeight();
+    const bool scales = flags & WORLD_ANCHOR_SCALES;
+    // f_006c55c0. Unlike SetOffset, it leaves the bounds.
+    const auto moveTo = [&](const Vec2& to) {
+        const Vec2 wanted(RoundAway(to.x), RoundAway(to.y));
+        if (offset.x == wanted.x && offset.y == wanted.y)
+            return;
+        offset = Vec2(std::floor(wanted.x), std::floor(wanted.y));
+        UpdateExtent();
+        UpdatePosition();
+    };
+    Vec2 at;
+    bool shown = false;
+    for (const WorldCamera::Copy& copy : camera.copies) {
+        float newDistance = distance;
+        if (camera.mode == WorldCamera::FLAT) {
+            at = PlaceOnFlatMap(camera, copy.offset, worldPosition);
+        } else {
+            const WorldPoint seen = WorldPoint{worldPosition.x, worldPosition.y, worldPosition.z, 1} * copy.view * camera.projection;
+            newDistance = seen.w;
+            // Microsoft's library differs from this in the last bit.
+            const float inverse = 1 / seen.w;
+            at = Vec2((seen.x * inverse + 1) * 0.5f * width, (1 - seen.y * inverse) * 0.5f * height);
+        }
+        if (reach.left + at.x > width || reach.right + at.x < 0 || reach.top + at.y > height || reach.bottom + at.y < 0)
+            continue;
+        flags &= ~FLAG_ONLY_UNDER_MOUSE;
+        shown = true;
+        if (!scales) {
+            moveTo(at);
+            distance = newDistance;
+        } else if (camera.mode == WorldCamera::FLAT) {
+            place.x = at.x;
+            place.y = at.y;
+            place.z = 0;
+        } else {
+            place.x = worldPosition.x + copy.offset.x;
+            place.y = worldPosition.y + copy.offset.y;
+            place.z = worldPosition.z + copy.offset.z;
+        }
+    }
+    if (shown)
+        return;
+    flags |= FLAG_ONLY_UNDER_MOUSE;
+    if (!scales)
+        moveTo(at);
+}
+
 // f_006aadb0
 void Line::Load(const Node& node, Context* context)
 {
