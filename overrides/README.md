@@ -20,6 +20,7 @@
 | `db/f_10005c90`, `db/f_10006070` | Kept statement pointers in an `int` | Yes |
 | `db/f_100062e0`, `db/f_100063c0` | Kept the SQLite handle in an `int` | Yes |
 | `db/f_10006740`, `db/f_10006770` | The decomp has `sqlite3_reset` and `sqlite3_clear_bindings` the wrong way round; so has `f_10006070` | Yes, wrong names |
+| `db/f_100068e0` | Wide characters are 4 bytes on the web | No |
 | `db/f_10006ea0` | Defined on a stand-in class | Yes |
 | `db/f_10007520` | `~Results` is inline in the decomp; the gameplay DLL links to it | No |
 | `include/Database/XMLSerializer.h`, `include/Database/ResultsCache.h` | No constructors; `Connection` meant the wrong thing to other compilers | Maybe |
@@ -37,8 +38,11 @@
 | File | What it holds |
 |---|---|
 | `packages` | The packages in `Assets/DLC`: their manifests, the check for the game's own (`f_00625440`, `f_00623370`, `f_00623630`), the files and interfaces they add to the engine's list (`f_00624b60`, `f_00624860`, `f_00628a20`, `f_00629290`), spoken languages (`f_00494510`) and the files of mods (part of `f_007b47c0`) |
-| `rules_database` | The rules: the engine's list of files (`f_004a6bf0`, the decomp's), then what the packages add (`f_004a5f70`) |
-| `text_databases` | One text database for the base game and for each package, then all of them merged (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
+| `rules_database` | The rules: the art files, landmarks and the engine's list of files (`f_004a6bf0`, the decomp's; `004a7110` has no source yet), whether a saved database is up to date (`f_004a7980`), then what the packages add (`f_004a5f70`) |
+| `art_xml` | The engine's handles on XML documents, for the decomp's `f_004a4ff0`, `f_004a5100`, `f_004a5200` and `f_004a5410` |
+| `unit_art` | How units look and fight; the decomp's files keep pointers in 32 bits and use parts of Visual C++'s library (`f_004a8380`, `f_004a8b70`, `f_004a9490`, `f_004a99a0`, `f_004ab6d0`, `f_004aba00`, `f_00626ac0`) |
+| `f_0047b130` | Reads numbers like `0.5f`, which the game's files have; the web's streams reject them |
+| `text_databases` | One text database for the base game and for each package, then all of them merged; those that are up to date stay (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
 | `lua_host` | The main Lua state, and a thread with its own globals for each script |
 | `lua_errors` | The script log, and calls that keep errors in; the decomp keeps pointers in 32 bits (`f_0086a120`, `f_0086a180`, `f_0086ac00`, `f_0077cb70`) |
 | `lua_include` | Running script files, and `include` (`f_0086a750`) |
@@ -48,8 +52,10 @@
 | `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 
 Known differences:
-- Art, landmark and map script lists are left out, and so are their rows in `ScannedFiles`.
-- The databases are always built again; the engine first checks whether they are up to date.
+- `MapScripts` and its two option tables stay empty: the function that runs each script to read them (`007af9e0`) has no source yet. The list of scripts is there.
+- The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
+- Loading the rules database again after a change of packages (`f_004a7e70`) isn't there; changing them during a game isn't ported.
+- `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.
 - `no such table: ContentPackage.LocalizedText` is logged for each of the three map packs, which have no text. The original logs it too.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.

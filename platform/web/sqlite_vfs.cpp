@@ -193,6 +193,9 @@ int Open(sqlite3_vfs*, const char* name, sqlite3_file* file, int flags, int* out
             Files()[name] = found;
         } else if (flags & SQLITE_OPEN_CREATE) {
             found = Files()[name] = std::make_shared<File>();
+            // As on Windows, a new database is there before anything is saved to it.
+            FILE* created = flags & SQLITE_OPEN_MAIN_DB ? std::fopen(name, "wb") : nullptr;
+            found->onHost = created && std::fclose(created) == 0;
         } else {
             return SQLITE_CANTOPEN;
         }

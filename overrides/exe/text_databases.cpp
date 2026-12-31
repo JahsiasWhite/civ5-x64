@@ -1,4 +1,4 @@
-// The ports of f_004b3080, f_004b33d0 and f_004b2940 of the decomp, without their check for an up-to-date file.
+// The ports of f_004b3080, f_004b33d0 and f_004b2940 of the decomp.
 #include "Engine/GameDatabases.h"
 #include "Engine/Packages.h"
 #include "Database/BinaryIO.h"
@@ -7,6 +7,7 @@
 #include "Database/XMLSerializer.h"
 #include <cstdarg>
 #include <cstdio>
+#include <windows.h>
 
 // Laid out as f_004b1c30 declares it.
 struct LanguageTable_004b1c30 {
@@ -39,6 +40,11 @@ namespace Engine {
 
 static const int OPEN_FLAGS = 0x8006;  // read, write, create, no mutex
 
+static bool IsMerged(const Package& package)
+{
+    return package.IsOfficial() && !(package.flags & PACKAGE_BROKEN) && package.IsOn(SET_GAMEPLAY);
+}
+
 // f_004b2780 of the decomp, whose records have no usable definition there.
 static bool ReadLanguageTables(const Database::Connection& database, std::vector<LanguageTable_004b1c30>& tables)
 {
@@ -65,16 +71,30 @@ static std::string DatabasePath(const std::string& folder, const std::string& na
     return folder + "/Localization-" + name + ".db";
 }
 
-static bool Save(Database::Connection& database, const std::string& path)
+static void Save(Database::Connection& database, const std::string& path)
 {
-    std::remove(path.c_str());
     Database::BinaryIO file(path.c_str());
-    return file.Save(database);
+    file.Save(database);
+}
+
+// That there is no file is fine too.
+static bool Delete(const std::string& path)
+{
+    return DeleteFileW(Wide(path.c_str()).c_str()) || GetLastError() == ERROR_FILE_NOT_FOUND;
 }
 
 static bool Generate(const std::string& schemaPath, const std::vector<std::string>& paths,
     bool registerLanguages, const std::string& output, LogFunction log)
 {
+    std::vector<std::string> files = paths;
+    files.push_back(schemaPath);
+    if (IsCacheCurrent(output, files, false))
+        return true;
+    if (!Delete(output)) {
+        log(("Could not delete " + output + "! Are you running multiple instances of the game or perhaps have the database "
+            "opened in an editor?").c_str(), 0);
+        return true;
+    }
     Database::Connection database;
     if (!database.Open(":memory:", OPEN_FLAGS))
         return false;
@@ -101,16 +121,25 @@ static bool Generate(const std::string& schemaPath, const std::vector<std::strin
         if (!ReadLanguageTables(database, tables) || !RegisterLanguageTables_004b1c30(database, tables))
             return false;
     }
-    return Save(database, output);
+    Save(database, output);
+    return true;
 }
 
 static bool Merge(const std::string& folder, LogFunction log)
 {
+    const std::string base = DatabasePath(folder, "BaseGame");
+    const std::string merged = DatabasePath(folder, "Merged");
+    std::vector<std::string> files = {base};
+    for (const Package& package : GetPackages()) {
+        if (IsMerged(package))
+            files.push_back(DatabasePath(folder, package.name));
+    }
+    if (IsCacheCurrent(merged, files, false))
+        return true;
     Database::Connection database;
     if (!database.Open(":memory:", OPEN_FLAGS))
         return false;
     database.SetLogger(NewLogger(log));
-    const std::string base = DatabasePath(folder, "BaseGame");
     Database::BinaryIO file(base.c_str());
     if (!file.Load(database))
         return false;
@@ -122,7 +151,7 @@ static bool Merge(const std::string& folder, LogFunction log)
         Database::Results attach;
         if (database.Execute(attach, "ATTACH ? AS ContentPackage", -1)) {
             for (const Package& package : GetPackages()) {
-                if (!package.IsOfficial() || (package.flags & PACKAGE_BROKEN) || !package.IsOn(SET_GAMEPLAY))
+                if (!IsMerged(package))
                     continue;
                 const std::string path = DatabasePath(folder, package.name);
                 StoreFileTime(insert, path);
@@ -142,7 +171,10 @@ static bool Merge(const std::string& folder, LogFunction log)
             database.Execute(trigger, -1);
         }
     }
-    return Save(database, DatabasePath(folder, "Merged"));
+    if (!Delete(merged))
+        return false;
+    Save(database, merged);
+    return true;
 }
 
 bool CreateTextDatabases(const std::string& outputFolder, LogFunction log)

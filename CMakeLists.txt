@@ -52,7 +52,7 @@ decomp_sources(db_sources db
   100012e0 10001310 10001390 100013b0 100013d0 10002860 100028a0 100028c0 100028e0 10002900
   10002940 10003470 100034e0 10003550 100035f0 100036b0 10003840 100038f0 100039b0 10003a00 10003ad0 10003c80 100044a0 100044b0 100044c0 10005b90 10005c90 10005f10 10005f70 10005fe0 10006070
   # Results
-  100066f0 10006700 10006740 10006770 100067a0 100067d0 10006830 10006930 10006960 10006990 100069b0 100069e0 10006a00 10006a20 10006ac0 10006b00 10006b40 10006b70 10006be0
+  100066f0 10006700 10006740 100068e0 10006b20 10006770 100067a0 100067d0 10006830 10006930 10006960 10006990 100069b0 100069e0 10006a00 10006a20 10006ac0 10006b00 10006b40 10006b70 10006be0
   10006a40 10006d50 10006ea0 10006f30 10006fe0 100070c0 10007520 10007bd0 10007cd0 10007d30 10007e20 10007e70 10007f30 10007fb0
   10008070 10008210
   # Helpers
@@ -191,6 +191,8 @@ decomp_sources(engine_sources exe
   # MD5
   00485820 00485850 004858f0 004859c0 00486060
   004a6bf0 004b1c30
+  # Landmarks and the strategic view, and whether a saved database is up to date
+  004a4ff0 004a5100 004a5200 004a5410 0047b0c0 0047b130 0047b1a0 004a4e30 004a5850
   # Lua: errors, helpers and the main state
   0086a2a0 0086a620 0077c860 0077c8a0 0077c910 0077c9d0 0077ca60 0077cae0
   00776740 00776850 00776890 007768f0 00776a30 007762d0 007769c0 00777a70 00777f70
@@ -211,10 +213,12 @@ add_executable(build_databases tools/build_databases.cpp)
 target_link_libraries(build_databases PRIVATE civ5_engine)
 add_executable(lua_host tests/lua_host.cpp)
 target_link_libraries(lua_host PRIVATE civ5_engine)
+add_executable(rules_database tests/rules_database.cpp)
+target_link_libraries(rules_database PRIVATE civ5_engine)
 add_executable(packages tests/packages.cpp)
 target_link_libraries(packages PRIVATE civ5_engine)
 if(WASI)
-  set_target_properties(build_databases lua_host packages PROPERTIES SUFFIX .wasm)
+  set_target_properties(build_databases rules_database lua_host packages PROPERTIES SUFFIX .wasm)
 endif()
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/packages_test")
 add_test(NAME packages COMMAND packages "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/packages_test")

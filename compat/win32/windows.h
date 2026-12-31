@@ -81,6 +81,10 @@ union LARGE_INTEGER {
     struct { DWORD LowPart; LONG HighPart; };
     LONGLONG QuadPart;
 };
+union ULARGE_INTEGER {
+    struct { DWORD LowPart; DWORD HighPart; };
+    ULONGLONG QuadPart;
+};
 struct FILETIME { DWORD dwLowDateTime, dwHighDateTime; };
 struct SYSTEMTIME {
     WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds;

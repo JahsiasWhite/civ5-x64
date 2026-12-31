@@ -52,11 +52,19 @@ int main(int argc, char** argv)
     }
     Engine::SetActivePackages(active);
 
+    // Everything is made anew here.
+    std::vector<std::string> names = {"Civ5CoreDatabase.db", "Localization-BaseGame.db", "Localization-Merged.db"};
+    for (const Engine::Package& package : Engine::GetPackages())
+        names.push_back("Localization-" + package.name + ".db");
+    for (const std::string& name : names)
+        std::remove((output + "/" + name).c_str());
+
     Database::Connection rules;
     if (!rules.Open(":memory:", 0x8006))
         return 1;
     rules.SetLogger(Engine::NewLogger(Log));
-    if (!Engine::CreateCoreDatabase(rules, Log) || !Save(rules, output + "/Civ5CoreDatabase.db")) {
+    // The player's own map scripts aren't looked at.
+    if (!Engine::FillDatabase(rules, output, output + "/Maps", Log)) {
         std::printf("FAILED: can't build the rules from %s\n", argv[1]);
         return 1;
     }
