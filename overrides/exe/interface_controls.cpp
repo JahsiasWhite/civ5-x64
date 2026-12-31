@@ -239,6 +239,12 @@ void Control::SetHidden(bool hidden)
     flags = hidden ? flags | FLAG_HIDDEN : flags & ~FLAG_HIDDEN;
 }
 
+// 0069aaa0, without the mouse
+void Control::SetDisabled(bool disabled)
+{
+    flags = disabled ? flags | FLAG_DISABLED : flags & ~FLAG_DISABLED;
+}
+
 // 0069a120
 void Control::RegisterNames(Context& owner)
 {
@@ -266,13 +272,15 @@ void Control::Layout()
     }
 }
 
-// 00699b10. ScrollPanel, whose inside has its own size, isn't ported.
+// 00699b10
 void Control::UpdatePosition()
 {
     position = offset;
     if (!parent)
         return;
-    const Vec2 room = parent->size;
+    Vec2 room = parent->size;
+    if (parent->GetType() == TYPE_SCROLL_PANEL && !(flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y)))
+        room = static_cast<const ScrollPanel*>(parent)->innerSize;
     if (flags & FLAG_RIGHT) {
         if (flags & FLAG_OUTSIDE_X)
             position.x += room.x;
@@ -713,7 +721,8 @@ void Grid::UpdateParts()
     const float left = kerningX.x, right = kerningX.y, top = kerningY.x, bottom = kerningY.y;
     s[UPPER_CENTER].x = size.x - s[UPPER_RIGHT].x + left - s[UPPER_LEFT].x + right;
     s[LEFT].y = size.y - s[UPPER_LEFT].y + top - s[LOWER_LEFT].y + bottom;
-    s[CENTER] = Vec2(size.x - s[LEFT].x - s[RIGHT].x + left + right, size.y - s[UPPER_CENTER].y - s[LOWER_CENTER].y + top + bottom);
+    // The compiled original adds the last two in this order.
+    s[CENTER] = Vec2(size.x - s[LEFT].x - s[RIGHT].x + right + left, size.y - s[UPPER_CENTER].y - s[LOWER_CENTER].y + bottom + top);
     s[RIGHT].y = size.y - s[UPPER_RIGHT].y + top - s[LOWER_RIGHT].y + bottom;
     s[LOWER_CENTER].x = size.x - s[LOWER_RIGHT].x + left - s[LOWER_LEFT].x + right;
     Vec2* const p = partPosition;
@@ -758,6 +767,15 @@ void ButtonBase::LoadButton(const Node& node, Context* context)
     if (IsTrue(node, "NoDefaultSound"))
         flags |= BUTTON_NO_SOUND;
     Control::Load(node, context);
+}
+
+// 00693ee0. The original also has the mouse looked at again.
+void ButtonBase::SetDisabled(bool disabled)
+{
+    if (disabled == ((flags & FLAG_DISABLED) != 0))
+        return;
+    SetState(disabled ? 3 : 0);
+    Control::SetDisabled(disabled);
 }
 
 // 00693c40
@@ -1167,6 +1185,149 @@ void Slider::SetShuttleRatio(float ratio)
     shuttle.UpdateParts();
     UpdateRange();
     SetValue(value);
+}
+
+// 006b24f0
+void ScrollPanel::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    std::string text;
+    if (node.GetAttribute(&text, "AutoScrollBar") && (StartsWith(text, 'F') || StartsWith(text, '0')))
+        flags |= PANEL_DISABLES_BAR;
+    if (IsTrue(node, "HideScrollBar"))
+        flags |= PANEL_BAR_HIDDEN;
+    if (IsTrue(node, "Vertical"))
+        flags |= PANEL_VERTICAL;
+    if (IsTrue(node, "FullClip"))
+        flags |= PANEL_FULL_CLIP;
+    Node child;
+    if (node.FirstChild(&child, "UpButton", 8)) {
+        upButton.reset(new Button);
+        upButton->Load(child, context);
+        upButton->parent = this;
+    }
+    if (node.FirstChild(&child, "DownButton", 10)) {
+        downButton.reset(new Button);
+        downButton->Load(child, context);
+        downButton->parent = this;
+    }
+    if (node.FirstChild(&child, "ScrollBar", 9)) {
+        scrollBar.reset(new Slider);
+        scrollBar->Load(child, context);
+        scrollBar->parent = this;
+    }
+    Control::Load(node, context);
+    innerSize = size;
+}
+
+// 006b48c0
+void ScrollPanel::Layout()
+{
+    if (upButton)
+        upButton->Layout();
+    if (downButton)
+        downButton->Layout();
+    if (scrollBar)
+        scrollBar->Layout();
+    Control::Layout();
+    CalculateInternalSize();
+    ReprocessAnchoring();
+}
+
+// 006b1e80
+void ScrollPanel::UpdatePosition()
+{
+    Control::UpdatePosition();
+    if (upButton)
+        upButton->ReprocessAnchoring();
+    if (downButton)
+        downButton->ReprocessAnchoring();
+    if (scrollBar)
+        scrollBar->ReprocessAnchoring();
+}
+
+// 006b2280, 006b4ce0
+void ScrollPanel::SetSize(Vec2 value)
+{
+    size = value;
+    if (scrollBar) {
+        const Vec2 up = upButton ? upButton->size : Vec2(), down = downButton ? downButton->size : Vec2();
+        const float length = flags & PANEL_VERTICAL ? size.y - up.y - down.y : size.x - up.x - down.x;
+        scrollBar->SetSize(scrollBar->flags & SLIDER_VERTICAL ? Vec2(scrollBar->size.x, length) : Vec2(length, scrollBar->size.y));
+    }
+    UpdateExtent();
+    UpdatePosition();
+    UpdateBounds();
+}
+
+// 006b1ee0
+void ScrollPanel::RegisterNames(Context& owner)
+{
+    if (scrollBar)
+        scrollBar->RegisterNames(owner);
+    if (upButton)
+        upButton->RegisterNames(owner);
+    if (downButton)
+        downButton->RegisterNames(owner);
+    Control::RegisterNames(owner);
+}
+
+// As the original turns a number into a whole one from 0 up
+static float ToWhole(double value)
+{
+    if (!(std::fabs(value) < 9223372036854775808.0))
+        return 0;
+    return (float)(unsigned int)(long long)value;
+}
+
+// 006b4380
+void ScrollPanel::CalculateInternalSize()
+{
+    innerBounds = {0, 0, size.x, size.y};
+    for (const Control* child : children) {
+        if (child->flags & FLAG_HIDDEN)
+            continue;
+        if (child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y)) {
+            flags |= PANEL_HAS_FIXED;
+            continue;
+        }
+        innerBounds.right = std::max(innerBounds.right, child->extent.x);
+        innerBounds.bottom = std::max(innerBounds.bottom, child->extent.y);
+    }
+    const bool vertical = flags & PANEL_VERTICAL;
+    const float start = vertical ? innerBounds.top : innerBounds.left, end = vertical ? innerBounds.bottom : innerBounds.right;
+    const float shown = vertical ? size.y : size.x, length = end - start;
+    scrollStart = start;
+    scrollEnd = shown - end;
+    innerSize = vertical ? Vec2(size.x, length) : Vec2(length, size.y);
+    ratio = length == 0 ? shown : shown / length;
+    step = 0.7f > ratio ? shown * 0.1f / length : 0.5f;
+    if (scrollBar) {
+        scrollBar->SetShuttleRatio(ratio);
+        scrollBar->wheelSteps = ToWhole(1.0 / step);
+    }
+    const bool fits = ratio >= 1 || ratio == 0;
+    if (flags & PANEL_DISABLES_BAR) {
+        if (upButton)
+            upButton->SetDisabled(fits);
+        if (downButton)
+            downButton->SetDisabled(fits);
+        if (scrollBar)
+            scrollBar->SetDisabled(fits);
+    } else {
+        flags = fits ? flags | PANEL_BAR_HIDDEN : flags & ~PANEL_BAR_HIDDEN;
+    }
+    SetScrollValue(scrollValue);
+}
+
+// 006b39a0, without the script's functions for going past an end
+void ScrollPanel::SetScrollValue(float wanted)
+{
+    scrollValue = 0 > wanted ? 0 : wanted > 1 ? 1 : wanted;
+    const float place = (float)std::floor(((double)scrollEnd - scrollStart) * scrollValue + scrollStart);
+    (flags & PANEL_VERTICAL ? scroll.y : scroll.x) = place;
+    if (scrollBar)
+        scrollBar->SetValue(wanted);
 }
 
 // 006a12b0

@@ -74,6 +74,14 @@ static bool CheckInner(const Control& control, int* counts)
         const float end = vertical ? slider->shuttle.position.y + slider->shuttle.size.y : slider->shuttle.position.x + slider->shuttle.size.x;
         if (!slider->track.texture || !slider->shuttle.texture || length <= 0 || slider->range <= 0 || end > length - slider->gutter)
             return false;
+    } else if (const ScrollPanel* const panel = dynamic_cast<const ScrollPanel*>(&control)) {
+        const Vec2 inner = panel->innerSize;
+        if (panel->size.x <= 0 || panel->size.y <= 0 || inner.x < panel->size.x || inner.y < panel->size.y || panel->ratio <= 0 || panel->ratio > 1)
+            return false;
+        // The menu's lists are empty, so the shuttle fills the bar.
+        const Slider* const bar = panel->scrollBar.get();
+        if (bar && (!bar->track.texture || !bar->shuttle.texture || bar->size.y <= 0 || bar->shuttle.size.y != bar->size.y * panel->ratio))
+            return false;
     }
     for (const Control* child : control.children) {
         if (!CheckInner(*child, counts))
@@ -144,10 +152,11 @@ int main(int argc, char** argv)
         return Fail("the menu's size");
 
     int counts[32] = {};
-    if (!CheckInner(*front, counts) || !counts[TYPE_CHECK_BOX] || !counts[TYPE_EDIT_BOX] || !counts[TYPE_TEXT_BUTTON] || !counts[TYPE_SLIDER])
+    if (!CheckInner(*front, counts) || !counts[TYPE_CHECK_BOX] || !counts[TYPE_EDIT_BOX] || !counts[TYPE_TEXT_BUTTON] || !counts[TYPE_SLIDER] ||
+        !counts[TYPE_SCROLL_PANEL])
         return Fail("the screens behind the menu");
-    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d, sliders: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON],
-        counts[TYPE_SLIDER]);
+    std::printf("Check boxes: %d, edit boxes: %d, text buttons: %d, sliders: %d, scroll panels: %d\n", counts[TYPE_CHECK_BOX], counts[TYPE_EDIT_BOX], counts[TYPE_TEXT_BUTTON],
+        counts[TYPE_SLIDER], counts[TYPE_SCROLL_PANEL]);
 
     std::printf("Not ported yet, on the screens behind the menu:");
     for (const auto& kind : manager.GetMissing())

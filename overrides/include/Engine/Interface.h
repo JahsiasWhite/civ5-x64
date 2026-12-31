@@ -49,6 +49,8 @@ enum ControlFlags : unsigned int {
     BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
     CHECK_BOX_CHECKED = 0x8000000,
     SLIDER_VERTICAL = 0x10000000,
+    PANEL_VERTICAL = 0x400000, PANEL_DISABLES_BAR = 0x800000, PANEL_BAR_HIDDEN = 0x1000000, PANEL_HAS_FIXED = 0x2000000,
+    PANEL_FULL_CLIP = 0x4000000,
     EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
@@ -74,6 +76,7 @@ public:
     virtual void AddChild(Control* child); // it now belongs to this control
     virtual void UpdatePosition();
     virtual void SetHidden(bool hidden);
+    virtual void SetDisabled(bool disabled);
     virtual void SetColor(const Color&) {}
     virtual void SetSize(Vec2 size);
     virtual void UpdateBounds();
@@ -86,7 +89,7 @@ public:
     void SetName(const char* name);
     void ReprocessAnchoring();
     // Gives the context the names of this control and of those in it.
-    void RegisterNames(Context& context);
+    virtual void RegisterNames(Context& context);
 
     std::string name;
     Control* parent = nullptr;
@@ -205,6 +208,7 @@ public:
     ButtonBase() { flags |= FLAG_WATCHES_MOUSE; }
     void Layout() override;
     virtual void SetState(unsigned int value) { state = value; }
+    void SetDisabled(bool disabled) override;
     int void1 = 0, void2 = 0;
     unsigned int state = 0;
     std::unique_ptr<Label> label;
@@ -335,6 +339,29 @@ public:
 
 private:
     void UpdateRange();
+};
+
+// Shows a part of what is in it, which two buttons and a slider move.
+class ScrollPanel : public Control {
+public:
+    ControlType GetType() const override { return TYPE_SCROLL_PANEL; }
+    void Load(const Node& node, Context* context) override;
+    void Layout() override;
+    void UpdatePosition() override;
+    void SetSize(Vec2 size) override;
+    void RegisterNames(Context& context) override;
+    void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    // After a change of what is in it
+    void CalculateInternalSize();
+    void SetScrollValue(float value); // from 0 to 1
+    std::unique_ptr<Button> upButton, downButton;
+    std::unique_ptr<Slider> scrollBar;
+    Vec2 innerSize;
+    Rect innerBounds;
+    Vec2 scroll; // how far its inside has moved
+    float scrollValue = 0, ratio = 1; // the ratio is how much of the inside shows
+    float scrollStart = 0, scrollEnd = 0;
+    float step = 0; // for one click or one turn of the wheel
 };
 
 class EditBox : public Control {

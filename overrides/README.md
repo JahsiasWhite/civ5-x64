@@ -45,7 +45,7 @@
 | `f_0047b1a0`, `f_0047b210`, `f_0047b280` | Text that isn't a number leaves the value as it was; newer libraries set it to 0 |
 | `text_databases` | One text database for the base game and for each package, then all of them merged; those that are up to date stay (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
 | `lua_host` | The main Lua state, and a thread with its own globals for each script; what the interface's scripts may use (`f_00777b00`) |
-| `map_scripts` | Runs each map script to read its name, options and needed packages (`f_007b05c0`, `f_007af9e0`; `007aedc0` and `004d6730` have no source and were read from the original) |
+| `map_scripts` | Runs each map script to read its name, options and needed packages (`f_007b05c0`, `f_007af9e0`; `007aedc0` and `004d6730` were read from the original) |
 | `lua_errors` | The script log, and calls that keep errors in; the decomp keeps pointers in 32 bits (`f_0086a120`, `f_0086a180`, `f_0086ac00`, `f_0077cb70`) |
 | `lua_include` | Running script files, and `include` (`f_0086a750`) |
 | `lua_database`, `f_006e41d0` | `GameInfo`, `GameDefines` and `DB` |
@@ -53,10 +53,10 @@
 | `lua_game_core` | How scripts get the gameplay DLL's own functions (`f_007586d0`, `007583e0`) |
 | `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 | `interface` | The interface's styles, colours and screens (`f_006282a0`, `f_00627550`, `f_00681aa0`, `f_006855a0`, `f_006799f0`, `f_00679100`, part of `f_0067a690`) |
-| `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006a0790`, …) |
+| `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, scroll panels, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006b24f0`, `f_006b48c0`, `f_006b39a0`, `f_006a0790`, …) |
 | `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
-| `interface_drawing` | Drawing pictures and grids into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` have no source and were read from the original |
-| `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, … `006a8190`, `006a8330`, `0069ae00`, `0069afb0`, `006a96e0`, `006a95b0`, `006a9770`, `0068cca0`, `0068cf60`, `006973c0` and `006c2950` have no source and were read from the original |
+| `interface_drawing` | Drawing pictures and grids into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` were read from the original |
+| `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, … `006a8190`, `0069ae00`, `0069afb0`, `0068cca0`, `0068cf60`, `006b2d40` and `006b30c0` have no source and were read from the original |
 
 Known differences:
 - The map scripts of mods aren't read (`f_007b46f0`), as mods can't be switched on yet.
@@ -76,19 +76,15 @@ Known differences:
 - Textures have no format yet (`0082f580`, which reads it, has no source), so the largest value the shader gets for them is 0. Textures split into an index and its tiles aren't read.
 - Textures stay loaded as long as the interface; the original drops those that nothing uses.
 - Records for drawing pictures one at a time aren't given out again after a frame (`0082b800`).
-- The interface's scripts don't run. Labels have no size yet: `006bb640`, `006bdb20` (measure and build text) and
-  `006854a0`, `00685c30` (find a loaded font) have no source,
+- The interface's scripts don't run. Labels have no size yet, as `006bdb20` (builds text) has no source,
   so a stack that holds labels is too small. The main menu's own stack holds none.
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read (`0082f580` has no source).
-- `ScrollPanel`, `PullDown`, `FlipAnim`, `Line`, `ReplayMap`, `Meter`, `WorldAnchor` and `ToolTipType` are left out and counted.
-- Check boxes, radio buttons, sliders, edit boxes and text buttons don't react to the mouse or the keyboard. Checking a radio button doesn't uncheck the others yet.
+- `PullDown`, `FlipAnim`, `Line`, `ReplayMap`, `Meter`, `WorldAnchor` and `ToolTipType` are left out and counted.
+- Check boxes, radio buttons, sliders, scroll panels, edit boxes and text buttons don't react to the mouse or the keyboard. Checking a radio button doesn't uncheck the others yet.
 - The interface follows a change of the window's size once the program says so (`Manager::SetScreenSize`, the end of `00681580`); the window itself isn't there yet. Fades don't move (`0068bf80`).
 - In the original, a control that asked twice to follow the window's size is still called after it is gone. The port forgets it.
-- These have no source in civ5-decomp; the port's versions were read from the original. Those that place controls were also run against its code, with the same results:
-  `004d3cc0`, `00675b60`, `00675b90`, `0067a490`, `00681580`, `0068c2b0`, `0068c380`, `0068c3c0`, `0068cb20`, `0068d000`, `0068d140`, `00690ab0`,
-  `00691da0`, `00692330`, `00697c80`, `00698450`, `0069a120`, `0069a930`, `0069b350`, `006a12b0`, `006a36e0`, `006a3840`, `006a3cd0`,
-  `006a5ff0`, `006a60c0`, `006a76d0`, `006a8890`, `006a8e90`, `006a8f90`, `006a92f0`, `006b04a0`, `006b67c0`, `006b6bb0`, `006b6fd0`, `006b75c0`,
-  `006bcc60`, `006c24b0`
+- These have no source in civ5-decomp; the port's versions were read from the original. All but `00681580` were also run against its code, with the same results:
+  `00681580` (its end), `0069a120`, `0069a930`, `0069b350`, `006a5ff0`, `006a60c0`, `006a8f90`, `006b4380`, `006b6fd0`, `006b75c0`, `006bcc60`
 - Mods aren't found or turned on yet. Only the step that lists their files is there, tested with a made-up database.
 - Scripts don't get `ArtInfo`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
   the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.

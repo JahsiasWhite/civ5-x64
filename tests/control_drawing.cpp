@@ -104,7 +104,8 @@ static Control* Make(int kind)
     case 13: return new BoxButton;
     case 14: return new RadioButton;
     case 15: return new EditBox;
-    default: return new Slider;
+    case 16: return new Slider;
+    default: return new ScrollPanel;
     }
 }
 
@@ -170,6 +171,15 @@ static void SetLook(Control* control)
     } else if (auto* const slider = dynamic_cast<Slider*>(control)) {
         slider->track.texture = texture;
         slider->shuttle.texture = mask;
+    } else if (auto* const panel = dynamic_cast<ScrollPanel*>(control)) {
+        if (panel->upButton)
+            set(panel->upButton->picture);
+        if (panel->downButton)
+            set(panel->downButton->picture);
+        if (panel->scrollBar) {
+            panel->scrollBar->track.texture = texture;
+            panel->scrollBar->shuttle.texture = mask;
+        }
     } else if (auto* const bar = dynamic_cast<TextureBar*>(control)) {
         bar->picture.texture = texture;
         set(bar->shadow);
@@ -315,6 +325,12 @@ int main(int argc, char** argv)
                 dynamic_cast<Slider&>(*control).SetValue(ReadFloat());
             } else if (what == "ratio") {
                 dynamic_cast<Slider&>(*control).SetShuttleRatio(ReadFloat());
+            } else if (what == "disable") {
+                control->SetDisabled(ReadInt() != 0);
+            } else if (what == "scroll") {
+                dynamic_cast<ScrollPanel&>(*control).SetScrollValue(ReadFloat());
+            } else if (what == "inside") {
+                dynamic_cast<ScrollPanel&>(*control).CalculateInternalSize();
             } else if (what == "progress") {
                 dynamic_cast<Animation&>(*control).SetProgress(ReadFloat());
             } else if (what == "size") {

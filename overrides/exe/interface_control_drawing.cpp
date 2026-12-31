@@ -302,6 +302,59 @@ void Slider::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
     DrawChildren(pass, point, alpha);
 }
 
+// 006b2780, 006b2a60, 006b2d40, 006b30c0. In the world it is drawn as a plain control.
+void ScrollPanel::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
+{
+    if (pass.world) {
+        DrawChildren(pass, point, alpha);
+        return;
+    }
+    const Vec2 place = Place(point);
+    const float childAlpha = branchAlpha * alpha;
+    const auto drawParts = [&] {
+        if (flags & PANEL_BAR_HIDDEN)
+            return;
+        DrawPass parts = pass;
+        parts.clip = nullptr;
+        parts.unknown54 = 1;
+        parts.depth = 0;
+        for (const Control* part : {(const Control*)upButton.get(), (const Control*)downButton.get(), (const Control*)scrollBar.get()}) {
+            if (part)
+                part->Draw(parts, place, childAlpha);
+        }
+    };
+
+    // Without FullClip, only the way it scrolls is clipped.
+    Rect area = {place.x, place.y, size.x + place.x, size.y + place.y};
+    if (pass.clip) {
+        area = {std::max(pass.clip->left, area.left), std::max(pass.clip->top, area.top), std::min(pass.clip->right, area.right),
+            std::min(pass.clip->bottom, area.bottom)};
+        drawParts();
+    }
+    if (!(flags & PANEL_FULL_CLIP)) {
+        if (flags & PANEL_VERTICAL) {
+            area.left = 0;
+            area.right = (float)Manager::Get().GetWidth();
+        } else {
+            area.top = 0;
+            area.bottom = (float)Manager::Get().GetHeight();
+        }
+    }
+    DrawPass inside = pass;
+    inside.clip = &area;
+    const Vec2 inner = Place(point + scroll);
+    for (const Control* child : children) {
+        if (child->flags & (FLAG_HIDDEN | FLAG_ONLY_UNDER_MOUSE))
+            continue;
+        if (child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y))
+            child->Draw(pass, place, childAlpha);
+        else
+            child->Draw(inside, inner, childAlpha);
+    }
+    if (!pass.clip)
+        drawParts();
+}
+
 // 0068cc10, 0068cd40, 0068cca0, 0068cf60
 void ScrollAnimation::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
 {
