@@ -79,6 +79,7 @@ int main(int argc, char** argv)
     if (!renderer.Open(window.GetHandle(), size.cx, size.cy, ReadSetting(graphics, L"UserSettings", L"MSAASamples", 0),
             ReadSetting(graphics, L"UserSettings", L"WaitForVSync", 0) != 0, original, Print))
         return Fail("FAILED: start DirectX 11");
+    Engine::GetScreenState().card = renderer.GetCard(original);
     app.textureHandler = [&renderer](unsigned int record, const Engine::TextureFile& file) { renderer.AddTexture(record, file); };
     app.cursorHandler = [&window](const std::string& file) { window.SetCursorFile(file); };
     if (!app.Open(game, databases, size.cx, size.cy, Print))

@@ -52,12 +52,19 @@ private:
 struct ScreenMode {
     int width, height, refresh, scaling, output, adapter;
 };
+// The defaults of f_004b41e0 depend on it.
+struct GraphicsCard {
+    int level = 6, flags = 0;   // from the engine's list of cards at 00a26188; 6 if it isn't there
+    int directX = 0;            // 02cdad9c: 7 for 10.0, 9 for 10.1, 10 for 11.0
+    unsigned int samples = 0;   // 02cd2d88: a bit for each number of samples it can draw with
+};
 struct ScreenState {
     bool legalShown = false; // the first screen was shown
     bool exit = false;       // the game should end
     int height = 768;        // the window's, inside its frame
     int desktopWidth = 1024, desktopHeight = 768;
     std::vector<ScreenMode> modes; // what the screen can show
+    GraphicsCard card;
     std::string spokenLanguage = "en_US";
     int gameState = 3;       // CIV5_GS_…: 2 while a game loads, 3 in the menus, 9 in a game
     int heldKeys = 0;        // 1 control, 2 alt, 4 shift

@@ -58,7 +58,7 @@ ModList Mods::GetInstalledPackages() { return AsMods(FindPackages(PACKAGE_OFFICI
 // f_007aea40
 std::vector<std::string> Mods::GetUsualPackages() const { return Without(FindPackages(PACKAGE_OFFICIAL | PACKAGE_ENABLED), switchedOff); }
 
-// 007b1220, read from the original
+// f_007b1220
 bool Mods::ActivateWithPackages(const ModList& mods)
 {
     const ModList installed = GetInstalledPackages();

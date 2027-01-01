@@ -84,6 +84,26 @@ static void CheckPlayers(ICvGameContext1* context)
     Check(majors == 6 && minors == 12, "a small map's civilizations and city states");
 }
 
+// Selecting a unit notes how many units stand before it on its plot.
+static void CheckSelection(ICvGameContext1* context)
+{
+    const Ref<ICvPlayer1> player = Own(Own(context->GetGame())->GetPlayer(static_cast<PlayerTypes>(0)));
+    const Ref<ICvPlot1> plot = Own(player->GetStartingPlot());
+    int next = 0;
+    CvPlayer& owner = GET_PLAYER(static_cast<PlayerTypes>(0));
+    for (CvUnit* unit = owner.firstUnit(&next); unit; unit = owner.nextUnit(&next))
+        unit->setXY(plot->GetPlotIndex() % GC.getMap().getGridWidth(), plot->GetPlotIndex() / GC.getMap().getGridWidth());
+    ICvUserInterface2* const screen = GC.GetEngineUserInterface();
+    int before = 0;
+    for (const IDInfo* node = plot->HeadUnitNode(); node; node = plot->NextUnitNode(node)) {
+        const Ref<ICvUnit1> unit = Own(player->GetUnit(node->iID));
+        screen->selectUnit(unit.get(), true, false, false);
+        Check(screen->getOriginalPlotIndex() == plot->GetPlotIndex() && screen->getOriginalPlotCount() == before, "the units before the selected one");
+        ++before;
+    }
+    Check(before > 1, "more than one unit on the first plot");
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3)
@@ -107,6 +127,7 @@ int main(int argc, char** argv)
         CheckMap(context);
         CheckPlayers(context);
         std::printf("Checksum: %08x\n", g_sum);
+        CheckSelection(context);
         for (const auto& message : GetMissedMessages())
             std::printf("Not sent: %s, %d\n", message.first.c_str(), message.second);
         context->Uninit();

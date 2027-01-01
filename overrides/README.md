@@ -39,7 +39,7 @@
 | File | What it holds |
 |---|---|
 | `packages` | The packages in `Assets/DLC`: their manifests, the check for the game's own (`f_00625440`, `f_00623370`, `f_00623630`), the files and interfaces they add to the engine's list (`f_00624b60`, `f_00624860`, `f_00628a20`, `f_00629290`), spoken languages (`f_00494510`) and the files of mods (part of `f_007b47c0`) |
-| `rules_database` | The rules: the art files, landmarks and the engine's list of files (`f_004a6bf0`, the decomp's; `004a7110` has no source yet), whether a saved database is up to date (`f_004a7980`), then what the packages add (`f_004a5f70`) |
+| `rules_database` | The rules: the art files, landmarks and the engine's list of files (`f_004a6bf0`, the decomp's, and `f_004a7110`), whether a saved database is up to date (`f_004a7980`), then what the packages add (`f_004a5f70`) |
 | `art_xml` | The engine's handles on XML documents, for the decomp's `f_004a4ff0`, `f_004a5100`, `f_004a5200` and `f_004a5410`, and the mistakes in the text that make the engine refuse a document (`f_0047b2f0`) |
 | `unit_art` | How units look and fight; the decomp's files keep pointers in 32 bits and use parts of Visual C++'s library (`f_004a8380`, `f_004a8b70`, `f_004a9490`, `f_004a99a0`, `f_004ab6d0`, `f_004aba00`, `f_00626ac0`) |
 | `f_0047b130` | Reads numbers like `0.5f`, which the game's files have; the web's streams reject them |
@@ -47,7 +47,7 @@
 | `mods` | The mods' database: opening and creating it (`f_00407f90`, `f_00408490`, `f_00408610`), the folders with mods (`f_007b0420`; `0040f110`, `0040f200`, `0040f2b0`, `004101c0`, `00410240`, `004105e0` and `0041a3a0` in `f_0040f2b0`; `00417600` was read from the original) and part of the start (`f_007b2970`). The tables' script (`00a148f0`) was read from the original |
 | `mod_queries` | What mods need and don't go with (`f_0040aa50`, `f_0040b980`); their order and their packages (`0040abc0`, `0040b1b0`, `0040b9e0`, `0040be80`) were read from the original |
 | `mod_actions` | What the mods' database tells about mods (`f_00408070` to `f_00409170`, `f_00411f00`, `f_00413fa0`, `f_007b46f0`), their saved values (`f_00408170`, `f_00408280`) and actions (`f_007b6880`, `f_007b6a20`, `f_007b6ad0`, `f_007b6d00`, `f_007b6de0`); `00408740`, `00408d50`, `0040fda0` and `00414980` were read from the original |
-| `mod_switching` | Switching packages and mods on and off (`f_007b47c0`, `f_007b55c0`, `f_007b5530`, `f_007b6480`, `f_007b6620`); `007b1220` was read from the original |
+| `mod_switching` | Switching packages and mods on and off (`f_007b47c0`, `f_007b55c0`, `f_007b5530`, `f_007b6480`, `f_007b6620`, `f_007b1220`) |
 | `lua_modding` | The `Modding` library (`f_0076a770`, `f_00766510`, `f_00768e10`, `f_0076afa0` and the files of its functions) |
 | `text_databases` | One text database for the base game and for each package, then all of them merged; those that are up to date stay (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
 | `lua_host` | The main Lua state, and a thread with its own globals for each script; what the interface's scripts may use (`f_00777b00`) |
@@ -72,7 +72,7 @@
 | `interface_shaders` | Where the interface's shaders are in the original, its samplers and its shapes, for both renderers (`f_007e6640`, `f_007e4ff0`, `f_007e4a90`, `f_007e5b50`, `f_008218d0`, `f_008247c0`, `f_0067d270`, `f_006a5300`) |
 | `interface_control_drawing` | Drawing the controls and what is in them: the outlines of `UIManager:SetDrawControlBounds` (`f_0067d4b0`), `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
 | `interface_frame` | A frame of the interface, in order, and the shaders' numbers for the cameras: `f_00682d80`, `f_006a56c0`, `f_0067c9f0`. The decomp's files write into 32-bit memory |
-| `texture_files` | Texture files: `0082f580` and its table at `0082e750`, read from the original, and `f_0082eb40` |
+| `texture_files` | Texture files: `f_0082f580`, its table at `0082e750`, and `f_0082eb40` |
 | `cursor_picture` | The pictures of an animated cursor for 3D screens: `f_00664730`. It refuses files whose sizes don't fit; the original doesn't look |
 | `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, `f_006957e0`, `f_006b01c0`, `f_006b01e0`, `f_006b4d20`, `f_006b6200`, `f_006950a0`, `f_00695220`, `f_00694f10`, `00693c60` and `00693cf0` in `f_0068b380`, `006b07a0` in `f_006a82b0`, `f_006c4f10`, part of `f_00681d00`, and the mouse's picture on 3D screens (`f_00685a30`, `f_00688560`, `f_006867f0`, part of `f_0067cca0`). `00686ab0` and `0067f980` have no source and were read from the original |
 | `interface_tips` | The tip beside the mouse, and what scripts and `ToolTipType` make them from: `f_0067bba0`, `f_0067bf20`, `f_0067bf80`, `f_0067c000`, `f_0067c060`, `f_0067c1b0`, `f_0067c520`, `f_0067c5e0`, `f_0067c6b0`, `f_0067b2a0`, `f_0067b2d0`, `f_0067b2f0`, `f_006991f0`, `f_00699e70`, `f_00699950`, `f_0069a090`. The port keeps names where the original keeps their checksums |
@@ -90,11 +90,13 @@ Known differences:
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
   loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
 - The last game's settings are read from the player's `config.ini` and `cache/Civ5UserHistoryDatabase.db` (`f_00496cc0`, `f_004b94f0`), but not kept (`f_00494fd0`, `f_004b84f0`). An unknown victory type is skipped; the original writes outside its list. `LoadPreGameSettings` wasn't run against the original's code.
-- Steam, the network and sound are absent: their functions answer as the original does without them. `IsAALevelSupported` says no.
+- Steam, the network and sound are absent: their functions answer as the original does without them.
+- The graphics options' defaults depend on the card, as in the original (`f_004b41e0`). Where nothing draws, and on the web, they are the lowest and `IsAALevelSupported` says no.
 - What the options and languages are set to lasts until the program ends; the player's files are only read.
 - Changing the language chooses whether the larger font is used (`f_0067cb50`), but nothing draws with it yet.
 - `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
+- Gameplay XML that can't be read is logged. The original makes this message but never logs it.
 - `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.
 - `no such table: ContentPackage.LocalizedText` is logged for each of the three map packs, which have no text. The original logs it too.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
@@ -134,7 +136,7 @@ Known differences:
 - The interface follows a change of the window's size (`Manager::SetScreenSize`, the end of `00681580`). Only the browser's changes while the game runs.
 - In the original, a control that asked twice to follow the window's size is still called after it is gone. The port forgets it.
 - These have no source in civ5-decomp; the port's versions were read from the original. All but `00681580` and `00674f90` were also run against its code, with the same results:
-  `0044ce60`, `0067c630`, `00681580` (its end), `00674f90`, `00695240`, `0069a120`, `0069a930`, `0067f980`, `00686ab0` (see above), `0069b350`, `006a5ff0`, `006a60c0`, `006a8f90`, `006aaf10`, `006aeea0`, `006b4380`, `006b6270`, `006b6fd0`, `006b75c0`, `006bcc60`, `006c5730`
+  `0044ce60`, `0067c630`, `00681580` (its end), `00674f90`, `00695240`, `0069a930`, `0067f980`, `00686ab0` (see above), `0069b350`, `006a8f90`, `006aaf10`, `006aeea0`, `006b4380`, `006b6270`, `006b6fd0`, `006b75c0`, `006bcc60`, `006c5730`
 - Switching mods leaves out what needs parts that aren't ported: loading graphics and sound (spoken languages too) again, the setup of a game, and `modding.log` (messages go to the program's log). The program is told when to close the game, load the interface and have the gameplay DLL read the rules.
 - The action `ExecuteScript` is only logged. Packed mods (`.civ5mod`) are noticed but not unpacked.
 - `Modding` has no functions for Steam's downloads, deleting mods, saves, replays, loading a game or `ActivateAllowedDLC`.
@@ -167,13 +169,13 @@ Known difference: dates are untested.
 | `engine_logs` | The engine's logs |
 | `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
 | `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
-| `game_core` | The engine's start of the gameplay DLL (`007b2d50`), with its settings from `config.ini` |
+| `game_core` | The engine's start of the gameplay DLL (the end of `f_007b2d50`), with its settings from `config.ini` |
 | `app_start` | Starts the gameplay DLL for a program with the interface (`App`), and gives its scripts what a game needs (`f_00758450`) |
 | `lua_ui` | `UI`: what the menus' scripts ask the engine (`00760d50`) |
 | `lua_ui_game` | `UI` in a running game: selected units and cities, popups, deals, leaders and the tutorial |
 | `lua_network` | `Network` in a running game: the player's orders |
 | `interface_state.h`, `screen_events.h` | What those ask `engine_interface`, and events for the screens |
-| `lua_options` | `OptionsManager`: the player's options (`00771380`, `004b50d0`, `004b61a0`) |
+| `lua_options` | `OptionsManager`: the player's options (`00771380`, `f_004b41e0`, `004b50d0`, `004b61a0`) |
 | `lua_pregame` | `PreGame`: the choices for the next game (`00775880`), and the last game's (`f_00496cc0`, `f_004b94f0`) |
 | `engine_utility` | What the DLL asks of the engine (`CvEngineUtilityImpl`) |
 | `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, popups, notifications, counters, what needs redrawing, and which leader is talking |

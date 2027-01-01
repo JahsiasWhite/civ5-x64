@@ -151,7 +151,7 @@ static size_t CharacterAfter(const std::string& text, size_t place)
     return std::min(text.size(), place + (first < 0xc0 || first > 0xf4 ? 1 : first < 0xe0 ? 2 : first < 0xf0 ? 3 : 4));
 }
 
-// 006a2940
+// f_006a2940
 bool EditBox::OnKey(int key)
 {
     const size_t length = text.text.size();
@@ -183,7 +183,7 @@ bool EditBox::OnKey(int key)
     return true;
 }
 
-// 006a2cb0
+// f_006a2cb0
 bool EditBox::OnChar(unsigned int character)
 {
     if (character == KEY_TAB && focusStop >= 0)

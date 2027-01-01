@@ -81,6 +81,38 @@ static const unsigned char* FindShader(HMODULE original, unsigned int address, u
     return *size <= end - at ? image + at : nullptr;
 }
 
+// The end of f_008215c0 and of f_00824240, and the search in f_004b41e0
+Engine::GraphicsCard Renderer::GetCard(HMODULE original)
+{
+    Engine::GraphicsCard card;
+    const D3D_FEATURE_LEVEL level = m_device->GetFeatureLevel();
+    card.directX = level == D3D_FEATURE_LEVEL_11_0 ? 10 : level == D3D_FEATURE_LEVEL_10_1 ? 9 : 7;
+    for (UINT samples = 2; samples < 16; ++samples) {
+        UINT levels = 0;
+        if (SUCCEEDED(m_device->CheckMultisampleQualityLevels(DXGI_FORMAT_R8G8B8A8_UNORM, samples, &levels)) && levels != 0)
+            card.samples |= 1u << samples;
+    }
+    Com<IDXGIDevice> device;
+    Com<IDXGIAdapter> adapter;
+    DXGI_ADAPTER_DESC about;
+    if (!original || FAILED(m_device.As(&device)) || FAILED(device->GetAdapter(&adapter)) || FAILED(adapter->GetDesc(&about)))
+        return card;
+    struct KnownCard { unsigned int maker, device; int level, flags; };
+    const unsigned char* const image = reinterpret_cast<const unsigned char*>((ULONG_PTR)original & ~(ULONG_PTR)3);
+    const IMAGE_NT_HEADERS32* const headers = reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + reinterpret_cast<const IMAGE_DOS_HEADER*>(image)->e_lfanew);
+    const KnownCard* known = reinterpret_cast<const KnownCard*>(image + (0x00a26188 - SHADER_BASE));
+    const KnownCard* const end = reinterpret_cast<const KnownCard*>(image + headers->OptionalHeader.SizeOfImage) - 1;
+    if (known >= end || known->maker != 0x1002 || known->device != 0x9830) // another version of the game
+        return card;
+    while (known < end && known->device != 0 && (known->device != about.DeviceId || known->maker != about.VendorId))
+        ++known;
+    if (known < end && known->level >= 0 && known->level <= 6) {
+        card.level = known->level;
+        card.flags = known->flags;
+    }
+    return card;
+}
+
 bool Renderer::MakePrograms(HMODULE original)
 {
     if (!original) {

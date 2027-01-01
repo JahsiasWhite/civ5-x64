@@ -298,7 +298,7 @@ void Control::SetHidden(bool hidden)
     flags = hidden ? flags | FLAG_HIDDEN : flags & ~FLAG_HIDDEN;
 }
 
-// 0069a120
+// f_0069a120
 void Control::RegisterNames(NameTable& owner)
 {
     if (!name.empty())
@@ -948,7 +948,7 @@ void Grid::LoadParts(const Node& node)
     ReadPoint(node, "Padding", &padding);
 }
 
-// 006a76d0. The texture's offset is added each time, as in the original.
+// f_006a76d0. The texture's offset is added each time, as in the original.
 void Grid::Layout()
 {
     Control::Layout();
@@ -971,7 +971,7 @@ void Grid::UpdateGrid()
     UpdateParts();
 }
 
-// 006a5ff0
+// f_006a5ff0
 void Grid::SizeToChildren()
 {
     size = Vec2();
@@ -1019,7 +1019,7 @@ void Grid::UpdateParts()
     UpdateTexture();
 }
 
-// 006a60c0
+// f_006a60c0
 void Grid::UpdateTexture()
 {
     if (!texture)
@@ -1243,7 +1243,7 @@ static void ReadDirection(const Node& node, int* direction)
         *direction = Bar::TO_LEFT;
 }
 
-// 00690740
+// f_00690740
 void Bar::SetPercent(float value)
 {
     const float part = value < 0 ? 0 : value > 1 ? 1 : value;

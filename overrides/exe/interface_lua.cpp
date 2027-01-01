@@ -254,7 +254,7 @@ void Push(lua_State* L, Vec2 value)
     lua_setfield(L, -2, "y");
 }
 
-// 0069a120
+// f_0069a120
 void LuaNames::Register(const char* name, Control* control)
 {
     PushControl(m_state, control);

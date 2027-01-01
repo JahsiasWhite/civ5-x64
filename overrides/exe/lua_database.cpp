@@ -50,7 +50,7 @@ int Lua::lCollectMemoryUsage(lua_State* L) { return luaL_error(L, "Not ported: D
 int LuaGetStatementSQL_006e3e40(lua_State* L);
 int Lua_DbStatementSQL_006ddee0(lua_State* L) { return LuaGetStatementSQL_006e3e40(L); }
 
-// 006e3e10
+// f_006e3e10
 int Lua_DbStatementCount_00663810(lua_State* L)
 {
     lua_pushinteger(L, g_database->StatementCount());
@@ -80,7 +80,7 @@ int l_QueryIterator_006e3c90(lua_State* L)
     return 1;
 }
 
-// 006e3d00: runs a query made by CreateQuery with these arguments.
+// f_006e3d00: runs a query made by CreateQuery with these arguments.
 static int RunQuery(lua_State* L)
 {
     const int count = lua_gettop(L);
@@ -118,7 +118,7 @@ int Lua_DbCreateQuery_00672db0(lua_State* L)
     return 1;
 }
 
-// 006e3b60
+// f_006e3b60
 int Lua_RegisterGameInfo_006e3b60(lua_State* L)
 {
     Lua::PushDatabase(L, *g_database);
@@ -127,7 +127,7 @@ int Lua_RegisterGameInfo_006e3b60(lua_State* L)
 
 int lCachedLookup_006e3b80(lua_State* L);
 
-// 006e3e80
+// f_006e3e80
 int Lua_RegisterGameDefines_006e3e80(lua_State* L)
 {
     lua_newtable(L);

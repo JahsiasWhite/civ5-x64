@@ -44,7 +44,7 @@ static bool Start(const Engine::GameCoreParts& parts)
     owner.m_pLua = parts.lua;
     owner.m_sUserFolder = Wide(parts.folder.c_str());
     owner.m_sCacheFolder = parts.folder + "cache/";
-    // 00476ca0: the original's own version
+    // f_00476ca0: the original's own version
     owner.m_sVersion = "403694";
     owner.m_sBuild = "1.0.3.279 (403694)";
     MakeFolders(owner.m_sUserFolder);

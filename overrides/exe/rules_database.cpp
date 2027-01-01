@@ -191,7 +191,7 @@ std::vector<std::string> FindMaps(const std::string& userMaps)
     return FindInFolders(folders, "*.Civ5Map");
 }
 
-// 004a7110, not decompiled yet.
+// f_004a7110
 bool CreateCoreDatabase(Database::Connection& database, const std::string& cacheFolder, LogFunction log)
 {
     std::string schema;
@@ -240,6 +240,7 @@ bool CreateCoreDatabase(Database::Connection& database, const std::string& cache
     }
     database.Execute("VACUUM", -1);
     database.Execute("ANALYZE", -1);
+    g_bCacheOff_004a5850 = false;
     return Database::BinaryIO((cacheFolder + "/Civ5CoreDatabase.db").c_str()).Save(database);
 }
 

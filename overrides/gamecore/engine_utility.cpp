@@ -50,7 +50,7 @@ static void Lock()
     EnterCriticalSection(GetSection());
     Locked();
 }
-// 006c7d10
+// f_006c7d10
 static bool TryLock()
 {
     if (!TryEnterCriticalSection(GetSection()))
@@ -58,7 +58,7 @@ static bool TryLock()
     Locked();
     return true;
 }
-// 006c7d40
+// f_006c7d40
 static bool HasLock() { return GetCurrentThreadId() == g_lockOwner; }
 // 006c7d60
 static void Unlock()
@@ -744,7 +744,7 @@ private:
 static const char* const g_resources[] = {"RESOURCE_FUR", "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_COAL",
     "RESOURCE_GEMS", "RESOURCE_GOLD", "RESOURCE_IRON", "RESOURCE_MARBLE", "RESOURCE_URANIUM"};
 
-// 006c9610
+// f_006c9610
 void EngineUtility::DoMapSetup(int iWorldNumPlots)
 {
     for (std::vector<PlotLook>& plots : m_akPlots)

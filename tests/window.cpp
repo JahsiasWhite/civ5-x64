@@ -93,6 +93,23 @@ static bool CheckFileLists(const std::string& user)
 }
 
 // The player's files, as a game that was started leaves them
+// A file that goes away and comes back as it was hasn't changed.
+static bool CheckFileWatch(const std::string& folder)
+{
+    const std::string file = folder + "watched.txt", away = folder + "away.txt";
+    std::remove(file.c_str());
+    std::remove(away.c_str());
+    Engine::UI::FileWatch watch;
+    watch.Start(std::wstring(file.begin(), file.end()));
+    std::ofstream(file) << "text";
+    if (!watch.IsChanged())
+        return false;
+    watch.Reset();
+    if (watch.IsChanged() || std::rename(file.c_str(), away.c_str()) != 0)
+        return false;
+    watch.Reset();
+    return std::rename(away.c_str(), file.c_str()) == 0 && !watch.IsChanged();
+}
 static bool WriteSettings(const std::string& folder)
 {
     for (const std::string& name : {folder, folder + "cache"})
@@ -115,6 +132,41 @@ static bool WriteSettings(const std::string& folder)
         "INSERT INTO AdvancedSettings_GameOptions VALUES('GAMEOPTION_RAGING_BARBARIANS', 1);", -1);
 }
 int OpenPreGame_00774d50(lua_State* L);
+int OpenOptions_0076fef0(lua_State* L);
+// The defaults of f_004b41e0 for some graphics cards
+static bool CheckGraphicsDefaults()
+{
+    static const struct { Engine::GraphicsCard card; const char* wanted; } cases[] = {
+        {{6, 0, 0, 0}, "0 1 0 0 1 0 0 0 2 1 0"},
+        {{6, 0, 7, 0}, "1 2 1 1 2 0 1 0 2 1 1"},
+        {{6, 0, 10, 0x114}, "2 3 3 1 3 1 2 1 4 2 2"},
+        {{4, 0, 10, 0x114}, "2 3 3 1 3 2 3 2 4 4 3"},
+        {{5, 5, 10, 0x114}, "2 3 3 1 3 2 3 2 4 8 3"},
+        {{5, 0, 10, 0x4}, "2 3 3 1 3 2 3 2 4 2 3"},
+        {{5, 0, 6, 0x114}, "1 2 1 1 2 0 1 0 2 1 1"},
+        {{2, 0, 10, 0x114}, "1 2 1 1 2 0 1 0 2 1 9"}, // the leaders' option stays
+    };
+    Engine::GraphicsCard& card = Engine::GetScreenState().card;
+    const Engine::GraphicsCard real = card;
+    lua_State* const L = luaL_newstate();
+    luaL_openlibs(L);
+    OpenOptions_0076fef0(L);
+    lua_setglobal(L, "O");
+    bool right = true;
+    for (const auto& test : cases) {
+        card = test.card;
+        right = right && luaL_dostring(L, "O.SetLeaderQuality_Cached(9) O.ResetDefaultGraphicsOptions() local t = {}"
+            "for _, n in ipairs{'OverlayLevel', 'ShadowLevel', 'FOWLevel', 'TextureQuality', 'TerrainDetailLevel', 'TerrainTessLevel',"
+            " 'TerrainShadowQuality', 'WaterQuality', 'NumContinents', 'AASamples', 'LeaderQuality'} do t[#t + 1] = O['Get' .. n .. '_Cached']() end "
+            "assert(O.IsAALevelSupported(1)) return table.concat(t, ' ')") == 0 && std::string(lua_tostring(L, -1)) == test.wanted;
+        if (!right)
+            std::printf("card %d: %s\n", test.card.level, lua_tostring(L, -1));
+    }
+    card = real;
+    right = right && luaL_dostring(L, "O.SyncGraphicsOptionsCache() O.SyncResolutionOptionsCache()") == 0;
+    lua_close(L);
+    return right;
+}
 static bool CheckSettings(Database::Connection& rules)
 {
     const auto find = [&](const char* table, const char* type) {
@@ -258,6 +310,9 @@ int main(int argc, char** argv)
     Renderer renderer;
     if (!renderer.Open(window.GetHandle(), width, height, 1, false, original, Log))
         return Fail("start DirectX 11");
+    const Engine::GraphicsCard card = renderer.GetCard(original);
+    std::printf("Graphics card: level %d, flags %d, DirectX %d, samples %x\n", card.level, card.flags, card.directX, card.samples);
+    Engine::GetScreenState().card = card;
     app.textureHandler = [&](unsigned int record, const Engine::TextureFile& file) { renderer.AddTexture(record, file); };
     const auto send = [&](unsigned int message, int wide, int extra) { PostMessageW(window.GetHandle(), message, wide, extra); };
 #else
@@ -274,6 +329,8 @@ int main(int argc, char** argv)
     app.settings = std::string(argv[2]) + "/settings/";
     if (!WriteSettings(app.settings))
         return Fail("write the player's files");
+    if (!CheckFileWatch(app.settings))
+        return Fail("watch a file");
     if (!app.Open(argv[1], argv[2], width, height, Log))
         return Fail("open the main menu");
     if (cursors.size() < 2 || cursors[0] != "Assets/UI/Cursors/Waiting.ani" || cursors.back() != "Assets/UI/Cursors/Pointer.ani")
@@ -287,6 +344,8 @@ int main(int argc, char** argv)
         if (!CheckSettings(rules))
             return Fail("read the last game's settings");
     }
+    if (!CheckGraphicsDefaults())
+        return Fail("choose the graphics options' defaults");
     if (!CheckStereoCursor(*app.GetInterface()))
         return Fail("show the mouse's picture on a 3D screen");
     if (app.GetInterface()->extendedFont || !CheckExtendedFont(*app.GetInterface()))

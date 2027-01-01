@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-// 0048ff40, with the folder part from 0046c8b0
+// f_0048ff40, with the folder part from 0046c8b0
 void MakeFolders(const std::wstring& file)
 {
     size_t end = file.rfind(L'\\');

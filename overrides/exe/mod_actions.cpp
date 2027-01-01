@@ -213,7 +213,7 @@ bool ModsDatabase::DeleteUserData(const ModId& mod) const
     return DeleteFileW(ToWide(path).c_str()) || GetLastError() == ERROR_FILE_NOT_FOUND;
 }
 
-// 00408740
+// f_00408740
 bool ModsDatabase::PerformActions(const char* event)
 {
     bool good = true;

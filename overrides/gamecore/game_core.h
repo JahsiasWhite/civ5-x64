@@ -40,7 +40,7 @@ struct GameCoreOwner {
     int m_iNumAutosavesKept = 5;
 };
 
-// 007b2d50, when no DLL was running yet. Null if the DLL doesn't give a context.
+// f_007b2d50, when no DLL was running yet. Null if the DLL doesn't give a context.
 ICvGameContext1* StartGameCore(const GameCoreOwner& owner, UserConfig& config);
 const GameCoreOwner& GetGameCoreOwner();
 std::string GetVersionText();

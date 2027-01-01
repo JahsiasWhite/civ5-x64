@@ -112,6 +112,23 @@ static void CheckArchives(const std::string& folder)
     Check(!FFILESYSTEM.Exist("two.xml"), "CloseFileLists");
 }
 
+// The list of low leader textures also takes files from folders that the main list skips.
+static void CheckLowTextures(const std::string& folder)
+{
+    Write(folder + "\\low\\Resource\\DX9_LOW\\MiscTexturesDX9Low.fpk", MakeArchive({{"scene.dds", "low"}}, false));
+    Write(folder + "\\low\\Assets\\Scenarios\\scene.dds", "loose");
+    Write(folder + "\\low\\Assets\\Scenarios\\other.dds", "other");
+    char before[MAX_PATH];
+    if (!getcwd(before, sizeof(before)) || chdir((folder + "/low").c_str()) != 0) {
+        Check(false, "the folder for low textures");
+        return;
+    }
+    OpenGameFiles(true, true);
+    Check(ReadText("scene.dds") == "loose" && ReadText("other.dds").empty(), "low textures in skipped folders");
+    CloseFileLists();
+    Check(chdir(before) == 0, "the folder from before");
+}
+
 // Prints a checksum of the list in its order, so both targets can be compared.
 static void CheckGame(const char* game)
 {
@@ -172,6 +189,7 @@ int main(int argc, char** argv)
         return 2;
     LOGFILEMGR.DisableLogging();
     CheckArchives(argv[1]);
+    CheckLowTextures(argv[1]);
     if (argc > 2)
         CheckGame(argv[2]);
     if (g_passed)

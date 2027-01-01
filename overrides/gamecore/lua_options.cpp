@@ -13,7 +13,7 @@ struct OptionInfo {
     const char* section;
     const char* key;
     int fallback;
-    int reset; // 004b4ee0
+    int reset; // 004b4ee0; f_004b41e0 has the graphics options'
 };
 static const OptionInfo s_infos[] = {
     {"Get", "TutorialLevel", KIND_INT, "TutorialSettings", "AdvisorLevel", 2, 0},
@@ -65,31 +65,33 @@ static const OptionInfo s_infos[] = {
 };
 enum { OPTION_COUNT = sizeof(s_infos) / sizeof(s_infos[0]) };
 
-// 004b50d0, as on a computer with an unknown graphics card: there are no graphics to ask yet.
+// 004b50d0, as on a computer with an unknown graphics card. f_004b41e0 has the defaults that scripts can ask for.
 static const OptionInfo s_graphics[] = {
-    {"Get", "HDStrategicView", KIND_BOOL, "GraphicsDetailSettings", "HDStrategicView", 0, 0},
-    {"Get", "GPUTextureDecode", KIND_BOOL, "LeaderheadSettings", "UseGPUDecompress", 0, 0},
-    {"Get", "OverlayLevel", KIND_INT, "GraphicsDetailSettings", "OverlayLevel", 0, 0},
-    {"Get", "ShadowLevel", KIND_INT, "GraphicsDetailSettings", "ShadowLevel", 1, 1},
-    {"Get", "FOWLevel", KIND_INT, "GraphicsDetailSettings", "FOWLevel", 0, 0},
-    {"Get", "TerrainDetailLevel", KIND_INT, "GraphicsDetailSettings", "TerrainDetailLevel", 1, 1},
-    {"Get", "TerrainTessLevel", KIND_INT, "GraphicsDetailSettings", "TerrainTessLevel", 0, 0},
-    {"Get", "TerrainShadowQuality", KIND_INT, "GraphicsDetailSettings", "TerrainShadowQuality", 0, 0},
-    {"Get", "WaterQuality", KIND_INT, "GraphicsDetailSettings", "TerrainWaterQuality", 0, 0},
-    {"Get", "TextureQuality", KIND_INT, "GraphicsDetailSettings", "TextureQuality", 0, 0},
-    {"Get", "NumContinents", KIND_INT, "GraphicsDetailSettings", "NumberContinents", 2, 2},
-    {"Get", "VSync", KIND_BOOL, "UserSettings", "WaitForVSync", 1, 1},
-    {"Get", "MinimizeGrayTiles", KIND_BOOL, "GraphicsDetailSettings", "MinimizeGrayTiles", 0, 0},
-    {"Get", "FadeShadows", KIND_BOOL, "GraphicsDetailSettings", "FadeShadows", 1, 1},
-    {"Get", "LeaderQuality", KIND_INT, "LeaderheadSettings", "LeaderQuality", 0, 0},
+    {"Get", "HDStrategicView", KIND_BOOL, "GraphicsDetailSettings", "HDStrategicView", 0},
+    {"Get", "GPUTextureDecode", KIND_BOOL, "LeaderheadSettings", "UseGPUDecompress", 0},
+    {"Get", "OverlayLevel", KIND_INT, "GraphicsDetailSettings", "OverlayLevel", 0},
+    {"Get", "ShadowLevel", KIND_INT, "GraphicsDetailSettings", "ShadowLevel", 1},
+    {"Get", "FOWLevel", KIND_INT, "GraphicsDetailSettings", "FOWLevel", 0},
+    {"Get", "TerrainDetailLevel", KIND_INT, "GraphicsDetailSettings", "TerrainDetailLevel", 1},
+    {"Get", "TerrainTessLevel", KIND_INT, "GraphicsDetailSettings", "TerrainTessLevel", 0},
+    {"Get", "TerrainShadowQuality", KIND_INT, "GraphicsDetailSettings", "TerrainShadowQuality", 0},
+    {"Get", "WaterQuality", KIND_INT, "GraphicsDetailSettings", "TerrainWaterQuality", 0},
+    {"Get", "TextureQuality", KIND_INT, "GraphicsDetailSettings", "TextureQuality", 0},
+    {"Get", "NumContinents", KIND_INT, "GraphicsDetailSettings", "NumberContinents", 2},
+    {"Get", "VSync", KIND_BOOL, "UserSettings", "WaitForVSync", 1},
+    {"Get", "MinimizeGrayTiles", KIND_BOOL, "GraphicsDetailSettings", "MinimizeGrayTiles", 0},
+    {"Get", "FadeShadows", KIND_BOOL, "GraphicsDetailSettings", "FadeShadows", 1},
+    {"Get", "LeaderQuality", KIND_INT, "LeaderheadSettings", "LeaderQuality", 0},
     // These four are the resolution's.
-    {"Get", "AASamples", KIND_INT, "UserSettings", "MSAASamples", 1, 1},
-    {"Get", "Fullscreen", KIND_BOOL, "UserSettings", "FullScreen", 1, 1},
-    {"Get", "Resolution", KIND_INT, "UserSettings", "FSResID", -1, -1},
-    {"Get", "WindowResolutionX", KIND_INT, "UserSettings", "WindowResX", 0, 0},
-    {"Get", "WindowResolutionY", KIND_INT, "UserSettings", "WindowResY", 0, 0},
+    {"Get", "AASamples", KIND_INT, "UserSettings", "MSAASamples", 1},
+    {"Get", "Fullscreen", KIND_BOOL, "UserSettings", "FullScreen", 1},
+    {"Get", "Resolution", KIND_INT, "UserSettings", "FSResID", -1},
+    {"Get", "WindowResolutionX", KIND_INT, "UserSettings", "WindowResX", 0},
+    {"Get", "WindowResolutionY", KIND_INT, "UserSettings", "WindowResY", 0},
 };
-enum { GRAPHICS_COUNT = sizeof(s_graphics) / sizeof(s_graphics[0]), FIRST_RESOLUTION = GRAPHICS_COUNT - 5, AA = FIRST_RESOLUTION, FULLSCREEN, RESOLUTION, WINDOW_X, WINDOW_Y, GPU_DECODE = 1, MINIMIZE_GRAY_TILES = 12, FADE_SHADOWS = 13 };
+enum { GRAPHICS_COUNT = sizeof(s_graphics) / sizeof(s_graphics[0]), FIRST_RESOLUTION = GRAPHICS_COUNT - 5, AA = FIRST_RESOLUTION, FULLSCREEN, RESOLUTION, WINDOW_X, WINDOW_Y };
+enum { HD_STRATEGIC_VIEW, GPU_DECODE, OVERLAY, SHADOW, FOG, TERRAIN, TESSELLATION, TERRAIN_SHADOW, WATER, TEXTURE, CONTINENTS, VSYNC,
+    MINIMIZE_GRAY_TILES, FADE_SHADOWS, LEADERS };
 
 struct Value {
     double number = 0; // enough for every option
@@ -278,25 +280,65 @@ static int HasUserChangedGraphicsOptions(lua_State* L)
     lua_pushboolean(L, changed);
     return 1;
 }
+static bool CanDrawWith(int samples) { return (Engine::GetScreenState().card.samples & (1u << (samples & 31))) != 0; }
+static int LimitSamples(int samples)
+{
+    while (samples > 1 && !CanDrawWith(samples))
+        samples >>= 1;
+    return samples;
+}
 // The window doesn't change yet.
 static int CommitResolutionOptions(lua_State*)
 {
     Copy(FIRST_RESOLUTION, GRAPHICS_COUNT, true);
-    s_graphicsOptions[AA].now.number = s_graphicsOptions[AA].cached.number = 1; // 004b3ec0, without a graphics card
+    // f_004b3ec0
+    const int samples = Engine::GetScreenState().card.directX < 7 ? 1 : LimitSamples((int)s_graphicsOptions[AA].now.number);
+    s_graphicsOptions[AA].now.number = s_graphicsOptions[AA].cached.number = samples;
     PickSmallInterface();
     return 0;
 }
 static int SyncResolutionOptionsCache(lua_State*) { Copy(FIRST_RESOLUTION, GRAPHICS_COUNT, false); return 0; }
 static int HasUserChangedResolution(lua_State* L) { return HasChanged(L, FIRST_RESOLUTION, GRAPHICS_COUNT); }
 
-// 004b41e0
+// f_004b41e0. The level of reflections has no option.
 static int ResetDefaultGraphicsOptions(lua_State*)
 {
-    for (int i = 0; i <= AA; ++i) {
-        if (i != GPU_DECODE)
-            s_graphicsOptions[i].cached.number = s_graphics[i].reset;
-    }
-    s_graphicsInUse[GPU_DECODE] = 0;
+    static const struct { int overlay, shadow, fog, texture, terrain, tessellation, terrainShadow, water, continents, samples, leaders; } levels[] = {
+        {0, 1, 0, 0, 1, 0, 0, 0, 2, 1, 0},
+        {1, 2, 1, 1, 2, 0, 1, 0, 2, 1, 1},
+        {1, 2, 1, 1, 2, 0, 1, 0, 2, 1, 1},
+        {2, 3, 3, 1, 3, 1, 2, 1, 4, 2, 2},
+        {2, 3, 3, 1, 3, 2, 3, 2, 4, 4, 3},
+        {2, 3, 3, 1, 3, 2, 3, 2, 4, 8, 3},
+    };
+    const Engine::GraphicsCard& card = Engine::GetScreenState().card;
+    int level = card.level;
+    if (level == 6)
+        level = card.directX == 10 ? 3 : card.directX == 7 || card.directX == 9 ? 1 : 0;
+    if (card.directX < 7 && level > 1)
+        level = 1;
+    const auto& values = levels[level];
+    const auto set = [](int option, int value) { s_graphicsOptions[option].cached.number = value; };
+    set(OVERLAY, values.overlay);
+    set(SHADOW, values.shadow);
+    set(FOG, values.fog);
+    set(TEXTURE, values.texture);
+    set(TERRAIN, values.terrain);
+    set(TESSELLATION, values.tessellation);
+    set(TERRAIN_SHADOW, values.terrainShadow);
+    set(WATER, values.water);
+    set(CONTINENTS, values.continents);
+    // At level 2 the original sets the leaders that are in use, not the option.
+    if (level == 2)
+        s_graphicsInUse[LEADERS] = values.leaders;
+    else
+        set(LEADERS, values.leaders);
+    s_graphicsInUse[GPU_DECODE] = level >= 3 && !(card.flags & 4);
+    set(VSYNC, 1);
+    set(FADE_SHADOWS, 1);
+    set(HD_STRATEGIC_VIEW, 0);
+    set(MINIMIZE_GRAY_TILES, 0);
+    set(AA, LimitSamples(values.samples));
     return 0;
 }
 static int ResetDefaultGameOptions(lua_State* L)
@@ -333,10 +375,10 @@ static int GetMaxResolution(lua_State* L)
     lua_pushinteger(L, Engine::GetScreenState().desktopHeight);
     return 2;
 }
-static int IsAALevelSupported(lua_State* L) // without a graphics card, only none
+static int IsAALevelSupported(lua_State* L) // f_0076e880
 {
     const int level = lua_tointeger(L, 1);
-    lua_pushboolean(L, level == 0 || level == 1);
+    lua_pushboolean(L, level == 0 || level == 1 || CanDrawWith(level));
     return 1;
 }
 static int IsGPUTextureDecodeSupported(lua_State* L)

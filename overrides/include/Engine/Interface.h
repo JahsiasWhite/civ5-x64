@@ -643,7 +643,7 @@ public:
     int lastFrame = 0, frame = 0, columns = 1;
 };
 
-// 00795120, f_00795080, 00795040. The original waits for Windows to tell of a change; this looks when it is asked.
+// f_00795120, f_00795080, f_00795040. The original waits for Windows to tell of a change; this looks when it is asked.
 class FileWatch {
 public:
     void Start(const std::wstring& path);

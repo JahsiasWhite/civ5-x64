@@ -56,7 +56,7 @@ template <class Char> static std::vector<std::basic_string<Char>> SplitLines(con
     return lines;
 }
 
-// 004831e0. After any of the marks, even UTF-8's, the text is read as 16-bit characters, low byte first.
+// f_004831e0. After any of the marks, even UTF-8's, the text is read as 16-bit characters, low byte first.
 static std::vector<std::string> ReadLines(const std::string& bytes)
 {
     size_t start = 0;
@@ -158,7 +158,7 @@ bool IniFile::Save(const wchar_t* path)
     return !m_bChanged;
 }
 
-// 0046b580, 0046b4f0
+// f_0046b580, 0046b4f0
 void IniFile::SetSection(const char* name)
 {
     for (const auto& section : m_kSections) {

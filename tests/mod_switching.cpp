@@ -16,6 +16,8 @@ namespace Localization {
 bool Initialize(const wchar_t* icuData, Database::Connection& database, const char* languageTable, const char* language, bool localizedText);
 }
 
+extern bool g_bCacheOff_004a5850;
+
 static std::string s_log;
 static void Log(const char* text, int level) { s_log += level > 0 ? std::string(text) + "\n" : ""; }
 static void LogScript(const char* text) { Log(text, 2); }
@@ -138,8 +140,11 @@ int main(int argc, char** argv)
     Engine::OpenPackages(true);
 
     Database::Connection rules;
+    g_bCacheOff_004a5850 = true;
     if (!rules.Open(":memory:", 0x8006) || !Engine::CreateCoreDatabase(rules, output, Log) || !Engine::CreateTextDatabases(output, Log))
         return Fail("make the rules");
+    if (g_bCacheOff_004a5850)
+        return Fail("trust the saved rules again");
     Database::Connection texts((output + "/Localization-Merged.db").c_str(), 1);
     const std::string icu = game + "/Locale/icudt44l.dat";
     if (!Localization::Initialize(std::wstring(icu.begin(), icu.end()).c_str(), texts, "Languages", "en_US", true))

@@ -1,6 +1,7 @@
 // Draws the interface with DirectX 11 and the game's own shaders.
 #pragma once
 #include "Engine/InterfaceShaders.h"
+#include "Engine/LuaHost.h"
 #include "Engine/Textures.h"
 #include <d3d11.h>
 #include <wrl/client.h>
@@ -14,6 +15,8 @@ public:
 
     // `original` is CivilizationV_DX11.exe, mapped as an image; the shaders are in it. False, with a message, if it can't draw.
     bool Open(HWND window, int width, int height, int samples, bool waitsForScreen, HMODULE original, void (*log)(const char* text));
+    // For the defaults of the graphics options
+    Engine::GraphicsCard GetCard(HMODULE original);
     void AddTexture(unsigned int record, const Engine::TextureFile& file);
     void Draw(const Engine::UI::InterfaceFrame& frame);
     // False if the graphics hardware is gone.

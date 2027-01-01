@@ -1,4 +1,4 @@
-// Reads DDS files. Read from the original: 0082f580 and its table at 0082e750.
+// Reads DDS files. f_0082f580, and its table at 0082e750.
 #include "Engine/Textures.h"
 #include <algorithm>
 #include <cstdint>

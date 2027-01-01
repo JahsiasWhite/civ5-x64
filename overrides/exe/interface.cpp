@@ -437,10 +437,16 @@ static unsigned long long GetWriteTime(const std::wstring& path)
 void FileWatch::Start(const std::wstring& path)
 {
     m_path = path;
+    m_time = 0;
     Reset();
 }
 bool FileWatch::IsChanged() const { return GetWriteTime(m_path) > m_time; }
-void FileWatch::Reset() { m_time = GetWriteTime(m_path); }
+void FileWatch::Reset()
+{
+    // A file that is gone keeps its time.
+    if (const unsigned long long time = GetWriteTime(m_path))
+        m_time = time;
+}
 
 bool Context::LoadFile()
 {

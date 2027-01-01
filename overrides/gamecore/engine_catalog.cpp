@@ -253,7 +253,7 @@ private:
         return true;
     }
 
-    // 004825d0
+    // f_004825d0
     bool ReadNumber(unsigned int& value, bool swap = false)
     {
         unsigned char bytes[4];
@@ -730,7 +730,7 @@ bool HasLowLeaderTextures() { return s_pLowTextures != nullptr; }
 
 unsigned int GetLoosePriority() { return s_bLooseFirst ? PRIORITY_OVER_ARCHIVED | PRIORITY_OVER_ALL : PRIORITY_OVER_LOOSE; }
 
-// 00494360
+// f_00494360
 void AddGameFolder(const char* folder, int priority, const char* skip, const char* always)
 {
     if (!folder)
@@ -744,7 +744,7 @@ void AddGameFolder(const char* folder, int priority, const char* skip, const cha
     const std::string first = join("*.xml;*.ggxml", always);
     s_pMain->AddFolder(folder, priority, skipped.c_str(), first.c_str());
     if (s_pLowTextures)
-        s_pLowTextures->AddFolder(folder, priority | PRIORITY_KNOWN_ONLY, skipped.c_str(), first.c_str());
+        s_pLowTextures->AddFolder(folder, priority | PRIORITY_KNOWN_ONLY, nullptr, nullptr);
 }
 
 // 0049d230 up to the packages

@@ -161,7 +161,7 @@ public:
         m_akSelected.erase(end, m_akSelected.end());
         return found;
     }
-    // 0066a5f0
+    // f_0066a5f0
     void makeSelectionListDirty() override
     {
         DllGetGameContext()->ResetPathFinder();
@@ -179,7 +179,8 @@ public:
         for (const IDInfo* node = plot->HeadUnitNode(); node; node = plot->NextUnitNode(node)) {
             const Ref<ICvUnit1> unit = Own(FindUnit(*node));
             if (unit->GetID() == head->GetID())
-                m_iOriginalPlotCount = getOriginalPlotCount() + 1;
+                break;
+            m_iOriginalPlotCount = getOriginalPlotCount() + 1;
         }
         if (head->GetOwner() == Game()->GetActivePlayer())
             SendToScreens("UIPathFinderUpdate", {EventValue('L', 0, "")});
@@ -238,7 +239,7 @@ public:
             Own(DllGetGameContext()->GetMap())->UpdateSymbolVisibility();
     }
     int GetLengthSelectionList() override { return static_cast<int>(m_akSelected.size()); }
-    // 00671f70
+    // f_00671f70
     void VisuallyDeselectUnit(ICvUnit1* pUnit) override
     {
         if (pUnit && pUnit->IsSelected()) {
@@ -979,7 +980,7 @@ void EngineInterface::Reset()
     g_screenValues = ScreenValues();
     m_eLeader = NO_PLAYER;
     m_bLoadedGame = false;
-    // 00671d90
+    // f_00671d90
     m_abDirty.reset();
     m_kLastSelected = IDInfo();
     m_sTemp.clear();

@@ -320,7 +320,7 @@ FileList& FileSet::Get()
     return *m_list;
 }
 
-// 006223c0
+// f_006223c0
 void FileSet::AddPacks(const std::vector<std::string>& packs)
 {
     if (m_list)

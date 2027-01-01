@@ -136,7 +136,7 @@ private:
         LeaveCriticalSection(&m_kLock);
     }
 
-    // 00484670, 00484770
+    // 00484670, f_00484770
     void WriteLine(std::string line)
     {
         if (line.empty() || line.back() != '\n')
