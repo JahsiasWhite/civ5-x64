@@ -86,7 +86,7 @@ Known differences:
   - `UI`: all but `CompareFileTime` and the functions that only give a setting.
   - `Network`, `Matchmaking`, `Steam` and `ContentManager`: what needs a network game, Steam or installed packages.
 - Scripts find nil for these methods: `SetTextureHandle`, `SetPlot`, `SetMapSize`, `ContextPtr`'s `DestroyChild`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`,
-  `UIManager`'s for the strategic view's grid, fonts, printing and reloading, `OptionsManager.ResetTutorial`, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
+  `UIManager`'s for the strategic view's grid, fonts, printing and reloading, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
 - `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), deleting saves and replays,
   hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
@@ -95,6 +95,7 @@ Known differences:
 - Steam, the network and sound are absent: their functions answer as the original does without them.
 - The graphics options' defaults depend on the card, as in the original (`f_004b41e0`). Where nothing draws, and on the web, they are the lowest and `IsAALevelSupported` says no.
 - What the options and languages are set to lasts until the program ends; the player's files are only read.
+- The languages at the start come from `config.ini` (`f_004949a0`, `f_00493590`). Without Steam, its language counts as English, as in the original.
 - Changing the language chooses whether the larger font is used (`f_0067cb50`), but nothing draws with it yet.
 - `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
@@ -117,7 +118,7 @@ Known differences:
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read.
 - `ReplayMap` is left out and counted. A `Meter` keeps its value, but its ring isn't drawn.
 - `UIManager.GetNumPointers` is always 0: touch isn't ported.
-- In a running game, the scripts that need the map's drawing stop (see `GAPS.md`), there are no unit flags or city banners, and which tutorial messages were seen is forgotten when the program ends.
+- In a running game, the scripts that need the map's drawing stop (see `GAPS.md`), there are no unit flags or city banners, and which tutorial messages were seen or reset is forgotten when the program ends.
 - World anchors follow `Manager::SetWorldCamera`, but nothing calls it yet, and they can't be put on a hex (`f_006c5c90`). An anchor exactly between two pixels can be one pixel off, as Microsoft's library rounds differently.
 - `Manager::HandleMessage` (`00686ab0`) takes the window's messages. It has no source in civ5-decomp, so check it again when it does.
   Run against the original's code, the mouse, held keys, modals, screens, dragging and what the mouse enters and leaves gave the same results. Not sure or not there:

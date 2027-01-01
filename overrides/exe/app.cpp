@@ -64,18 +64,20 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
     m_mods->userMaps = user + "Maps";
     SetActivePackages(m_mods->GetUsualPackages());
     m_mods->AssumeUsual();
+    const LanguageChoice language = m_gameCore.readLanguages(settings);
+    GetScreenState().spokenLanguage = language.spoken;
     const std::string icu = game + "/Locale/icudt44l.dat";
     {
         // This also loads ICU's data. The texts that are used are attached to the rules.
         Database::Connection texts((databases + "/Localization-Merged.db").c_str(), SQLITE_OPEN_READONLY);
-        const bool started = Localization::Initialize(Wide(icu.c_str()).c_str(), texts, "Languages", "en_US", true);
+        const bool started = Localization::Initialize(Wide(icu.c_str()).c_str(), texts, "Languages", language.text.c_str(), language.noFallback);
         Localization::ShutdownDictionary();
         if (!started) {
             log("The texts can't be read.");
             return false;
         }
     }
-    if (!AttachTexts(*m_rules, databases, "en_US", LogError)) {
+    if (!AttachTexts(*m_rules, databases, language.text.c_str(), language.noFallback, LogError)) {
         log("The texts can't be added to the rules.");
         return false;
     }

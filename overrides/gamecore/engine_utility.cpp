@@ -9,6 +9,7 @@
 #include "game_saver.h"
 #include "hall_of_fame.h"
 #include "interface_state.h"
+#include "screen_libs.h"
 #include "screen_events.h"
 #include "turn_state.h"
 #include "../include/Engine/Packages.h"
@@ -631,9 +632,9 @@ public:
     bool SetSteamStat(ESteamStat, int32) override { return false; }
     bool IncrementSteamStat(ESteamStat) override { return false; }
     bool IncrementSteamStatAndUnlock(ESteamStat, int, EAchievement) override { return false; }
-    void SetAdvisorBadAttackInterrupt(bool) override { NotPorted("SetAdvisorBadAttackInterrupt"); }
+    void SetAdvisorBadAttackInterrupt(bool bOn) override { SetBadAttackInterrupt(bOn); }
     bool GetAdvisorBadAttackInterrupt() override { return GetGameCoreOwner().m_bAdvisorBadAttackInterrupt; }
-    void SetAdvisorCityAttackInterrupt(bool) override { NotPorted("SetAdvisorCityAttackInterrupt"); }
+    void SetAdvisorCityAttackInterrupt(bool bOn) override { SetCityAttackInterrupt(bOn); }
     bool GetAdvisorCityAttackInterrupt() override { return GetGameCoreOwner().m_bAdvisorCityAttackInterrupt; }
     int GetTutorialLevel() override { return GetGameCoreOwner().m_iAdvisorLevel; }
     void ReseatPlayer(PlayerTypes, bool) const override { NotPorted("ReseatPlayer"); }

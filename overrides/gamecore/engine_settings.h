@@ -16,5 +16,8 @@ void OpenConfig(UserConfig& config);
 void ReadHeapSizes(UserConfig& config);
 bool ReadLooseFilesFirst(UserConfig& config);
 bool ReadValidateDatabase(UserConfig& config);
+// Steam's language is its own name for it, such as "german".
+void ReadLanguages(UserConfig& config, const std::string& steam, std::string* text, std::string* spoken);
+bool ReadNoFallbackLanguage(UserConfig& config);
 void OpenLog();
 void ReadLogging(UserConfig& config);

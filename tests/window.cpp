@@ -14,6 +14,8 @@ extern "C" {
 #include "lauxlib.h"
 #include "lualib.h"
 }
+enum PlayerTypes : int; // the DLL's, for game_core.h
+#include "../overrides/gamecore/game_core.h"
 #ifdef _WIN32
 #include "../platform/win64/renderer.h"
 #include "../platform/win64/window.h"
@@ -116,6 +118,7 @@ static bool WriteSettings(const std::string& folder)
     for (const std::string& name : {folder, folder + "cache"})
         CreateDirectoryW(std::wstring(name.begin(), name.end()).c_str(), nullptr);
     std::ofstream(folder + "config.ini") << "[UserSettings]\nLastSpeed = 1\nLastDifficulty = 2\nLastMapSize = 3\n";
+    std::ofstream(folder + "UserSettings.ini") << "[TutorialSettings]\nAdvisorCityAttackInterrupt = 0\n";
     const std::string file = folder + "cache/Civ5UserHistoryDatabase.db";
     std::remove(file.c_str());
     Database::Connection history(file.c_str(), 6);
@@ -126,6 +129,8 @@ static bool WriteSettings(const std::string& folder)
         "CREATE TABLE AdvancedSettings_DisabledVictoryTypes(VictoryType);"
         "CREATE TABLE AdvancedSettings_GameOptions(Name, Value);"
         "CREATE TABLE AdvancedSettings_MapOptions(Name, Value);"
+        "CREATE TABLE AdvisorMessagesViewed(MessageName);"
+        "INSERT INTO AdvisorMessagesViewed VALUES('WINDOW_TEST');"
         "INSERT INTO AdvancedSettings VALUES(7, NULL, NULL, 'GAMESPEED_QUICK', 'ERA_MEDIEVAL', 123);"
         "INSERT INTO AdvancedSettings_Civilizations VALUES(0, 0, 'CIVILIZATION_ROME', 'Somebody', NULL, NULL, NULL, 'HANDICAP_KING');"
         "INSERT INTO AdvancedSettings_Civilizations VALUES(1, 0, NULL, NULL, NULL, NULL, NULL, 'HANDICAP_AI_DEFAULT');"
@@ -316,6 +321,21 @@ static const char* const s_player = R"(
         for i = 0, UI.GetPopupTypeCount() - 1 do known = known or UI.GetPopupTypeByIndex(i) == mine end
         same("the new type in the list", known, true)
 
+        -- The player's files say no to one of the advisor's warnings, and that one message was seen. The first game resets both.
+        if not wasReset then
+            same("warning of a bad attack", IsWarning("BadAttack"), true)
+            same("warning of a city's attack", IsWarning("CityAttack"), false)
+            same("seen message", UI.HasAdvisorMessageBeenSeen("WINDOW_TEST"), true)
+            Game.SetAdvisorBadAttackInterrupt(false)
+            same("warning that was switched off", IsWarning("BadAttack"), false)
+            OptionsManager.ResetTutorial()
+            same("warning before the options are kept", IsWarning("BadAttack"), false)
+            OptionsManager.CommitGameOptions()
+        end
+        same("warning of a bad attack after the reset", IsWarning("BadAttack"), true)
+        same("warning of a city's attack after the reset", IsWarning("CityAttack"), true)
+        same("message after the reset", UI.HasAdvisorMessageBeenSeen("WINDOW_TEST"), false)
+
         local player = Players[Game.GetActivePlayer()]
         local unit
         for other in player:Units() do unit = other break end
@@ -440,6 +460,13 @@ static void RemoveSaves(const std::string& user)
         std::remove((user + file).c_str());
 }
 
+static int IsWarning(lua_State* L)
+{
+    const GameCoreOwner& owner = GetGameCoreOwner();
+    lua_pushboolean(L, strcmp(luaL_checkstring(L, 1), "CityAttack") == 0 ? owner.m_bAdvisorCityAttackInterrupt : owner.m_bAdvisorBadAttackInterrupt);
+    return 1;
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3 && argc != 4)
@@ -474,6 +501,11 @@ int main(int argc, char** argv)
     };
     app.stereo = true;
     app.settings = std::string(argv[2]) + "/settings/";
+    CreateDirectoryW(std::wstring(app.settings.begin(), app.settings.end()).c_str(), nullptr);
+    std::ofstream(app.settings + "config.ini") << "[User Settings]\nLanguage = de_DE\nAudioLanguage = fr_FR\n";
+    const Engine::LanguageChoice language = g_gameCoreStart.readLanguages(app.settings);
+    if (language.text != "de_DE" || language.spoken != "fr_FR" || language.noFallback)
+        return Fail("read the languages");
     if (!WriteSettings(app.settings))
         return Fail("write the player's files");
     if (!CheckFileWatch(app.settings))
@@ -675,6 +707,9 @@ int main(int argc, char** argv)
             return Fail("play");
         if (ask("CountCities") < 1)
             return Fail("found a city");
+        lua_register(player, "IsWarning", IsWarning);
+        lua_pushboolean(player, game > 0);
+        lua_setglobal(player, "wasReset");
         if (ask("StartUICheck") != 1)
             return Fail("use the interface's simple functions");
         step();

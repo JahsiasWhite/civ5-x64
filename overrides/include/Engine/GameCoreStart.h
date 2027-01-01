@@ -14,8 +14,13 @@ struct GameCoreParts {
     std::string folder;   // for saved games and the like
     std::string settings; // the player's settings files, which are only read
 };
+struct LanguageChoice {
+    std::string text, spoken;
+    bool noFallback; // texts that the language doesn't have aren't shown in English
+};
 // Folders are UTF-8 and end with a slash.
 struct GameCoreStart {
+    LanguageChoice (*readLanguages)(const std::string& settings); // can be called before the start
     bool (*start)(const GameCoreParts& parts);
     void (*stop)(); // after the last script
 

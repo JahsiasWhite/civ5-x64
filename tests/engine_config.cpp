@@ -134,6 +134,35 @@ static void CheckSettings()
 #endif
 }
 
+static void CheckLanguage(const char* settings, const char* steam, const char* text, const char* spoken)
+{
+    WriteText(std::string("[User Settings]\r\n") + settings);
+    UserConfig config;
+    config.Open(g_path.c_str());
+    std::string foundText, foundSpoken;
+    ReadLanguages(config, steam, &foundText, &foundSpoken);
+    if (foundText != text || foundSpoken != spoken)
+        std::printf("%s: %s, %s\n", steam, foundText.c_str(), foundSpoken.c_str());
+    Check(foundText == text && foundSpoken == spoken, "the languages");
+}
+static void CheckLanguages()
+{
+    CheckLanguage("", "english", "en_US", "en_US");
+    CheckLanguage("Language = de_DE\r\nAudioLanguage = fr_FR\r\n", "english", "de_DE", "fr_FR");
+    CheckLanguage("SteamLanguage = german\r\nLanguage = de_DE\r\nAudioLanguage = de_DE\r\n", "english", "en_US", "en_US");
+    CheckLanguage("SteamLanguage = UseConfig\r\nLanguage = it_IT\r\n", "german", "it_IT", "en_US");
+    CheckLanguage("", "german", "de_DE", "de_DE");
+    CheckLanguage("", "japanese", "ja_JP", "en_US");
+    CheckLanguage("", "tchinese", "zh_Hant_HK", "en_US");
+    CheckLanguage("Language = de_DE\r\n", "thai", "en_US", "en_US");
+    for (const char* on : {"0", "1"}) {
+        WriteText(std::string("[User Settings]\r\nDisableFallbackLanguageSupport = ") + on + "\r\n");
+        UserConfig config;
+        config.Open(g_path.c_str());
+        Check(ReadNoFallbackLanguage(config) == (*on == '1'), "whether English is the second choice");
+    }
+}
+
 int main(int argc, char** argv)
 {
     if (argc < 2)
@@ -144,6 +173,7 @@ int main(int argc, char** argv)
     CheckNewFile();
     CheckEncodings();
     CheckSettings();
+    CheckLanguages();
     if (argc > 2) {
         const std::string real = argv[2];
         const std::string text = ReadText(std::wstring(real.begin(), real.end()).c_str());

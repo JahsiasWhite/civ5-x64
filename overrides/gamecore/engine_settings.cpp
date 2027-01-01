@@ -56,6 +56,38 @@ bool ReadValidateDatabase(UserConfig& config)
     return on;
 }
 
+// f_004949a0. What it chooses isn't kept, as the player's files are only read.
+void ReadLanguages(UserConfig& config, const std::string& steam, std::string* text, std::string* spoken)
+{
+    static const struct { const char *steam, *type; } languages[] = {
+        {"english", "en_US"}, {"french", "fr_FR"}, {"german", "de_DE"}, {"spanish", "es_ES"}, {"italian", "it_IT"},
+        {"russian", "ru_RU"}, {"japanese", "ja_JP"}, {"polish", "pl_PL"}, {"koreana", "ko_KR"}, {"tchinese", "zh_Hant_HK"},
+    };
+    std::string last;
+    config.GetString("User Settings", "SteamLanguage", &last, "The currently selected steam language", "english");
+    if (steam != last && _stricmp(last.c_str(), "useconfig") != 0) {
+        *text = "en_US";
+        for (const auto& language : languages) {
+            if (steam == language.steam)
+                *text = language.type;
+        }
+        const bool silent = *text == "ja_JP" || *text == "ko_KR" || *text == "zh_Hant_HK";
+        *spoken = silent ? "en_US" : *text;
+        return;
+    }
+    config.GetString("User Settings", "Language", text, "The currently selected language.", "en_US");
+    config.GetString("User Settings", "AudioLanguage", spoken, "The currently selected spoken language.", "en_US");
+}
+
+// f_00493590
+bool ReadNoFallbackLanguage(UserConfig& config)
+{
+    bool on = false;
+    config.GetBool("User Settings", "DisableFallbackLanguageSupport", &on,
+        "Set to 1 to disable Fall-back Language Support in the Localization System.", false);
+    return on;
+}
+
 // 004964f0, with the folder from 004776e0. The engine only does this if logging is on.
 void OpenLog()
 {

@@ -267,15 +267,18 @@ bool LoadCoreDatabase(Database::Connection& database, const std::string& cacheFo
     return Database::BinaryIO((cacheFolder + "/Civ5CoreDatabase.db").c_str()).Load(database);
 }
 
+static bool s_noFallback;
+
 // The other half of f_004a5ad0
-bool AttachTexts(Database::Connection& rules, const std::string& cacheFolder, const char* language, LogFunction log)
+bool AttachTexts(Database::Connection& rules, const std::string& cacheFolder, const char* language, bool noFallback, LogFunction log)
 {
     bool good = CreateTextDatabases(cacheFolder, log);
     Database::Results attach(nullptr);
     good &= rules.Execute(attach, "ATTACH ? AS Localization", -1);
     good &= attach.Bind(1, (cacheFolder + "/Localization-Merged.db").c_str(), true);
     good &= attach.Execute();
-    Localization::InitializeDictionary(rules, "Languages", language, true);
+    Localization::InitializeDictionary(rules, "Languages", language, noFallback);
+    s_noFallback = noFallback;
     return good;
 }
 
@@ -293,7 +296,7 @@ bool ReloadRules(Database::Connection& rules, const std::string& cacheFolder, Lo
     Localization::ShutdownDictionary();
     rules.Execute("DETACH Localization", -1);
     bool good = LoadCoreDatabase(rules, cacheFolder);
-    good &= AttachTexts(rules, cacheFolder, language.c_str(), log);
+    good &= AttachTexts(rules, cacheFolder, language.c_str(), s_noFallback, log);
     return good;
 }
 

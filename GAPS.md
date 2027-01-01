@@ -12,7 +12,7 @@ A function's source can be in another function's file: look in `decomp/modules/e
 | Resetting the graphics options leaves out the level of reflections, which no script can read | `lua_options.cpp` | `f_004b41e0`: in `decomp/` |
 | The tablet interface is always off, all other packages are on. In the game Steam decides | `app.cpp` | Needs Steam |
 | The rules come from a saved database; the original makes them again | `app.cpp` | `f_0049e690`, `f_00492b60`: in `decomp/` |
-| The menus start in English | `app.cpp` | Not looked up |
+| Steam's language counts as English, as in the original without Steam. If `config.ini` has another `SteamLanguage`, the game starts in English, unless that is `useconfig` | `app_start.cpp` | `f_004949a0`: in `decomp/`, needs Steam |
 | Let-go mouse buttons are sent in `Manager::Update`, not just before it | `interface_input.cpp` | `0049f600`: none |
 | A label flag (`0x1000000`) is copied, but its use isn't known | `Interface.h` | `006bcc60`: none |
 | Shader values at `0x54` and `0x144`, and the four picture modes, are copied, but their meaning isn't known | `Drawing.h` | The drawing functions are in `decomp/`; the answer is in the shaders |
@@ -31,6 +31,8 @@ Changed on purpose (Sticky Keys, `FrontEndPopup`, controls that go away, missing
 | `006bbaf0` | 2,121 | Drawing text; `006bf2a0` calls it |
 | `006bf2a0` | 3,591 | Drawing text |
 | `0066dc20` | 1,775 | `PlayerSummary`; only counted now |
+| `00760680` | 1,742 | The Hall of Fame's list (`UI.GetHallofFameData`) |
+| `006ac0e0` | 854 | The layout of a `Meter`'s ring; its value is kept, but the ring isn't drawn |
 | `007b58f0` | 1,534 | Switching on the packages and mods that a save needs; such a save is refused now |
 | `007b5ef0` | 1,417 | The same for a replay (`ActivateModsAndDLCForReplay`) |
 | `007d79a0` | 1,724 | Preparing the network for a game; left out, as a single player game needs none |
@@ -64,7 +66,7 @@ Nothing.
 | `004d3cc0`, in `f_004cecc0` | Its end: asking to open a file, if one is set. What sets it isn't looked up yet | Nothing |
 | `f_00494fd0`, `f_004b84f0` | Keeping the last game's settings. Reading them is ported | Leave to write the player's files |
 | `f_006cc660` | A civilization's own unit pictures | The pictures' file (`f_004fd350`) |
-| The ring of a `Meter` | Its value is kept, but it isn't drawn | Nothing |
+| `f_0068cb20`, `f_006ac440`, `f_006aca10`, `f_006accb0` | The ring of a `Meter` | `006ac0e0` |
 | `UI`'s `DeleteSavedGame`, `DeleteReplayFile` | The save, load and replay menus | Leave to remove the player's files |
 | `UI`'s leaderboards, and saves in Steam's cloud | The Hall of Fame, the save and load menus | Steam |
 | `UI`'s `HighlightCanPlacePlots`, `CenterCamera`, `AddPopupText` | The map | The map |

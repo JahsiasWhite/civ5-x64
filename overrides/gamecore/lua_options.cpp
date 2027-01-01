@@ -93,6 +93,13 @@ enum { GRAPHICS_COUNT = sizeof(s_graphics) / sizeof(s_graphics[0]), FIRST_RESOLU
 enum { HD_STRATEGIC_VIEW, GPU_DECODE, OVERLAY, SHADOW, FOG, TERRAIN, TESSELLATION, TERRAIN_SHADOW, WATER, TEXTURE, CONTINENTS, VSYNC,
     MINIMIZE_GRAY_TILES, FADE_SHADOWS, LEADERS };
 
+// Part of 004b61a0: whether the advisor warns of an attack. OptionsManager has no functions for them.
+static const OptionInfo s_interruptInfos[] = {
+    {"", "AdvisorBadAttackInterrupt", KIND_BOOL, "TutorialSettings", "AdvisorBadAttackInterrupt", 1, 1},
+    {"", "AdvisorCityAttackInterrupt", KIND_BOOL, "TutorialSettings", "AdvisorCityAttackInterrupt", 1, 1},
+};
+enum { BAD_ATTACK, CITY_ATTACK };
+
 struct Value {
     double number = 0; // enough for every option
     std::string text;
@@ -102,7 +109,7 @@ struct Option {
     const OptionInfo* info;
     Value now, cached;
 };
-static Option s_options[OPTION_COUNT], s_graphicsOptions[GRAPHICS_COUNT];
+static Option s_options[OPTION_COUNT], s_graphicsOptions[GRAPHICS_COUNT], s_interrupts[2];
 static std::string s_password, s_cachedPassword; // not read from the file
 
 static double s_graphicsInUse[GRAPHICS_COUNT]; // most only change when the game starts
@@ -134,6 +141,8 @@ static void ApplyOptions()
     owner.m_iAdvisorLevel = (int)Find("TutorialLevel").now.number;
     owner.m_iTurnsBetweenAutosave = (int)Find("TurnsBetweenAutosave").now.number;
     owner.m_iNumAutosavesKept = (int)Find("NumAutosavesKept").now.number;
+    owner.m_bAdvisorBadAttackInterrupt = s_interrupts[BAD_ATTACK].now.number != 0;
+    owner.m_bAdvisorCityAttackInterrupt = s_interrupts[CITY_ATTACK].now.number != 0;
     SetGameCoreOptions(owner);
 }
 
@@ -171,6 +180,8 @@ void ReadOptions(UserConfig& user, UserConfig& graphics)
 {
     for (int i = 0; i < OPTION_COUNT; ++i)
         Read(s_options[i], s_infos[i], user);
+    for (int i = 0; i < 2; ++i)
+        Read(s_interrupts[i], s_interruptInfos[i], user);
     for (int i = 0; i < GRAPHICS_COUNT; ++i)
         Read(s_graphicsOptions[i], s_graphics[i], graphics);
     const Engine::ScreenState& screen = Engine::GetScreenState();
@@ -181,7 +192,6 @@ void ReadOptions(UserConfig& user, UserConfig& graphics)
     }
     for (int i = 0; i < GRAPHICS_COUNT; ++i)
         s_graphicsInUse[i] = s_graphicsOptions[i].now.number;
-    user.GetString("UserSettings", "AudioLanguage", &Engine::GetScreenState().spokenLanguage, "", "en_US");
     PickSmallInterface();
     ApplyOptions();
 }
@@ -234,20 +244,45 @@ static int SetPassword(lua_State* L)
     return 0;
 }
 
-static int CommitGameOptions(lua_State*)
+// f_004b7230
+static void Commit()
 {
     for (Option& option : s_options)
+        option.now = option.cached;
+    for (Option& option : s_interrupts)
         option.now = option.cached;
     s_password = s_cachedPassword;
     PickSmallInterface();
     ApplyOptions();
-    return 0;
 }
+static int CommitGameOptions(lua_State*) { Commit(); return 0; }
 static int SyncGameOptionsCache(lua_State*)
 {
     for (Option& option : s_options)
         option.cached = option.now;
+    for (Option& option : s_interrupts)
+        option.cached = option.now;
     s_cachedPassword = s_password;
+    return 0;
+}
+
+// f_006c8d50, f_006c8d80
+static void SetInterrupt(int which, bool on)
+{
+    if (!s_interrupts[which].info)
+        return; // a program without the interface
+    s_interrupts[which].cached.number = on;
+    Commit();
+}
+void SetBadAttackInterrupt(bool on) { SetInterrupt(BAD_ATTACK, on); }
+void SetCityAttackInterrupt(bool on) { SetInterrupt(CITY_ATTACK, on); }
+
+// f_004b41c0
+static int ResetTutorial(lua_State*)
+{
+    for (Option& option : s_interrupts)
+        option.cached.number = true;
+    ForgetAdvisorMessages();
     return 0;
 }
 
@@ -354,6 +389,7 @@ static int ResetDefaultGameOptions(lua_State* L)
         option.cached.text.clear();
     }
     s_cachedPassword.clear();
+    ResetTutorial(L);
     return ResetDefaultGraphicsOptions(L);
 }
 
@@ -395,7 +431,6 @@ static void Add(lua_State* L, Option& option, const std::string& name, lua_CFunc
     lua_setfield(L, -2, name.c_str());
 }
 
-// Left out: ResetTutorial, as the list of the advice that was given isn't ported.
 int OpenOptions_0076fef0(lua_State* L)
 {
     lua_newtable(L);
@@ -417,7 +452,7 @@ int OpenOptions_0076fef0(lua_State* L)
         {"CommitGraphicsOptions", CommitGraphicsOptions}, {"SyncGraphicsOptionsCache", SyncGraphicsOptionsCache},
         {"CommitResolutionOptions", CommitResolutionOptions}, {"SyncResolutionOptionsCache", SyncResolutionOptionsCache},
         {"HasUserChangedGraphicsOptions", HasUserChangedGraphicsOptions}, {"HasUserChangedResolution", HasUserChangedResolution},
-        {"ResetDefaultGameOptions", ResetDefaultGameOptions}, {"ResetDefaultGraphicsOptions", ResetDefaultGraphicsOptions},
+        {"ResetTutorial", ResetTutorial}, {"ResetDefaultGameOptions", ResetDefaultGameOptions}, {"ResetDefaultGraphicsOptions", ResetDefaultGraphicsOptions},
         {"GetWindowResolution_Cached", GetWindowResolution}, {"SetWindowResolution_Cached", SetWindowResolution},
         {"GetMaxResolution", GetMaxResolution}, {"IsAALevelSupported", IsAALevelSupported},
         {"IsGPUTextureDecodeSupported", IsGPUTextureDecodeSupported}, {nullptr, nullptr},

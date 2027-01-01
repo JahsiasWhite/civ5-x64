@@ -451,6 +451,7 @@ CALL(QuickSave, Saves::QuickSave())
 
 // 004b8320, 004b8360. What the player saw before is only read; what they see now is forgotten at the end.
 static std::map<std::string, bool> s_messagesSeen;
+static bool s_messagesForgotten;
 static int SetAdvisorMessageHasBeenSeen(lua_State* L) { s_messagesSeen[luaL_checkstring(L, 1)] = lua_toboolean(L, 2) != 0; return 0; }
 static int HasAdvisorMessageBeenSeen(lua_State* L)
 {
@@ -459,7 +460,7 @@ static int HasAdvisorMessageBeenSeen(lua_State* L)
     if (known != s_messagesSeen.end())
         return PushBool(L, known->second);
     bool seen = false;
-    if (!GetHistoryFile().empty() && GetFileAttributesW(Wide(GetHistoryFile().c_str()).c_str()) != INVALID_FILE_ATTRIBUTES) {
+    if (!s_messagesForgotten && !GetHistoryFile().empty() && GetFileAttributesW(Wide(GetHistoryFile().c_str()).c_str()) != INVALID_FILE_ATTRIBUTES) {
         Database::Connection history(GetHistoryFile().c_str(), 1); // only to read
         Database::Results results;
         seen = history.Execute(results, "select 1 from AdvisorMessagesViewed where MessageName = ? LIMIT 1") && results.Bind(1, name)
@@ -467,6 +468,12 @@ static int HasAdvisorMessageBeenSeen(lua_State* L)
     }
     s_messagesSeen[name] = seen;
     return PushBool(L, seen);
+}
+// f_004b83f0
+void ForgetAdvisorMessages()
+{
+    s_messagesSeen.clear();
+    s_messagesForgotten = true;
 }
 
 void AddGameUI(lua_State* L)

@@ -36,6 +36,16 @@ static void GiveLibraries(lua_State* L, lua_State* thread)
     lua_register(thread, "getEndTurnTimerLength", GetEndTurnTimerLength);
 }
 
+static Engine::LanguageChoice ReadLanguages(const std::string& settings)
+{
+    UserConfig config;
+    config.Open((Wide(settings.c_str()) + L"config.ini").c_str());
+    Engine::LanguageChoice choice;
+    ReadLanguages(config, "english", &choice.text, &choice.spoken); // as the original does without Steam
+    choice.noFallback = ReadNoFallbackLanguage(config);
+    return choice;
+}
+
 static bool Start(const Engine::GameCoreParts& parts)
 {
     DllMain(nullptr, DLL_PROCESS_ATTACH, nullptr);
@@ -108,5 +118,5 @@ static bool CanLoad(const std::string& path) { return Saves::CanLoad(Wide(path.c
 static bool LoadGame(const std::string& path) { return Saves::LoadOver(Wide(path.c_str())); }
 
 const Engine::GameCoreStart g_gameCoreStart
-    = {Start, Stop, StartGame, RunMessages, EnterGameView, Finish, SelectFirstUnit, UpdateGameView, Leave, IsGridOn, PopupProcessed,
+    = {ReadLanguages, Start, Stop, StartGame, RunMessages, EnterGameView, Finish, SelectFirstUnit, UpdateGameView, Leave, IsGridOn, PopupProcessed,
         CanLoad, LoadGame};

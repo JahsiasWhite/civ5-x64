@@ -178,8 +178,8 @@ private:
 };
 
 // Attaches the texts to the rules, and starts the dictionary again with them.
-bool AttachTexts(Database::Connection& rules, const std::string& cacheFolder, const char* language, LogFunction log);
-// Loads the rules again without what packages and mods added; the saved ones are made anew first.
+bool AttachTexts(Database::Connection& rules, const std::string& cacheFolder, const char* language, bool noFallback, LogFunction log);
+// Loads the rules again, with the same language and without what packages and mods added; the saved ones are made anew first.
 bool ReloadRules(Database::Connection& rules, const std::string& cacheFolder, LogFunction log);
 
 }

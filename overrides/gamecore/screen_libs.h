@@ -20,5 +20,8 @@ void SetPreGameConfig(UserConfig* config, const std::string& history);
 void RestoreGameSetup(); // after the game has started
 // UserSettings.ini and GraphicsSettingsDX11.ini
 void ReadOptions(UserConfig& user, UserConfig& graphics);
+void SetBadAttackInterrupt(bool on);
+void SetCityAttackInterrupt(bool on);
+void ForgetAdvisorMessages(); // all count as not seen
 bool IsGridOn();
 bool ToggleOption(const char* name); // true if it is on now
