@@ -108,7 +108,7 @@ void Box::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
             if (pass.batch) {
                 pass.batch->Submit(nullptr, nullptr, 0, 0, mode);
             } else {
-                pass.queue->Push(number, pass.queue->target, mode);
+                pass.queue->Push(number, pass.queue->program, mode);
                 pass.queue->ReleaseRecord(number);
             }
         }
@@ -170,7 +170,7 @@ unsigned int Grid::MakeRecord(DrawQueue& queue) const
     record->count = 18;
     record->textureCount = 4;
     if (texture) {
-        record->textures[2] = record->textures[3] = (unsigned short)texture->index;
+        record->textures[2] = record->textures[3] = (unsigned short)texture->tiles;
         record->samplers[2] = 10;
         record->samplers[3] = 5;
     }
@@ -190,7 +190,7 @@ void Grid::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
         DrawChildren(pass, point, alpha);
     } else if (const unsigned int number = MakeRecord(*pass.queue)) {
         FillConstants(pass, point, alpha);
-        pass.queue->Push(number, pass.queue->gridTarget, mode);
+        pass.queue->Push(number, pass.queue->gridProgram, mode);
         DrawChildren(pass, point, alpha);
         pass.queue->ReleaseRecord(number);
     }
@@ -271,7 +271,7 @@ void Line::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
     if (pass.batch) {
         pass.batch->SubmitLine(corners, start, end, width, mode);
     } else {
-        pass.queue->Push(number, pass.queue->lineTarget, mode);
+        pass.queue->Push(number, pass.queue->lineProgram, mode);
         pass.queue->ReleaseRecord(number);
     }
 }

@@ -69,6 +69,7 @@
 | `interface_drawing` | Drawing pictures, grids and lines into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_00688850`, `f_00688ce0`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`, `f_008293c0`, `f_0082a900`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` were read from the original |
 | `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
 | `interface_frame` | A frame of the interface, in order, and the shaders' numbers for the cameras: `f_00682d80` (matched in civ5-decomp, but newer than `decomp/`), `f_006a56c0`, `f_0067c9f0`. The decomp's files write into 32-bit memory |
+| `texture_files` | Texture files: `0082f580` and its table at `0082e750`, read from the original, and `f_0082eb40` |
 | `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, `f_006957e0`, `f_006b01c0`, `f_006b01e0`, `f_006b4d20`, `f_006b6200`, `f_006950a0`, `f_00695220`, `f_00694f10`, `00693c60` and `00693cf0` in `f_0068b380`, `006b07a0` in `f_006a82b0`, `f_006c4f10`, part of `f_00681d00`. `00686ab0` and `0067f980` have no source and were read from the original |
 | `interface_tips` | The tip beside the mouse, and what scripts and `ToolTipType` make them from: `f_0067bba0`, `f_0067bf20`, `f_0067bf80`, `f_0067c000`, `f_0067c060`, `f_0067c1b0`, `f_0067c520`, `f_0067c5e0`, `f_0067c6b0`, `f_0067b2a0`, `f_0067b2d0`, `f_0067b2f0`, `f_006991f0`, `f_00699e70`, `f_00699950`, `f_0069a090`. The port keeps names where the original keeps their checksums |
 
@@ -95,17 +96,16 @@ Known differences:
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - Package names are always the English ones.
-- Controls put their pictures and boxes into lists of things to draw, with the same results as the original's code, and `Manager::Draw` goes through everything that is shown, but nothing puts the lists on the screen.
+- `Manager::Draw` goes through everything that is shown, with the same results as the original's code, and x64 draws it. On the web nothing draws it yet.
   It leaves out the mouse's 3D picture (`00682ba0`), the popup that is shown, the icons for yields, and the exception for an `Advisors` screen. What points to the right and up can differ in the last bits, as Microsoft's library rounds differently.
 - Text (`006bf2a0`) isn't drawn, only what is in it: this has no source.
-- The shape of a grid's nine parts and its shader (`f_006a5300`) aren't made yet, nor is the code that sets the cameras for what is drawn in the world.
+- Nothing sets the cameras for what is drawn in the world yet.
 - The option that outlines every control (`f_0067d4b0`) isn't there, and nothing sets how full a texture bar is yet.
-- Textures have no format yet (`0082f580`, which reads it, has no source), so the largest value the shader gets for them is 0. Textures split into an index and its tiles aren't read.
+- Texture files with a `DX10` header, cubes, solid textures and 16-bit colours aren't read. The original reads 16-bit colours as 32-bit ones, past the end of the file.
 - Textures stay loaded as long as the interface; the original drops those that nothing uses.
-- Nothing ends a frame yet (`f_0082bb10`), so nothing calls `DrawRecordPool::Recycle`, which gives records out again.
 - Labels have no size yet, as `006bdb20` (builds text) has no source, so a stack that holds labels is too small,
   and a button that is only text can't be clicked.
-- Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read (`0082f580` has no source).
+- Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read.
 - `ReplayMap` and `Meter` are left out and counted.
 - World anchors follow `Manager::SetWorldCamera`, but nothing calls it yet, and they can't be put on a hex (`f_006c5c90`). An anchor exactly between two pixels can be one pixel off, as Microsoft's library rounds differently.
 - `Manager::HandleMessage` (`00686ab0`) takes the window's messages. It has no source in civ5-decomp, so check it again when it does.
@@ -114,7 +114,7 @@ Known differences:
     telling the engine which key went up, and that an `Advisors` screen doesn't block the others while a setting is on that isn't identified.
   - Not compared: controls that leave the lists while they are told that the mouse enters or leaves.
   - Let-go mouse buttons are sent at the start of `Manager::Update`. The original sends them in `0049f600` just before it.
-- The window (`App`, `platform/`) shows nothing yet. Not ported: the whole screen and no frame (they need the graphics), Print Screen, the game's own mouse pointers (`f_00686250`), East Asian typing, looking for new graphics hardware (`CheckDevice`),
+- The window (`App`, `platform/`). Not ported: the whole screen and no frame (they need the graphics), Print Screen, the game's own mouse pointers (`f_00686250`), East Asian typing, looking for new graphics hardware (`CheckDevice`),
   hiding the pointer while starting, running only once (`f_004a1050`), and keyboard shortcuts and dialogs in the loop (`f_00469f70`).
   Sticky Keys and Mouse Keys stay on: the original turns them off in Windows while it is in front (`f_0046a480`).
 - Edit boxes take typing, read from the original, but a click or key can't move the cursor to a place in the text, as that needs its size. Clicks make no sound.

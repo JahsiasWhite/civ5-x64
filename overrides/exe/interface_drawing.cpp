@@ -194,11 +194,11 @@ void DrawBatch::SubmitLine(const LineVertex* vertices, const Vec2& start, const 
 }
 
 // 00832e00
-void DrawQueue::Push(unsigned int record, int entryTarget, short flags)
+void DrawQueue::Push(unsigned int record, int entryProgram, short flags)
 {
     Entry entry;
     entry.record = record;
-    entry.target = entryTarget;
+    entry.program = entryProgram;
     entry.flags = flags;
     entry.offset = constants.LastOffset();
     entry.size = constants.LastSize();
@@ -298,17 +298,17 @@ void Picture::FillPlace(PictureConstants& constants, const Vec2& place) const
 
 static bool FillSource(PictureConstants::Source& source, const Texture& texture)
 {
-    const TextureRecord* const tiles = GetTextureRecord(texture.tiles);
     const TextureRecord* const index = GetTextureRecord(texture.index);
-    if (!tiles || !index)
+    const TextureRecord* const tiles = GetTextureRecord(texture.tiles);
+    if (!index || !tiles)
         return false;
     source.tileSize = texture.tileSize;
     // The processor only looks at the last five bits of a shift, so formats with 32 bits or more give 0.
-    source.maximum = (float)(int)((1u << (GetFlag82ee30(tiles->format) & 31)) - 1);
-    source.tilesWidth = (float)tiles->width;
-    source.tilesHeight = (float)tiles->height;
+    source.maximum = (float)(int)((1u << (GetFlag82ee30(index->format) & 31)) - 1);
     source.indexWidth = (float)index->width;
     source.indexHeight = (float)index->height;
+    source.tilesWidth = (float)tiles->width;
+    source.tilesHeight = (float)tiles->height;
     return true;
 }
 
@@ -392,8 +392,8 @@ unsigned int Picture::MakeRecord(DrawQueue& queue) const
     made->count = 2;
     made->textureCount = 2;
     if (texture) {
-        made->textures[0] = (unsigned short)texture->tiles;
-        made->textures[1] = (unsigned short)texture->index;
+        made->textures[0] = (unsigned short)texture->index;
+        made->textures[1] = (unsigned short)texture->tiles;
         made->samplers[0] = made->samplers[1] = (short)sampler;
     } else if (record) {
         made->textures[1] = (unsigned short)record;
@@ -401,8 +401,8 @@ unsigned int Picture::MakeRecord(DrawQueue& queue) const
     }
     if (mask) {
         made->textureCount = 4;
-        made->textures[2] = (unsigned short)mask->tiles;
-        made->textures[3] = (unsigned short)mask->index;
+        made->textures[2] = (unsigned short)mask->index;
+        made->textures[3] = (unsigned short)mask->tiles;
         made->samplers[2] = made->samplers[3] = (short)sampler;
     }
     return number;
@@ -414,7 +414,7 @@ void Picture::Push(DrawQueue& queue, PictureConstants& constants, short flags) c
     const unsigned int number = MakeRecord(queue);
     if (number == 0 || !FillSources(constants))
         return;
-    queue.Push(number, queue.target, flags);
+    queue.Push(number, queue.program, flags);
     queue.ReleaseRecord(number);
 }
 

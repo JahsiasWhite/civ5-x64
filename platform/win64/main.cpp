@@ -1,5 +1,6 @@
-// The game on Windows. Nothing is drawn yet: it prints which screen is open.
+// The game on Windows. It also prints which screen is open, as text isn't drawn yet.
 // usage: civ5 [<game folder> <databases folder>]
+#include "renderer.h"
 #include "window.h"
 #include "Engine/App.h"
 #include <cstdio>
@@ -60,11 +61,22 @@ int main(int argc, char** argv)
     char settings[3 * MAX_PATH];
     WideCharToMultiByte(CP_UTF8, 0, GetSettingsFolder().c_str(), -1, settings, sizeof(settings), nullptr, nullptr);
     app.settings = settings;
+    // f_00493630
+    Renderer renderer;
+    if (!renderer.Open(window.GetHandle(), size.cx, size.cy, ReadSetting(graphics, L"UserSettings", L"MSAASamples", 0),
+            ReadSetting(graphics, L"UserSettings", L"WaitForVSync", 0) != 0, original, Print))
+        return Fail("FAILED: start DirectX 11");
+    app.textureHandler = [&renderer](unsigned int record, const Engine::TextureFile& file) { renderer.AddTexture(record, file); };
     if (!app.Open(game, databases, size.cx, size.cy, Print))
         return Fail("FAILED: open the main menu");
     app.GetInterface()->captureHandler = [&window](bool capture) { window.CaptureMouse(capture); };
     window.SetKeepsMouse(ReadSetting(L"UserSettings.ini", L"GameSettings", L"BindMouse", 0) == 2);
     app.screenHandler = [](const std::string& name) { Print(("Screen: " + name).c_str()); };
-    Print("The main menu is there, but not drawn.");
-    return window.Run();
+    return window.Run([&] {
+        renderer.Draw(app.Draw());
+        if (renderer.Present())
+            return true;
+        Print("The graphics hardware stopped working.");
+        return false;
+    });
 }

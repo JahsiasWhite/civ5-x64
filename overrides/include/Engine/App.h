@@ -24,6 +24,12 @@ public:
     // One frame; the time is in milliseconds. False when the game is over.
     bool Update(unsigned int now);
 
+    // Everything that is shown, in order. Valid until the next call.
+    const UI::InterfaceFrame& Draw();
+
+    // Gets each texture that is read. Set it before Open.
+    std::function<void(unsigned int record, const TextureFile& file)> textureHandler;
+
     // The player's settings; they are for before Open.
     bool autoSmallInterface = true, smallInterface = false;
     std::string settings; // the folder of the player's settings files, with a slash at the end
@@ -45,6 +51,8 @@ private:
     std::unique_ptr<UI::Manager> m_interface;
     UI::Context* m_front = nullptr;
     std::string m_screen;
+    UI::DrawQueue m_queue, m_worldQueue;
+    UI::InterfaceFrame m_frame;
     unsigned int m_last = 0;
     bool m_started = false, m_finished = false, m_coreStarted = false;
 };

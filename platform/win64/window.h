@@ -2,6 +2,7 @@
 #pragma once
 #include "Engine/LuaHost.h"
 #include <windows.h>
+#include <functional>
 #include <vector>
 
 namespace Engine { class App; }
@@ -18,8 +19,8 @@ public:
     // Keeps the mouse inside.
     void SetKeepsMouse(bool keeps);
     void CaptureMouse(bool capture);
-    // Runs the game until it is over.
-    int Run();
+    // Runs the game until it is over, and draws after each step. Drawing that fails ends it.
+    int Run(const std::function<bool()>& draw);
 
     HWND GetHandle() const { return m_window; }
     // Inside the frame

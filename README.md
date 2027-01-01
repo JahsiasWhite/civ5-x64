@@ -2,7 +2,7 @@
 
 Native x64 and browser builds of Civilization V, made from the source in
 [civ5-decomp](https://github.com/JahsiasWhite/civ5-decomp). Early days: the database, text and
-Lua code run, and the engine starts a new game, plays its turns, and saves and loads it: the other civilizations found cities, fight and trade. The menus run in a window and answer the mouse and keyboard, but nothing is drawn yet.
+Lua code run, and the engine starts a new game, plays its turns, and saves and loads it: the other civilizations found cities, fight and trade. The menus run in a window and answer the mouse and keyboard. On x64 they are drawn, still without text.
 
 You need your own copy of the game. No game files are, or will be, in this repo.
 
@@ -16,7 +16,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Gameplay DLL | Source released by Firaxis | 🟡 Reads all the rules; starts a new game with a map, civilizations, city states and first units; plays turns; reads and saves map files; saves and loads single player games | 🟡 Same as x64 |
 | Lua | 5.1.5 with small changes | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions, and the menus' scripts; what needs a running game, multiplayer or Steam is missing | 🟡 Same as x64 |
 | Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, start the gameplay DLL, start a new game, run its turns, save and load it, its Lua, files, `.fpk` archives, expansions and DLC, logs and `config.ini`, and to switch mods; opens the menus' screens and reads the fonts, without drawing | 🟡 Same as x64 |
-| Renderer | Part of the engine | 🟡 Interface controls are prepared for drawing, without text; nothing is on screen | 🟡 Same as x64 |
+| Renderer | Part of the engine | 🟡 DirectX 11 draws the menus with the game's own shaders and textures, without text | 🟡 Menus are prepared for drawing; nothing is on screen |
 | Window and input | Part of the engine | 🟡 Clicks open the menus' screens, and search and number boxes take typing; only in a window | 🟡 Same as x64 |
 | Audio, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 
@@ -38,7 +38,7 @@ ctest --preset win64
 build\win64\civ5.exe
 ```
 
-The last command opens the game's window. It is black for now, and prints which screen is open. Closing it opens the game's question, which can't be seen yet: press Ctrl+C in the terminal instead. `ctest` makes the databases it needs.
+The last command opens the game's window. Its menus have no text yet, so it prints which screen is open. Closing it opens the game's question, whose buttons have no text either: press Ctrl+C in the terminal instead. `ctest` makes the databases it needs.
 
 With the game installed, `ctest` also builds the rules and text databases, reads the map scripts' options, checks how a saved one counts as up to date, starts the gameplay DLL with them, starts a new game, plays 100 turns and ends it, saves a game, loads it and checks that it goes on the same, runs a map script, switches a scenario on and off, reads the fonts, lays out the main menu, clicks through its screens, loads and saves every map, checks its packages and which files they replace, and checks the text code against
 the original's answers. If the game isn't found, set `CIV5_GAME_DIR`; without it, the engine is skipped.

@@ -80,6 +80,7 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
 
     m_interface.reset(new UI::Manager(width, height, m_rules.get(), log));
     m_interface->scripts = m_lua.get();
+    m_interface->textureHandler = textureHandler;
     m_interface->smallInterface = smallInterface;
     m_interface->autoSmallInterface = autoSmallInterface;
     m_interface->SetScreenSize(width, height);
@@ -133,6 +134,20 @@ bool App::HandleMessage(unsigned int message, int wide, int extra)
         return true;
     }
     return false;
+}
+
+// f_00682d80, f_0082bb10
+const UI::InterfaceFrame& App::Draw()
+{
+    m_worldQueue.pool = m_queue.pool;
+    m_queue.world = &m_worldQueue;
+    for (UI::DrawQueue* queue : {&m_queue, &m_worldQueue}) {
+        queue->entries.clear();
+        queue->constants.bytes.clear();
+    }
+    m_queue.pool->Recycle();
+    m_interface->Draw(0, m_queue, &m_frame);
+    return m_frame;
 }
 
 const UI::Control* App::GetTopScreen() const

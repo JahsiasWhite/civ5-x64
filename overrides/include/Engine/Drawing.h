@@ -1,4 +1,4 @@
-// The interface's pictures and the lists of things to draw that they go into. Nothing puts the lists on the screen yet.
+// The interface's pictures and the lists of things to draw that they go into.
 #pragma once
 #include <deque>
 #include <memory>
@@ -40,7 +40,7 @@ struct Texture {
     std::string file;
     int width = 0, height = 0;
     // Records. A split texture has tiles and an index of them; for any other both are the same.
-    unsigned int tiles = 0, index = 0;
+    unsigned int index = 0, tiles = 0;
     float tileSize = 0; // 0 if it isn't split
 };
 
@@ -48,9 +48,9 @@ struct Texture {
 struct PictureConstants {
     struct Source {
         float tileSize, unused04[3];
-        float maximum, unused14[3]; // the largest value in the tiles' format
-        float tilesWidth, tilesHeight, unused28[2];
-        float indexWidth, indexHeight, unused38[2];
+        float maximum, unused14[3]; // the largest value in the index's format
+        float indexWidth, indexHeight, unused28[2];
+        float tilesWidth, tilesHeight, unused38[2];
     };
     float width, height, x, y;
     float textureWidth, textureHeight, textureX, textureY; // parts of the whole texture
@@ -203,30 +203,34 @@ struct DrawRecordPool {
     void Recycle();
 };
 
+// The renderer's programs, numbered as the original's kinds of shaders, and its shapes
+enum { GRID_PROGRAM = 58, PICTURE_PROGRAM = 65, LINE_PROGRAM = 80 };
+enum { SQUARE = 1, GRID_SQUARES = 2 };
+
 // Pictures and grids to draw one at a time, in order.
 class DrawQueue {
 public:
     struct Entry {
         unsigned int record = 0;
-        int target = 0;
-        short flags = 0;
+        int program = 0;
+        short flags = 0; // the program's pair of shaders
         unsigned int offset = 0; // of the constants
         unsigned short size = 0;
     };
 
     // Uses what was put there last.
-    void Push(unsigned int record, int target, short flags);
+    void Push(unsigned int record, int program, short flags);
     // 0 if there is no room for more. It starts with one user.
     unsigned int AcquireRecord(DrawRecord** record, short type);
     // Returns how many users are left.
     int ReleaseRecord(unsigned int number);
 
-    int target = 0;
-    int indices = 0, vertices = 0; // of the shape that all pictures share
+    int program = PICTURE_PROGRAM;
+    int indices = SQUARE, vertices = SQUARE; // of the shape that all pictures share
     // The same for grids
-    int gridTarget = 0;
-    int gridIndices = 0, gridVertices = 0;
-    int lineTarget = 0;
+    int gridProgram = GRID_PROGRAM;
+    int gridIndices = GRID_SQUARES, gridVertices = GRID_SQUARES;
+    int lineProgram = LINE_PROGRAM;
 
     ConstantsBuffer constants;
     std::vector<Entry> entries;
@@ -254,9 +258,8 @@ struct InterfaceFrame {
         const DrawQueue* queue;
         int target; // what to draw on
         size_t first, end;
-        // For the renderer; what these mean isn't known.
-        int unknown40 = 8, unknown44 = 9;
-        float unknown70 = 1;
+        int blend = 8, raster = 9; // the renderer's numbers
+        float clearDepth = 1; // not used: nothing is cleared
     };
     CameraConstants pictures, text, grids;
     float lines[4][4] = {}; // only the screen's

@@ -1,9 +1,11 @@
-// Opens the main menu and clicks its screens open. On x64 the messages go through a real window that isn't shown.
-// usage: window <game folder> <databases folder>
+// Opens the main menu and clicks its screens open. On x64 the messages go through a real window that isn't shown, and
+// each screen is drawn.
+// usage: window <game folder> <databases folder> [<folder for pictures of the screens>]
 #include "Engine/App.h"
 #include <cstdio>
 #include <cstring>
 #ifdef _WIN32
+#include "../platform/win64/renderer.h"
 #include "../platform/win64/window.h"
 #endif
 
@@ -18,10 +20,36 @@ static int Fail(const std::string& what)
     return 1;
 }
 
+#ifdef _WIN32
+static bool SavePicture(const std::string& file, const std::vector<unsigned char>& pixels, int width, int height)
+{
+    BITMAPFILEHEADER header = {};
+    header.bfType = 0x4d42;
+    header.bfOffBits = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
+    header.bfSize = header.bfOffBits + (DWORD)pixels.size();
+    BITMAPINFOHEADER picture = {};
+    picture.biSize = sizeof(picture);
+    picture.biWidth = width;
+    picture.biHeight = -height;
+    picture.biPlanes = 1;
+    picture.biBitCount = 32;
+    std::vector<unsigned char> swapped(pixels);
+    for (size_t i = 0; i < swapped.size(); i += 4)
+        std::swap(swapped[i], swapped[i + 2]);
+    FILE* const out = std::fopen(file.c_str(), "wb");
+    if (!out)
+        return false;
+    std::fwrite(&header, sizeof(header), 1, out);
+    std::fwrite(&picture, sizeof(picture), 1, out);
+    std::fwrite(swapped.data(), 1, swapped.size(), out);
+    return std::fclose(out) == 0;
+}
+#endif
+
 int main(int argc, char** argv)
 {
-    if (argc != 3)
-        return Fail("usage: window <game folder> <databases folder>");
+    if (argc != 3 && argc != 4)
+        return Fail("usage: window <game folder> <databases folder> [<folder for pictures of the screens>]");
     Engine::App app(g_gameCoreStart);
     int width = 1024, height = 768;
 #ifdef _WIN32
@@ -30,6 +58,11 @@ int main(int argc, char** argv)
         return Fail("make the window");
     width = window.GetSize().cx;
     height = window.GetSize().cy;
+    const HMODULE original = LoadLibraryExA((std::string(argv[1]) + "/CivilizationV_DX11.exe").c_str(), nullptr, LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+    Renderer renderer;
+    if (!renderer.Open(window.GetHandle(), width, height, 1, false, original, Log))
+        return Fail("start DirectX 11");
+    app.textureHandler = [&](unsigned int record, const Engine::TextureFile& file) { renderer.AddTexture(record, file); };
     const auto send = [&](unsigned int message, int wide, int extra) { PostMessageW(window.GetHandle(), message, wide, extra); };
 #else
     const auto send = [&](unsigned int message, int wide, int extra) { app.HandleMessage(message, wide, extra); };
@@ -101,11 +134,26 @@ int main(int argc, char** argv)
         {"OtherButton", "OtherMenu"}, {"CreditsButton", "Credits"}, {"BackButton", "OtherMenu"}, {"ViewReplaysButton", "LoadReplayMenu"}, {"BackButton", "OtherMenu"},
         {"CivilopediaButton", "CivilopediaScreen"}, {"SearchEditBox", "CivilopediaScreen"},
     };
+    int number = 0;
     for (const auto& next : steps) {
         if (*next.button && !click(next.button))
             return Fail(std::string("no ") + next.button + " in " + getName());
         if (getName() != next.screen)
             return Fail(std::string("click ") + next.button + ": the screen is " + getName());
+#ifdef _WIN32
+        std::vector<unsigned char> pixels;
+        renderer.Draw(app.Draw());
+        if (!renderer.ReadPixels(&pixels))
+            return Fail(std::string("draw ") + next.screen);
+        size_t drawn = 0; // pixels that aren't as they were cleared
+        for (size_t i = 0; i < pixels.size(); i += 4)
+            drawn += pixels[i] != 51 || pixels[i + 1] != 51 || pixels[i + 2] != 51;
+        if (drawn < pixels.size() / 4 / 2)
+            return Fail(std::string("draw more of ") + next.screen);
+        if (argc == 4 && !SavePicture(std::string(argv[3]) + "/" + std::to_string(number) + next.screen + ".bmp", pixels, width, height))
+            return Fail("save a picture");
+#endif
+        ++number;
     }
 
     // What is typed goes to the box, and Return ends it.
@@ -128,6 +176,8 @@ int main(int argc, char** argv)
     if (!click("ExitButton") || !running || !click("Yes") || running)
         return Fail("end the game");
     for (const std::string& line : s_log) {
+        if (line.find("DirectX") != std::string::npos)
+            return Fail("draw without errors");
         if (line.find("Runtime Error") != std::string::npos || line.find("could not be called") != std::string::npos)
             return Fail("run the scripts without errors");
     }

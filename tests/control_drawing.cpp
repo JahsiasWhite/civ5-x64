@@ -273,7 +273,7 @@ static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
     for (; entries < queue.entries.size(); ++entries) {
         const DrawQueue::Entry& entry = queue.entries[entries];
         const DrawRecord& record = queue.pool->records[entry.record];
-        Print("entry %u %d %d %u %d", entry.record, entry.target, entry.flags, entry.offset, entry.size);
+        Print("entry %u %d %d %u %d", entry.record, entry.program, entry.flags, entry.offset, entry.size);
         Print(" record %d %d %d %d", record.type, record.indices, record.vertices, record.count);
         for (int i = 0; i < 4; ++i)
             Print(" %d,%d", record.textures[i], record.samplers[i]);
@@ -309,7 +309,7 @@ static void PrintFrame(const Manager& manager, DrawQueue& queue)
     PrintFloats(frame.lines, 16);
     Print("\n");
     for (const InterfaceFrame::Batch& batch : frame.batches)
-        Print("batch %d on %d as %d %d %g from %d to %d\n", batch.queue == &queue, batch.target, batch.unknown40, batch.unknown44, batch.unknown70, (int)batch.first, (int)batch.end);
+        Print("batch %d on %d as %d %d %g from %d to %d\n", batch.queue == &queue, batch.target, batch.blend, batch.raster, batch.clearDepth, (int)batch.first, (int)batch.end);
     PrintQueue(queue, constants, entries);
     if (queue.world) {
         Print("in the world\n");
@@ -790,21 +790,21 @@ int main(int argc, char** argv)
     DrawBatch batch;
     DrawQueue queue;
     batch.owner = 77;
-    queue.target = 88;
+    queue.program = 88;
     queue.indices = 99;
     queue.vertices = 111;
     DrawQueue worldQueue;
     worldQueue.pool = queue.pool;
     queue.world = &worldQueue;
-    worldQueue.target = 88;
+    worldQueue.program = 88;
     worldQueue.indices = 99;
     worldQueue.vertices = 111;
-    worldQueue.gridTarget = 33;
+    worldQueue.gridProgram = 33;
     worldQueue.gridIndices = 44;
     worldQueue.gridVertices = 55;
-    worldQueue.lineTarget = 66;
-    queue.gridTarget = 33;
-    queue.lineTarget = 66;
+    worldQueue.lineProgram = 66;
+    queue.gridProgram = 33;
+    queue.lineProgram = 66;
     queue.gridIndices = 44;
     queue.gridVertices = 55;
     std::vector<Control*>& controls = s_controls;
@@ -821,8 +821,8 @@ int main(int argc, char** argv)
             Texture texture;
             texture.width = ReadInt();
             texture.height = ReadInt();
-            texture.tiles = ReadInt();
             texture.index = ReadInt();
+            texture.tiles = ReadInt();
             texture.tileSize = ReadFloat();
             texture.file = "t" + std::to_string(s_textures.size());
             s_textures.push_back(texture);

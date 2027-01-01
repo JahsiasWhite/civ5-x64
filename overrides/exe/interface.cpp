@@ -317,8 +317,25 @@ bool Manager::FindColorSet(const std::string& name, ColorSet* set) const
 static const char s_missingTexture[] = "Assets/UI/MissingTexture.dds";
 const Texture* Manager::LoadMissingTexture() { return LoadTexture(s_missingTexture); }
 
-// 00685de0: only the size, from the file's header. Textures split into an index and its tiles, which the interface has
-// none of, aren't handled.
+static bool ReadTexture(const std::string& file, TextureFile* read)
+{
+    std::string data;
+    return ReadGameFile(file.c_str(), data) && ReadTextureFile(std::move(data), read);
+}
+
+unsigned int Manager::KeepTexture(const TextureFile& file) const
+{
+    TextureRecord record;
+    record.width = file.width;
+    record.height = file.height;
+    record.format = file.format;
+    const unsigned int number = AddTextureRecord(record);
+    if (textureHandler)
+        textureHandler(number, file);
+    return number;
+}
+
+// 00685de0
 const Texture* Manager::LoadTexture(const char* file)
 {
     if (!*file)
@@ -326,22 +343,25 @@ const Texture* Manager::LoadTexture(const char* file)
     const auto known = m_textures.find(file);
     if (known != m_textures.end())
         return &known->second;
-    std::string data;
-    if (!ReadGameFile(file, data) || data.size() < 128 || data.compare(0, 4, "DDS ") != 0) {
-        Log(std::string("Unable to load texture [") + file + "]");
-        return std::strcmp(file, s_missingTexture) == 0 ? nullptr : LoadMissingTexture();
+    const std::string path = file;
+    TextureFile read, index;
+    if (!ReadTexture(path, &read)) {
+        Log("Unable to load texture [" + path + "]");
+        return path == s_missingTexture ? nullptr : LoadMissingTexture();
     }
-    int size[2]; // height, width
-    std::memcpy(size, data.data() + 12, sizeof(size));
-    Texture& texture = m_textures[file];
-    texture.file = file;
-    texture.width = size[1];
-    texture.height = size[0];
-    // The format is missing: 0082f580, which reads it, has no source.
-    TextureRecord record;
-    record.width = size[1];
-    record.height = size[0];
-    texture.tiles = texture.index = AddTextureRecord(record);
+    Texture& texture = m_textures[path];
+    texture.file = path;
+    texture.width = (int)read.width;
+    texture.height = (int)read.height;
+    texture.index = texture.tiles = KeepTexture(read);
+    texture.tileSize = (float)(int)read.tileSize;
+    const size_t slash = path.find_last_of("/\\"), dot = path.find_last_of('.');
+    const size_t end = dot == std::string::npos || (slash != std::string::npos && dot < slash) ? path.size() : dot;
+    if (read.tileSize && ReadTexture(path.substr(0, end) + "-index" + path.substr(end), &index)) {
+        texture.index = KeepTexture(index);
+        texture.width = (int)(index.width * read.tileSize);
+        texture.height = (int)(index.height * read.tileSize);
+    }
     return &texture;
 }
 

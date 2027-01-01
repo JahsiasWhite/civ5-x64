@@ -87,7 +87,7 @@ int main(int argc, char** argv)
     DrawBatch batch;
     DrawQueue queue;
     batch.owner = 77;
-    queue.target = 88;
+    queue.program = 88;
     queue.indices = 99;
     queue.vertices = 111;
     Picture picture;
@@ -106,8 +106,8 @@ int main(int argc, char** argv)
             Texture texture;
             texture.width = ReadInt();
             texture.height = ReadInt();
-            texture.tiles = ReadInt();
             texture.index = ReadInt();
+            texture.tiles = ReadInt();
             texture.tileSize = ReadFloat();
             s_textures.push_back(texture);
         } else if (what == "view") {
@@ -208,7 +208,7 @@ int main(int argc, char** argv)
                 Print(" %d users %d", record.textureCount, queue.pool->users.back());
                 if (queue.entries.size() > entries) {
                     const DrawQueue::Entry& entry = queue.entries.back();
-                    Print(" entry %u %d %d %u %d", entry.record, entry.target, entry.flags, entry.offset, entry.size);
+                    Print(" entry %u %d %d %u %d", entry.record, entry.program, entry.flags, entry.offset, entry.size);
                 }
             }
             Print("\n");

@@ -2,6 +2,7 @@
 #pragma once
 #include "../../exe/art_xml.h"
 #include "Drawing.h"
+#include "Textures.h"
 #include <functional>
 #include <map>
 #include <memory>
@@ -823,6 +824,8 @@ public:
     // Null without a name. For a file that can't be read, the one that stands for missing ones.
     const Texture* LoadTexture(const char* file);
     const Texture* LoadMissingTexture();
+    // Gets each file that is read, with the number of its record.
+    std::function<void(unsigned int record, const TextureFile& file)> textureHandler;
     // One that is already read
     void AddTexture(const Texture& texture) { m_textures[texture.file] = texture; }
     // Shows a screen. It is drawn before the others, and gets input before them.
@@ -949,6 +952,7 @@ private:
     XmlDocument_004fed30 m_styles;
     ColorFile m_colors;
     std::map<Rank, ColorFile> m_skinColors;
+    unsigned int KeepTexture(const TextureFile& file) const;
     std::map<std::string, Texture> m_textures;
     std::map<std::string, int> m_missing;
 };

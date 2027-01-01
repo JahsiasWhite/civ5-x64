@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <tuple>
 #include "Engine/App.h"
-#include <dwmapi.h>
 
 static Window* s_window;
 
@@ -137,7 +136,7 @@ bool Window::HandleMessage(HWND window, UINT message, WPARAM wide, LPARAM extra)
 }
 
 // f_00469f70
-int Window::Run()
+int Window::Run(const std::function<bool()>& draw)
 {
     MSG message;
     do {
@@ -153,10 +152,7 @@ int Window::Run()
         }
         if (m_closed)
             continue;
-        if (m_app.Update(GetTickCount())) {
-            // Drawing waits for the screen in the original.
-            DwmFlush();
-        } else {
+        if (!m_app.Update(GetTickCount()) || !draw()) {
             m_closed = true;
             DestroyWindow(m_window);
             PostQuitMessage(0);
