@@ -76,7 +76,8 @@ It reads the installed game through the local server, which only this computer c
 
 ## Rules
 
-- Do everything the way the game does. Never invent a format or a shortcut; what has no source is left out and listed.
+- Do everything the way the game does. Never invent a format or a shortcut; what has no source is left out and listed in [GAPS.md](GAPS.md).
+- Update `GAPS.md` with every change that fills or finds a gap.
 - Use the decomp's file unless it can't work here. If it can't, add an override and list it.
 - A fix that still matches the original bytes belongs in civ5-decomp.
 - Shared code stays out of `platform/`.

@@ -63,7 +63,7 @@ static void FindAxes(const Matrix& view, const Matrix& projection, Vec3* right, 
     }
 }
 
-// f_00682d80, f_006a56c0. Left out: the mouse's picture and the yields' icons.
+// f_00682d80, f_006a56c0. Left out: the mouse's picture, the yields' icons and a screen that only a running game has.
 void Manager::Draw(int target, DrawQueue& queue, InterfaceFrame* frame) const
 {
     const float pixelInWorld = 0.15f;
