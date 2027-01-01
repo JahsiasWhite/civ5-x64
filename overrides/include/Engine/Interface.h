@@ -841,6 +841,11 @@ public:
     void SetWorldCamera(const WorldCamera& camera);
     const WorldCamera& GetWorldCamera() const { return m_worldCamera; }
     bool hideWorldAnchors = false;
+    bool showBounds = false; // outlines every control, to look for mistakes
+    std::unique_ptr<Box> boundsEdge; // draws them
+    // Whether the language needs the larger font
+    bool extendedFont = false;
+    void ReadExtendedFont(const Database::Connection& rules);
     std::vector<WorldAnchor*> worldAnchors; // those that are laid out
 
     // Fits what fills the screen to its new size.

@@ -291,6 +291,8 @@ static void PopAllInterrupts(Manager& m) { m.PopAllInterrupts(); }
 static void QueuePopup(Manager& m, Context* control, unsigned int priority) { m.QueuePopup(control, priority); }
 static void DequeuePopup(Manager& m, Context* control) { m.DequeuePopup(control); }
 static void SetHideWorldAnchors(Manager& m, bool hide) { m.hideWorldAnchors = hide; }
+static void SetDrawControlBounds(Manager& m, bool show) { m.showBounds = show; }
+static bool IsExtendedFont(Manager& m) { return m.extendedFont; }
 static int GetVisibleNamedContext(lua_State* L)
 {
     Context* const found = Manager::Get().GetVisibleNamedContext(lua_tostring(L, 2));
@@ -315,7 +317,8 @@ static const Method s_managerMethods[] = {
     {"UIManager::GetShift", Bind<IsHeld<Manager::HELD_SHIFT>>}, {"UIManager::SetUICursor", Bind<SetUICursor>}, {"UIManager::PushModal", PushModal},
     {"UIManager::PopModal", Bind<PopModal>}, {"UIManager::IsModal", Bind<IsModal>}, {"UIManager::IsTopModal", Bind<IsTopModal>},
     {"UIManager::PopAllInterrupts", Bind<PopAllInterrupts>}, {"UIManager::QueuePopup", Bind<QueuePopup>}, {"UIManager::DequeuePopup", Bind<DequeuePopup>},
-    {"UIManager::SetHideWorldAnchors", Bind<SetHideWorldAnchors>}, {"UIManager::GetVisibleNamedContext", GetVisibleNamedContext},
+    {"UIManager::SetHideWorldAnchors", Bind<SetHideWorldAnchors>}, {"UIManager::SetDrawControlBounds", Bind<SetDrawControlBounds>},
+    {"UIManager::IsExtendedFont", Bind<IsExtendedFont>}, {"UIManager::GetVisibleNamedContext", GetVisibleNamedContext},
     {"UIManager::GetNamedContextCount", Bind<CountNamedContexts>}, {"UIManager::GetNamedContextByIndex", GetNamedContextByIndex}, {nullptr, nullptr},
 };
 static const ScriptType s_manager = {"UIManager", nullptr, s_managerMethods};

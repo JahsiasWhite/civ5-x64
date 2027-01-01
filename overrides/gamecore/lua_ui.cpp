@@ -124,9 +124,8 @@ static int SaveFileList(lua_State* L)
         if (automatic) {
             AddSaves(L, count, L"Saves\\multi\\auto", L"Saves\\multi\\auto\\prev", true);
         } else {
-            // Twice in the original too
             AddSaves(L, count, L"Saves\\multi", nullptr, false);
-            AddSaves(L, count, L"Saves\\multi", nullptr, false);
+            AddSaves(L, count, L"Saves\\multi", nullptr, true);
         }
     } else if (kind == 2) {
         if (automatic)
@@ -137,21 +136,23 @@ static int SaveFileList(lua_State* L)
     lua_pushinteger(L, count);
     return 1;
 }
+// f_00760340
 static int GetReplayFiles(lua_State* L)
 {
     lua_newtable(L);
     int count = 0;
-    for (const std::string& file : Engine::ListFolder(Narrow((GetGameCoreOwner().m_sUserFolder + L"Replays").c_str()), "*.Civ5Replay")) {
+    for (const std::string& file : Engine::ListFolder(Narrow((GetGameCoreOwner().m_sUserFolder + L"Replays").c_str()), "*.Civ5Replay", true)) {
         lua_pushstring(L, file.c_str());
         lua_rawseti(L, -2, ++count);
     }
     return 1;
 }
 
+// 004d67f0. What comes after the extension doesn't matter, as in the original.
 static bool HasExtension(const std::string& path, const char* extension)
 {
-    const size_t length = strlen(extension);
-    return path.size() >= length && _stricmp(path.c_str() + path.size() - length, extension) == 0;
+    const size_t dot = path.rfind('.');
+    return dot != std::string::npos && _strnicmp(path.c_str() + dot, extension, strlen(extension)) == 0;
 }
 static bool GetTime(lua_State* L, bool replay, FILETIME& time)
 {

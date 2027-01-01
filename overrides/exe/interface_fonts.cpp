@@ -1,6 +1,8 @@
 // Fonts: their .ggxml descriptions.
 #include "Engine/Interface.h"
 #include "engine_catalog.h"
+#include "Database/Results.h"
+#include "Localization/StringDictionary.h"
 #include <cstring>
 
 namespace Engine {
@@ -174,6 +176,18 @@ const Glyph& Font::GetGlyph(unsigned int code) const
 {
     const auto found = m_glyphsByCode.find(code);
     return glyphs[found == m_glyphsByCode.end() ? 0 : found->second];
+}
+
+// f_0067cb50
+void Manager::ReadExtendedFont(const Database::Connection& rules)
+{
+    extendedFont = false;
+    Database::Results results(nullptr);
+    if (!rules.Execute(results, "Select UseExtendedFont from Languages where Type = ? limit 1", -1))
+        return;
+    const Localization::StringDictionary& texts = Localization::GetStringDictionary();
+    results.Bind(1, texts.GetLanguageType(texts.GetCurrentLanguageIndex()), true);
+    extendedFont = results.Step() && results.GetBool(0);
 }
 
 // f_005608f0

@@ -84,6 +84,7 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
     m_interface->smallInterface = smallInterface;
     m_interface->autoSmallInterface = autoSmallInterface;
     m_interface->SetScreenSize(width, height);
+    m_interface->ReadExtendedFont(*m_rules);
     m_interface->mouseHandler = [this] { // 0x200 is a move of the mouse
         m_interface->HandleMessage(0x200, (int)m_interface->mouseButtons, (int)m_interface->mouse.y << 16 | ((int)m_interface->mouse.x & 0xffff));
     };

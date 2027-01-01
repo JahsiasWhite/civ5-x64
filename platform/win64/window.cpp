@@ -91,6 +91,44 @@ void Window::CaptureMouse(bool capture)
         ReleaseCapture();
 }
 
+void Window::HoldKeySettings()
+{
+    m_holdsKeySettings = true;
+    TurnOffKeySettings();
+}
+
+// f_00465d30. The original also reads them when they are already off, and so forgets the player's.
+void Window::TurnOffKeySettings()
+{
+    if (!m_holdsKeySettings || m_keySettingsOff)
+        return;
+    m_keySettingsOff = true;
+    m_mouseKeys = {sizeof(m_mouseKeys)};
+    MOUSEKEYS mouseKeys = {sizeof(mouseKeys)};
+    if (SystemParametersInfoA(SPI_GETMOUSEKEYS, sizeof(m_mouseKeys), &m_mouseKeys, 0))
+        SystemParametersInfoA(SPI_SETMOUSEKEYS, sizeof(mouseKeys), &mouseKeys, SPIF_SENDCHANGE);
+    else
+        m_mouseKeys.cbSize = 0;
+    m_stickyKeys = {sizeof(m_stickyKeys)};
+    STICKYKEYS stickyKeys = {sizeof(stickyKeys)};
+    if (SystemParametersInfoA(SPI_GETSTICKYKEYS, sizeof(m_stickyKeys), &m_stickyKeys, 0))
+        SystemParametersInfoA(SPI_SETSTICKYKEYS, sizeof(stickyKeys), &stickyKeys, SPIF_SENDCHANGE);
+    else
+        m_stickyKeys.cbSize = 0;
+}
+
+// f_00465de0
+void Window::RestoreKeySettings()
+{
+    if (!m_keySettingsOff)
+        return;
+    m_keySettingsOff = false;
+    if (m_mouseKeys.cbSize)
+        SystemParametersInfoA(SPI_SETMOUSEKEYS, sizeof(m_mouseKeys), &m_mouseKeys, SPIF_SENDCHANGE);
+    if (m_stickyKeys.cbSize)
+        SystemParametersInfoA(SPI_SETSTICKYKEYS, sizeof(m_stickyKeys), &m_stickyKeys, SPIF_SENDCHANGE);
+}
+
 // 0046a4d0: keeps Alt+Enter from Windows
 LRESULT CALLBACK Window::Keyboard(int code, WPARAM wide, LPARAM extra)
 {
@@ -116,6 +154,13 @@ bool Window::HandleMessage(HWND window, UINT message, WPARAM wide, LPARAM extra)
         if (m_hook)
             UnhookWindowsHookEx(m_hook);
         m_hook = LOWORD(wide) != WA_INACTIVE ? SetWindowsHookExA(WH_KEYBOARD_LL, Keyboard, m_instance, 0) : nullptr;
+        if (const bool active = LOWORD(wide) != WA_INACTIVE && HIWORD(wide) == 0; active != m_active) { // HIWORD: it is minimized
+            m_active = active;
+            if (active)
+                TurnOffKeySettings();
+            else
+                RestoreKeySettings();
+        }
         return true;
     case WM_DESTROY:
     case WM_CREATE:
@@ -135,7 +180,7 @@ bool Window::HandleMessage(HWND window, UINT message, WPARAM wide, LPARAM extra)
     return m_app.HandleMessage(message, (int)wide, (int)extra);
 }
 
-// f_00469f70
+// f_00469f70. The original also serves dialogs and shortcuts, but never makes any.
 int Window::Run(const std::function<bool()>& draw)
 {
     MSG message;

@@ -2,6 +2,7 @@
 #include <cstring>
 #include "Localization/String.h"
 #include "Localization/StringDictionary.h"
+#include "Engine/Interface.h"
 #include "Engine/LuaHost.h"
 #include "Database/Results.h"
 #include "lua_calls.h"
@@ -211,10 +212,13 @@ static int SetCurrentSpokenLanguage(lua_State* L)
     lua_pushboolean(L, changed);
     return 1;
 }
-// Without choosing the larger font
+// The end of f_00763930
 static int SetCurrentLanguage(lua_State* L)
 {
-    lua_pushboolean(L, Localization::SetCurrentLanguage(luaL_checkstring(L, 1)));
+    const bool changed = Localization::SetCurrentLanguage(luaL_checkstring(L, 1));
+    if (Engine::UI::Manager::Exists())
+        Engine::UI::Manager::Get().ReadExtendedFont(g_pEngineOwner_0076c1c0->m_kLocDb);
+    lua_pushboolean(L, changed);
     return 1;
 }
 

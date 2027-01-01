@@ -65,9 +65,9 @@
 | `interface_events` | `Events` (`f_006e07f0`, `f_006238a0`). Read from the original: `0049ca00`, `0049d900`, `0049c5c0`, `004958b0`, `006dcca0` and the functions of each event |
 | `interface_libs` | `Path`, `Network`, `Matchmaking`, `Steam`, `ContentManager`, the volumes and the interface's enums. Read from the original: `00771830`, `00764240`, `0076df00`, `007787f0`, `00779900`, `00779e00`, `00790db0` and the functions they register |
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, scroll panels, pull-downs, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006b24f0`, `f_006b48c0`, `f_006b39a0`, `f_006af960`, `f_006aed70`, `f_006adb60`, `f_006ad840`, `f_006ad8b0`, `f_006a0790`, …). Animations moving and starting again: `f_0068b500`, `f_0068bf80`, `f_00699cf0`, `f_006a0300`, and `0068bf30`, `00699d40`, `0068b680`, `0068b6f0`, `0068b750` in `f_0068b380`; `0068ce10` in `f_0068cb20`. Pull-down entries: `f_006afd30`. Radio groups: `f_006b0cd0`, `f_006b0c80`. Lines: `f_006aadb0`, `f_006aa8c0`, and `006ab580`, `006ab600`, `006ab750` in `f_006a82b0`. World anchors: `f_006c67d0`, `f_006c5c50`, `f_006c55c0`, `f_006c6780`, `f_005d6fc0`, and `006c5d70` in `f_006b24f0` |
-| `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
+| `interface_fonts` | Fonts: `f_0067cb50`, `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
 | `interface_drawing` | Drawing pictures, grids and lines into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_00688850`, `f_00688ce0`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`, `f_008293c0`, `f_0082a900`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` were read from the original |
-| `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
+| `interface_control_drawing` | Drawing the controls and what is in them: the outlines of `UIManager:SetDrawControlBounds` (`f_0067d4b0`), `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
 | `interface_frame` | A frame of the interface, in order, and the shaders' numbers for the cameras: `f_00682d80` (matched in civ5-decomp, but newer than `decomp/`), `f_006a56c0`, `f_0067c9f0`. The decomp's files write into 32-bit memory |
 | `texture_files` | Texture files: `0082f580` and its table at `0082e750`, read from the original, and `f_0082eb40` |
 | `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, `f_006957e0`, `f_006b01c0`, `f_006b01e0`, `f_006b4d20`, `f_006b6200`, `f_006950a0`, `f_00695220`, `f_00694f10`, `00693c60` and `00693cf0` in `f_0068b380`, `006b07a0` in `f_006a82b0`, `f_006c4f10`, part of `f_00681d00`. `00686ab0` and `0067f980` have no source and were read from the original |
@@ -87,7 +87,7 @@ Known differences:
   starting or loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, mod downloads, and the advanced settings that are kept between starts (`004b94f0`).
 - Steam, the network and sound are absent: their functions answer as the original does without them. `IsAALevelSupported` says no.
 - What the options and languages are set to lasts until the program ends; the player's files are only read.
-- Changing the language doesn't change the fonts (`f_0067cb50`).
+- Changing the language chooses whether the larger font is used (`f_0067cb50`), but nothing draws with it yet.
 - `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
 - `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.
@@ -100,7 +100,7 @@ Known differences:
   It leaves out the mouse's 3D picture (`00682ba0`), the popup that is shown, the icons for yields, and the exception for an `Advisors` screen. What points to the right and up can differ in the last bits, as Microsoft's library rounds differently.
 - Text (`006bf2a0`) isn't drawn, only what is in it: this has no source.
 - Nothing sets the cameras for what is drawn in the world yet.
-- The option that outlines every control (`f_0067d4b0`) isn't there, and nothing sets how full a texture bar is yet.
+- Nothing sets how full a texture bar is yet.
 - Texture files with a `DX10` header, cubes, solid textures and 16-bit colours aren't read. The original reads 16-bit colours as 32-bit ones, past the end of the file.
 - Textures stay loaded as long as the interface; the original drops those that nothing uses.
 - Labels have no size yet, as `006bdb20` (builds text) has no source, so a stack that holds labels is too small,
@@ -115,8 +115,9 @@ Known differences:
   - Not compared: controls that leave the lists while they are told that the mouse enters or leaves.
   - Let-go mouse buttons are sent at the start of `Manager::Update`. The original sends them in `0049f600` just before it.
 - The window (`App`, `platform/`). Not ported: the whole screen and no frame (they need the graphics), Print Screen, the game's own mouse pointers (`f_00686250`), East Asian typing, looking for new graphics hardware (`CheckDevice`),
-  hiding the pointer while starting, running only once (`f_004a1050`), and keyboard shortcuts and dialogs in the loop (`f_00469f70`).
-  Sticky Keys and Mouse Keys stay on: the original turns them off in Windows while it is in front (`f_0046a480`).
+  hiding the pointer while starting, and running only once (`f_004a1050`).
+  Sticky Keys and Mouse Keys are off while the game is in front (`f_0046a480`). The original reads them again when they are already off, so they stay off after it ends; the port puts the player's back.
+  The original also does this when the player logs off and on, but never asks Windows to tell it.
 - Edit boxes take typing, read from the original, but a click or key can't move the cursor to a place in the text, as that needs its size. Clicks make no sound.
 - A tip that is only text is too small, as text has no size yet.
 - Scripts aren't told of the end of an animation or of a scroll panel's end (`f_0068e860`).

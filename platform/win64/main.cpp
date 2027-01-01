@@ -51,6 +51,7 @@ int main(int argc, char** argv)
     Window window(app);
     if (!window.Create(GetModuleHandleA(nullptr), "Sid Meier's Civilization V (DX11)", width, height, icon, true))
         return Fail("FAILED: make the window");
+    window.HoldKeySettings();
     window.ApplySize();
     const SIZE size = window.GetSize();
     app.autoSmallInterface = ReadSetting(L"UserSettings.ini", L"InterfaceSettings", L"AutoUIAssets", 1) != 0;

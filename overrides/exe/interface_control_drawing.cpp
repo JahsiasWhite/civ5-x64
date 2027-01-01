@@ -27,9 +27,28 @@ static bool Overlap(const Rect& a, const Rect& b)
     return b.right >= a.left && a.right >= b.left && b.bottom >= a.top && a.bottom >= b.top;
 }
 
-// 0069ac40, 0069ad50, 0069ae00, 0069afb0, 0069b1b0, 0069b100. The original can also draw every control's outline, to look for mistakes.
+// f_0067d4b0: the top, left, bottom and right, each a pixel wide
+static void DrawBounds(Box& edge, DrawQueue& queue, const Vec2& place, const Vec2& size)
+{
+    const struct { Vec2 place, size; } edges[] = {
+        {place, Vec2(size.x, 1)},
+        {place, Vec2(1, size.y)},
+        {Vec2(place.x, place.y + size.y - 1), Vec2(size.x, 1)},
+        {Vec2(place.x + size.x - 1, place.y), Vec2(1, size.y)},
+    };
+    for (const auto& next : edges) {
+        edge.position = next.place;
+        edge.size = next.size;
+        edge.Draw(DrawPass(queue), Vec2(), 1);
+    }
+}
+
+// 0069ac40, 0069ad50, 0069ae00, 0069afb0, 0069b1b0, 0069b100. Only 0069ac40 and 0069ae00 outline the control.
 void Control::DrawChildren(const DrawPass& pass, const Vec2& point, float alpha) const
 {
+    const Manager& manager = Manager::Get();
+    if (manager.showBounds && pass.queue && !pass.world && this != manager.boundsEdge.get())
+        DrawBounds(*manager.boundsEdge, *pass.queue, Place(point), size);
     if (children.empty())
         return;
     const Vec2 place = Place(point);

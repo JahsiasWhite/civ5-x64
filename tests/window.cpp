@@ -4,6 +4,12 @@
 #include "Engine/App.h"
 #include <cstdio>
 #include <cstring>
+#include <fstream>
+#include <windows.h>
+extern "C" {
+#include "lauxlib.h"
+#include "lualib.h"
+}
 #ifdef _WIN32
 #include "../platform/win64/renderer.h"
 #include "../platform/win64/window.h"
@@ -46,6 +52,55 @@ static bool SavePicture(const std::string& file, const std::vector<unsigned char
 }
 #endif
 
+int OpenUI_00760d50(lua_State* L);
+
+// How many files a call of the UI library lists, or -1
+static int CountFiles(const char* call)
+{
+    lua_State* const L = luaL_newstate();
+    luaL_openlibs(L);
+    OpenUI_00760d50(L);
+    lua_setglobal(L, "UI");
+    const int count = luaL_dostring(L, call) == 0 ? (int)lua_tointeger(L, -1) : -1;
+    lua_close(L);
+    return count;
+}
+
+static bool CheckFileLists(const std::string& user)
+{
+    const char* const saves = "return UI.SaveFileList({}, 1, false, false)";
+    const char* const replays = "return #UI.GetReplayFiles()";
+    for (const char* folder : {"Saves", "Saves/multi", "Replays", "Replays/window_test.Civ5Replay"}) {
+        const std::string path = user + folder;
+        CreateDirectoryW(std::wstring(path.begin(), path.end()).c_str(), nullptr);
+    }
+    const std::string files[] = {user + "Saves/multi/window_test.Civ5Save", user + "Saves/multi/AutoSave_window_test.Civ5Save",
+        user + "Replays/window_test.Civ5Replay/inside.Civ5Replay"};
+    for (const std::string& file : files)
+        std::remove(file.c_str());
+    const int savesBefore = CountFiles(saves), replaysBefore = CountFiles(replays);
+    for (const std::string& file : files)
+        std::ofstream(file) << "test";
+    // Automatic saves are there twice. A folder with the extension counts too.
+    const bool right = savesBefore >= 0 && CountFiles(saves) == savesBefore + 3 && replaysBefore >= 1 && CountFiles(replays) == replaysBefore + 1;
+    for (const std::string& file : files)
+        std::remove(file.c_str());
+    return right;
+}
+
+static bool CheckExtendedFont(Engine::UI::Manager& manager)
+{
+    Database::Connection rules(":memory:", 0x8006);
+    rules.Execute("CREATE TABLE Languages (Type TEXT, UseExtendedFont INTEGER)", -1);
+    rules.Execute("INSERT INTO Languages VALUES ('ja_JP', 0)", -1);
+    rules.Execute("INSERT INTO Languages VALUES ('en_US', 1)", -1);
+    manager.ReadExtendedFont(rules);
+    const bool larger = manager.extendedFont;
+    rules.Execute("UPDATE Languages SET UseExtendedFont = 1 - UseExtendedFont", -1);
+    manager.ReadExtendedFont(rules);
+    return larger && !manager.extendedFont;
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3 && argc != 4)
@@ -70,6 +125,10 @@ int main(int argc, char** argv)
     Engine::GetScreenState().modes = {{1024, 768, 60, 0, 0, 0}, {1920, 1080, 60, 0, 0, 0}};
     if (!app.Open(argv[1], argv[2], width, height, Log))
         return Fail("open the main menu");
+    if (app.GetInterface()->extendedFont || !CheckExtendedFont(*app.GetInterface()))
+        return Fail("read whether the language needs the larger font");
+    if (!CheckFileLists(std::string(argv[2]) + "/user/"))
+        return Fail("list saves and replays");
 
     unsigned int time = 0;
     bool running = true;

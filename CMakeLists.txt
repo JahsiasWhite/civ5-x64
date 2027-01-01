@@ -272,6 +272,8 @@ add_test(NAME window_messages COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/window_messages.txt" "${PROJECT_SOURCE_DIR}/tests/window_messages_expected.txt")
 add_test(NAME interface_frame COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/interface_frame.txt" "${PROJECT_SOURCE_DIR}/tests/interface_frame_expected.txt")
+add_test(NAME control_bounds COMMAND control_drawing
+  "${PROJECT_SOURCE_DIR}/tests/control_bounds.txt" "${PROJECT_SOURCE_DIR}/tests/control_bounds_expected.txt")
 foreach(part controls screens tips events)
   add_test(NAME script_${part} COMMAND control_drawing
     "${PROJECT_SOURCE_DIR}/tests/script_${part}.txt" "${PROJECT_SOURCE_DIR}/tests/script_${part}_expected.txt")

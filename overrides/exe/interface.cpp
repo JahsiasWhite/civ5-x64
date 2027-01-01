@@ -21,6 +21,7 @@ Manager::Manager(int width, int height, const Database::Connection* rules, void 
 {
     s_manager = this;
     tips.reset(new ToolTips);
+    boundsEdge.reset(new Box);
     LoadColors("Assets/UI/ColorAtlas.xml", &m_colors);
     // 00628a20: the first file that loads
     for (const InterfaceFiles& entry : GetInterfaceFiles("Style")) {
@@ -59,6 +60,7 @@ Manager::~Manager()
     for (Context* screen : m_screens)
         delete screen;
     tips.reset();
+    boundsEdge.reset();
     s_manager = nullptr;
 }
 

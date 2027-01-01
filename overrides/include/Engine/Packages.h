@@ -103,6 +103,7 @@ FileList* GetModFiles();
 void ReleaseModFiles();
 
 // Files on the disk: a folder's own first, then its subfolders'.
-std::vector<std::string> ListFolder(const std::string& folder, const char* pattern);
+// With folders, those that match come before the files, with a backslash at the end.
+std::vector<std::string> ListFolder(const std::string& folder, const char* pattern, bool folders = false);
 
 }

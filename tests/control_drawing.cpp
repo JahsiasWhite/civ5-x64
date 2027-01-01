@@ -864,6 +864,8 @@ int main(int argc, char** argv)
             manager.mouse = ReadVec2();
         } else if (what == "hideworld") {
             manager.hideWorldAnchors = ReadInt() != 0;
+        } else if (what == "bounds") {
+            manager.showBounds = ReadInt() != 0;
         } else if (what == "camera") {
             WorldCamera camera;
             camera.mode = (WorldCamera::Mode)ReadInt();

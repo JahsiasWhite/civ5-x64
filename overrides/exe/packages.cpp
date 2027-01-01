@@ -268,11 +268,23 @@ static std::string FileTitle(const std::string& path)
 }
 
 // 004637e0
-std::vector<std::string> ListFolder(const std::string& folder, const char* pattern)
+std::vector<std::string> ListFolder(const std::string& folder, const char* pattern, bool folders)
 {
     std::vector<std::string> files;
     WIN32_FIND_DATAA found;
-    HANDLE search = FindFirstFileA((folder + "\\" + pattern).c_str(), &found);
+    const auto isFolder = [&found] {
+        return (found.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM)) == FILE_ATTRIBUTE_DIRECTORY
+            && std::string(found.cFileName) != "." && std::string(found.cFileName) != "..";
+    };
+    HANDLE search = folders ? FindFirstFileA((folder + "\\" + pattern).c_str(), &found) : INVALID_HANDLE_VALUE;
+    if (search != INVALID_HANDLE_VALUE) {
+        do {
+            if (isFolder())
+                files.push_back(folder + "\\" + found.cFileName + "\\");
+        } while (FindNextFileA(search, &found));
+        FindClose(search);
+    }
+    search = FindFirstFileA((folder + "\\" + pattern).c_str(), &found);
     if (search != INVALID_HANDLE_VALUE) {
         do {
             if (!(found.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM)))
@@ -283,11 +295,9 @@ std::vector<std::string> ListFolder(const std::string& folder, const char* patte
     search = FindFirstFileA((folder + "\\*.*").c_str(), &found);
     if (search != INVALID_HANDLE_VALUE) {
         do {
-            const std::string name = found.cFileName;
-            if ((found.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM)) != FILE_ATTRIBUTE_DIRECTORY
-                || name == "." || name == "..")
+            if (!isFolder())
                 continue;
-            const std::vector<std::string> inside = ListFolder(folder + "\\" + name, pattern);
+            const std::vector<std::string> inside = ListFolder(folder + "\\" + found.cFileName, pattern, folders);
             files.insert(files.end(), inside.begin(), inside.end());
         } while (FindNextFileA(search, &found));
         FindClose(search);
