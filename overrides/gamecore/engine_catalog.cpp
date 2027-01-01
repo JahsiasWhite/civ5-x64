@@ -676,7 +676,7 @@ bool GameFileExists(const char* path)
     return FindFileEntry(path, &archive) != nullptr;
 }
 
-static bool ReadFromDisk(const std::wstring& path, std::string& text)
+bool ReadFromDisk(const std::wstring& path, std::string& text)
 {
     const HANDLE file = CreateFileW(WindowsPath(path.c_str()).c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
         FILE_FLAG_SEQUENTIAL_SCAN | FILE_ATTRIBUTE_NORMAL, nullptr);

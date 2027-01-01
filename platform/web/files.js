@@ -35,7 +35,7 @@ export function createFiles() {
     const key = name.toLowerCase();
     if (!known.has(key)) {
       const reply = ask('HEAD', name);
-      known.set(key, { kind: reply.getResponseHeader('X-Kind'), size: Number(reply.getResponseHeader('X-Size')) });
+      known.set(key, { kind: reply.getResponseHeader('X-Kind'), size: Number(reply.getResponseHeader('X-Size')), modified: BigInt(reply.getResponseHeader('X-Modified') ?? 0) });
     }
     return known.get(key);
   };
@@ -49,6 +49,7 @@ export function createFiles() {
     let data = own;
     return {
       size,
+      modified: own ? own.modified : look(path).modified,
       read(bytes, offset) {
         const end = Math.min(offset + bytes.length, size);
         if (offset >= end) return 0;
@@ -83,7 +84,7 @@ export function createFiles() {
       const names = [...written.keys()].filter((name) => name.startsWith(start) && !name.slice(start.length).includes('/'));
       return names.length ? names.map((name) => ({ name: name.slice(start.length), folder: false })) : null;
     },
-    writeFile: (path, bytes) => written.set(clean(path).toLowerCase(), bytes),
+    writeFile: (path, bytes) => written.set(clean(path).toLowerCase(), Object.assign(bytes, { modified: BigInt(Date.now()) * 1000000n })),
     removeFile: (path) => written.delete(clean(path).toLowerCase()),
     makeFolder: () => true,
   };

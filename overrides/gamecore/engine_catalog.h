@@ -85,6 +85,7 @@ std::wstring GetEntryPath(const FileEntry& entry);
 template <class File> int FindListedFiles(std::vector<File>& files, const char* pattern);
 bool GameFileExists(const char* path);
 bool ReadGameFile(const char* path, std::string& text);
+bool ReadFromDisk(const std::wstring& path, std::string& text);
 unsigned int ReadArchived(Archive& archive, const FileEntry& entry, unsigned int& position, void* data, unsigned int size);
 
 std::wstring WindowsPath(const wchar_t* path);

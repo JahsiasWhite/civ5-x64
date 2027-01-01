@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every part of a description -->
+<Mod id="full" version="3">
+  <Properties>
+    <Name>Full &amp; complete</Name>
+    <Teaser>  été  </Teaser>
+    <Description></Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="first" minversion="1" maxversion="2" title="The first" />
+    <Mod id="second" title="" />
+    <Dlc id="pack" minversion="2" maxversion="9" />
+    <Dlc id="other pack" />
+    <Game minversion="1.0" maxversion="9.9" />
+  </Dependencies>
+  <References>
+    <Mod id="friend" minversion=" 7" maxversion="x" />
+  </References>
+  <Blocks>
+    <Mod id="enemy" />
+    <Game minversion="2" maxversion="" />
+    <Game maxversion="3" />
+  </Blocks>
+  <Files>
+    <File md5="AB12" import="1">Lua/Full.lua</File>
+    <File md5="CD34" import="true">..\Art\.\Full.dds</File>
+    <File import="0">Text\Full.xml.</File>
+    <File md5="">\Root.xml</File>
+    <File>a\..\..\..\..\Far.xml</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>Text\Full.xml</UpdateDatabase>
+      <ExecuteScript>Lua/Full.lua</ExecuteScript>
+    </OnModActivated>
+    <OnGetDLLPath>
+      <SetDllPath>Full.dll</SetDllPath>
+    </OnGetDLLPath>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="InGameUIAddin" file="Lua/Full.lua">
+      <Name>Panel</Name>
+      <Description>A panel</Description>
+    </EntryPoint>
+    <EntryPoint type="Custom" file="Setup.xml">
+      <Name>Setup</Name>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

@@ -215,7 +215,11 @@ unsigned int DrawQueue::AcquireRecord(DrawRecord** record, short type)
         users.push_back(0);
     }
     unsigned int number = 0;
-    if (records.size() + 1 < 0x20000) {
+    if (!pool->unused.empty()) {
+        number = pool->unused.back();
+        pool->unused.pop_back();
+        users[number] = 1;
+    } else if (records.size() + 1 < 0x20000) {
         number = (unsigned int)records.size();
         records.emplace_back();
         users.push_back(1);
@@ -234,8 +238,16 @@ int DrawQueue::ReleaseRecord(unsigned int number)
         return 0;
     const int left = --pool->users[number];
     if (left == 0)
-        pool->released.push_back(number);
+        pool->released[pool->frame].push_back(number);
     return left;
+}
+
+// f_008293c0, f_0082a900
+void DrawRecordPool::Recycle()
+{
+    frame = (frame + 3) % 4;
+    unused.insert(unused.end(), released[frame].begin(), released[frame].end());
+    released[frame].clear();
 }
 
 // 006c38e0

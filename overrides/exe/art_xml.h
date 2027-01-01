@@ -42,6 +42,7 @@ public:
     ~XmlDocument_004fed30();
     // Finds the file as the engine does.
     bool Load(const char* file);
+    bool Parse(const std::string& text);
     bool FindRoot(XmlNode_004a5200* root) const;
     void* m_ap[3];
 };

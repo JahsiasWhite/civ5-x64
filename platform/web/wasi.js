@@ -23,7 +23,7 @@ class Exit extends Error {
 // Runs a WASM program to the end and returns its exit code. print() gets one line at a time.
 // args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none.
 // listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file
-// openFile(path), if given, returns { size, read(bytes, offset), close() } or null, so big files aren't read whole.
+// openFile(path), if given, returns { size, modified (ns since 1970), read(bytes, offset), close() } or null, so big files aren't read whole.
 // removeFile(path) deletes one and makeFolder(path) makes a folder; without them, files can only be read.
 export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, openFile, writeFile, removeFile, makeFolder } = {}) {
   let memory;
@@ -58,10 +58,11 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
       },
     };
   };
-  const writeStat = (out, type, size) => {
+  const writeStat = (out, type, size, modified = 0n) => {
     new Uint8Array(memory.buffer, out, 64).fill(0);
     view().setUint8(out + 16, type);
     view().setBigUint64(out + 32, BigInt(size), true);
+    view().setBigUint64(out + 48, modified, true);
     return OK;
   };
 
@@ -139,13 +140,13 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
     fd_filestat_get(fd, out) {
       const file = files.get(fd);
       if (!file) return EBADF;
-      return writeStat(out, file.entries ? DIRECTORY : REGULAR_FILE, file.source?.size ?? 0);
+      return writeStat(out, file.entries ? DIRECTORY : REGULAR_FILE, file.source?.size ?? 0, file.source?.modified);
     },
     path_filestat_get(fd, flags, ptr, size, out) {
       const source = open(text(ptr, size));
       if (source) {
         source.close?.();
-        return writeStat(out, REGULAR_FILE, source.size);
+        return writeStat(out, REGULAR_FILE, source.size, source.modified);
       }
       return listFolder(text(ptr, size)) ? writeStat(out, DIRECTORY, 0) : ENOENT;
     },

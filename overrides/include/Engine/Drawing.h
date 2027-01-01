@@ -195,8 +195,12 @@ struct DrawRecord {
 struct DrawRecordPool {
     std::deque<DrawRecord> records;
     std::vector<int> users;
-    // Without users. The renderer gives them out again after the frame, which isn't ported.
-    std::vector<unsigned int> released;
+    // Without users: those of the last four frames, and those to give out again, the last one first.
+    std::vector<unsigned int> released[4], unused;
+    unsigned int frame = 0;
+
+    // Comes after each frame.
+    void Recycle();
 };
 
 // Pictures and grids to draw one at a time, in order.

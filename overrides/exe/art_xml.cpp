@@ -5,6 +5,8 @@
 #include "engine_catalog.h"
 #include <cstring>
 
+extern const unsigned char g_xmlDigitValue_10079660[256];
+
 template <class T> bool ParseValue(T& out, const char* text, int length);
 
 // The names that the decomp's files declare.
@@ -215,15 +217,160 @@ struct LoadedXml {
     XmlDoc_1000afe0 document;
 };
 
+// The engine refuses text with mistakes, which the database DLL's copy of the reader passes over. These are the checks of
+// f_0047b2f0, in its order.
+class XmlCheck {
+public:
+    explicit XmlCheck(const char* text) : m_at(text) {}
+    bool Run()
+    {
+        if (std::strncmp(m_at, "\xef\xbb\xbf", 3) == 0)
+            m_at += 3;
+        for (;;) {
+            Skip(g_xmlWhitespace_10078c60);
+            if (*m_at == 0)
+                return true;
+            if (*m_at++ != '<' || !Node())
+                return false;
+        }
+    }
+
+private:
+    void Skip(const unsigned char (&allowed)[256])
+    {
+        while (allowed[(unsigned char)*m_at])
+            ++m_at;
+    }
+    bool SkipPast(const char* end)
+    {
+        const char* const found = std::strstr(m_at, end);
+        if (found)
+            m_at = found + std::strlen(end);
+        return found != nullptr;
+    }
+    bool Starts(const char* text) const { return std::strncmp(m_at, text, std::strlen(text)) == 0; }
+
+    bool Node()
+    {
+        if (*m_at == '?')
+            return ++m_at, SkipPast("?>");
+        if (*m_at != '!')
+            return Element();
+        if (Starts("!--"))
+            return m_at += 3, SkipPast("-->");
+        if (Starts("![CDATA["))
+            return m_at += 8, SkipPast("]]>");
+        if (Starts("!DOCTYPE") && g_xmlWhitespace_10078c60[(unsigned char)m_at[8]])
+            return m_at += 9, Doctype();
+        return SkipPast(">");
+    }
+
+    bool Doctype()
+    {
+        int depth = 0;
+        for (; *m_at; ++m_at) {
+            if (*m_at == '>' && depth == 0)
+                return ++m_at, true;
+            if (*m_at == '[')
+                ++depth;
+            else if (*m_at == ']' && depth > 0)
+                --depth;
+        }
+        return false;
+    }
+
+    bool Element()
+    {
+        const char* const name = m_at;
+        Skip(g_xmlNodeName_10078d60);
+        if (m_at == name)
+            return false;
+        Skip(g_xmlWhitespace_10078c60);
+        if (!Attributes())
+            return false;
+        if (*m_at == '>')
+            return ++m_at, Contents();
+        return *m_at++ == '/' && *m_at++ == '>';
+    }
+
+    bool Attributes()
+    {
+        while (g_xmlAttrName_10078e60[(unsigned char)*m_at]) {
+            const char* const name = m_at++;
+            Skip(g_xmlAttrName_10078e60);
+            if (m_at == name)
+                return false;
+            Skip(g_xmlWhitespace_10078c60);
+            if (*m_at++ != '=')
+                return false;
+            Skip(g_xmlWhitespace_10078c60);
+            const char quote = *m_at++;
+            if ((quote != '\'' && quote != '"') || !Text(quote) || *m_at++ != quote)
+                return false;
+            Skip(g_xmlWhitespace_10078c60);
+        }
+        return true;
+    }
+
+    bool Contents()
+    {
+        for (;;) {
+            Skip(g_xmlWhitespace_10078c60);
+            if (!Text('<') || *m_at == 0)
+                return false;
+            ++m_at;
+            if (*m_at != '/') {
+                if (!Node())
+                    return false;
+                continue;
+            }
+            ++m_at;
+            Skip(g_xmlNodeName_10078d60);
+            Skip(g_xmlWhitespace_10078c60);
+            return *m_at++ == '>';
+        }
+    }
+
+    // Up to `end` or the text's end. Only characters given by number can be wrong.
+    bool Text(char end)
+    {
+        while (*m_at && *m_at != end) {
+            if (*m_at++ != '&' || *m_at != '#')
+                continue;
+            ++m_at;
+            const bool hex = *m_at == 'x';
+            m_at += hex;
+            unsigned int code = 0;
+            for (; g_xmlDigitValue_10079660[(unsigned char)*m_at] != 0xff; ++m_at)
+                code = code * (hex ? 16 : 10) + g_xmlDigitValue_10079660[(unsigned char)*m_at];
+            if (code >= 0x110000 || *m_at++ != ';')
+                return false;
+        }
+        return true;
+    }
+
+    const char* m_at;
+};
+
 // 00479720, 004798e0
 XmlDocument_004fed30::XmlDocument_004fed30() : m_ap{new LoadedXml} {}
 XmlDocument_004fed30::~XmlDocument_004fed30() { delete static_cast<LoadedXml*>(m_ap[0]); }
 
-// 00479980, 00479bf0
+// 00479980
 bool XmlDocument_004fed30::Load(const char* file)
 {
+    std::string text;
+    return ReadGameFile(file, text) && Parse(text);
+}
+
+// 00479bf0
+bool XmlDocument_004fed30::Parse(const std::string& text)
+{
+    if (!XmlCheck(text.c_str()).Run())
+        return false;
     LoadedXml& xml = *static_cast<LoadedXml*>(m_ap[0]);
-    return ReadGameFile(file, xml.text) && xml.document.Document().Parse(&xml.text[0]);
+    xml.text = text;
+    return xml.document.Document().Parse(&xml.text[0]);
 }
 
 // 00479c50: the first element

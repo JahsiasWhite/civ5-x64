@@ -50,7 +50,7 @@ add_test(NAME lua_run COMMAND lua_run)
 decomp_sources(db_sources db
   # Connection
   100012e0 10001310 10001390 100013b0 100013d0 10002860 100028a0 100028c0 100028e0 10002900
-  10002940 10003470 100034e0 10003550 100035f0 100036b0 10003840 100038f0 100039b0 10003a00 10003ad0 10003c80 100044a0 100044b0 100044c0 10005b90 10005c90 10005f10 10005f70 10005fe0 10006070
+  10002940 10001190 10003be0 10003c30 100044d0 10004500 10003470 100034e0 10003550 100035f0 100036b0 10003840 100038f0 100039b0 10003a00 10003ad0 10003c80 100044a0 100044b0 100044c0 10005b90 10005c90 10005f10 10005f70 10005fe0 10006070
   # Results
   100066f0 10006700 10006740 100068e0 10006b20 10006770 100067a0 100067d0 10006830 10006930 10006960 10006990 100069b0 100069e0 10006a00 10006a20 10006ac0 10006b00 10006b40 10006b70 10006be0
   10006a40 10006d50 10006ea0 10006f30 10006fe0 100070c0 10007520 10007bd0 10007cd0 10007d30 10007e20 10007e70 10007f30 10007fb0
@@ -211,6 +211,9 @@ decomp_sources(engine_sources exe
 file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
 add_library(civ5_engine STATIC ${engine_sources} ${engine_port} "${package_key}")
 target_link_libraries(civ5_engine PUBLIC civ5_loc civ5_files)
+if(NOT WASI)
+  target_link_libraries(civ5_engine PUBLIC shlwapi)
+endif()
 # The gameplay DLL has its own of these.
 target_compile_definitions(civ5_engine PRIVATE FLua=EngineFLua FCriticalSection=EngineCriticalSection)
 add_executable(build_databases tools/build_databases.cpp)
@@ -221,6 +224,8 @@ add_executable(rules_database tests/rules_database.cpp)
 target_link_libraries(rules_database PRIVATE civ5_engine)
 add_executable(packages tests/packages.cpp)
 target_link_libraries(packages PRIVATE civ5_engine)
+add_executable(mods tests/mods.cpp)
+target_link_libraries(mods PRIVATE civ5_engine)
 add_executable(menu_layout tests/menu_layout.cpp)
 target_link_libraries(menu_layout PRIVATE civ5_engine)
 add_executable(fonts tests/fonts.cpp)
@@ -230,10 +235,13 @@ target_link_libraries(picture_drawing PRIVATE civ5_engine)
 add_executable(control_drawing tests/control_drawing.cpp)
 target_link_libraries(control_drawing PRIVATE civ5_engine)
 if(WASI)
-  set_target_properties(build_databases rules_database lua_host packages menu_layout fonts picture_drawing control_drawing PROPERTIES SUFFIX .wasm)
+  set_target_properties(build_databases rules_database lua_host packages mods menu_layout fonts picture_drawing control_drawing PROPERTIES SUFFIX .wasm)
 endif()
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/packages_test")
 add_test(NAME packages COMMAND packages "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/packages_test")
+file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/mods_test")
+add_test(NAME mods COMMAND mods test "${PROJECT_SOURCE_DIR}/tests/mods" "${PROJECT_BINARY_DIR}/mods_test/Civ5ModsDatabase.db"
+  "${PROJECT_SOURCE_DIR}/tests/mods_expected.txt" "${CIV5_GAME_DIR}")
 # The expected output is the original's.
 add_test(NAME picture_drawing COMMAND picture_drawing
   "${PROJECT_SOURCE_DIR}/tests/picture_drawing.txt" "${PROJECT_SOURCE_DIR}/tests/picture_drawing_expected.txt")

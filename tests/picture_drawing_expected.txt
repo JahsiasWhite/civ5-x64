@@ -236,3 +236,161 @@ qworld 43952000 42850000 c0880000 c0c80000 0 0 0 0 3f000000 3f600000 be000000 3f
 qclipped 40100000 43764000 c2c20000 43778000 0 0 0 0 3f800000 0 0 3f800000 3ee00000 3e800000 3ee00000 3ea00000 0 0 0 3f400000 bec00000 3ec00000 0 0 421e0000 435d0000 43e42000 43cd2000 0 0 0 0 0 0 0 0 45000000 44000000 0 0 45000000 44000000 0 0 41800000 0 0 0 0 0 0 0 42c80000 42400000 0 0 42800000 40800000 0 0 record 65 99 111 2 10,10 10,10 22,10 6,10 4 users 0 entry 82 88 5 19440 240
 draw 40100000 43764000 445a4000 44939800 0 0 0 0 3f800000 0 0 3f800000 3ee00000 3e800000 3ee00000 3ea00000 0 0 0 3ec00000 3f800000 3f000000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 45000000 44000000 0 0 45000000 44000000 0 0 41800000 0 0 0 0 0 0 0 42c80000 42400000 0 0 42800000 40800000 0 0 skipped 49
 qworld 40100000 43764000 c0a80000 c1480000 0 0 0 0 3f800000 0 0 3f800000 3ee00000 3e800000 3ee00000 3ea00000 3f800000 3f000000 40200000 3e000000 bf400000 3f800000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 45000000 44000000 0 0 45000000 44000000 0 0 41800000 0 0 0 0 0 0 0 42c80000 42400000 0 0 42800000 40800000 0 0 record 65 99 111 2 10,10 10,10 22,10 6,10 4 users 0 entry 83 88 8 19680 240
+acquire 1 58 0 users 1
+acquire 2 58 0 users 1
+release 1 left 0
+acquire 3 65 0 users 1
+acquire 4 65 0 users 1
+acquire 5 65 0 users 1
+acquire 6 65 0 users 1
+acquire 7 65 0 users 1
+acquire 8 65 0 users 1
+acquire 9 65 0 users 1
+acquire 10 65 0 users 1
+acquire 11 65 0 users 1
+acquire 12 58 0 users 1
+acquire 13 58 0 users 1
+acquire 14 58 0 users 1
+acquire 15 58 0 users 1
+acquire 16 58 0 users 1
+acquire 17 58 0 users 1
+acquire 18 58 0 users 1
+acquire 19 58 0 users 1
+acquire 20 58 0 users 1
+acquire 21 80 0 users 1
+release 20 left 0
+release 21 left 0
+acquire 22 65 0 users 1
+acquire 23 65 0 users 1
+release 6 left 0
+release 7 left 0
+release 8 left 0
+release 14 left 0
+release 0 left 0
+release 11 left 0
+release 12 left 0
+release 13 left 0
+release 18 left 0
+release 17 left 0
+release 16 left 0
+release 5 left 0
+release 15 left 0
+acquire 24 65 0 users 1
+acquire 25 65 0 users 1
+acquire 26 65 0 users 1
+acquire 27 65 0 users 1
+acquire 28 65 0 users 1
+acquire 29 65 0 users 1
+acquire 30 65 0 users 1
+acquire 31 65 0 users 1
+acquire 32 65 0 users 1
+acquire 33 58 0 users 1
+acquire 34 58 0 users 1
+acquire 35 58 0 users 1
+acquire 36 58 0 users 1
+acquire 37 58 0 users 1
+acquire 38 58 0 users 1
+acquire 39 58 0 users 1
+acquire 40 58 0 users 1
+acquire 41 58 0 users 1
+acquire 42 80 0 users 1
+release 42 left 0
+acquire 43 80 0 users 1
+acquire 44 80 0 users 1
+acquire 45 80 0 users 1
+acquire 46 80 0 users 1
+acquire 47 80 0 users 1
+acquire 48 80 0 users 1
+acquire 49 80 0 users 1
+acquire 50 80 0 users 1
+acquire 51 80 0 users 1
+acquire 16 58 0 users 1
+release 10 left 0
+acquire 17 80 0 users 1
+acquire 18 80 0 users 1
+acquire 13 80 0 users 1
+acquire 12 80 0 users 1
+acquire 11 80 0 users 1
+acquire 14 80 0 users 1
+acquire 8 80 0 users 1
+acquire 7 80 0 users 1
+acquire 6 80 0 users 1
+acquire 15 80 0 users 1
+acquire 5 80 0 users 1
+acquire 21 80 0 users 1
+acquire 20 80 0 users 1
+acquire 1 80 0 users 1
+acquire 52 80 0 users 1
+acquire 53 80 0 users 1
+acquire 54 80 0 users 1
+acquire 55 80 0 users 1
+acquire 56 58 0 users 1
+acquire 57 58 0 users 1
+acquire 58 58 0 users 1
+acquire 59 58 0 users 1
+acquire 60 58 0 users 1
+acquire 61 58 0 users 1
+acquire 62 58 0 users 1
+acquire 63 58 0 users 1
+acquire 64 58 0 users 1
+acquire 65 58 0 users 1
+acquire 66 65 0 users 1
+acquire 67 65 0 users 1
+acquire 68 65 0 users 1
+release 53 left 0
+release 54 left 0
+release 55 left 0
+release 56 left 0
+release 57 left 0
+release 58 left 0
+release 59 left 0
+release 60 left 0
+release 61 left 0
+release 27 left 0
+release 28 left 0
+release 29 left 0
+release 30 left 0
+release 31 left 0
+release 32 left 0
+release 33 left 0
+release 34 left 0
+release 35 left 0
+acquire 69 58 0 users 1
+acquire 70 58 0 users 1
+acquire 71 58 0 users 1
+acquire 72 58 0 users 1
+acquire 73 58 0 users 1
+acquire 74 58 0 users 1
+acquire 75 58 0 users 1
+acquire 76 58 0 users 1
+acquire 77 58 0 users 1
+acquire 78 58 0 users 1
+acquire 79 58 0 users 1
+release 51 left 0
+acquire 80 80 0 users 1
+acquire 81 80 0 users 1
+acquire 82 80 0 users 1
+acquire 83 80 0 users 1
+acquire 84 80 0 users 1
+acquire 85 80 0 users 1
+acquire 86 80 0 users 1
+acquire 87 80 0 users 1
+acquire 88 80 0 users 1
+acquire 89 80 0 users 1
+acquire 90 80 0 users 1
+acquire 91 65 0 users 1
+acquire 92 65 0 users 1
+acquire 93 65 0 users 1
+acquire 94 65 0 users 1
+acquire 95 65 0 users 1
+acquire 96 58 0 users 1
+acquire 97 58 0 users 1
+acquire 98 58 0 users 1
+acquire 99 58 0 users 1
+acquire 100 58 0 users 1
+acquire 101 58 0 users 1
+acquire 102 58 0 users 1
+acquire 103 58 0 users 1
+acquire 104 58 0 users 1
+release 62 left 0
+release 102 left 0

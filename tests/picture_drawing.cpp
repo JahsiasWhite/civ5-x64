@@ -138,6 +138,21 @@ int main(int argc, char** argv)
             picture.Update();
             PrintPicture(picture);
             PrintParts(picture);
+        } else if (what == "pool") {
+            queue.pool = std::make_shared<DrawRecordPool>();
+        } else if (what == "acquire") {
+            const int type = ReadInt();
+            for (int count = ReadInt(); count > 0; --count) {
+                DrawRecord* record = nullptr;
+                const unsigned int number = queue.AcquireRecord(&record, (short)type);
+                Print("acquire %u %d %d users %d\n", number, record->type, record->count, number ? queue.pool->users[number] : 0);
+                record->count = 5;
+            }
+        } else if (what == "release") {
+            for (int number = ReadInt(), last = ReadInt(); number <= last; ++number)
+                Print("release %d left %d\n", number, queue.ReleaseRecord((unsigned int)number));
+        } else if (what == "recycle") {
+            queue.pool->Recycle();
         } else if (what == "setrecord") {
             picture.SetRecord(ReadInt());
             PrintPicture(picture);

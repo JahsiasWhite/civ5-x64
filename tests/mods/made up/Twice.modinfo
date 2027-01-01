@@ -1,0 +1,5 @@
+<Mod id="twice" version="1">
+  <Properties><Name>First</Name><Name>Again</Name></Properties>
+  <References><Dlc id="pack" /></References>
+  <Files><File md5="A">Same.xml</File><File md5="B">Same.xml</File></Files>
+</Mod>

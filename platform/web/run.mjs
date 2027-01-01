@@ -13,8 +13,8 @@ const readFile = (path) => {
 const openFile = (path) => {
   try {
     const fd = openSync(path);
-    const info = fstatSync(fd);
-    if (info.isFile()) return { size: info.size, read: (bytes, offset) => readSync(fd, bytes, 0, bytes.length, offset), close: () => closeSync(fd) };
+    const info = fstatSync(fd, { bigint: true });
+    if (info.isFile()) return { size: Number(info.size), modified: info.mtimeNs, read: (bytes, offset) => readSync(fd, bytes, 0, bytes.length, offset), close: () => closeSync(fd) };
     closeSync(fd);
   } catch {}
   return null;

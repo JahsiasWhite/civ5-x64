@@ -31,16 +31,16 @@ function inside(root, name) {
 async function sendGame(request, response, name) {
   const game = await findGame();
   const path = game && inside(game, name);
-  const info = path && (await stat(path).catch(() => null));
+  const info = path && (await stat(path, { bigint: true }).catch(() => null));
   const headers = { 'Cache-Control': 'no-store', 'X-Kind': !info ? 'none' : info.isDirectory() ? 'folder' : 'file' };
-  if (info?.isFile()) headers['X-Size'] = info.size;
+  if (info?.isFile()) Object.assign(headers, { 'X-Size': String(info.size), 'X-Modified': String(info.mtimeNs) });
   if (!info || request.method === 'HEAD') return response.writeHead(200, headers).end();
   if (info.isDirectory()) {
     const entries = await readdir(path, { withFileTypes: true });
     return response.writeHead(200, headers).end(JSON.stringify(entries.map((entry) => ({ name: entry.name, folder: entry.isDirectory() }))));
   }
-  const [, first = 0, last = info.size - 1] = request.headers.range?.match(/^bytes=(\d+)-(\d+)$/) ?? [];
-  const size = Math.max(0, Math.min(Number(last) + 1, info.size) - Number(first));
+  const [, first = 0, last = Number(info.size) - 1] = request.headers.range?.match(/^bytes=(\d+)-(\d+)$/) ?? [];
+  const size = Math.max(0, Math.min(Number(last) + 1, Number(info.size)) - Number(first));
   const file = await open(path);
   try {
     const { buffer, bytesRead } = await file.read(Buffer.alloc(size), 0, size, Number(first));

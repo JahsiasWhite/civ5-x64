@@ -419,6 +419,32 @@ inline HANDLE FindFirstFileA(LPCSTR path, WIN32_FIND_DATAA* out)
     delete search;
     return INVALID_HANDLE_VALUE;
 }
+struct WIN32_FIND_DATAW {
+    DWORD dwFileAttributes;
+    wchar_t cFileName[MAX_PATH];
+};
+inline void WasiWiden(const WIN32_FIND_DATAA& file, WIN32_FIND_DATAW* out)
+{
+    out->dwFileAttributes = file.dwFileAttributes;
+    MultiByteToWideChar(CP_UTF8, 0, file.cFileName, -1, out->cFileName, MAX_PATH);
+}
+inline BOOL FindNextFileW(HANDLE search, WIN32_FIND_DATAW* out)
+{
+    WIN32_FIND_DATAA file;
+    if (!FindNextFileA(search, &file))
+        return FALSE;
+    WasiWiden(file, out);
+    return TRUE;
+}
+inline HANDLE FindFirstFileW(LPCWSTR path, WIN32_FIND_DATAW* out)
+{
+    char name[4 * MAX_PATH];
+    WIN32_FIND_DATAA file;
+    const HANDLE search = WasiPath(name, path) ? FindFirstFileA(name, &file) : INVALID_HANDLE_VALUE;
+    if (search != INVALID_HANDLE_VALUE)
+        WasiWiden(file, out);
+    return search;
+}
 inline DWORD GetLastError() { return ERROR_FILE_NOT_FOUND; }
 
 // Dates and times go by the Windows user's settings, which the web doesn't have: no text.
