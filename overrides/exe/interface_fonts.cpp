@@ -76,8 +76,7 @@ bool Font::Load(const std::string& fontName)
     return true;
 }
 
-// f_00560d60. The game's font pictures are split into an index and its tiles. Only the size of the tiles' picture is read;
-// 0082f580, which finds the index, has no source.
+// f_00560d60
 void Font::AddTexture(const Node& node)
 {
     FontTexture texture;
@@ -88,17 +87,27 @@ void Font::AddTexture(const Node& node)
         attribute.ReadBool(&texture.allowColor);
     texture.name = texture.name.substr(0, 63);
 
-    std::string data;
-    if (ReadGameFile(texture.file.c_str(), data) && data.size() >= 128 && data.compare(0, 4, "DDS ") == 0) {
-        int size[2]; // height, width
-        std::memcpy(size, data.data() + 12, sizeof(size));
-        texture.height = size[0];
-        texture.width = size[1];
-        texture.found = true;
-    } else {
+    if (!Manager::Get().ReadPicture(texture.file, &texture.picture))
         Fail("Error loading font texture");
-    }
     textures.push_back(texture);
+}
+
+static Vec2 GetRecordSize(unsigned int number)
+{
+    const TextureRecord* const record = GetTextureRecord(number);
+    return record ? Vec2((float)record->width, (float)record->height) : Vec2();
+}
+
+// f_005607d0. Without such a texture, the original leaves the size as it was.
+Vec2 Font::GetIndexSize(unsigned int texture) const
+{
+    return texture < textures.size() ? GetRecordSize(textures[texture].picture.index) : Vec2();
+}
+
+// 00560860, in f_005607d0
+Vec2 Font::GetTilesSize(unsigned int texture) const
+{
+    return texture < textures.size() ? GetRecordSize(textures[texture].picture.tiles) : Vec2();
 }
 
 // f_005610d0

@@ -1294,6 +1294,17 @@ void Bar::Layout()
     Control::Layout();
 }
 
+// 006ac690, without the texture
+void Meter::Load(const Node& node, Context* context)
+{
+    LoadStyle(node, context);
+    ReadColor(node, "Color", &color);
+    Control::Load(node, context);
+}
+// 006ac800, 006ac830
+void Meter::SetPercent(float value) { percent = value < 0 ? 0 : value > 1 ? 1 : value; }
+void Meter::SetShadowPercent(float value) { shadowPercent = value < 0 ? 0 : value > 1 ? 1 : value; }
+
 // 006c24b0
 void TextureBar::Load(const Node& node, Context* context)
 {
@@ -1933,7 +1944,7 @@ void EditBox::Layout()
     if (flags & EDIT_OBSCURED)
         text.flags |= LABEL_OBSCURED;
     text.Layout();
-    text.flags &= ~LABEL_FLAG_27;
+    text.flags &= ~LABEL_READS_TAGS;
     cursor.parent = this;
     cursor.size = Vec2(1, size.y);
     cursor.Layout();

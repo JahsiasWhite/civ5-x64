@@ -18,6 +18,17 @@ struct GameCoreParts {
 struct GameCoreStart {
     bool (*start)(const GameCoreParts& parts);
     void (*stop)(); // after the last script
+
+    // A single player game, for App
+    void (*startGame)();    // with the setup's choices; the game is made by the next runMessages
+    bool (*runMessages)();  // true if a game was made
+    void (*enterGame)();    // after the game's screens are read
+    bool (*finishLoading)(); // false until the player's start message has come back
+    void (*selectFirst)();  // selects a unit and looks at it
+    void (*updateGame)(float seconds);
+    void (*leaveGame)();
+    bool (*isGridOn)();     // the player's option
+    void (*popupProcessed)(int type); // the player closed it
 };
 
 }

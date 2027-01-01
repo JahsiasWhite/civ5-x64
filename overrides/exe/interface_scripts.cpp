@@ -331,11 +331,12 @@ static int GetNamedContextByIndex(lua_State* L)
     PushControl(L, found);
     return 1;
 }
+static int GetNumPointers(lua_State* L) { lua_pushinteger(L, 0); return 1; } // 0067fe40: fingers on the screen, which aren't ported
 static const Method s_managerMethods[] = {
     {"UIManager::GetMousePos", GetMousePos}, {"UIManager::GetMouseDelta", GetMouseDelta}, {"UIManager::GetScreenSizeVal", GetScreenSizeVal},
     {"UIManager::GetResCount", GetResCount}, {"UIManager::GetResInfo", GetResInfo},
     {"UIManager::GetControl", Bind<IsHeld<Manager::HELD_CONTROL>>}, {"UIManager::GetAlt", Bind<IsHeld<Manager::HELD_ALT>>},
-    {"UIManager::GetShift", Bind<IsHeld<Manager::HELD_SHIFT>>}, {"UIManager::SetUICursor", Bind<SetUICursor>}, {"UIManager::PushModal", PushModal},
+    {"UIManager::GetNumPointers", GetNumPointers}, {"UIManager::GetShift", Bind<IsHeld<Manager::HELD_SHIFT>>}, {"UIManager::SetUICursor", Bind<SetUICursor>}, {"UIManager::PushModal", PushModal},
     {"UIManager::PopModal", Bind<PopModal>}, {"UIManager::IsModal", Bind<IsModal>}, {"UIManager::IsTopModal", Bind<IsTopModal>},
     {"UIManager::PopAllInterrupts", Bind<PopAllInterrupts>}, {"UIManager::QueuePopup", Bind<QueuePopup>}, {"UIManager::DequeuePopup", Bind<DequeuePopup>},
     {"UIManager::SetHideWorldAnchors", Bind<SetHideWorldAnchors>}, {"UIManager::SetDrawControlBounds", Bind<SetDrawControlBounds>},

@@ -159,7 +159,7 @@ bool ModFolders::UpdatePackages()
     return changed;
 }
 
-// 00417600: a folder's own files first, then its subfolders'
+// 00417600, in f_0041b340: a folder's own files first, then its subfolders'
 void ModFolders::FindFiles(const std::string& folder, const char* pattern, std::vector<std::string>& files)
 {
     WIN32_FIND_DATAW found;

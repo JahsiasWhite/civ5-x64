@@ -60,6 +60,7 @@ Manager::~Manager()
 {
     for (Context* screen : m_screens)
         delete screen;
+    m_stereoCursor.reset();
     tips.reset();
     boundsEdge.reset();
     s_manager = nullptr;
@@ -99,7 +100,7 @@ void Manager::Log(const std::string& text) const
 Control* Manager::MakeControl(const Node& node, Context* context)
 {
     static const char* const notPorted[] = {
-        "ReplayMap", "Meter",
+        "ReplayMap",
     };
     static const char* const others[] = {
         "ColorSet", "Instance", "Shuttle", "UpButton", "DownButton", "ScrollBar", "ButtonData", "StackData", "GridData", "InstanceData",
@@ -149,6 +150,8 @@ Control* Manager::MakeControl(const Node& node, Context* context)
         control = new Bar;
     else if (name == "TextureBar")
         control = new TextureBar;
+    else if (name == "Meter")
+        control = new Meter;
     else if (name == "BoxButton")
         control = new BoxButton;
     else if (name == "RadioButton")
@@ -338,6 +341,27 @@ unsigned int Manager::KeepTexture(const TextureFile& file) const
     return number;
 }
 
+// Parts of 00685de0 and f_00560d60
+bool Manager::ReadPicture(const std::string& path, Texture* texture) const
+{
+    TextureFile read, index;
+    if (!ReadTexture(path, &read))
+        return false;
+    texture->file = path;
+    texture->width = (int)read.width;
+    texture->height = (int)read.height;
+    texture->index = texture->tiles = KeepTexture(read);
+    texture->tileSize = (float)(int)read.tileSize;
+    const size_t slash = path.find_last_of("/\\"), dot = path.find_last_of('.');
+    const size_t end = dot == std::string::npos || (slash != std::string::npos && dot < slash) ? path.size() : dot;
+    if (read.tileSize && ReadTexture(path.substr(0, end) + "-index" + path.substr(end), &index)) {
+        texture->index = KeepTexture(index);
+        texture->width = (int)(index.width * read.tileSize);
+        texture->height = (int)(index.height * read.tileSize);
+    }
+    return true;
+}
+
 // 00685de0
 const Texture* Manager::LoadTexture(const char* file)
 {
@@ -347,25 +371,12 @@ const Texture* Manager::LoadTexture(const char* file)
     if (known != m_textures.end())
         return &known->second;
     const std::string path = file;
-    TextureFile read, index;
-    if (!ReadTexture(path, &read)) {
+    Texture texture;
+    if (!ReadPicture(path, &texture)) {
         Log("Unable to load texture [" + path + "]");
         return path == s_missingTexture ? nullptr : LoadMissingTexture();
     }
-    Texture& texture = m_textures[path];
-    texture.file = path;
-    texture.width = (int)read.width;
-    texture.height = (int)read.height;
-    texture.index = texture.tiles = KeepTexture(read);
-    texture.tileSize = (float)(int)read.tileSize;
-    const size_t slash = path.find_last_of("/\\"), dot = path.find_last_of('.');
-    const size_t end = dot == std::string::npos || (slash != std::string::npos && dot < slash) ? path.size() : dot;
-    if (read.tileSize && ReadTexture(path.substr(0, end) + "-index" + path.substr(end), &index)) {
-        texture.index = KeepTexture(index);
-        texture.width = (int)(index.width * read.tileSize);
-        texture.height = (int)(index.height * read.tileSize);
-    }
-    return &texture;
+    return &(m_textures[path] = texture);
 }
 
 // 00682a90
@@ -377,6 +388,16 @@ void Manager::AddScreen(Context* screen)
     }
     m_screens.insert(m_screens.begin(), screen);
     screen->SetHidden(false);
+}
+
+// f_00681a60
+void Manager::RemoveScreen(Context* screen)
+{
+    const auto found = std::find(m_screens.begin(), m_screens.end(), screen);
+    if (found == m_screens.end())
+        return;
+    m_screens.erase(found);
+    screen->SetHidden(true);
 }
 
 // 00675b90

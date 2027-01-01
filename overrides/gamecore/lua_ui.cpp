@@ -1,5 +1,5 @@
 // UI: what the interface's scripts ask the engine. Read from the original (00760d50).
-// Left out: what needs a running game, a network game or the graphics, and deleting files.
+// Left out: what needs a network game or the graphics, and deleting files. What needs a running game is in lua_ui_game.cpp.
 #include "CvGameCoreDLLPCH.h"
 #include "CvLocalization.h"
 #include "engine_ref.h"
@@ -22,18 +22,14 @@ static int CheckForCommandLineInvitation(lua_State* L) { return PushBool(L, fals
 static int IsTouchScreenEnabled(lua_State* L) { return PushBool(L, false); } // 0049fad0
 static int AreMediumLeadersAllowed(lua_State* L) { return PushBool(L, true); } // 004b5a28
 static int IsDX9(lua_State* L) { return PushBool(L, false); }
-static int IsLoadedGame(lua_State* L) { return PushBool(L, false); } // no game runs in the menu
+static int IsLoadedGame(lua_State* L) { return PushBool(L, GC.GetEngineUserInterface()->IsLoadedGame()); }
 static int ExitGame(lua_State*) { Engine::GetScreenState().exit = true; return 0; }
-static int GetCurrentGameState(lua_State* L)
-{
-    lua_pushinteger(L, 3); // CIV5_GS_MAIN_MENU
-    return 1;
-}
+static int GetCurrentGameState(lua_State* L) { lua_pushinteger(L, Engine::GetScreenState().gameState); return 1; }
 
 static int s_lobbyMode;
 static int GetMultiplayerLobbyMode(lua_State* L) { lua_pushinteger(L, s_lobbyMode); return 1; }
 static int SetMultiplayerLobbyMode(lua_State* L) { s_lobbyMode = lua_tointeger(L, 1); return 0; }
-static int SetDontShowPopups(lua_State*) { return 0; } // for the game's own popups, which aren't ported
+static int SetDontShowPopups(lua_State* L) { GC.GetEngineUserInterface()->SetDontShowPopups(lua_toboolean(L, 1) != 0); return 0; }
 
 static int CompareFileTime(lua_State* L)
 {
@@ -207,5 +203,6 @@ int OpenUI_00760d50(lua_State* L)
         lua_pushcfunction(L, function->func);
         lua_setfield(L, -2, function->name);
     }
+    AddGameUI(L);
     return 1;
 }

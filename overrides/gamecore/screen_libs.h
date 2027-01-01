@@ -7,9 +7,15 @@ class UserConfig;
 int OpenPreGame_00774d50(lua_State* L);
 int OpenOptions_0076fef0(lua_State* L);
 int OpenUI_00760d50(lua_State* L);
+void AddGameUI(lua_State* L); // what needs a running game, to the table on top
+int OpenNetwork_0076d690(lua_State* L);
+int OpenMatchmaking_00765690(lua_State* L);
+const std::string& GetHistoryFile(); // the player's, or ""
 
 // Where the last game's choices are: config.ini and the path of the player's history database, if there is one
 void SetPreGameConfig(UserConfig* config, const std::string& history);
 void RestoreGameSetup(); // after the game has started
 // UserSettings.ini and GraphicsSettingsDX11.ini
 void ReadOptions(UserConfig& user, UserConfig& graphics);
+bool IsGridOn();
+bool ToggleOption(const char* name); // true if it is on now

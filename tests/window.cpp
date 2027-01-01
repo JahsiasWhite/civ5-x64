@@ -1,10 +1,11 @@
-// Opens the main menu and clicks its screens open. On x64 the messages go through a real window that isn't shown, and
+// Opens the main menu, clicks its screens open and plays two games. On x64 the messages go through a real window that isn't shown, and
 // each screen is drawn.
 // usage: window <game folder> <databases folder> [<folder for pictures of the screens>]
 #include "Engine/App.h"
 #include "Database/Connection.h"
 #include "Database/Results.h"
 #include "sqlite3.h"
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -146,6 +147,37 @@ static bool CheckSettings(Database::Connection& rules)
     return right;
 }
 
+// The moving picture of the mouse on a 3D screen. Pointer.ani has 15 steps of 6/60 s and one of 12/60 s, and points at 4, 2.
+static bool CheckStereoCursor(Engine::UI::Manager& manager)
+{
+    using namespace Engine::UI;
+    const auto getPicture = [&] {
+        const WorldAnchor* const anchor = manager.GetStereoCursor();
+        return anchor && anchor->children.size() == 1 ? dynamic_cast<const FlipAnimation*>(anchor->children[0]) : nullptr;
+    };
+    manager.SetCursor(0);
+    if (manager.GetStereoCursor())
+        return false;
+    manager.StartStereoCursor();
+    const FlipAnimation* picture = getPicture();
+    if (!picture || manager.GetStereoCursor()->depth != -25 || picture->size.x != 32 || picture->size.y != 32
+        || picture->position.x != -4 || picture->position.y != -2 || picture->lastFrame != 16 || picture->columns != 17
+        || picture->frameRate != 10 || picture->speed != 0.625f || picture->picture.texture->width != 17 * 32)
+        return false;
+    manager.SetCursor(1); // Waiting.ani
+    picture = getPicture();
+    if (!picture || picture->lastFrame != 29 || picture->picture.texture->width != 30 * 32)
+        return false;
+    manager.SetCursor(63); // none has this number
+    if (!manager.GetStereoCursor()->children.empty())
+        return false;
+    manager.SetCursor(0);
+    if (!getPicture())
+        return false;
+    manager.StopStereoCursor();
+    return !manager.GetStereoCursor();
+}
+
 static bool CheckExtendedFont(Engine::UI::Manager& manager)
 {
     Database::Connection rules(":memory:", 0x8006);
@@ -158,6 +190,43 @@ static bool CheckExtendedFont(Engine::UI::Manager& manager)
     manager.ReadExtendedFont(rules);
     return larger && !manager.extendedFont;
 }
+
+// Gives every unit, city, research and policy something to do, so that the turn can end.
+static const char* const s_player = R"(
+    function GetTurn() return Game.GetGameTurn() end
+    function IsBusy() return UI.IsDiploOrPopupWaiting() and 1 or 0 end
+    function GetBlocking() return Players[Game.GetActivePlayer()]:GetEndTurnBlockingType() end
+    function CountCities() return Players[Game.GetActivePlayer()]:GetNumCities() end
+    function Play()
+        local player = Players[Game.GetActivePlayer()]
+        if not player:IsTurnActive() then return 0 end
+        if player:GetCurrentResearch() == -1 then
+            for tech in GameInfo.Technologies() do
+                if player:CanResearch(tech.ID) then Network.SendResearch(tech.ID, 0, -1, false) break end
+            end
+        end
+        if player:GetEndTurnBlockingType() == EndTurnBlockingTypes.ENDTURN_BLOCKING_POLICY then
+            for branch in GameInfo.PolicyBranchTypes() do
+                if player:CanUnlockPolicyBranch(branch.ID) and not player:IsPolicyBranchUnlocked(branch.ID) then
+                    Network.SendUpdatePolicies(branch.ID, false, true)
+                    break
+                end
+            end
+        end
+        local unit = player:GetFirstReadyUnit()
+        if unit then
+            UI.SelectUnit(unit, true)
+            local mission = unit:CanFound(unit:GetPlot()) and GameInfoTypes.MISSION_FOUND or GameInfoTypes.MISSION_SKIP
+            Game.SelectionListGameNetMessage(GameMessageTypes.GAMEMESSAGE_PUSH_MISSION, mission, unit:GetX(), unit:GetY(), 0, false, false)
+        end
+        for city in player:Cities() do
+            if city:GetOrderQueueLength() == 0 then
+                Game.CityPushOrder(city, OrderTypes.ORDER_TRAIN, GameInfoTypes.UNIT_WORKER, false, true, false)
+            end
+        end
+        return UI.CanEndTurn() and 1 or 0
+    end
+)";
 
 int main(int argc, char** argv)
 {
@@ -188,6 +257,7 @@ int main(int argc, char** argv)
         window.SetCursorFile(file);
 #endif
     };
+    app.stereo = true;
     app.settings = std::string(argv[2]) + "/settings/";
     if (!WriteSettings(app.settings))
         return Fail("write the player's files");
@@ -204,6 +274,8 @@ int main(int argc, char** argv)
         if (!CheckSettings(rules))
             return Fail("read the last game's settings");
     }
+    if (!CheckStereoCursor(*app.GetInterface()))
+        return Fail("show the mouse's picture on a 3D screen");
     if (app.GetInterface()->extendedFont || !CheckExtendedFont(*app.GetInterface()))
         return Fail("read whether the language needs the larger font");
     if (!CheckFileLists(std::string(argv[2]) + "/user/"))
@@ -222,9 +294,8 @@ int main(int argc, char** argv)
             running = app.Update(time += 20);
     };
     const auto getName = [&] { return app.GetScreenName(); };
-    // Clicks the middle of a control in the screen that is shown.
-    const auto click = [&](const char* name) {
-        const Engine::UI::Context* const screen = dynamic_cast<const Engine::UI::Context*>(app.GetTopScreen());
+    // Clicks the middle of a control.
+    const auto clickIn = [&](const Engine::UI::Context* screen, const char* name) {
         const Engine::UI::Control* const button = screen ? screen->LookUpControl(name) : nullptr;
         if (!button)
             return false;
@@ -253,6 +324,8 @@ int main(int argc, char** argv)
         step();
         return true;
     };
+    // In the screen that is shown
+    const auto click = [&](const char* name) { return clickIn(dynamic_cast<const Engine::UI::Context*>(app.GetTopScreen()), name); };
 
     const auto type = [&](const char* text) {
         for (; *text; ++text)
@@ -307,6 +380,61 @@ int main(int argc, char** argv)
 
     if (!click("CloseButton") || !click("BackButton") || getName() != "MainMenu")
         return Fail("go back to the main menu");
+
+    // Two games: each is set up, loaded, played with its own End Turn button and left from its menu.
+    const auto press = [&](int key) {
+        send(0x100, key, 0);
+        step();
+        send(0x101, key, 0);
+        step();
+    };
+    for (int game = 0; game < 2; ++game) {
+        if (!click("SinglePlayerButton") || !click("GameSetupButton") || !click("StartButton"))
+            return Fail("start a game: the screen is " + getName());
+        for (int i = 0; i < 50 && Engine::GetScreenState().gameState != 9; ++i)
+            step();
+        if (Engine::GetScreenState().gameState != 9 || !app.GetGameScreen())
+            return Fail("load a game");
+        press(0x0d); // the loading screen's button
+        lua_State* const player = app.GetInterface()->scripts->CreateInterfaceThread("Player");
+        if (luaL_dostring(player, s_player))
+            return Fail(std::string("read the player's script: ") + lua_tostring(player, -1));
+        const auto ask = [&](const char* function) {
+            lua_getglobal(player, function);
+            const bool failed = lua_pcall(player, 0, 1, 0) != 0;
+            if (failed)
+                std::printf("%s: %s\n", function, lua_tostring(player, -1));
+            const int answer = failed ? -1 : (int)lua_tointeger(player, -1);
+            lua_settop(player, 0);
+            return answer;
+        };
+        const int first = ask("GetTurn");
+        const int wanted = game == 0 ? 4 : 1;
+        int turn = first;
+        for (int i = 0; i < 1000 && turn >= first && turn < first + wanted; ++i) {
+            if (ask("IsBusy") == 1)
+                press(0x1b); // closes a popup, or leaves a leader
+            else if (ask("Play") == 1 && !clickIn(app.GetGameScreen(), "WorldView/ActionInfoPanel/EndTurnButton"))
+                return Fail("find the End Turn button");
+            step();
+            turn = ask("GetTurn");
+        }
+        if (first < 0 || turn != first + wanted)
+            return Fail("play: turn " + std::to_string(first) + " became " + std::to_string(turn) + ", waiting for "
+                + std::to_string(ask("GetBlocking")) + ", busy " + std::to_string(ask("IsBusy")) + ", with the screen " + getName());
+        if (ask("CountCities") < 1)
+            return Fail("found a city");
+        app.GetInterface()->scripts->DestroyThread(player);
+        for (int i = 0; i < 10 && getName() != "GameMenu"; ++i)
+            press(0x1b);
+        if (!click("MainMenuButton") || !click("Yes"))
+            return Fail("leave the game: the screen is " + getName());
+        for (int i = 0; i < 10 && getName() != "MainMenu"; ++i)
+            step();
+        if (getName() != "MainMenu" || app.GetGameScreen())
+            return Fail("go from the game to the main menu: the screen is " + getName());
+    }
+
     send(0x10, 0, 0); // the window's close button
     step();
     if (getName() != "ExitConfirm" || !click("No") || !running || getName() != "MainMenu")
@@ -316,6 +444,11 @@ int main(int argc, char** argv)
     for (const std::string& line : s_log) {
         if (line.find("DirectX") != std::string::npos)
             return Fail("draw without errors");
+        // These draw the map or change how it is drawn.
+        static const char* const needMap[] = {"/MiniMapPanel.lua:6:", "/TerrainPanel.lua:24:", "/PlotHelpManager.lua:349:", "/DebugMode.lua:197:",
+            "/DebugMenu.lua:254:"};
+        if (std::any_of(std::begin(needMap), std::end(needMap), [&](const char* script) { return line.find(script) != std::string::npos; }))
+            continue;
         if (line.find("Runtime Error") != std::string::npos || line.find("could not be called") != std::string::npos)
             return Fail("run the scripts without errors");
     }

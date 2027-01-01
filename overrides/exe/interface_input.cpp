@@ -1,4 +1,6 @@
 // What controls do with the mouse and the keyboard. Messages have Windows' numbers.
+#include "cursor_picture.h"
+#include "Engine/Packages.h"
 #include "interface_lua.h"
 #include <algorithm>
 #include <cctype>
@@ -882,8 +884,68 @@ int Manager::SetCursor(int type)
         m_cursor = type;
         if (cursorHandler)
             cursorHandler(type);
+        ShowStereoCursor();
     }
     return old;
+}
+
+// The second half of f_0067cca0
+bool Manager::LoadStereoCursor(int type, const char* file)
+{
+    std::string data;
+    CursorPicture read;
+    if (!stereo || type < 0 || type >= (int)CURSORS || !ReadGameFile(file, data) || !ReadCursorPicture(data, &read))
+        return false;
+    Texture& texture = m_textures[file];
+    texture.file = file;
+    texture.width = (int)read.texture.width;
+    texture.height = (int)read.texture.height;
+    texture.index = texture.tiles = KeepTexture(read.texture);
+    m_stereoCursors[type] = {Vec2((float)read.width, (float)read.height), Vec2((float)read.hotX, (float)read.hotY), read.frames, read.speed, &texture};
+    return true;
+}
+
+// f_00688560, without its message handler
+void Manager::StartStereoCursor()
+{
+    if (!stereo)
+        return;
+    m_stereoCursor.reset(new WorldAnchor);
+    m_stereoPicture = nullptr;
+    ShowStereoCursor();
+    m_stereoCursor->Layout();
+    m_stereoCursor->depth = -25;
+}
+
+// f_006867f0
+void Manager::StopStereoCursor()
+{
+    m_stereoCursor.reset();
+    m_stereoPicture = nullptr;
+    m_cursor = 0;
+}
+
+// f_00685a30
+void Manager::ShowStereoCursor()
+{
+    if (!m_stereoCursor)
+        return;
+    m_stereoCursor->RemoveChild(m_stereoPicture);
+    m_stereoPicture = nullptr;
+    const auto found = m_stereoCursors.find(m_cursor);
+    if (found == m_stereoCursors.end())
+        return;
+    const StereoCursor& cursor = found->second;
+    m_stereoPicture = new FlipAnimation;
+    m_stereoPicture->picture.SetTexture(cursor.texture);
+    m_stereoPicture->SetSize(cursor.size);
+    m_stereoPicture->SetOffset(Vec2(-cursor.hotSpot.x, -cursor.hotSpot.y));
+    m_stereoPicture->frameRate = cursor.speed;
+    m_stereoPicture->lastFrame = cursor.frames - 1;
+    m_stereoPicture->columns = cursor.frames;
+    m_stereoPicture->step = cursor.size;
+    m_stereoCursor->AddChild(m_stereoPicture);
+    m_stereoPicture->Layout();
 }
 
 // f_00681d00

@@ -42,7 +42,7 @@ static std::vector<std::string> ReadCursors(const Database::Connection& rules)
     return files;
 }
 
-// Parts of f_0049e690, f_00492b60 and 004d3cc0. The rules are the saved ones with all packages, where the original makes them again.
+// Parts of f_0049e690, f_00492b60 and 004d3cc0 (in f_004cecc0). The rules are the saved ones with all packages, where the original makes them again.
 bool App::Open(const std::string& game, const std::string& databases, int width, int height, void (*log)(const char* text))
 {
     s_log = log;
@@ -100,6 +100,9 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
     m_interface->textureHandler = textureHandler;
     m_interface->watchesFiles = state.debugPanel;
     m_cursors = ReadCursors(*m_rules);
+    m_interface->stereo = stereo;
+    for (size_t i = 0; stereo && i < m_cursors.size(); ++i)
+        m_interface->LoadStereoCursor((int)i, m_cursors[i].c_str());
     m_interface->cursorHandler = [this](int type) {
         if (cursorHandler)
             cursorHandler(type < (int)m_cursors.size() ? m_cursors[type] : "");
@@ -111,17 +114,38 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
     m_interface->mouseHandler = [this] { // 0x200 is a move of the mouse
         m_interface->HandleMessage(0x200, (int)m_interface->mouseButtons, (int)m_interface->mouse.y << 16 | ((int)m_interface->mouse.x & 0xffff));
     };
-    m_front = new UI::Context;
-    m_front->SetFile("Assets/UI/FrontEnd/FrontEnd");
-    m_interface->AddScreen(m_front);
-    m_interface->SetCursor(0);
+    OnEvent("SerialEventStartGame", [this] {
+        m_interface->PopAllInterrupts();
+        m_gameCore.startGame();
+    });
+    OnEvent("LoadScreenClose", [this] { // f_004c8950
+        if (!m_game)
+            return;
+        m_interface->RemoveScreen(m_loading);
+        m_game->SetHidden(false);
+    });
+    OnEvent("ExitToMainMenu", [this] { // f_00666b80
+        if (m_state == STATE_GAME)
+            m_next = STATE_MENU;
+    });
+    OnEvent("SerialEventGameMessagePopupProcessed", [this](const std::vector<EventValue>& values) {
+        if (m_state != STATE_MENU)
+            m_gameCore.popupProcessed(values[0].number);
+    });
+    state.sendEvent = SendEvent;
+    OpenMenu();
     state.legalShown = true;
     return m_front->LookUpControl("MainMenu") != nullptr;
 }
 
 App::~App()
 {
+    if (m_state != STATE_MENU && m_interface)
+        m_gameCore.leaveGame();
     cursorHandler = nullptr; // what it uses may be gone
+    if (m_loading && m_interface)
+        CloseScreen(m_loading);
+    GetScreenState().sendEvent = nullptr;
     m_interface.reset();
     ForgetEvents();
     m_lua.reset();
@@ -129,6 +153,73 @@ App::~App()
         m_gameCore.stop();
         // The gameplay DLL's static objects use the rules until the program ends.
         m_rules.release();
+    }
+}
+
+// f_004cecc0
+void App::OpenMenu()
+{
+    m_front = new UI::Context;
+    m_front->SetFile("Assets/UI/FrontEnd/FrontEnd");
+    m_interface->AddScreen(m_front);
+    m_interface->SetCursor(0);
+}
+
+void App::CloseScreen(UI::Context*& screen)
+{
+    m_interface->RemoveScreen(screen);
+    delete screen;
+    screen = nullptr;
+}
+
+void App::ChangeState(State next)
+{
+    if (m_state == STATE_MENU) { // f_004b9b00
+        m_interface->PopAllInterrupts();
+        CloseScreen(m_front);
+    } else if (m_state == STATE_LOADING) { // f_004d2100
+        m_interface->PopAllInterrupts();
+        m_gameCore.selectFirst();
+    } else { // f_004cecc0, f_004c9240
+        m_game->SetHidden(true);
+        CloseScreen(m_loading);
+        m_interface->PopAllInterrupts();
+        CloseScreen(m_game);
+        m_gameCore.leaveGame();
+    }
+    m_state = next;
+    GetScreenState().gameState = next;
+    if (next == STATE_MENU) {
+        OpenMenu();
+    } else if (next == STATE_LOADING) { // f_004d2870
+        m_step = 0;
+        m_loading = new UI::Context;
+        m_loading->SetFile("Assets/UI/FrontEnd/LoadScreen");
+        m_interface->AddScreen(m_loading);
+    }
+}
+
+// The steps of loading are those of 004d2a60, without the map's graphics. Each has a frame, so that the screen is drawn first.
+void App::UpdateState(float seconds)
+{
+    if (m_state == STATE_MENU) {
+        if (m_gameCore.runMessages())
+            m_next = STATE_LOADING;
+    } else if (m_state == STATE_GAME) {
+        m_gameCore.updateGame(seconds);
+    } else if (m_step == 0) {
+        m_step = 1;
+    } else if (m_step == 1) {
+        m_step = 2;
+        m_game = new UI::Context; // f_004cfb50
+        m_game->SetFile("Assets/UI/InGame/InGame");
+        m_interface->AddScreen(m_game);
+        m_game->SetHidden(true);
+        m_gameCore.enterGame();
+    } else if (m_gameCore.finishLoading()) {
+        m_next = STATE_GAME;
+        SendEvent(m_gameCore.isGridOn() ? "SerialEventHexGridOn" : "SerialEventHexGridOff");
+        SendEvent("SequenceGameInitComplete");
     }
 }
 
@@ -202,6 +293,10 @@ bool App::Update(unsigned int now)
     if (m_interface) {
         m_interface->Update((float)passed * 0.001f);
         DispatchEvents_004958b0();
+        GetScreenState().heldKeys = (int)m_interface->heldKeys;
+        UpdateState((float)passed * 0.001f);
+        if (m_next != m_state)
+            ChangeState(m_next);
         const std::string screen = GetScreenName();
         if (screen != m_screen && screenHandler)
             screenHandler(screen);

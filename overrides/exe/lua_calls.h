@@ -32,5 +32,6 @@ void GiveGameCore_00758820(lua_State* L, lua_State* thread);
 void GiveModding_0076ae30(lua_State* L, lua_State* thread);
 // Events, the interface's enums, and the libraries for its screens
 void GiveInterfaceLibs(lua_State* L, lua_State* thread);
+void GiveMapFunctions(lua_State* thread);
 // For ContentManager
 void SetContentMods(Engine::Mods* mods);

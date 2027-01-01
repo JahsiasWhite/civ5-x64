@@ -70,8 +70,18 @@ int main(int argc, char** argv)
                 || glyph.texture.bottom > 1)
                 return Fail("a letter");
         }
-        std::printf("%s: %d high, %d letters, %d pictures of %dx%d\n", name, font.height, (int)font.glyphs.size(), (int)font.textures.size(),
-            font.textures[0].width, font.textures[0].height);
+        for (unsigned int i = 0; i < font.textures.size(); ++i) {
+            const Texture& picture = font.textures[i].picture;
+            const Vec2 index = font.GetIndexSize(i), tiles = font.GetTilesSize(i);
+            const float tile = picture.tileSize ? picture.tileSize : 1;
+            if (!picture.index || tiles.x < 1 || tiles.y < 1 || index.x * tile != picture.width || index.y * tile != picture.height)
+                return Fail("a picture's size");
+        }
+        if (font.GetTilesSize((unsigned int)font.textures.size()).x != 0)
+            return Fail("the size of a picture that isn't there");
+        const Vec2 index = font.GetIndexSize(0), tiles = font.GetTilesSize(0);
+        std::printf("%s: %d high, %d letters, %d pictures of %dx%d, index %gx%g, tiles %gx%g\n", name, font.height, (int)font.glyphs.size(),
+            (int)font.textures.size(), font.textures[0].picture.width, font.textures[0].picture.height, index.x, index.y, tiles.x, tiles.y);
     }
     if (!print)
         std::printf("Fonts test: passed\n");

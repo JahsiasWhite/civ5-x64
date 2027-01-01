@@ -67,7 +67,7 @@ enum ControlFlags : unsigned int {
     EDIT_FOCUSED = 0x400000, EDIT_SHOWS_CURSOR = 0x800000, EDIT_SHOWS_HIGHLIGHT = 0x10000000,
     EDIT_NUMBERS = 0x1000000, EDIT_ALWAYS = 0x2000000, EDIT_KEEPS_FOCUS = 0x4000000, EDIT_CALLS_ON_CHAR = 0x8000000, EDIT_OBSCURED = 0x20000000,
     // What these two mean isn't known. An edit box takes the second one from its label.
-    LABEL_FLAG_24 = 0x1000000, LABEL_FLAG_27 = 0x8000000,
+    LABEL_FLAG_24 = 0x1000000, LABEL_READS_TAGS = 0x8000000, // such as [ICON_GOLD]
     LABEL_LOADED = 0x2000000, LABEL_OWN_COLORS = 0x4000000, LABEL_REDUCE = 0x10000000, LABEL_NEVER_IME = 0x20000000,
     LABEL_ALWAYS_IME = 0x40000000, LABEL_OBSCURED = 0x80000000u,
     WORLD_ANCHOR_SCALES = 0x400000,
@@ -219,7 +219,7 @@ public:
 
 class Label : public Control {
 public:
-    Label() { flags |= LABEL_FLAG_24 | LABEL_FLAG_27; } // 006bcc60
+    Label() { flags |= LABEL_FLAG_24 | LABEL_READS_TAGS; } // 006bcc60
     ControlType GetType() const override { return TYPE_TEXT; }
     void Load(const Node& node, Context* context) override;
     void LoadText(const Node& node, Context* owner);
@@ -374,6 +374,17 @@ public:
     Vec2 textureOffset;
     Color shadowColor{1, 1, 1, 0.5f};
     int direction = Bar::TO_RIGHT;
+};
+
+// A ring that fills. The ring itself isn't drawn.
+class Meter : public Control {
+public:
+    ControlType GetType() const override { return TYPE_METER; }
+    void Load(const Node& node, Context* context) override;
+    void SetPercent(float part); // from 0 to 1
+    void SetShadowPercent(float part);
+    Color color{1, 1, 1, 1}, shadowColor{1, 1, 1, 0.5f};
+    float percent = 0, shadowPercent = 0;
 };
 
 // A text whose colours and style follow the button's state.
@@ -748,9 +759,8 @@ public:
     struct FontTexture {
         std::string name;
         std::string file;
-        bool found = false;
         bool allowColor = false;
-        int width = 0, height = 0; // the tiles' picture, not the letters' one
+        Texture picture;
     };
     struct Style {
         std::string name;
@@ -764,6 +774,9 @@ public:
     bool HasGlyph(unsigned int code) const { return m_glyphsByCode.count(code) != 0; }
     // The first style if there is none with the name
     unsigned int FindStyle(const char* name) const;
+    // Of one of the textures' indexes and of its tiles
+    Vec2 GetIndexSize(unsigned int texture) const;
+    Vec2 GetTilesSize(unsigned int texture) const;
     unsigned int GetLineHeight() const { return (unsigned int)((unsigned int)height * 1.2f); }
 
     std::string name;
@@ -838,12 +851,16 @@ public:
     // Null without a name. For a file that can't be read, the one that stands for missing ones.
     const Texture* LoadTexture(const char* file);
     const Texture* LoadMissingTexture();
+    // Reads it each time. False if it can't be read.
+    bool ReadPicture(const std::string& path, Texture* texture) const;
     // Gets each file that is read, with the number of its record.
     std::function<void(unsigned int record, const TextureFile& file)> textureHandler;
     // One that is already read
     void AddTexture(const Texture& texture) { m_textures[texture.file] = texture; }
     // Shows a screen. It is drawn before the others, and gets input before them.
     void AddScreen(Context* screen);
+    // Hides it. It belongs to the caller again.
+    void RemoveScreen(Context* screen);
     void Log(const std::string& text) const;
 
     // Screens use their "_small.xml" files where there are any. The game's own setting picks this below 1100 lines.
@@ -909,6 +926,12 @@ public:
     static constexpr unsigned int CURSORS = 64;
     int SetCursor(int type); // gives the last one
     std::function<void(int type)> cursorHandler;
+    // On a 3D screen (NVIDIA's stereo) the mouse has a moving picture too. Nothing places it on the map yet, so it isn't drawn.
+    bool stereo = false;
+    bool LoadStereoCursor(int type, const char* file);
+    void StartStereoCursor(); // when a game starts
+    void StopStereoCursor();
+    const WorldAnchor* GetStereoCursor() const { return m_stereoCursor.get(); }
     bool watchesFiles = false; // reads screens again when their files change
     int GetCursor() const { return m_cursor; }
     bool hotLoad = false; // a screen was read again in this frame
@@ -966,6 +989,11 @@ private:
     std::vector<unsigned int> m_releases; // not sent yet
     std::vector<Popup> m_popups;
     Control* m_shownPopup = nullptr;
+    void ShowStereoCursor();
+    struct StereoCursor { Vec2 size, hotSpot; int frames; float speed; const Texture* texture; };
+    std::map<int, StereoCursor> m_stereoCursors;
+    std::unique_ptr<WorldAnchor> m_stereoCursor;
+    FlipAnimation* m_stereoPicture = nullptr; // in it
     int m_cursor = 0;
     float m_mouseTime = 0;
     bool m_pressed = false, m_dragging = false; // outside the controls

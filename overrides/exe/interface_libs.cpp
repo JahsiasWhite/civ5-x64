@@ -62,7 +62,7 @@ static int OpenPath(lua_State* L)
 }
 
 // f_0076df00
-static int OpenNetwork(lua_State* L)
+int OpenNetwork(lua_State* L)
 {
     static const luaL_Reg functions[] = {
         {"IsDedicatedServer", False}, {"HasReconnectCache", False}, {"IsPlayerHotJoining", False}, {"IsPlayerConnected", False},
@@ -74,7 +74,7 @@ static int OpenNetwork(lua_State* L)
 
 // Matchmaking (007659c0)
 static int GetCurrentGameName(lua_State* L) { lua_pushstring(L, ""); return 1; }
-static int OpenMatchmaking(lua_State* L)
+int OpenMatchmaking(lua_State* L)
 {
     static const luaL_Reg functions[] = {
         {"IsHost", False}, {"GetLocalID", MinusOne}, {"GetHostID", MinusOne}, {"IsLaunchingGame", False}, {"LeaveMultiplayerGame", True},
@@ -240,13 +240,13 @@ void GiveInterfaceLibs(lua_State* L, lua_State* thread)
 {
     GiveEvents_007582c0(L, thread);
     CallProtected_0086ac00(L, GiveEnums, thread);
+    if (s_giveMore) // first, as the first library of a name stays
+        s_giveMore(L, thread);
     RegisterLuaLib_0077cb70(L, thread, "Network", OpenNetwork);
     RegisterLuaLib_0077cb70(L, thread, "Steam", OpenSteam);
     RegisterLuaLib_0077cb70(L, thread, "Matchmaking", OpenMatchmaking);
     RegisterLuaLib_0077cb70(L, thread, "ContentManager", OpenContentManager);
     RegisterLuaLib_0077cb70(L, thread, "Path", OpenPath);
-    if (s_giveMore)
-        s_giveMore(L, thread);
 }
 
 namespace Engine {

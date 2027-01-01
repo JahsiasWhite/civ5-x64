@@ -98,7 +98,8 @@ if(TARGET civ5_engine)
     overrides/gamecore/engine_interface.cpp
     overrides/gamecore/game_starter.cpp overrides/gamecore/game_view.cpp overrides/gamecore/turn_state.cpp
     overrides/gamecore/game_saver.cpp overrides/gamecore/hall_of_fame.cpp overrides/gamecore/save_header.cpp overrides/gamecore/save_stream.cpp
-    overrides/gamecore/app_start.cpp overrides/gamecore/lua_options.cpp overrides/gamecore/lua_pregame.cpp overrides/gamecore/lua_ui.cpp)
+    overrides/gamecore/app_start.cpp overrides/gamecore/lua_options.cpp overrides/gamecore/lua_pregame.cpp overrides/gamecore/lua_ui.cpp
+    overrides/gamecore/lua_ui_game.cpp overrides/gamecore/lua_network.cpp)
   set_target_properties(civ5_game PROPERTIES CXX_STANDARD 14)
   target_link_libraries(civ5_game PUBLIC civ5_gamecore zlib INTERFACE $<LINK_ONLY:civ5_engine>)
   foreach(test gamecore_start gamecore_game gamecore_turns gamecore_saves)

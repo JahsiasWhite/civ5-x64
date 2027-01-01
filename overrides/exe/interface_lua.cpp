@@ -372,7 +372,7 @@ static int LocalizeAndSetToolTip(lua_State* L)
     Control* const c = Self<Control>(L);
     if (!c)
         return 0;
-    const std::string text = lua_gettop(L) == 1 ? std::string() : Localize(L);
+    const std::string text = lua_isnoneornil(L, 2) ? std::string() : Localize(L);
     c->SetTip(text.empty() ? nullptr : text.c_str());
     return 0;
 }
@@ -436,6 +436,7 @@ DECLARE_TYPE(SlideAnimation)
 DECLARE_TYPE(FlipAnimation)
 DECLARE_TYPE(Bar)
 DECLARE_TYPE(TextureBar)
+DECLARE_TYPE(Meter)
 DECLARE_TYPE(Box)
 DECLARE_TYPE(BoxButton)
 DECLARE_TYPE(ButtonBase)
@@ -581,6 +582,17 @@ static const Method s_textureBarMethods[] = {
     {"TextureBarControl::SetTexture", Bind<SetBarTexture>}, {nullptr, nullptr},
 };
 DEFINE_TYPE(TextureBar, s_textureBar, "TextureBarControl", s_base)
+
+static void SetMeterShadow(Meter& m, Color color) { m.shadowColor = color; }
+static void SetMeterPercent(Meter& m, float part) { m.SetPercent(part); }
+static void SetMeterShadowPercent(Meter& m, float part) { m.SetShadowPercent(part); }
+static void SetMeterPercents(Meter& m, float part, float shadow) { m.SetPercent(part); m.SetShadowPercent(shadow); }
+static const Method s_meterMethods[] = {
+    {"MeterControl::SetShadowColor", Bind<SetMeterShadow>}, {"MeterControl::SetPercent", Bind<SetMeterPercent>},
+    {"MeterControl::SetShadowPercent", Bind<SetMeterShadowPercent>}, {"MeterControl::SetPercents", Bind<SetMeterPercents>},
+    {nullptr, nullptr},
+};
+DEFINE_TYPE(Meter, s_meter, "MeterControl", s_base)
 
 static void SetBoxColor(Box& b, Color color) { b.SetColor(color); }
 static void SetBoxColorVal(Box& b, float red, float green, float blue, float alpha) { b.color = Color(red, green, blue, alpha); }
@@ -812,13 +824,15 @@ static void SetLabelColor(Label& l, Color color, int number)
     l.flags |= LABEL_OWN_COLORS;
 }
 static void SetColorByName(Label& l, const char* name) { l.SetColorByName(name); }
+static void SetFontByName(Label& l, const char* name) { l.font = name ? name : ""; } // 006bebd0
 static const char* GetLabelText(Label& l) { return l.text.c_str(); }
 static void SetLabelWrapWidth(Label& l, int width) { l.wrapWidth = (short)width; l.truncateWidth = -1; }
 static void SetTruncateWidth(Label& l, int width) { l.truncateWidth = (short)width; l.wrapWidth = -1; }
 static const Method s_labelMethods[] = {
     {"TextControl::SetString", SetLabelText}, {"TextControl::SetText", SetLabelText}, {"TextControl::LocalizeAndSetText", LocalizeAndSetText<Label>},
     {"TextControl::SetColor", Bind<SetLabelColor>}, {"TextControl::SetColorByName", Bind<SetColorByName>}, {"TextControl::GetText", Bind<GetLabelText>},
-    {"TextControl::SetWrapWidth", Bind<SetLabelWrapWidth>}, {"TextControl::SetTruncateWidth", Bind<SetTruncateWidth>}, {nullptr, nullptr},
+    {"TextControl::SetWrapWidth", Bind<SetLabelWrapWidth>}, {"TextControl::SetTruncateWidth", Bind<SetTruncateWidth>},
+    {"TextControl::SetFontByName", Bind<SetFontByName>}, {nullptr, nullptr},
 };
 DEFINE_TYPE(Label, s_label, "TextControl", s_base)
 
@@ -843,8 +857,30 @@ static const Method s_editBoxMethods[] = {
 };
 DEFINE_TYPE(EditBox, s_editBox, "EditBoxControl", s_buttonBase)
 
-static const Method s_none[] = {{nullptr, nullptr}};
-static const ScriptType s_worldAnchor = {"WorldAnchorControl", &s_base, s_none};
+static int SetWorldPosition(lua_State* L)
+{
+    WorldAnchor* const anchor = Self<WorldAnchor>(L);
+    if (!anchor)
+        return 0;
+    Vec3 place;
+    if (lua_istable(L, 2)) {
+        const struct { const char* name; float* value; } fields[] = {{"x", &place.x}, {"y", &place.y}, {"z", &place.z}};
+        for (const auto& field : fields) {
+            lua_getfield(L, 2, field.name);
+            *field.value = (float)lua_tonumber(L, -1);
+            lua_pop(L, 1);
+        }
+    }
+    anchor->SetWorldPosition(place);
+    return 0;
+}
+static void SetWorldPositionVal(WorldAnchor& a, float x, float y, float z) { a.SetWorldPosition({x, y, z}); }
+static void SetHexPosition(WorldAnchor& a, int, int) { a.worldPosition = Vec3(); } // 006c5c90, without a drawn map
+static const Method s_worldAnchorMethods[] = {
+    {"WorldAnchorControl::SetWorldPosition", SetWorldPosition}, {"WorldAnchorControl::SetWorldPositionVal", Bind<SetWorldPositionVal>},
+    {"WorldAnchorControl::SetHexPosition", Bind<SetHexPosition>}, {nullptr, nullptr},
+};
+static const ScriptType s_worldAnchor = {"WorldAnchorControl", &s_base, s_worldAnchorMethods};
 const ScriptType& TypeOf<WorldAnchor>::Get() { return s_worldAnchor; }
 
 void PushControl(lua_State* L, Control* control)
@@ -878,6 +914,7 @@ void PushControl(lua_State* L, Control* control)
     case TYPE_EDIT_BOX: type = &s_editBox; break;
     case TYPE_PULL_DOWN: type = &s_pullDown; break;
     case TYPE_TEXTURE_BAR: type = &s_textureBar; break;
+    case TYPE_METER: type = &s_meter; break;
     case TYPE_LINE: type = &s_line; break;
     default: break;
     }

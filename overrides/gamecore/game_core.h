@@ -29,6 +29,7 @@ struct GameCoreOwner {
     bool m_bQuickSelectionAdvance = false;
     bool m_bAutoUnitCycle = true;
     bool m_bAutoEndTurn = false;
+    bool m_bMultiplayerAutoEndTurn = false;
     bool m_bNoRewardPopups = false;
     bool m_bSinglePlayerQuickCombat = false;
     bool m_bMultiplayerQuickCombat = true;
@@ -52,7 +53,9 @@ ICvUserInterface2* CreateEngineInterface();
 // 006741c0: the interface's own frame
 void UpdateEngineInterface();
 // A leader talks to the player, until the player leaves.
-void ShowLeader(PlayerTypes player);
+void SendArchaeologyChoice(PlayerTypes player, int unit, int choice);
+void SendIdeologyChoice(PlayerTypes player, int choice);
+void ShowLeader(PlayerTypes player, int state, const char* text, int animation, int data);
 void LeaveLeader();
 bool UpdateLeaderView();
 // 00673b40

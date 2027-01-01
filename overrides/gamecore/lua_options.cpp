@@ -126,6 +126,7 @@ static void ApplyOptions()
     owner.m_bQuickSelectionAdvance = IsOn("QuickSelectionAdvanceEnabled");
     owner.m_bAutoUnitCycle = IsOn("AutoUnitCycle");
     owner.m_bAutoEndTurn = IsOn("SinglePlayerAutoEndTurnEnabled");
+    owner.m_bMultiplayerAutoEndTurn = IsOn("MultiplayerAutoEndTurnEnabled");
     owner.m_bNoRewardPopups = IsOn("NoRewardPopups");
     owner.m_bMultiplayerQuickCombat = IsOn("MultiplayerQuickCombatEnabled");
     owner.m_iAdvisorLevel = (int)Find("TutorialLevel").now.number;
@@ -210,6 +211,14 @@ static int Set(lua_State* L)
     default: option.cached.number = (float)lua_tonumber(L, 1); break;
     }
     return 0;
+}
+
+bool IsGridOn() { return IsOn("GridOn"); }
+bool ToggleOption(const char* name)
+{
+    Option& option = Find(name);
+    option.now.number = option.cached.number = option.now.number == 0;
+    return option.now.number != 0;
 }
 
 static int GetPassword(lua_State* L)

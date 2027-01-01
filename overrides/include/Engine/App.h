@@ -32,6 +32,7 @@ public:
 
     // Gets the file with the mouse's new picture, or nothing if there is none. Set it before Open.
     std::function<void(const std::string& file)> cursorHandler;
+    bool stereo = false; // a 3D screen. Nothing looks for one yet. Set it before Open.
 
     // The player's settings; they are for before Open.
     bool autoSmallInterface = true, smallInterface = false;
@@ -45,14 +46,22 @@ public:
     std::string GetScreenName() const;
     UI::Manager* GetInterface() { return m_interface.get(); }
     UI::Context* GetFrontEnd() { return m_front; }
+    UI::Context* GetGameScreen() { return m_game; } // null in the menus
 
 private:
+    enum State { STATE_LOADING = 2, STATE_MENU = 3, STATE_GAME = 9 };
+    void ChangeState(State next);
+    void UpdateState(float seconds);
+    void OpenMenu();
+    void CloseScreen(UI::Context*& screen);
     const GameCoreStart& m_gameCore;
     std::unique_ptr<Database::Connection> m_rules;
     std::unique_ptr<Mods> m_mods;
     std::unique_ptr<LuaHost> m_lua;
     std::unique_ptr<UI::Manager> m_interface;
-    UI::Context* m_front = nullptr;
+    UI::Context *m_front = nullptr, *m_loading = nullptr, *m_game = nullptr;
+    State m_state = STATE_MENU, m_next = STATE_MENU;
+    int m_step = 0; // of loading
     std::string m_screen;
     std::vector<std::string> m_cursors;
     UI::DrawQueue m_queue, m_worldQueue;

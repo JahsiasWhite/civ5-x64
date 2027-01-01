@@ -1,8 +1,13 @@
 // Starts the gameplay DLL for a program with the interface, and gives the scripts what needs it.
 #include "CvGameCoreDLLPCH.h"
 #include "engine_settings.h"
+#include "engine_ref.h"
 #include "game_core.h"
+#include "game_starter.h"
+#include "game_view.h"
+#include "interface_state.h"
 #include "screen_libs.h"
+#include "turn_state.h"
 #include "../include/Engine/GameCoreStart.h"
 #include "../include/Engine/LuaHost.h"
 
@@ -11,11 +16,19 @@ void RegisterLuaLib_0077cb70(lua_State* L, lua_State* thread, const char* name, 
 
 static UserConfig s_config, s_user, s_graphics;
 
+// 00758450, 00758600
+static int IsGameCoreBusy(lua_State* L) { lua_pushboolean(L, GetEngineUtility()->IsGameCoreExecuting()); return 1; }
+static int GetEndTurnTimerLength(lua_State* L) { lua_pushnumber(L, GetEngineUtility()->endTurnTimerLength()); return 1; }
+
 static void GiveLibraries(lua_State* L, lua_State* thread)
 {
     RegisterLuaLib_0077cb70(L, thread, "OptionsManager", OpenOptions_0076fef0);
     RegisterLuaLib_0077cb70(L, thread, "UI", OpenUI_00760d50);
+    RegisterLuaLib_0077cb70(L, thread, "Network", OpenNetwork_0076d690);
+    RegisterLuaLib_0077cb70(L, thread, "Matchmaking", OpenMatchmaking_00765690);
     RegisterLuaLib_0077cb70(L, thread, "PreGame", OpenPreGame_00774d50);
+    lua_register(thread, "IsGameCoreBusy", IsGameCoreBusy);
+    lua_register(thread, "getEndTurnTimerLength", GetEndTurnTimerLength);
 }
 
 static bool Start(const Engine::GameCoreParts& parts)
@@ -48,4 +61,43 @@ static bool Start(const Engine::GameCoreParts& parts)
 }
 static void Stop() { DllMain(nullptr, DLL_PROCESS_DETACH, nullptr); }
 
-const Engine::GameCoreStart g_gameCoreStart = {Start, Stop};
+static bool s_made;
+
+// f_004d3a90. The setup isn't kept, as the player's files are only read.
+static void StartGame()
+{
+    {
+        const Ref<ICvPreGame1> pregame = Own(DllGetGameContext()->GetPreGame());
+        static const char* const maps[] = {"Assets/Maps/Pangaea.lua", "Assets/Maps/Continents.lua", "Assets/Maps/Archipelago.lua",
+            "Assets/Maps/Fractal.lua"};
+        if (pregame->randomMapScript())
+            pregame->setMapScriptName(maps[rand() % 4]);
+    }
+    ConnectLocalPlayer(0, "");
+    SetLoadedGame(false);
+    Turns::Send([] {
+        StartNewGame();
+        s_made = true;
+    });
+}
+static bool RunMessages()
+{
+    s_made = false;
+    Turns::NetworkFrame();
+    return s_made;
+}
+static bool Finish()
+{
+    Turns::NetworkFrame();
+    return FinishLoading();
+}
+// f_00666b80
+static void Leave()
+{
+    LeaveGameView();
+    Own(DllGetGameContext()->GetPreGame())->closeAllSlots();
+    RestoreGameSetup();
+}
+
+const Engine::GameCoreStart g_gameCoreStart
+    = {Start, Stop, StartGame, RunMessages, EnterGameView, Finish, SelectFirstUnit, UpdateGameView, Leave, IsGridOn, PopupProcessed};

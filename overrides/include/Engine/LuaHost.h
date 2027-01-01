@@ -1,5 +1,6 @@
 // The engine's Lua: one main state, and a thread with its own globals for each script.
 #pragma once
+#include "Events.h"
 #include <string>
 #include <vector>
 namespace Database { class Connection; }
@@ -58,6 +59,9 @@ struct ScreenState {
     int desktopWidth = 1024, desktopHeight = 768;
     std::vector<ScreenMode> modes; // what the screen can show
     std::string spokenLanguage = "en_US";
+    int gameState = 3;       // CIV5_GS_…: 2 while a game loads, 3 in the menus, 9 in a game
+    int heldKeys = 0;        // 1 control, 2 alt, 4 shift
+    void (*sendEvent)(const char* name, const std::vector<EventValue>& values) = nullptr; // to the scripts, at the end of the frame
     bool debugPanel = false; // screens are read again when their files change
 };
 ScreenState& GetScreenState();

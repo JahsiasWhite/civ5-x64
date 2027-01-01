@@ -460,6 +460,7 @@ int OpenPreGame_00774d50(lua_State* L)
     return 1;
 }
 
+const std::string& GetHistoryFile() { return s_history; }
 void SetPreGameConfig(UserConfig* config, const std::string& history)
 {
     s_config = config;

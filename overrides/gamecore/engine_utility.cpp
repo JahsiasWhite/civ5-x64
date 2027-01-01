@@ -8,10 +8,11 @@
 #include "game_core.h"
 #include "game_saver.h"
 #include "hall_of_fame.h"
-#include "not_ported.h"
+#include "screen_events.h"
 #include "turn_state.h"
 #include "../include/Engine/Packages.h"
 #include <algorithm>
+#include <map>
 #include <memory>
 
 static bool g_netMessageLog;
@@ -79,6 +80,12 @@ static void MessageInGame(const char* name)
 {
     if (Game()->IsFinalInitialized())
         MessageNotPorted(name);
+}
+
+static void SendInGame(const char* name, const std::vector<EventValue>& values = {})
+{
+    if (Game()->IsFinalInitialized())
+        SendToScreens(name, values);
 }
 
 static void Message(const std::function<void(ICvNetMessageHandler3&)>& message, bool isCommand)
@@ -521,9 +528,9 @@ public:
     bool GetDone() override { return m_bDone; }
     bool GetAutorun() override { return PreGame()->autorun(); }
     int GetAudioTagIndex(const char*, int) override { return -1; } // as the original does without sound
-    bool altKey() override { NotPorted("altKey"); }
-    bool shiftKey() override { NotPorted("shiftKey"); }
-    bool ctrlKey() override { NotPorted("ctrlKey"); }
+    bool altKey() override { return (Engine::GetScreenState().heldKeys & 2) != 0; }
+    bool shiftKey() override { return (Engine::GetScreenState().heldKeys & 4) != 0; }
+    bool ctrlKey() override { return (Engine::GetScreenState().heldKeys & 1) != 0; }
     void EnumerateFiles(EnumeratedFilesList&, const char*, const size_t, const char*, const size_t, const bool) override
         { NotPorted("EnumerateFiles"); }
     void ReleaseEnumeratedFilesList(EnumeratedFilesList &) override { NotPorted("ReleaseEnumeratedFilesList"); }
@@ -538,7 +545,11 @@ public:
     void RestartGame() override { NotPorted("RestartGame"); }
     bool getPlayerOption(PlayerOptionTypes eOption) override;
     const char* GetCacheFolderPath() override { return GetGameCoreOwner().m_sCacheFolder.c_str(); }
-    void GameplayEraChanged(PlayerTypes, EraTypes) override { MessageInGame("GameplayEraChanged"); }
+    void GameplayEraChanged(PlayerTypes ePlayer, EraTypes eEra) override
+    {
+        if (Game()->IsFinalInitialized())
+            m_changedEras[ePlayer] = eEra;
+    }
     void GameplayBridgeChanged(bool, unsigned char) override { MessageInGame("GameplayBridgeChanged"); }
     void GameplayUnitCreated(ICvUnit1*) override { MessageInGame("GameplayUnitCreated"); }
     void GameplayUnitMoved(ICvUnit1*, const CvPlotIndexVector&) override { MessageInGame("GameplayUnitMoved"); }
@@ -565,7 +576,7 @@ public:
     void GameplayUnitMissionEnd(ICvUnit1*) override { MessageInGame("GameplayUnitMissionEnd"); }
     void GameplayUnitRebased(ICvUnit1*, ICvPlot1*, ICvPlot1*) override { MessageInGame("GameplayUnitRebased"); }
     void GameplayUnitResetAnimationState(ICvUnit1*) override { MessageInGame("GameplayUnitResetAnimationState"); }
-    void GameplayTechAcquired(TeamTypes, TechTypes) override { MessageNotPorted("GameplayTechAcquired"); }
+    void GameplayTechAcquired(TeamTypes eTeam, TechTypes eTech) override { SendToScreens("TechAcquired", {eTeam, eTech}); }
     void GameplayFeatureChanged(ICvPlot1*, FeatureTypes) override { MessageInGame("GameplayFeatureChanged"); }
     void GameplayPlotStateChange(const ICvPlot1*, const ResourceTypes, const ImprovementTypes, const int, const RouteTypes, const int) override
         { MessageInGame("GameplayPlotStateChange"); }
@@ -578,11 +589,13 @@ public:
     void GameplayYieldMightHaveChanged(ICvPlot1*) override { MessageInGame("GameplayYieldMightHaveChanged"); }
     void NotifyAILeadersInGame() override { MessageInGame("NotifyAILeadersInGame"); }
     void NotifySpecificAILeaderInGame(PlayerTypes) override { MessageInGame("NotifySpecificAILeaderInGame"); }
-    void GameplayWarStateChanged(TeamTypes, TeamTypes, bool) override { MessageInGame("GameplayWarStateChanged"); }
-    void DoClearDiplomacyTradeTable() override { MessageInGame("DoClearDiplomacyTradeTable"); }
-    void GameplayDiplomacyAILeaderMessage(PlayerTypes ePlayer, DiploUIStateTypes, const char*, LeaderheadAnimationTypes, int) override
-        { ShowLeader(ePlayer); }
-    void GameplayMetTeam(TeamTypes, TeamTypes) override { MessageInGame("GameplayMetTeam"); }
+    void GameplayWarStateChanged(TeamTypes eTeam1, TeamTypes eTeam2, bool bWar) override
+        { SendInGame("WarStateChanged", {eTeam1, eTeam2, bWar}); }
+    void DoClearDiplomacyTradeTable() override { SendInGame("ClearDiplomacyTradeTable"); }
+    void GameplayDiplomacyAILeaderMessage(PlayerTypes ePlayer, DiploUIStateTypes eState, const char* szLeaderMessage,
+        LeaderheadAnimationTypes eAnimationAction, int iData1) override
+        { ShowLeader(ePlayer, eState, szLeaderMessage, eAnimationAction, iData1); }
+    void GameplayMetTeam(TeamTypes, TeamTypes) override { MessageInGame("GameplayMetTeam"); } // no screen asks for it
     void NetMessageDebug(const std::string &) const override { NotPorted("NetMessageDebug"); }
     void endTurnTimerLength(float seconds) override;
     float endTurnTimerLength() const override;
@@ -592,18 +605,18 @@ public:
     void GameplaySpaceshipCreated(ICvPlot1*, int) override { MessageNotPorted("GameplaySpaceshipCreated"); }
     void GameplaySpaceshipEdited(ICvPlot1*, int) override { MessageNotPorted("GameplaySpaceshipEdited"); }
     void GameplaySpaceshipRemoved(ICvPlot1*) override { MessageNotPorted("GameplaySpaceshipRemoved"); }
-    void GameplayOpenOptionsScreen() override { NotPorted("GameplayOpenOptionsScreen"); }
-    void GameplaySearchForPediaEntry(const char *) override { NotPorted("GameplaySearchForPediaEntry"); }
-    void GameplayOpenInfoCorner(int) override { MessageNotPorted("GameplayOpenInfoCorner"); }
+    void GameplayOpenOptionsScreen() override { SendToScreens("EventOpenOptionsScreen"); }
+    void GameplaySearchForPediaEntry(const char* szText) override { SendToScreens("SearchForPediaEntry", {szText ? szText : ""}); }
+    void GameplayOpenInfoCorner(int iInfoType) override { SendToScreens("OpenInfoCorner", {iInfoType}); }
     void GameplayWorldAnchor(GenericWorldAnchorTypes, bool, int, int, int) override { MessageNotPorted("GameplayWorldAnchor"); }
     void GameplayMinimapUnitSelect(int, int) override { MessageNotPorted("GameplayMinimapUnitSelect"); }
     void GameplayMinimapNotification(int, int, int) override { MessageInGame("GameplayMinimapNotification"); }
-    void GameplayGoldenAgeStarted() override { MessageNotPorted("GameplayGoldenAgeStarted"); }
-    void GameplayGoldenAgeEnded() override { MessageNotPorted("GameplayGoldenAgeEnded"); }
+    void GameplayGoldenAgeStarted() override { SendToScreens("GoldenAgeStarted"); }
+    void GameplayGoldenAgeEnded() override { SendToScreens("GoldenAgeEnded"); }
     void GameplayTurnChanged(int) override { Turns::TurnChanged(); }
     void GameplayActivePlayerChanged(PlayerTypes eID) override { Turns::ActivePlayerChanged(eID); }
-    void PublishActivePlayer(PlayerTypes, PlayerTypes) override { MessageNotPorted("PublishActivePlayer"); }
-    void PublishNewGameTurn(int) override { MessageNotPorted("PublishNewGameTurn"); }
+    void PublishActivePlayer(PlayerTypes eActive, PlayerTypes eOld) override { SendToScreens("GameplaySetActivePlayer", {eActive, eOld}); }
+    void PublishNewGameTurn(int iTurn) override { SendToScreens("NewGameTurn", {iTurn}); }
     // As the original does without Steam
     void UnlockAchievement(EAchievement) override {}
     bool IsAchievementUnlocked(EAchievement) const override { return false; }
@@ -623,9 +636,15 @@ public:
     bool RecordLeaderboardScore(int) override { return true; } // as the original does without Steam
     bool TunerConnected() override { return false; }
     bool TunerEverConnected() override { return false; }
-    void PublishEraChanges() override { MessageNotPorted("PublishEraChanges"); }
-    void RecordGameCoreMessages(bool) override { NotPorted("RecordGameCoreMessages"); }
-    bool IsProcessingGameCoreMessages() override { NotPorted("IsProcessingGameCoreMessages"); }
+    void PublishEraChanges() override
+    {
+        for (const auto& change : m_changedEras)
+            SendToScreens("SerialEventEraChanged", {change.second, change.first});
+        m_changedEras.clear();
+    }
+    // 006c8e40, 006c8e60. Nothing is recorded, as everything runs on one thread.
+    void RecordGameCoreMessages(bool bState) override { m_bRecording = bState; }
+    bool IsProcessingGameCoreMessages() override { return m_bRecording; }
     void GetGameCoreLock() override { Lock(); }
     void ReleaseGameCoreLock() override { Unlock(); }
     bool TryGameCoreLock() override { return TryLock(); }
@@ -702,6 +721,8 @@ protected:
     }
 
 private:
+    std::map<PlayerTypes, EraTypes> m_changedEras;
+    bool m_bRecording = false;
     // Five values for each plot, for the graphics
     struct PlotLook {
         short m_asTypes[5];
@@ -822,6 +843,18 @@ void EngineUtility::stripSpecialCharacters(CvString& szName)
 
 void EngineUtility::endTurnTimerLength(float seconds) { PreGame()->setEndTurnTimerLength(seconds); }
 float EngineUtility::endTurnTimerLength() const { return PreGame()->endTurnTimerLength(); }
+
+// 006cb1c0, 006cb200
+void SendArchaeologyChoice(PlayerTypes player, int, int choice)
+{
+    if (player != NO_PLAYER)
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseArchaeologyChoice(player, static_cast<ArchaeologyChoiceType>(choice)); });
+}
+void SendIdeologyChoice(PlayerTypes player, int choice)
+{
+    if (player != NO_PLAYER)
+        SendCommand([=](ICvNetMessageHandler3& handler) { handler.ResponseIdeologyChoice(player, static_cast<PolicyBranchTypes>(choice)); });
+}
 
 static ICvEngineUtility4* g_utility;
 ICvEngineUtility4* CreateEngineUtility() { return g_utility = new EngineUtility; }

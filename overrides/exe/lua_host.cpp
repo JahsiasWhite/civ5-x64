@@ -299,7 +299,7 @@ lua_State* LuaHost::CreateThread(const char* name)
     return thread;
 }
 
-// The start of 0067a690. Left out: Profiler, and what a running game adds (GameEvents and GameCore).
+// The start of 0067a690, without Profiler
 lua_State* LuaHost::CreateInterfaceThread(const char* name)
 {
     lua_State* thread = NewLuaThread(m_state);
@@ -313,6 +313,11 @@ lua_State* LuaHost::CreateInterfaceThread(const char* name)
     RegisterLuaLib_0077cb70(m_state, thread, "Locale", RegisterLocaleLib_00731960);
     GiveModding_0076ae30(m_state, thread);
     GiveInterfaceLibs(m_state, thread);
+    GiveMapFunctions(thread);
+    if (GetScreenState().gameState == 2 || GetScreenState().gameState == 9) { // while loading and in a game
+        GiveGameEvents(thread);
+        GiveGameCore_00758820(m_state, thread);
+    }
     return thread;
 }
 

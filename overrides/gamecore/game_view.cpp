@@ -28,6 +28,43 @@ void EnterGameView()
 
 bool IsInGameView() { return g_inView; }
 
+bool FinishLoading()
+{
+    if (g_started)
+        return true;
+    if (!Turns::IsPlayerReady())
+        return false;
+    GetEngineUtility()->NotifyAILeadersInGame();
+    return g_started = true;
+}
+
+void SelectFirstUnit()
+{
+    auto* const screen = GC.GetEngineUserInterface();
+    const Ref<ICvGame1> game = Own(DllGetGameContext()->GetGame());
+    const Ref<ICvPlayer1> player = Own(game->GetPlayer(game->GetActivePlayer()));
+    if (!player->IsOption(PLAYEROPTION_NO_UNIT_CYCLING)) {
+        const bool first = game->GetGameTurn() == 0;
+        if (first)
+            game->SelectSettler();
+        const Ref<ICvUnit1> unit = Own(screen->GetHeadSelectedUnit());
+        if (!unit || (!first && !unit->ReadyToSelect()))
+            game->CycleUnits(true, true, false);
+    }
+    Ref<ICvPlot1> plot;
+    if (const Ref<ICvUnit1> unit = Own(screen->GetHeadSelectedUnit())) {
+        plot = Own(unit->GetPlot());
+    } else {
+        Ref<ICvCity1> city = Own(player->GetCapitalCity());
+        int next = 0;
+        if (!city)
+            city = Own(player->FirstCity(&next, false));
+        plot = Own(city ? city->Plot() : player->GetStartingPlot());
+    }
+    screen->lookAt(plot.get(), CAMERALOOKAT_IMMEDIATE);
+    screen->setDirty(SelectionCamera_DIRTY_BIT, false);
+}
+
 // Putting the last setup's choices back (00496cc0) isn't ported; a saved game brings its own.
 void LeaveGameView()
 {
@@ -88,12 +125,8 @@ void UpdateGameView(float seconds)
     Turns::NetworkFrame();
     if (!g_inView)
         return;
-    if (!g_started) {
-        if (!Turns::IsPlayerReady())
-            return;
-        GetEngineUtility()->NotifyAILeadersInGame();
-        g_started = true;
-    }
+    if (!FinishLoading())
+        return;
     if (UpdateLeaderView())
         return;
     UpdateTurn(seconds);

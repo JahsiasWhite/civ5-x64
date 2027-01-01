@@ -59,19 +59,21 @@
 | `lua_game_core` | How scripts get the gameplay DLL's own functions (`f_007586d0`, `007583e0`) |
 | `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 | `interface` | The interface's styles, colours and screens (`f_006282a0`, `f_00627550`, `f_00681aa0`, `f_006855a0`, `f_006799f0`, `f_00679100`, part of `f_0067a690`) and finding controls by their path (`f_00679750`, `f_0067e150`) |
-| `app` | Starts what the menus need, and runs them: the window's messages before the interface gets them, and a frame: `f_0049d0d0`, `f_0049c160`, the start of `f_00687920`, parts of `f_0049e690`, `f_00492b60` and `004d3cc0`. `0049f600` has no source and was read from the original. The window itself is in `platform/` |
+| `app` | Starts what the menus need, and runs them: the window's messages before the interface gets them, and a frame: `f_0049d0d0`, `f_0049c160`, the start of `f_00687920`, parts of `f_0049e690`, `f_00492b60` and `004d3cc0` (in `f_004cecc0`). `0049f600` has no source and was read from the original. The window itself is in `platform/` |
 | `interface_scripts` | The interface's scripts: when they run, and what they do with their screen, `UIManager` and `TTManager` (`f_00675a80`, `f_00675d10`, `f_006773a0`, `f_006774f0`, `f_006786e0`, `f_00679870`, `f_00679e80`, `f_0067a690`, `f_00678680`, `f_0067cd80`, `f_0067d840`). Read from the original: `00677550`, `00679f30`, `00679ff0`, `0067ac70` |
 | `interface_sort.h` | VS2008's `std::sort` for `SortChildren` (`f_0069a7c0`), read from the original |
 | `interface_lua` | What scripts do with controls (`f_00674bf0`, `f_00674dc0`, `f_00692a70`, `f_0069ff40`, `f_006afd30`). Read from the original: `00674d00`, `00678f00` and the functions they register |
-| `interface_events` | `Events` (`f_006e07f0`, `f_006238a0`, `f_0049ca00`, `f_0049d900`, `f_0049c5c0`, `f_004958b0`, `f_006dcca0`). Read from the original: the functions of each event |
+| `lua_map` | Where a hex is in the grid and in the world, for scripts, and the global `LookUpControl` (`f_005d6720`, `f_0067e6b0`). Without the map's heights |
+| `interface_events` | `Events` (`f_006e07f0`, `f_006238a0`, `f_0049ca00`, `f_0049d900`, `f_0049c5c0`, `f_004958b0`, `f_006dcca0`, `f_006ebe10`). Read from the original: the functions of each event |
 | `interface_libs` | `Path`, `Network`, `Matchmaking`, `Steam`, `ContentManager`, the volumes and the interface's enums (`f_00771830`, `f_0076df00`, `f_007787f0`, `f_00779900`, `f_00779e00`, `f_00790db0`). Read from the original: the functions they register |
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, scroll panels, pull-downs, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006b24f0`, `f_006b48c0`, `f_006b39a0`, `f_006af960`, `f_006aed70`, `f_006adb60`, `f_006ad840`, `f_006ad8b0`, `f_006a0790`, …). Animations moving and starting again: `f_0068b500`, `f_0068bf80`, `f_00699cf0`, `f_006a0300`, and `0068bf30`, `00699d40`, `0068b680`, `0068b6f0`, `0068b750` in `f_0068b380`; `0068ce10` in `f_0068cb20`. Pull-down entries: `f_006afd30`. Radio groups: `f_006b0cd0`, `f_006b0c80`. Lines: `f_006aadb0`, `f_006aa8c0`, and `006ab580`, `006ab600`, `006ab750` in `f_006a82b0`. World anchors: `f_006c67d0`, `f_006c5c50`, `f_006c55c0`, `f_006c6780`, `f_005d6fc0`, and `006c5d70` in `f_006b24f0` |
-| `interface_fonts` | Fonts: `f_0067cb50`, `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
+| `interface_fonts` | Fonts: `f_0067cb50`, `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`, `f_005607d0` (with `00560860`). The decomp's files declare the font as 32-bit memory |
 | `interface_drawing` | Drawing pictures, grids and lines into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_00688850`, `f_00688ce0`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`, `f_008293c0`, `f_0082a900`). The decomp's files declare everything as 32-bit memory. `00689010` was read from the original |
 | `interface_control_drawing` | Drawing the controls and what is in them: the outlines of `UIManager:SetDrawControlBounds` (`f_0067d4b0`), `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
 | `interface_frame` | A frame of the interface, in order, and the shaders' numbers for the cameras: `f_00682d80`, `f_006a56c0`, `f_0067c9f0`. The decomp's files write into 32-bit memory |
 | `texture_files` | Texture files: `0082f580` and its table at `0082e750`, read from the original, and `f_0082eb40` |
-| `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, `f_006957e0`, `f_006b01c0`, `f_006b01e0`, `f_006b4d20`, `f_006b6200`, `f_006950a0`, `f_00695220`, `f_00694f10`, `00693c60` and `00693cf0` in `f_0068b380`, `006b07a0` in `f_006a82b0`, `f_006c4f10`, part of `f_00681d00`. `00686ab0` and `0067f980` have no source and were read from the original |
+| `cursor_picture` | The pictures of an animated cursor for 3D screens: `f_00664730`. It refuses files whose sizes don't fit; the original doesn't look |
+| `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, `f_006957e0`, `f_006b01c0`, `f_006b01e0`, `f_006b4d20`, `f_006b6200`, `f_006950a0`, `f_00695220`, `f_00694f10`, `00693c60` and `00693cf0` in `f_0068b380`, `006b07a0` in `f_006a82b0`, `f_006c4f10`, part of `f_00681d00`, and the mouse's picture on 3D screens (`f_00685a30`, `f_00688560`, `f_006867f0`, part of `f_0067cca0`). `00686ab0` and `0067f980` have no source and were read from the original |
 | `interface_tips` | The tip beside the mouse, and what scripts and `ToolTipType` make them from: `f_0067bba0`, `f_0067bf20`, `f_0067bf80`, `f_0067c000`, `f_0067c060`, `f_0067c1b0`, `f_0067c520`, `f_0067c5e0`, `f_0067c6b0`, `f_0067b2a0`, `f_0067b2d0`, `f_0067b2f0`, `f_006991f0`, `f_00699e70`, `f_00699950`, `f_0069a090`. The port keeps names where the original keeps their checksums |
 
 Known differences:
@@ -81,11 +83,11 @@ Known differences:
   - `PreGame`: `SetLoadFileName`, `GetFileHeader`, `ReadActiveSlotCountFromSaveGame`, `Reset`, `RandomizeMapSeed`, `SetDLCAllowed`.
   - `UI`: all but `CompareFileTime` and the functions that only give a setting.
   - `Network`, `Matchmaking`, `Steam` and `ContentManager`: what needs a network game, Steam or installed packages.
-- Scripts find nil for these methods: `SetTextureHandle`, `SetFontByName`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`, those of meters and world anchors,
+- Scripts find nil for these methods: `SetTextureHandle`, `SetPlot`, `SetMapSize`, `ContextPtr`'s `DestroyChild`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`,
   `UIManager`'s for the strategic view's grid, fonts, printing and reloading, `OptionsManager.ResetTutorial`, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
 - `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
-  starting or loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
+  loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
 - The last game's settings are read from the player's `config.ini` and `cache/Civ5UserHistoryDatabase.db` (`f_00496cc0`, `f_004b94f0`), but not kept (`f_00494fd0`, `f_004b84f0`). An unknown victory type is skipped; the original writes outside its list. `LoadPreGameSettings` wasn't run against the original's code.
 - Steam, the network and sound are absent: their functions answer as the original does without them. `IsAALevelSupported` says no.
 - What the options and languages are set to lasts until the program ends; the player's files are only read.
@@ -108,7 +110,9 @@ Known differences:
 - Labels have no size yet, as `006bdb20` (builds text) has no source, so a stack that holds labels is too small,
   and a button that is only text can't be clicked.
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read.
-- `ReplayMap` and `Meter` are left out and counted.
+- `ReplayMap` is left out and counted. A `Meter` keeps its value, but its ring isn't drawn.
+- `UIManager.GetNumPointers` is always 0: touch isn't ported.
+- In a running game, the scripts that need the map's drawing stop (see `GAPS.md`), there are no unit flags or city banners, and which tutorial messages were seen is forgotten when the program ends.
 - World anchors follow `Manager::SetWorldCamera`, but nothing calls it yet, and they can't be put on a hex (`f_006c5c90`). An anchor exactly between two pixels can be one pixel off, as Microsoft's library rounds differently.
 - `Manager::HandleMessage` (`00686ab0`) takes the window's messages. It has no source in civ5-decomp, so check it again when it does.
   Run against the original's code, the mouse, held keys, modals, screens, dragging and what the mouse enters and leaves gave the same results. Not sure or not there:
@@ -164,12 +168,15 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
 | `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
 | `game_core` | The engine's start of the gameplay DLL (`007b2d50`), with its settings from `config.ini` |
-| `app_start` | Starts the gameplay DLL for a program with the interface (`App`) |
+| `app_start` | Starts the gameplay DLL for a program with the interface (`App`), and gives its scripts what a game needs (`f_00758450`) |
 | `lua_ui` | `UI`: what the menus' scripts ask the engine (`00760d50`) |
+| `lua_ui_game` | `UI` in a running game: selected units and cities, popups, deals, leaders and the tutorial |
+| `lua_network` | `Network` in a running game: the player's orders |
+| `interface_state.h`, `screen_events.h` | What those ask `engine_interface`, and events for the screens |
 | `lua_options` | `OptionsManager`: the player's options (`00771380`, `004b50d0`, `004b61a0`) |
 | `lua_pregame` | `PreGame`: the choices for the next game (`00775880`), and the last game's (`f_00496cc0`, `f_004b94f0`) |
 | `engine_utility` | What the DLL asks of the engine (`CvEngineUtilityImpl`) |
-| `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, counters, what needs redrawing, and which leader is talking |
+| `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, popups, notifications, counters, what needs redrawing, and which leader is talking |
 | `game_starter` | Starting a new single player game (`CvInitMgr`): random settings, players, civilizations and city states, then the DLL's own start |
 | `turn_state` | Who has ended their turn, and the player's commands to the DLL, for one player |
 | `game_view` | One frame of a running game: when the DLL updates and when the turn ends; leaving the game |
@@ -188,9 +195,9 @@ Known differences:
 - The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
 - `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.
 - About 30 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
-- Messages to the interface and the graphics go nowhere; the tests list them.
-- `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. It isn't shown here, so from then on a game differs from the original's.
-- A talking leader isn't shown. The game waits, as the original's does, until the program leaves the leader.
+- Messages to the graphics go nowhere; the tests list them. Those to the interface do the same in a program without it.
+- `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. Without the interface it isn't shown, so from then on a game differs from the original's.
+- A talking leader's screen opens, without the leader. The game waits, as the original's does, until the leader is left.
 - A game's options are the defaults of `UserSettings.ini`. Only the menus read the player's file.
 - The save and load menus aren't ported. Loading a network game, or a saved setup without a game, stops the program.
 - Saves with mods are untested, and need the mod's own gameplay DLL if they were made with one.
