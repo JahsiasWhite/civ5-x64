@@ -45,6 +45,10 @@
 | `f_0047b130` | Reads numbers like `0.5f`, which the game's files have; the web's streams reject them |
 | `f_0047b0c0`, `f_0047b1a0`, `f_0047b210`, `f_0047b280` | Text that isn't a bool or a number leaves the value as it was; newer libraries set it to 0 |
 | `mods` | The mods' database: opening and creating it (`f_00407f90`, `f_00408490`, `f_00408610`), the folders with mods (`f_007b0420`; `0040f110`, `0040f200`, `0040f2b0`, `004101c0`, `00410240`, `004105e0` and `00417600` in `f_0040f2b0`, `0041a3a0`) and part of the start (`f_007b2970`). The tables' script (`00a148f0`) was read from the original |
+| `mod_queries` | What mods need and don't go with (`f_0040aa50`, `f_0040b980`); their order and their packages (`0040abc0`, `0040b1b0`, `0040b9e0`, `0040be80`) were read from the original |
+| `mod_actions` | What the mods' database tells about mods (`f_00408070` to `f_00409170`, `f_00411f00`, `f_00413fa0`, `f_007b46f0`), their saved values (`f_00408170`, `f_00408280`) and actions (`f_007b6880`, `f_007b6a20`, `f_007b6ad0`, `f_007b6d00`, `f_007b6de0`); `00408740`, `00408d50`, `0040fda0` and `00414980` were read from the original |
+| `mod_switching` | Switching packages and mods on and off (`f_007b47c0`, `f_007b55c0`, `f_007b5530`, `f_007b6480`, `f_007b6620`); `007b1220` was read from the original |
+| `lua_modding` | The `Modding` library (`f_0076a770`, `f_00766510`, `f_00768e10`, `f_0076afa0` and the files of its functions) |
 | `text_databases` | One text database for the base game and for each package, then all of them merged; those that are up to date stay (`f_004b3080`, `f_004b33d0`, `f_004b2940`) |
 | `lua_host` | The main Lua state, and a thread with its own globals for each script; what the interface's scripts may use (`f_00777b00`) |
 | `map_scripts` | Runs each map script to read its name, options and needed packages (`f_007b05c0`, `f_007af9e0`; `007aedc0` and `004d6730` were read from the original) |
@@ -63,10 +67,8 @@
 | `interface_tips` | The tip beside the mouse, and what scripts and `ToolTipType` make them from: `f_0067bba0`, `f_0067bf20`, `f_0067bf80`, `f_0067c000`, `f_0067c060`, `f_0067c1b0`, `f_0067c520`, `f_0067c5e0`, `f_0067c6b0`, `f_0067b2a0`, `f_0067b2d0`, `f_0067b2f0`, `f_006991f0`, `f_00699e70`, `f_00699950`, `f_0069a090`. The port keeps names where the original keeps their checksums |
 
 Known differences:
-- The map scripts of mods aren't read (`f_007b46f0`), as mods can't be switched on yet.
 - `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
-- Loading the rules database again after a change of packages (`f_004a7e70`) isn't there; changing them during a game isn't ported.
 - `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.
 - `no such table: ContentPackage.LocalizedText` is logged for each of the three map packs, which have no text. The original logs it too.
 - The last bit of a decimal number can differ if it has more than 16 digits. No game file has one that does.
@@ -96,8 +98,12 @@ Known differences:
 - In the original, a control that asked twice to follow the window's size is still called after it is gone. The port forgets it.
 - These have no source in civ5-decomp; the port's versions were read from the original. All but `00681580` and `00674f90` were also run against its code, with the same results:
   `0044ce60`, `0067c630`, `00681580` (its end), `00674f90`, `00695240`, `0069a120`, `0069a930`, `0069b350`, `006a5ff0`, `006a60c0`, `006a8f90`, `006aaf10`, `006aeea0`, `006b4380`, `006b6270`, `006b6fd0`, `006b75c0`, `006bcc60`, `006be5d0` (without the text's size), `006c5730`
-- Mods are found and stored, but nothing calls `StartMods` yet, and they can't be turned on: of `f_007b47c0`, only the step that lists their files is there. Packed mods (`.civ5mod`) are noticed but not unpacked.
-- Scripts don't get `ArtInfo`, `UI`, `Network`, `Steam`, `ContentManager`, `Modding`, `FLua`, `OptionsManager`, the interface's enums,
+- Switching mods leaves out what needs parts that aren't ported: loading graphics and sound (spoken languages too) again, the setup of a game, and `modding.log` (messages go to the program's log). The program is told when to close the game, load the interface and have the gameplay DLL read the rules.
+- The action `ExecuteScript` is only logged. Packed mods (`.civ5mod`) are noticed but not unpacked.
+- `Modding` has no functions for Steam's downloads, deleting mods, saves, replays, loading a game or `ActivateAllowedDLC`.
+- Opening a mod's saved values for the first time from Lua crashes the original if the mod has `OnCreateModUserData` actions. Here they aren't run.
+- On the web, names of files with saved values depend on small and capital letters.
+- Scripts don't get `ArtInfo`, `UI`, `Network`, `Steam`, `ContentManager`, `FLua`, `OptionsManager`, the interface's enums,
   the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
 `overrides/loc/` and `include/Localization/` replace what doesn't work outside 32-bit Visual C++.

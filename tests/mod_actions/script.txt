@@ -1,0 +1,74 @@
+hasactive
+latest	base
+latest	nobody
+published	base	1
+published	needs	1
+folder	files	1
+candelete	needs	1
+candelete	base	1
+candelete	nobody	1
+allen	Kind	x
+anyen	Kind	x
+disable	refers	1
+allen	Kind	x
+allact	Kind	x
+enable	refers	1
+needed	far,1	base,1;needs,1;refers,1;far,1
+refs	refers,1	base,1;needs,1;refers,1;far,1;alone,1
+needed	refers,1	base,1;needs,1;refers,1;far,1
+order			far,1;refers,1;needs,1;base,1
+order			base,1;needs,1;refers,1;far,1
+order			far,1;needs,1;far,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	base,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	base,1;BASE,2
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	needs,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	needs,1;base,12
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	needs,1;base,2
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	old,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	not now,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	blocks,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	blocks,1;base,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	story,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	story,1;story2,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	alone,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	alone,1;base,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	alone,1;refers,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	refers,1;alone,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	alone2,1;refers,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	only,1
+check	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	without,1
+check	P-1,1		only,1
+packages	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	
+packages	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	base,1
+packages	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	only,1
+packages	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	without,1
+packages	P-1,1;P-two,1;P-3,1;P-4,1	P-1,1;P-two,1	only,1;without,1
+perform	OnModActivated
+activate	refers	1
+activate	needs	1
+activate	base	1
+activate	nobody	1
+hasactive
+allact	Kind	x
+anyact	Kind	x
+user	base	1	1
+perform	OnModActivated
+user	base	1	1
+library
+perform	OnGetDLLPath
+library
+perform	Other
+perform	Other2
+read	base	1	sub/values.sql
+read	base	1	empty.sql
+read	base	1	note.txt
+read	base	1	nothing
+user	needs	1	1
+user	needs	1	0
+user	needs	1	1
+deluser	needs	1
+user	needs	1	1
+deluser	needs	1
+deactivate
+hasactive

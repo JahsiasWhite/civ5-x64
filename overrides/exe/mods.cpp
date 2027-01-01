@@ -82,14 +82,16 @@ static bool StartsWith(const std::string& text, const std::string& start)
 }
 
 // f_00407f90
-bool ModsDatabase::Open(const std::wstring& path, LogFunction log)
+bool ModsDatabase::Open(const std::wstring& path, const std::string& userData, LogFunction log)
 {
+    m_userData = userData;
+    m_log = log;
     connection.SetLogger(NewLogger(log));
     if (!OpenFile(path))
         return false;
     const bool good = connection.Execute(actions,
         "SELECT ModID, Version, Action, Param1 from ModActions where ModID = ? and Version = ? and Location = ?", -1);
-    connection.ExecuteMultiple("BEGIN; UPDATE Mods Set Activated = 0; END;", -1);
+    DeactivateAll();
     return good;
 }
 
@@ -121,13 +123,13 @@ bool ModsDatabase::Create(const std::wstring& path)
 }
 
 // 0040f110
-bool ModFolders::Add(const std::string& folder)
+bool ModFolders::Add(const std::string& folder, bool own)
 {
-    for (const std::string& known : m_folders) {
-        if (StartsWith(folder, known))
+    for (const Folder& known : m_folders) {
+        if (StartsWith(folder, known.path))
             return false;
     }
-    m_folders.push_back(folder);
+    m_folders.push_back({folder, own});
     return true;
 }
 
@@ -135,7 +137,7 @@ bool ModFolders::Add(const std::string& folder)
 bool ModFolders::Remove(const std::string& folder)
 {
     for (size_t i = 0; i < m_folders.size(); ++i) {
-        if (StartsWith(folder, m_folders[i])) {
+        if (StartsWith(folder, m_folders[i].path)) {
             m_folders.erase(m_folders.begin() + i);
             return true;
         }
@@ -206,9 +208,9 @@ bool ModFolders::IsUnchanged(Database::Results& known, const std::string& path)
 void ModFolders::FindMods()
 {
     std::vector<std::string> descriptions, packed;
-    for (const std::string& folder : m_folders) {
-        FindFiles(folder, "*.modinfo", descriptions);
-        FindFiles(folder, "*.civ5mod", packed);
+    for (const Folder& folder : m_folders) {
+        FindFiles(folder.path, "*.modinfo", descriptions);
+        FindFiles(folder.path, "*.civ5mod", packed);
     }
     Database::Connection& database = m_mods.connection;
     const int changes = database.TotalChanges();
@@ -536,12 +538,33 @@ bool ModFolders::AddMod(const std::string& text, const std::string& path)
     return true;
 }
 
-// Part of f_007b2970
-bool StartMods(ModsDatabase& mods, ModFolders& folders, const std::wstring& cacheFolder, const std::wstring& modsFolder, LogFunction log)
+// f_0040ff20
+bool ModFolders::CanDelete(const ModId& mod) const
 {
-    if (!mods.Open(ToWide(Join(ToUtf8(cacheFolder), "Civ5ModsDatabase.db")), log))
+    Database::Results files(nullptr);
+    if (!m_mods.connection.Execute(files, "SELECT EvaluatedPath from ModFiles where ModId = ? and Version = ?", -1))
+        return true;
+    files.Bind(1, mod.id.c_str(), -1, false);
+    files.Bind(2, mod.version);
+    while (files.Step()) {
+        const char* const path = files.GetText(0);
+        bool found = false;
+        for (const Folder& folder : m_folders)
+            found |= folder.own && path && StartsWith(path, folder.path);
+        if (!found)
+            return false;
+    }
+    return true;
+}
+
+// Part of f_007b2970
+bool Mods::Start(const std::wstring& cacheFolder, const std::wstring& modsFolder, const std::wstring& userData, LogFunction log)
+{
+    m_cacheFolder = ToUtf8(cacheFolder);
+    m_log = log;
+    if (!database.Open(ToWide(Join(m_cacheFolder, "Civ5ModsDatabase.db")), ToUtf8(userData), log))
         return false;
-    folders.Add(ToUtf8(modsFolder));
+    folders.Add(ToUtf8(modsFolder), true);
     folders.Add("Tutorials\\");
     folders.UpdatePackages();
     folders.FindMods();

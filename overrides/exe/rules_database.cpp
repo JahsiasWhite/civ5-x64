@@ -1,11 +1,17 @@
-#include "Engine/GameDatabases.h"
+#include "Engine/Mods.h"
 #include "Engine/Packages.h"
 #include "Database/BinaryIO.h"
 #include "Database/Results.h"
 #include "Database/XMLSerializer.h"
+#include "Localization/Language.h"
 #include "art_files.h"
 #include <windows.h>
 #include <algorithm>
+
+namespace Localization {
+CVLOCALIZATION_API bool InitializeDictionary(Database::Connection& database, const char* languageTable, const char* language, bool localizedText);
+CVLOCALIZATION_API bool ShutdownDictionary();
+}
 
 bool LoadStrategicViewArt_004a5200(Database::Connection* database, const char* file, const char* tileType);
 bool ReadLandmarkTypes_004a5100(Database::Connection* database, XmlDocument_004fed30& document);
@@ -76,7 +82,7 @@ struct EngineOwner_004a5850 {
 };
 static EngineOwner_004a5850 s_owner = {{}, {"1.0.3.279 (403694)"}};
 EngineOwner_004a5850* g_pEngineOwner_004a5850 = &s_owner;
-// Raised when the packages or mods change, which isn't ported.
+// Raised when the packages or mods change.
 bool g_bCacheOff_004a5850;
 
 bool IsCacheCurrent_004a5850(Path_004a5850& database, std::vector<Path_004a5850>& files, bool checkVersion);
@@ -155,20 +161,34 @@ static std::vector<std::string> GetRuleFiles()
     return files;
 }
 
+static std::vector<std::string> FindInFolders(const std::vector<std::string>& folders, const char* pattern)
+{
+    std::vector<std::string> files;
+    for (const std::string& folder : folders) {
+        const std::vector<std::string> found = ListFolder(folder, pattern);
+        files.insert(files.end(), found.begin(), found.end());
+    }
+    // f_004d6600: Windows cleans the paths, which leaves only backslashes.
+    for (std::string& file : files)
+        std::replace(file.begin(), file.end(), '/', '\\');
+    return files;
+}
+
 // f_007b42b0
 std::vector<std::string> FindMapScripts(const std::string& userMaps)
 {
     std::vector<std::string> folders = {"Assets/Maps", userMaps};
     CollectFiles("MapDirectory", folders, FILES_IN_LISTS, SET_GAMEPLAY);
-    std::vector<std::string> scripts;
-    for (const std::string& folder : folders) {
-        const std::vector<std::string> found = ListFolder(folder, "*.lua");
-        scripts.insert(scripts.end(), found.begin(), found.end());
-    }
-    // f_004d6600: Windows cleans the paths, which leaves only backslashes.
-    for (std::string& script : scripts)
-        std::replace(script.begin(), script.end(), '/', '\\');
-    return scripts;
+    return FindInFolders(folders, "*.lua");
+}
+
+// f_007b3dd0
+std::vector<std::string> FindMaps(const std::string& userMaps)
+{
+    std::vector<std::string> folders = {"Assets/Maps"};
+    CollectFiles("MapDirectory", folders, FILES_IN_LISTS, SET_GAMEPLAY);
+    folders.push_back(userMaps);
+    return FindInFolders(folders, "*.Civ5Map");
 }
 
 // 004a7110, not decompiled yet.
@@ -240,10 +260,40 @@ bool IsCacheCurrent(const std::string& path, const std::vector<std::string>& fil
     return IsCacheCurrent_004a5850(database, paths, checkVersion);
 }
 
-// f_004a5ad0. The step that attaches the texts again after a change of packages isn't ported.
+// f_004a5ad0
 bool LoadCoreDatabase(Database::Connection& database, const std::string& cacheFolder)
 {
     return Database::BinaryIO((cacheFolder + "/Civ5CoreDatabase.db").c_str()).Load(database);
+}
+
+// The other half of f_004a5ad0
+bool AttachTexts(Database::Connection& rules, const std::string& cacheFolder, const char* language, LogFunction log)
+{
+    bool good = CreateTextDatabases(cacheFolder, log);
+    Database::Results attach(nullptr);
+    good &= rules.Execute(attach, "ATTACH ? AS Localization", -1);
+    good &= attach.Bind(1, (cacheFolder + "/Localization-Merged.db").c_str(), true);
+    good &= attach.Execute();
+    Localization::InitializeDictionary(rules, "Languages", language, true);
+    return good;
+}
+
+// f_004a7e70, f_004a5ad0
+bool ReloadRules(Database::Connection& rules, const std::string& cacheFolder, LogFunction log)
+{
+    g_bCacheOff_004a5850 = true;
+    {
+        Database::Connection plain;
+        plain.SetLogger(NewLogger(log));
+        if (!plain.Open(":memory:", 0x8006) || !CreateCoreDatabase(plain, cacheFolder, log))
+            return false;
+    }
+    const std::string language = Localization::GetCurrentLanguage().GetType();
+    Localization::ShutdownDictionary();
+    rules.Execute("DETACH Localization", -1);
+    bool good = LoadCoreDatabase(rules, cacheFolder);
+    good &= AttachTexts(rules, cacheFolder, language.c_str(), log);
+    return good;
 }
 
 // f_004a7980. ScannedFiles never gets the map scripts, so if there are any, the counts differ and it builds a new one.

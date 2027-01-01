@@ -277,11 +277,12 @@ LuaHost::LuaHost(Database::Connection& gameDatabase, void (*log)(const char* tex
 LuaHost::~LuaHost()
 {
     SetGameCore(nullptr);
+    SetMods(nullptr);
     lua_close(m_state);
 }
 
-// 006c7940. The engine also gives the thread ArtInfo, the interface's enums, Network, Steam, ContentManager, Modding,
-// FLua, OptionsManager and UI; none of them are ported.
+// 006c7940. The engine also gives the thread ArtInfo, the interface's enums, Network, Steam, ContentManager, FLua,
+// OptionsManager and UI; none of them are ported.
 lua_State* LuaHost::CreateThread(const char* name)
 {
     lua_State* thread = NewLuaThread(m_state);
@@ -293,6 +294,7 @@ lua_State* LuaHost::CreateThread(const char* name)
     GiveLuaEvents_0076e410(m_state, thread);
     RegisterDatabaseLibs_006e41d0(m_state, thread);
     RegisterLuaLib_0077cb70(m_state, thread, "Locale", RegisterLocaleLib_00731960);
+    GiveModding_0076ae30(m_state, thread);
     GiveGameCore_00758820(m_state, thread);
     return thread;
 }

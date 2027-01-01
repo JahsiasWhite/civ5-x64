@@ -229,7 +229,7 @@ int ParseScript(lua_State* L)
 
 namespace Engine {
 
-// f_007b05c0. The engine also gives the thread the interface's enums, Network, Steam, ContentManager, Modding, ArtInfo,
+// f_007b05c0. The engine also gives the thread the interface's enums, Network, Steam, ContentManager, ArtInfo,
 // OptionsManager and UI; none of them are ported.
 bool ParseMapScripts(LuaHost& lua, Database::Connection& database, const std::vector<std::string>& scripts)
 {
@@ -241,6 +241,7 @@ bool ParseMapScripts(LuaHost& lua, Database::Connection& database, const std::ve
     GiveLuaEvents_0076e410(L, thread);
     RegisterDatabaseLibs_006e41d0(L, thread);
     RegisterLuaLib_0077cb70(L, thread, "Locale", RegisterLocaleLib_00731960);
+    GiveModding_0076ae30(L, thread);
     for (const std::string& path : scripts) {
         MapScript script = {&database, &path};
         CallProtected_0086ac00(thread, ParseScript, &script);

@@ -100,6 +100,7 @@ void SetSpokenLanguage(const char* language, bool force);
 // The files that active mods import; the database is the mods' own.
 bool ImportModFiles(const Database::Connection& mods);
 FileList* GetModFiles();
+void ReleaseModFiles();
 
 // Files on the disk: a folder's own first, then its subfolders'.
 std::vector<std::string> ListFolder(const std::string& folder, const char* pattern);

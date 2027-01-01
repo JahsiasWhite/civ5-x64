@@ -1,0 +1,1 @@
+INSERT OR REPLACE INTO SimpleValues VALUES('k', 5);

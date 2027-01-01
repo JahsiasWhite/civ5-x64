@@ -4,6 +4,14 @@
 #include <vector>
 #include <windows.h>
 
+// Takes out the spaces before and after.
+inline void PathRemoveBlanksW(LPWSTR path)
+{
+    std::wstring text = path;
+    text.erase(0, std::min(text.find_first_not_of(L' '), text.size()));
+    text.erase(text.find_last_not_of(L' ') + 1);
+    wcscpy(path, text.c_str());
+}
 // Takes out "." and "..". Only backslashes separate folders.
 inline BOOL PathCanonicalizeW(LPWSTR out, LPCWSTR path)
 {

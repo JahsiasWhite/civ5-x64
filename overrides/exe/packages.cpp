@@ -864,10 +864,16 @@ void SetSpokenLanguage(const char* language, bool force)
 }
 
 // Part of 007b47c0
-bool ImportModFiles(const Database::Connection& mods)
+void ReleaseModFiles()
 {
     if (s_modFiles)
         ReleaseFileList(s_modFiles);
+    s_modFiles = nullptr;
+}
+
+bool ImportModFiles(const Database::Connection& mods)
+{
+    ReleaseModFiles();
     s_modFiles = CreateFileList();
     Database::Results results;
     if (!mods.Execute(results, "Select EvaluatedPath from ModFiles natural join Mods where Mods.Activated = 1 and Import = 1", -1))

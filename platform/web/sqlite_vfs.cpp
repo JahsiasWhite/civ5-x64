@@ -226,7 +226,9 @@ int Access(sqlite3_vfs*, const char* name, int, int* out)
 
 int FullPathname(sqlite3_vfs*, const char* name, int size, char* out)
 {
+    // One spelling per file, the same as for other files
     sqlite3_snprintf(size, out, "%s", name);
+    std::replace(out, out + std::strlen(out), '\\', '/');
     return SQLITE_OK;
 }
 

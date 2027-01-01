@@ -22,6 +22,8 @@ bool IsCacheCurrent(const std::string& path, const std::vector<std::string>& fil
 std::vector<std::string> GetCoreFiles();
 // The map scripts of the game, the player and the active packages.
 std::vector<std::string> FindMapScripts(const std::string& userMaps);
+// Saved maps, in the same places
+std::vector<std::string> FindMaps(const std::string& userMaps);
 // Adds what the active packages list in their manifests.
 bool LoadPackages(Database::Connection& database, LogFunction log);
 

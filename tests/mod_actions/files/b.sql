@@ -1,0 +1,1 @@
+INSERT INTO T(A, B) VALUES(2, 'two'); UPDATE T SET B = 'changed' WHERE A = 1;

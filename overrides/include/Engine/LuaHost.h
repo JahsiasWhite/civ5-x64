@@ -6,6 +6,8 @@ struct lua_State;
 
 namespace Engine {
 
+class Mods;
+
 // The engine has one, and so must a program: the Lua functions reach it through globals.
 // Scripts come from the engine's list of files.
 class LuaHost {
@@ -16,6 +18,13 @@ public:
 
     // The gameplay DLL's own functions, for threads made after this.
     void SetGameCore(int (*registerGameData)(lua_State*));
+
+    // Modding, for threads made after this
+    void SetMods(Mods* mods);
+    // Drops what GameInfo and GameDefines have read, before the rules change.
+    void ForgetDatabase();
+    // Looks again for the files that include() finds.
+    void RefreshIncludes();
 
     lua_State* CreateThread(const char* name);
     // The interface's scripts also get GameEvents, where they add functions for the DLL to call.

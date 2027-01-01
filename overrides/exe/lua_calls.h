@@ -29,3 +29,4 @@ int OpenInterfaceThread_007781b0(lua_State* L);
 void DestroyLuaThread(lua_State* L, lua_State* thread);
 void GiveLuaEvents_0076e410(lua_State* L, lua_State* thread);
 void GiveGameCore_00758820(lua_State* L, lua_State* thread);
+void GiveModding_0076ae30(lua_State* L, lua_State* thread);
