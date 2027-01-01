@@ -1,6 +1,7 @@
 // The engine's Lua: one main state, and a thread with its own globals for each script.
 #pragma once
 #include "Events.h"
+#include <functional>
 #include <string>
 #include <vector>
 namespace Database { class Connection; }
@@ -71,6 +72,10 @@ struct ScreenState {
     void (*sendEvent)(const char* name, const std::vector<EventValue>& values) = nullptr; // to the scripts, at the end of the frame
     void (*queuePopup)(const char* path, unsigned int priority) = nullptr; // a part of a screen
     bool debugPanel = false; // screens are read again when their files change
+    bool debugLibrary = false; // the interface's scripts get Lua's debug library
+    // The program's window, if it has one
+    std::function<void(bool on)> bindMouse; // keeps the mouse inside
+    std::function<void(int key)> postKey;   // as if the player pressed it
 };
 ScreenState& GetScreenState();
 

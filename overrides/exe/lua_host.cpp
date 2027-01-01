@@ -195,7 +195,6 @@ static int LoadString(lua_State* L)
     return 2;
 }
 
-// Without the debug library, which the engine adds if config.ini has EnableLuaDebugLibrary.
 int OpenInterfaceThread_007781b0(lua_State* L)
 {
     static const char* globals[] = {
@@ -222,6 +221,10 @@ int OpenInterfaceThread_007781b0(lua_State* L)
     lua_gc(L, LUA_GCSTOP, 0);
     FindThreadKey_0077c9d0(L, thread);
     CopyFields_006d36a0(L, LUA_GLOBALSINDEX, globals);
+    if (Engine::GetScreenState().debugLibrary) {
+        static const char* debug[] = {"debug", nullptr};
+        CopyFields_006d36a0(L, LUA_GLOBALSINDEX, debug);
+    }
     for (const auto& library : libraries) {
         lua_getglobal(L, library.name);
         lua_newtable(L);

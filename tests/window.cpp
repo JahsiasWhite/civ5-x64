@@ -117,7 +117,7 @@ static bool WriteSettings(const std::string& folder)
 {
     for (const std::string& name : {folder, folder + "cache"})
         CreateDirectoryW(std::wstring(name.begin(), name.end()).c_str(), nullptr);
-    std::ofstream(folder + "config.ini") << "[UserSettings]\nLastSpeed = 1\nLastDifficulty = 2\nLastMapSize = 3\n";
+    std::ofstream(folder + "config.ini") << "[UserSettings]\nLastSpeed = 1\nLastDifficulty = 2\nLastMapSize = 3\n[Debugging]\nEnableLuaDebugLibrary = 1\n";
     std::ofstream(folder + "UserSettings.ini") << "[TutorialSettings]\nAdvisorCityAttackInterrupt = 0\n";
     const std::string file = folder + "cache/Civ5UserHistoryDatabase.db";
     std::remove(file.c_str());
@@ -197,6 +197,10 @@ static bool CheckSettings(Database::Connection& rules)
         "assert(PreGame.GetMaxTurns() == 123 and PreGame.IsRandomMapScript() and PreGame.IsRandomWorldSize() and PreGame.GetWorldSize() == 3)"
         "assert(PreGame.GetCivilization(0) == rome and PreGame.GetLeaderName(0) == 'Somebody' and PreGame.GetHandicap(0) == king)"
         "assert(PreGame.GetTeam(1) == 0 and PreGame.GetCivilization(1) == -1)"
+        "PreGame.SetLeaderPackageID(5, '{01234567-89ab-CDEF-0123-456789ABCDEF}') "
+        "assert(PreGame.GetLeaderPackageID(5) == '0123456789ABCDEF0123456789ABCDEF' and PreGame.GetLeaderPackageTextKey(5) == 5)"
+        "PreGame.SetCivilizationPackageID(5, '0123456789ABCDEF0123456789ABCDEF') PreGame.SetCivilizationPackageID(5, 'wrong') "
+        "assert(PreGame.GetCivilizationPackageID(5) == '0123456789ABCDEF0123456789ABCDEF')"
         "for i = 0, 4 do assert(PreGame.IsVictory(i) == (i ~= space)) end "
         "assert(PreGame.GetGameOption('GAMEOPTION_RAGING_BARBARIANS') == 1)") == 0;
     if (!right)
@@ -234,6 +238,24 @@ static bool CheckStereoCursor(Engine::UI::Manager& manager)
         return false;
     manager.StopStereoCursor();
     return !manager.GetStereoCursor();
+}
+
+// As large as the largest thing on it, with the grid's space around
+static bool CheckGridButton()
+{
+    using namespace Engine::UI;
+    GridButton button;
+    button.grid.padding = Vec2(3, 4);
+    const unsigned int flags[] = {0, 0, FLAG_OUTSIDE_X};
+    const Vec2 sizes[] = {Vec2(50, 10), Vec2(20, 30), Vec2(500, 500)};
+    for (int i = 0; i < 3; ++i) {
+        Box* const box = new Box;
+        box->flags |= flags[i];
+        box->SetSize(sizes[i]);
+        button.AddChild(box);
+    }
+    button.SizeToChildren();
+    return button.size.x == 56 && button.size.y == 38 && button.grid.size.x == 56 && button.grid.size.y == 38;
 }
 
 static bool CheckExtendedFont(Engine::UI::Manager& manager)
@@ -321,6 +343,11 @@ static const char* const s_player = R"(
         for i = 0, UI.GetPopupTypeCount() - 1 do known = known or UI.GetPopupTypeByIndex(i) == mine end
         same("the new type in the list", known, true)
 
+        same("the debug library", type(debug), "table")
+        UI.BindMouse(true)
+        UI.PostKeyMessage(8)
+        OptionsManager.SetBindMouseMode_Cached(2)
+        OptionsManager.SyncGameOptionsCache()
         -- The player's files say no to one of the advisor's warnings, and that one message was seen. The first game resets both.
         if not wasReset then
             same("warning of a bad attack", IsWarning("BadAttack"), true)
@@ -500,6 +527,9 @@ int main(int argc, char** argv)
 #endif
     };
     app.stereo = true;
+    std::string asked;
+    Engine::GetScreenState().bindMouse = [&](bool on) { asked += on ? "on " : "off "; };
+    Engine::GetScreenState().postKey = [&](int key) { asked += std::to_string(key) + " "; };
     app.settings = std::string(argv[2]) + "/settings/";
     CreateDirectoryW(std::wstring(app.settings.begin(), app.settings.end()).c_str(), nullptr);
     std::ofstream(app.settings + "config.ini") << "[User Settings]\nLanguage = de_DE\nAudioLanguage = fr_FR\n";
@@ -529,6 +559,8 @@ int main(int argc, char** argv)
         return Fail("show the mouse's picture on a 3D screen");
     if (app.GetInterface()->extendedFont || !CheckExtendedFont(*app.GetInterface()))
         return Fail("read whether the language needs the larger font");
+    if (!CheckGridButton())
+        return Fail("fit a grid button to what is on it");
     if (!CheckFileLists(std::string(argv[2]) + "/user/"))
         return Fail("list saves and replays");
 
@@ -710,8 +742,11 @@ int main(int argc, char** argv)
         lua_register(player, "IsWarning", IsWarning);
         lua_pushboolean(player, game > 0);
         lua_setglobal(player, "wasReset");
+        asked.clear();
         if (ask("StartUICheck") != 1)
             return Fail("use the interface's simple functions");
+        if (asked != "on 8 on off ")
+            return Fail("bind the mouse and post a key: " + asked);
         step();
         if (ask("EndUICheck") != 2)
             return Fail("show two popups of one type, and hide and show the interface");

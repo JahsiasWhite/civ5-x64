@@ -20,6 +20,7 @@ A function's source can be in another function's file: look in `decomp/modules/e
 | The `Advisors` exception is left out | `interface_input.cpp`, `interface_frame.cpp` | `f_0067dd60`: in `decomp/`, but the setting it reads has no sure name |
 | Nothing looks for a 3D screen (NVIDIA's), so `App::stereo` is always off. The mouse's picture for it is tested only for its values, not on such a screen | `app.cpp` | `00821827`, `0081c400`: none |
 | Browsers don't tell scan codes, other resolutions or the refresh rate: 0, one, and 60 Hz | `platform/web/` | Can't be decompiled |
+| On the web, dates and times of saves are empty, and the mouse can't be kept inside | `platform/web/` | Nothing to decompile; the browser can do both |
 
 Changed on purpose (Sticky Keys, `FrontEndPopup`, controls that go away, missing buttons and others): see "Known differences" in `overrides/README.md`.
 
@@ -54,7 +55,8 @@ Not known yet: the screen that `f_00682d80` draws first while a game runs (`+0x9
 
 ## 3. Waiting for an update of `decomp/`
 
-Nothing.
+No source. `925acf35` adds animation curves for 3D models, which nothing here uses yet. It also lists `00468310`, `0049f600`, `00672a20`, `00672ae0`, `006a8190` and `006a92f0`,
+so these functions of section 6 can now be decompiled there.
 
 ## 4. Already in `decomp/`, not ported
 
@@ -63,17 +65,20 @@ Nothing.
 | `f_006ba040`, `f_006bb640`, `f_006ba3f0`, `f_006c00c0`, `f_006c0540`, `f_006c0a70`, `f_006c0e10`, `f_006c1280`, `f_006c17b0`, `f_006bd200` | Text | Section 2 |
 | `f_00682ba0` | Placing the mouse's 3D picture on the map. Until then it is made but not drawn, and `f_00688560`'s message handler is left out | The map |
 | `f_006c5c90` | World anchors on a hex | The map's view and heights (`005105a0`, no source, and `f_0050d490`) |
-| `004d3cc0`, in `f_004cecc0` | Its end: asking to open a file, if one is set. What sets it isn't looked up yet | Nothing |
 | `f_00494fd0`, `f_004b84f0` | Keeping the last game's settings. Reading them is ported | Leave to write the player's files |
 | `f_006cc660` | A civilization's own unit pictures | The pictures' file (`f_004fd350`) |
 | `f_0068cb20`, `f_006ac440`, `f_006aca10`, `f_006accb0` | The ring of a `Meter` | `006ac0e0` |
 | `UI`'s `DeleteSavedGame`, `DeleteReplayFile` | The save, load and replay menus | Leave to remove the player's files |
 | `UI`'s leaderboards, and saves in Steam's cloud | The Hall of Fame, the save and load menus | Steam |
 | `UI`'s `HighlightCanPlacePlots`, `CenterCamera`, `AddPopupText` | The map | The map |
-| `UI`'s `PauseSounds`, `IsSoundPaused` | Sound | Sound |
+| Sound: about 600 functions from `0086c700` to `00880a00` and `00783000` to `00793000`, such as `f_00877160`, `f_00878510`, `f_00872f10`. `UI`'s `PauseSounds` and `IsSoundPaused` go with it | Music, speech and effects | Nothing to start: reading the XML and choosing sounds. Playing them needs a replacement for `mss32.dll`, which is 32-bit. 18 of them have no source, such as `00792e90` (1,405), `00873820` (1,037) and `00871780` (967) |
+| The strategic view, from `f_005d5d30` to `f_005de610` | The flat map, and `MiniMapPanel.lua` | Its drawing: 14 functions there have no source, the largest `005de610` (2,398), `005d9870` (1,738), `005dd000` (1,641) and `005d88c0` (1,636) |
 | `UI`'s `UnlockAchievement` | Achievements | Steam |
 | `UI`'s `DebugKeyHandler` | The debug panel's keys | The debug panel |
-| `UI`'s `PostKeyMessage`, `BindMouse`, `SetNextGameState` | A tablet's number pad; the game's scripts don't use the other two | Nothing |
+| `UI`'s `SetNextGameState` (`f_00667150`) | No script of the game uses it | The meaning of some of its calls |
+| `Locale.IsUTF8` (`f_007638a0`) | No script of the game uses it | Left out: in the original it never ends for most texts |
+| `SetForceIME`, `SetForceNonIME` (`f_006b9a20`) | East Asian typing | East Asian typing |
+| `SetTextureHandle` (`f_006a9cb0`) | The small map | The map |
 | `f_00667cf0`, `f_00667e40` | Offers to another person | The network |
 
 ## 5. Already in `decomp/`, but the port was read from the original

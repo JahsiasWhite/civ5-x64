@@ -85,8 +85,8 @@ Known differences:
   - `Modding`: `CanLoadSavedGame`, `CanLoadReplay`, `GetSavedGameRequirements`, `GetReplayRequirements`.
   - `UI`: all but `CompareFileTime` and the functions that only give a setting.
   - `Network`, `Matchmaking`, `Steam` and `ContentManager`: what needs a network game, Steam or installed packages.
-- Scripts find nil for these methods: `SetTextureHandle`, `SetPlot`, `SetMapSize`, `ContextPtr`'s `DestroyChild`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`,
-  `UIManager`'s for the strategic view's grid, fonts, printing and reloading, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
+- Scripts find nil for these methods: `SetTextureHandle`, `SetPlot`, `SetMapSize`, `ContextPtr`'s `DestroyChild`, `SetForceIME`, `SetForceNonIME`,
+  `UIManager`'s for the strategic view's grid, fonts, printing and reloading, and `Locale.IsUTF8`, which in the original never ends for most texts.
 - `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), deleting saves and replays,
   hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
@@ -97,7 +97,7 @@ Known differences:
 - What the options and languages are set to lasts until the program ends; the player's files are only read.
 - The languages at the start come from `config.ini` (`f_004949a0`, `f_00493590`). Without Steam, its language counts as English, as in the original.
 - Changing the language chooses whether the larger font is used (`f_0067cb50`), but nothing draws with it yet.
-- `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
+- `PreGame.GetLeaderPackageTextKey` gives back its argument, as in the original, which makes the key but doesn't return it.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
 - Gameplay XML that can't be read is logged. The original makes this message but never logs it.
 - `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.

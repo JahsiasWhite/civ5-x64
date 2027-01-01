@@ -94,6 +94,15 @@ static int GetLeaderKey(lua_State* L) { return Push(L, std::string(PreGame()->le
 SET_TEXT_OF_PLAYER(SetLeaderKey, setLeaderKey)
 GET_BOOL_OF_PLAYER(IsLeaderKeyAvailable, leaderKeyAvailable)
 static int GetLeaderPackageID(lua_State* L) { return Push(L, GuidText(PreGame()->leaderKeyPackageID(static_cast<PlayerTypes>(lua_tointeger(L, 1))), false)); }
+static int SetLeaderPackageID(lua_State* L) // f_00772680
+{
+    const PlayerTypes player = static_cast<PlayerTypes>(luaL_checkinteger(L, 1));
+    GUID id = {}; // the original sets what was in memory if the text is wrong
+    ParseGuid(luaL_checkstring(L, 2), id);
+    PreGame()->setLeaderKeyPackageID(player, id);
+    return 0;
+}
+static int GetLeaderPackageTextKey(lua_State*) { return 1; } // 007727e0 makes the key, but gives back its argument
 GET_TEXT_OF_PLAYER(GetCivilizationDescription, civilizationDescription)
 SET_TEXT_OF_PLAYER(SetCivilizationDescription, setCivilizationDescription)
 GET_TEXT_OF_PLAYER(GetCivilizationShortDescription, civilizationShortDescription)
@@ -105,6 +114,14 @@ static int GetCivilizationKey(lua_State* L) { return Push(L, std::string(PreGame
 SET_TEXT_OF_PLAYER(SetCivilizationKey, setCivilizationKey)
 GET_BOOL_OF_PLAYER(IsCivilizationKeyAvailable, civilizationKeyAvailable)
 static int GetCivilizationPackageID(lua_State* L) { return Push(L, GuidText(PreGame()->civilizationKeyPackageID(static_cast<PlayerTypes>(lua_tointeger(L, 1))), false)); }
+static int SetCivilizationPackageID(lua_State* L) // f_00771c00
+{
+    const PlayerTypes player = static_cast<PlayerTypes>(luaL_checkinteger(L, 1));
+    GUID id;
+    if (ParseGuid(luaL_checkstring(L, 2), id))
+        PreGame()->setCivilizationKeyPackageID(player, id);
+    return 0;
+}
 static int GetCivilizationPackageTextKey(lua_State* L)
 {
     const GUID id = PreGame()->civilizationKeyPackageID(static_cast<PlayerTypes>(lua_tointeger(L, 1)));
@@ -432,11 +449,11 @@ static const luaL_Reg s_functions[] = {
     FUNCTION(GetGameSpeed), FUNCTION(SetGameSpeed), FUNCTION(GetWorldSize), FUNCTION(SetWorldSize), FUNCTION(IsEarthMap), FUNCTION(SetEarthMap),
     FUNCTION(IsRandomWorldSize), FUNCTION(SetRandomWorldSize), FUNCTION(GetHandicap), FUNCTION(SetHandicap), FUNCTION(GetTeam), FUNCTION(SetTeam),
     FUNCTION(GetLeaderName), FUNCTION(SetLeaderName), FUNCTION(GetLeaderType), FUNCTION(SetLeaderType), FUNCTION(SetPlayerColor),
-    FUNCTION(GetLeaderKey), FUNCTION(SetLeaderKey), FUNCTION(IsLeaderKeyAvailable), FUNCTION(GetLeaderPackageID),
+    FUNCTION(GetLeaderKey), FUNCTION(SetLeaderKey), FUNCTION(IsLeaderKeyAvailable), FUNCTION(GetLeaderPackageID), FUNCTION(SetLeaderPackageID), FUNCTION(GetLeaderPackageTextKey),
     FUNCTION(GetCivilizationDescription), FUNCTION(SetCivilizationDescription), FUNCTION(GetCivilizationShortDescription),
     FUNCTION(SetCivilizationShortDescription), FUNCTION(GetCivilizationAdjective), FUNCTION(SetCivilizationAdjective),
     FUNCTION(GetCivilizationColor), FUNCTION(GetCivilizationKey), FUNCTION(SetCivilizationKey), FUNCTION(IsCivilizationKeyAvailable),
-    FUNCTION(GetCivilizationPackageID), FUNCTION(GetCivilizationPackageTextKey), FUNCTION(GetPassword), FUNCTION(SetPassword),
+    FUNCTION(GetCivilizationPackageID), FUNCTION(SetCivilizationPackageID), FUNCTION(GetCivilizationPackageTextKey), FUNCTION(GetPassword), FUNCTION(SetPassword),
     FUNCTION(HasPassword), FUNCTION(TestPassword), FUNCTION(GetLoadFileName), FUNCTION(SetLoadFileName), FUNCTION(GetNickName),
     FUNCTION(SetNickName), FUNCTION(GetSlotStatus), FUNCTION(SetSlotStatus), FUNCTION(GetSlotClaim), FUNCTION(SetSlotClaim),
     FUNCTION(GetMaxTurns), FUNCTION(SetMaxTurns), FUNCTION(GetPitbossTurnTime), FUNCTION(SetPitbossTurnTime), FUNCTION(GetEra), FUNCTION(SetEra),

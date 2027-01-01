@@ -971,16 +971,20 @@ void Grid::UpdateGrid()
     UpdateParts();
 }
 
+Vec2 Control::GetChildrenSize() const
+{
+    Vec2 most;
+    for (const Control* child : children) {
+        if (!(child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y)))
+            most = Vec2(std::max(most.x, child->extent.x), std::max(most.y, child->extent.y));
+    }
+    return most;
+}
+
 // f_006a5ff0
 void Grid::SizeToChildren()
 {
-    size = Vec2();
-    for (const Control* child : children) {
-        if (child->flags & (FLAG_OUTSIDE_X | FLAG_OUTSIDE_Y))
-            continue;
-        size = Vec2(std::max(size.x, child->extent.x), std::max(size.y, child->extent.y));
-    }
-    size = size + padding * 2.0f;
+    size = GetChildrenSize() + padding * 2.0f;
     UpdateExtent();
     ReprocessAnchoring();
     UpdateBounds();
@@ -1221,6 +1225,16 @@ void GridButton::SetSize(Vec2 value)
 {
     size = value;
     grid.SetSize(value);
+}
+
+// f_006a4270
+void GridButton::SizeToChildren()
+{
+    size = GetChildrenSize() + grid.padding * 2.0f;
+    UpdateExtent();
+    ReprocessAnchoring();
+    UpdateBounds();
+    grid.Control::SetSize(size);
 }
 
 // 006a36e0

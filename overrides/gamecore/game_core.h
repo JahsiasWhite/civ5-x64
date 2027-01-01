@@ -68,3 +68,4 @@ ICvEngineScriptSystem1* GetEngineScriptSystem();
 void SetNetMessageLog(bool on);
 // 0047db30
 std::string GuidText(const GUID& guid, bool punctuation);
+bool ParseGuid(const std::string& text, GUID& guid); // with or without punctuation

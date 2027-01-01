@@ -86,6 +86,8 @@ int main(int argc, char** argv)
         return Fail("FAILED: open the main menu");
     ShowCursor(TRUE); // 004d3cc0
     app.GetInterface()->captureHandler = [&window](bool capture) { window.CaptureMouse(capture); };
+    Engine::GetScreenState().bindMouse = [&window](bool on) { window.SetKeepsMouse(on); };
+    Engine::GetScreenState().postKey = [&window](int key) { PostMessageA(window.GetHandle(), WM_KEYDOWN, key, 0); };
     window.SetKeepsMouse(ReadSetting(L"UserSettings.ini", L"GameSettings", L"BindMouse", 0) == 2);
     app.screenHandler = [](const std::string& name) { Print(("Screen: " + name).c_str()); };
     return window.Run([&] {

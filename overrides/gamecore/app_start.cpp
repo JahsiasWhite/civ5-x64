@@ -71,6 +71,9 @@ static bool Start(const Engine::GameCoreParts& parts)
     int panel = 0;
     s_config.GetInt("User Settings", "DebugPanel", &panel, "Set to 1 to activate the debug panel", 0); // f_00496670
     Engine::GetScreenState().debugPanel = panel != 0;
+    int library = 0;
+    s_config.GetInt("Debugging", "EnableLuaDebugLibrary", &library, "Enables the use of the standard Lua debug library.", 0); // f_007781b0
+    Engine::GetScreenState().debugLibrary = library == 1;
     parts.lua->SetScreenLibraries(GiveLibraries);
     return true;
 }

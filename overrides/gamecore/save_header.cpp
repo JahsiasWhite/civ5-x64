@@ -24,22 +24,13 @@ static std::string FindType(Database::Results& results, const char* command, int
     return type;
 }
 
-static GUID ParseGuid(const std::string& text)
-{
-    GUID id;
-    id.Data1 = strtoul(text.substr(0, 8).c_str(), nullptr, 16);
-    id.Data2 = static_cast<unsigned short>(strtoul(text.substr(8, 4).c_str(), nullptr, 16));
-    id.Data3 = static_cast<unsigned short>(strtoul(text.substr(12, 4).c_str(), nullptr, 16));
-    for (int i = 0; i < 8; ++i)
-        id.Data4[i] = static_cast<unsigned char>(strtoul(text.substr(16 + 2 * i, 2).c_str(), nullptr, 16));
-    return id;
-}
-
 static void AddPackage(std::vector<SavedPackage>& packages, const std::string& id)
 {
     for (const Engine::Package& package : Engine::GetPackages()) {
         if (_stricmp(package.id.c_str(), id.c_str()) == 0) {
-            packages.push_back({ ParseGuid(package.id), package.name, package.version });
+            GUID guid = {};
+            ParseGuid(package.id, guid);
+            packages.push_back({ guid, package.name, package.version });
             return;
         }
     }

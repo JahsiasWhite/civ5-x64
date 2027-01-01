@@ -665,7 +665,9 @@ DEFINE_TYPE(Button, s_button, "ButtonControl", s_buttonBase)
 
 static void SetGridButtonTextureOffset(GridButton& b, Vec2 v) { b.grid.SetTextureOffset(v); b.SetState(b.state); }
 static void SetGridButtonTextureOffsetVal(GridButton& b, float x, float y) { SetGridButtonTextureOffset(b, Vec2(x, y)); }
+static void AutoSizeGridButton(GridButton& b) { b.SizeToChildren(); }
 static const Method s_gridButtonMethods[] = {
+    {"GridButtonControl::DoAutoSize", Bind<AutoSizeGridButton>},
     {"GridButtonControl::SetTextureOffset", Bind<SetGridButtonTextureOffset>}, {"GridButtonControl::SetTextureOffsetVal", Bind<SetGridButtonTextureOffsetVal>},
     {"GridButtonControl::SetText", Bind<SetText<GridButton>>}, {"GridButtonControl::LocalizeAndSetText", LocalizeAndSetText<GridButton>},
     {"GridButtonControl::GetText", Bind<GetButtonText<GridButton>>}, {"GridButtonControl::GetTextControl", Bind<GetTextControl<GridButton>>},

@@ -43,6 +43,15 @@ assert(Locale.ToUpper("abc") == "ABC" and Locale.ToRomanNumeral(14) == "XIV" and
 assert(Locale.Length("\195\169a") == 2 and Locale.Substring("\195\169ab", 2, 1) == "a")
 assert(Locale.TruncateString("abcdefgh", 6, true) == "ab..." and Locale.TruncateString("abc", 6, true) == "abc")
 assert(Locale.IsNilOrEmpty() and Locale.IsNilOrWhitespace(" \t") and Locale.EndsWith("abc", "bc") and Locale.Compare("a", "b") < 0)
+assert(Locale.LocalSystemCPToUTF8("abc") == "abc" and Locale.UTF8ToLocalSystemCP(Locale.LocalSystemCPToUTF8("x y")) == "x y")
+assert(type(Locale.ConvertPosixTimeToString(0)) == "string")
+)"
+#ifdef _WIN32 // browsers' windows.h formats no dates
+R"(
+assert(#Locale.ConvertPosixTimeToString(1293840000) > 8 and Locale.ConvertPosixTimeToString(0) ~= Locale.ConvertPosixTimeToString(1293840000))
+)"
+#endif
+R"(
 assert(Locale.GetCurrentLanguage().Type == "en_US" and #Locale.GetSupportedLanguages() > 0)
 assert(table.count({a = 1, b = 2}) == 2 and #table.fill(0, 3) == 3 and math.clamp(5, 1, 3) == 3)
 local first

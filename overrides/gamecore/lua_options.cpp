@@ -196,6 +196,13 @@ void ReadOptions(UserConfig& user, UserConfig& graphics)
     ApplyOptions();
 }
 
+// f_00494d50. Mode 1 keeps the mouse only on the whole screen, which isn't ported.
+static void BindMouse()
+{
+    if (Engine::GetScreenState().bindMouse)
+        Engine::GetScreenState().bindMouse(Find("BindMouseMode").cached.number == 2);
+}
+
 static int Get(lua_State* L)
 {
     const Option& option = *static_cast<const Option*>(lua_touserdata(L, lua_upvalueindex(1)));
@@ -222,6 +229,8 @@ static int Set(lua_State* L)
     case KIND_NUMBER: option.cached.number = ToUnsigned(lua_tonumber(L, 1)); break;
     default: option.cached.number = (float)lua_tonumber(L, 1); break;
     }
+    if (strcmp(option.info->name, "BindMouseMode") == 0)
+        BindMouse(); // f_004b4660
     return 0;
 }
 
@@ -263,6 +272,7 @@ static int SyncGameOptionsCache(lua_State*)
     for (Option& option : s_interrupts)
         option.cached = option.now;
     s_cachedPassword = s_password;
+    BindMouse(); // f_004b4680
     return 0;
 }
 

@@ -163,6 +163,7 @@ public:
 protected:
     void LoadStyle(const Node& node, Context* context);
     void UpdateExtent();
+    Vec2 GetChildrenSize() const; // the largest, without those outside
     void DrawChildren(const DrawPass& pass, const Vec2& point, float alpha) const;
     bool DispatchInput(unsigned int message, int wide, int extra, const Vec2& point);
     bool FilterMessage(unsigned int message, const Vec2& point) const;
@@ -342,6 +343,7 @@ public:
     void SetSize(Vec2 size) override;
     void SetState(unsigned int value) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    void SizeToChildren();
     Grid grid;
 };
 

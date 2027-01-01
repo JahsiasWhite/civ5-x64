@@ -23,6 +23,32 @@ std::string GuidText(const GUID& guid, bool punctuation)
     return text;
 }
 
+// f_0047db00
+template <class T> static bool ReadHex(const std::string& text, size_t& place, T& value)
+{
+    while (place < text.size() && strchr("{- ", text[place]))
+        ++place;
+    if (place >= text.size())
+        return false;
+    value = 0;
+    for (size_t digits = sizeof(T) * 2; digits && place < text.size(); --digits, ++place) {
+        const char c = text[place];
+        const int digit = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
+        if (digit < 0)
+            return false;
+        value = static_cast<T>((value << 4) + digit);
+    }
+    return true;
+}
+bool ParseGuid(const std::string& text, GUID& guid)
+{
+    size_t place = 0;
+    bool good = ReadHex(text, place, guid.Data1) && ReadHex(text, place, guid.Data2) && ReadHex(text, place, guid.Data3);
+    for (int i = 0; i < 8 && good; ++i)
+        good = ReadHex(text, place, guid.Data4[i]);
+    return good;
+}
+
 // 00495850
 std::string GetVersionText()
 {

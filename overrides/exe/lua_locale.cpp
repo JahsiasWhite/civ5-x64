@@ -9,6 +9,7 @@
 
 namespace Localization {
 CVLOCALIZATION_API bool SetCurrentLanguage(const char* language);
+CVLOCALIZATION_API String ConvertUTCDateTimetoLocalTZDateTime(SYSTEMTIME& time, const char* dateFormat, const char* timeFormat);
 }
 // As f_00762930 declares it
 struct EngineOwner_0076c1c0 {
@@ -158,6 +159,45 @@ static int IsASCII(lua_State* L)
     return 1;
 }
 
+// f_00762370
+static bool PushConverted(lua_State* L, const char* text, unsigned int from, unsigned int to)
+{
+    std::wstring wide(std::max(MultiByteToWideChar(from, 0, text, -1, nullptr, 0), 0), 0);
+    if (!MultiByteToWideChar(from, 0, text, -1, &wide[0], (int)wide.size()))
+        return false;
+    std::string result(std::max(WideCharToMultiByte(to, 0, wide.c_str(), (int)wide.size(), nullptr, 0, nullptr, nullptr), 0), 0);
+    if (!WideCharToMultiByte(to, 0, wide.c_str(), (int)wide.size(), &result[0], (int)result.size(), nullptr, nullptr))
+        return false;
+    lua_pushstring(L, result.c_str());
+    return true;
+}
+static int LocalSystemCPToUTF8(lua_State* L)
+{
+    if (!PushConverted(L, luaL_checkstring(L, 1), CP_ACP, CP_UTF8))
+        luaL_error(L, "Failed to convert string from Local System Code Page to UTF-8");
+    return 1;
+}
+static int UTF8ToLocalSystemCP(lua_State* L)
+{
+    if (!PushConverted(L, luaL_checkstring(L, 1), CP_UTF8, CP_ACP))
+        luaL_error(L, "Failed to convert string from UTF-8 to Local System Code Page");
+    return 1;
+}
+
+// f_00762c90: seconds since 1970, as a date and time here
+static int ConvertPosixTimeToString(lua_State* L)
+{
+    const long long time = ((int)luaL_checkinteger(L, 1) + 11644473600LL) * 10000000LL;
+    FILETIME file;
+    file.dwLowDateTime = (DWORD)time;
+    file.dwHighDateTime = (DWORD)(time >> 32);
+    SYSTEMTIME parts;
+    if (!FileTimeToSystemTime(&file, &parts))
+        return 0;
+    lua_pushstring(L, Localization::ConvertUTCDateTimetoLocalTZDateTime(parts, nullptr, nullptr).toUTF8());
+    return 1;
+}
+
 // f_007623d0, which keeps the text in a stand-in class
 static int GetHotKeyDescription(lua_State* L)
 {
@@ -222,7 +262,7 @@ static int SetCurrentLanguage(lua_State* L)
     return 1;
 }
 
-// f_00763ec0 without what isn't ported: IsUTF8, LocalSystemCPToUTF8, UTF8ToLocalSystemCP and ConvertPosixTimeToString.
+// f_00763ec0 without IsUTF8 (f_007638a0), which never ends for a text that isn't refused.
 int RegisterLocaleLib_00731960(lua_State* L)
 {
     static const luaL_Reg functions[] = {
@@ -254,6 +294,9 @@ int RegisterLocaleLib_00731960(lua_State* L)
         {"GetCurrentSpokenLanguage", GetCurrentSpokenLanguage},
         {"SetCurrentSpokenLanguage", SetCurrentSpokenLanguage},
         {"IsASCII", IsASCII},
+        {"LocalSystemCPToUTF8", LocalSystemCPToUTF8},
+        {"UTF8ToLocalSystemCP", UTF8ToLocalSystemCP},
+        {"ConvertPosixTimeToString", ConvertPosixTimeToString},
     };
     lua_newtable(L);
     for (const luaL_Reg& function : functions) {

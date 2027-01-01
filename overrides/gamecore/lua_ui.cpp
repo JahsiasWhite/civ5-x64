@@ -185,6 +185,20 @@ static int GetSavedGameModificationTimeRaw(lua_State* L) { return PushRawTime(L,
 static int GetReplayModificationTime(lua_State* L) { return PushTime(L, true); }
 static int GetReplayModificationTimeRaw(lua_State* L) { return PushRawTime(L, true); }
 
+// f_00665470, f_006656c0
+static int BindMouse(lua_State* L)
+{
+    if (Engine::GetScreenState().bindMouse)
+        Engine::GetScreenState().bindMouse(lua_toboolean(L, 1) != 0);
+    return 0;
+}
+static int PostKeyMessage(lua_State* L)
+{
+    if (Engine::GetScreenState().postKey)
+        Engine::GetScreenState().postKey((int)lua_tonumber(L, 1));
+    return 0;
+}
+
 int OpenUI_00760d50(lua_State* L)
 {
 #define FUNCTION(name) {#name, name}
@@ -195,6 +209,7 @@ int OpenUI_00760d50(lua_State* L)
         FUNCTION(GetMapPreview), FUNCTION(GetMapPlayers), FUNCTION(IsMapScenario), FUNCTION(ResetScenarioPlayerSlots),
         FUNCTION(MoveScenarioPlayerToSlot), FUNCTION(SaveFileList), FUNCTION(GetReplayFiles), FUNCTION(GetSavedGameModificationTime),
         FUNCTION(GetSavedGameModificationTimeRaw), FUNCTION(GetReplayModificationTime), FUNCTION(GetReplayModificationTimeRaw),
+        FUNCTION(BindMouse), FUNCTION(PostKeyMessage),
         {nullptr, nullptr},
     };
 #undef FUNCTION
