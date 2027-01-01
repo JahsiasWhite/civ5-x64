@@ -96,7 +96,7 @@ std::string Text(lua_State* L, int index, size_t most)
 
 int ToInt(lua_Number number) { return number > -9.2e18 && number < 9.2e18 ? (int)(long long)number : 0; }
 
-// 006dcca0. After the text come up to two numbers and two texts, in any order.
+// f_006dcca0. After the text come up to two numbers and two texts, in any order.
 std::vector<Value> ReadSystemUpdate(lua_State* L)
 {
     std::vector<Value> values = {{'i', (int)lua_tointeger(L, 1), ""}, {'s', 0, std::string(luaL_optstring(L, 2, "")).substr(0, 255)},
@@ -417,7 +417,7 @@ void SendEvent(const char* name)
     }
 }
 
-// In 0049f600: 0049ca00, 0049d900, 0049c5c0, 004958b0. What is sent meanwhile to a queue already emptied waits for the next frame.
+// In 0049f600: f_0049ca00, f_0049d900, f_0049c5c0, f_004958b0. What is sent meanwhile to a queue already emptied waits for the next frame.
 void DispatchEvents_004958b0()
 {
     for (std::vector<Sent>& queue : s_sent) {

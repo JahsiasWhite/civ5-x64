@@ -12,7 +12,7 @@ static std::string FileName(const std::string& path)
     return slash == std::string::npos ? path : path.substr(slash + 1);
 }
 
-// 0067a690
+// f_0067a690, without reading the screen again when its files change
 void Context::Layout()
 {
     if (flags & CONTEXT_DEFERRED)
@@ -32,16 +32,18 @@ void Context::Layout()
     if (!LoadFile())
         manager.Log("Unable to load " + file + ".xml");
     Control::Layout();
-    if (parent)
-        Register("..", parent);
-    else
-        Register(".", this);
+    // The screen this one is in, or itself. Only paths know the name, not the script's Controls.
+    Control*& outer = m_names[".."];
+    if (!outer)
+        outer = context ? context : this;
     if (m_thread)
         RunScript();
     manager.SetCursor(cursor);
+    if (flags & CONTEXT_WATCHES_HIDING)
+        CallScript(hideScript, 0, (flags & FLAG_HIDDEN) != 0, true);
 }
 
-// 00679870
+// f_00679870
 static int LookUpByPath(lua_State* L)
 {
     const Context* const context = ToControl<Context>(L, 1);
@@ -49,7 +51,7 @@ static int LookUpByPath(lua_State* L)
     return 1;
 }
 
-// The rest of 0067a690
+// Part of f_0067a690
 void Context::RunScript()
 {
     lua_State* const L = m_thread;
@@ -63,8 +65,6 @@ void Context::RunScript()
     lua_setglobal(L, "TTManager");
     Manager::Get().scripts->RunFile(L, (file + ".lua").c_str());
     lua_gc(L, LUA_GCSTEP, 500);
-    if (flags & CONTEXT_WATCHES_HIDING)
-        CallScript(hideScript, 0, (flags & FLAG_HIDDEN) != 0, true);
 }
 
 // f_006773a0
@@ -99,7 +99,7 @@ void Context::Reload()
     Layout();
 }
 
-// 00675d10. A screen that waits is read when it is first shown.
+// f_00675d10. A screen that waits is read when it is first shown.
 void Context::SetHidden(bool hidden)
 {
     Control::SetHidden(hidden);
@@ -249,7 +249,7 @@ static int GetScreenSizeVal(lua_State* L)
     lua_pushinteger(L, Manager::Get().GetHeight());
     return 2;
 }
-// 0067d840, 0067cd80
+// f_0067d840, f_0067cd80
 static int GetResCount(lua_State* L)
 {
     lua_pushinteger(L, (int)GetScreenState().modes.size());
@@ -258,10 +258,11 @@ static int GetResCount(lua_State* L)
 static int GetResInfo(lua_State* L)
 {
     const std::vector<ScreenMode>& modes = GetScreenState().modes;
-    const size_t place = (size_t)lua_tointeger(L, 2);
-    if (place >= modes.size()) // the original has room for one more
+    const unsigned int place = (unsigned int)lua_tointeger(L, 2);
+    if (place > modes.size())
         return 0;
-    const ScreenMode& mode = modes[place];
+    // The original also gives the unused one after the last.
+    const ScreenMode mode = place < modes.size() ? modes[place] : ScreenMode();
     for (const int value : {mode.width, mode.height, mode.refresh, mode.scaling, mode.output, mode.adapter})
         lua_pushinteger(L, value);
     return 6;

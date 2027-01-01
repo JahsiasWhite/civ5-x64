@@ -493,11 +493,29 @@ void Context::Register(const char* value, Control* control)
     }
 }
 
-// 00679750. Paths that start with a slash, which begin at the screens, aren't ported.
+// f_0067e150
+Control* Manager::LookUpControl(const char* path) const
+{
+    path += std::strspn(path, "/");
+    const size_t length = std::strcspn(path, "/");
+    if (length == 0)
+        return nullptr;
+    for (Context* const screen : m_screens) {
+        if (screen->name.size() != length || _strnicmp(screen->name.c_str(), path, length) != 0)
+            continue;
+        const char* const rest = path + length + std::strspn(path + length, "/");
+        return *rest ? screen->LookUpControl(rest) : screen;
+    }
+    return nullptr;
+}
+
+// f_00679750
 Control* Context::LookUpControl(const char* path) const
 {
-    if (!path || *path == '/')
+    if (!path)
         return nullptr;
+    if (*path == '/')
+        return Manager::Get().LookUpControl(path);
     const size_t length = std::strcspn(path, "/");
     if (length == 0)
         return nullptr;

@@ -745,7 +745,7 @@ void Label::LoadText(const Node& node, Context* owner)
         text = value.empty() ? value : std::string(Localization::Lookup(value.c_str()).toUTF8());
 }
 
-// 006be5d0, without measuring the text
+// f_006be5d0, without measuring the text
 void Label::SetText(const char* value)
 {
     text = value ? value : "";

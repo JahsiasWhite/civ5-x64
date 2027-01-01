@@ -10,7 +10,7 @@ void RegisterDatabaseLibs_006e41d0(lua_State* L, lua_State* thread);
 int RegisterLocaleLib_00731960(lua_State* L);
 const char* FindBaseName_004d67a0(const char* text, unsigned int length, unsigned int* outLength);
 
-// 004d6730: what follows the last slash.
+// f_004d6730: what follows the last slash.
 const char* FindFileName_004d6730(const char* text, unsigned int length, unsigned int* outLength)
 {
     *outLength = length;
@@ -131,7 +131,7 @@ void AddOptions(lua_State* L, Database::Connection& database, const std::string&
     }
 }
 
-// 007aedc0
+// f_007aedc0
 int LoadMapScript(lua_State* L)
 {
     const MapScript& script = *static_cast<MapScript*>(lua_touserdata(L, 1));

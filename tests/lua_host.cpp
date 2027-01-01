@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include "Database/Connection.h"
+#include "Engine/Interface.h"
 #include "Engine/LuaHost.h"
 #include "Engine/Packages.h"
 #include "sqlite3.h"
@@ -68,6 +69,31 @@ static int Fail(const char* what)
     return 1;
 }
 
+// A screen in a box on another screen
+static const char* CheckScreens(Engine::LuaHost& host, Database::Connection& rules, const std::string& folder)
+{
+    using namespace Engine::UI;
+    const std::string outer = folder + "/outer", inner = folder + "/inner";
+    const std::string xml = "<Context Name=\"Outer\"><Box ID=\"Near\" Size=\"10,10\"><LuaContext ID=\"Inner\" FileName=\"" + inner + "\" /></Box></Context>";
+    if (!Write(outer + ".xml", xml.c_str()) || !Write(inner + ".xml", "<Context Name=\"Inner\"></Context>")
+        || !Write(outer + ".lua", "ContextPtr:SetShowHideHandler(function() print(UIManager:SetUICursor(5)) end)")
+        || !Write(inner + ".lua", "print(ContextPtr:LookUpControl('..'):GetID(), ContextPtr:LookUpControl('../Near'):GetID(), "
+            "ContextPtr:LookUpControl('/Outer/Near') ~= nil, Controls['..'], select('#', UIManager:GetResInfo(0)))"))
+        return "write the screens";
+    Manager manager(1024, 768, &rules, Log);
+    manager.scripts = &host;
+    Context* const screen = new Context;
+    manager.AddScreen(screen);
+    screen->SetFile(outer.c_str());
+    if (g_log.size() != 2 || g_log[0] != "inner: Outer\tNear\ttrue\tnil\t6")
+        return "a screen's paths";
+    // The cursor is as it was before the handler runs, and stays as the handler sets it.
+    if (g_log[1] != "outer: 0" || manager.SetCursor(0) != 5)
+        return "the cursor";
+    g_log.clear();
+    return nullptr;
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3)
@@ -127,6 +153,9 @@ int main(int argc, char** argv)
     host.DestroyThread(map);
     if (!host.RunFile(L, test.c_str()))
         return Fail("the first thread after the second is gone");
+    g_log.clear();
+    if (const char* const wrong = CheckScreens(host, rules, databases))
+        return Fail(wrong);
     std::printf("Lua host test: passed\n");
     return 0;
 }

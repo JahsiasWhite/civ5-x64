@@ -888,6 +888,8 @@ public:
     const std::vector<Popup>& GetPopups() const { return m_popups; }
     // A screen, or a context in one, by the name of its file
     Context* GetNamedContext(const char* name, unsigned int number) const;
+    // The path starts with a screen's name.
+    Control* LookUpControl(const char* path) const;
     Context* GetVisibleNamedContext(const char* name) const;
     unsigned int CountNamedContexts(const char* name) const;
     int SetCursor(int type); // gives the last one

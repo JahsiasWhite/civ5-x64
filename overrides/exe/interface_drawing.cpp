@@ -418,7 +418,7 @@ void Picture::Push(DrawQueue& queue, PictureConstants& constants, short flags) c
     queue.ReleaseRecord(number);
 }
 
-// 006c3960
+// f_006c3960
 void Picture::Draw(DrawQueue& queue, const Vec2& place, float alpha, float unknown54, float depth) const
 {
     PictureConstants& constants = queue.constants.Add<PictureConstants>();

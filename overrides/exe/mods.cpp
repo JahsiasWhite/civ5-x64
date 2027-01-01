@@ -122,7 +122,7 @@ bool ModsDatabase::Create(const std::wstring& path)
     return good;
 }
 
-// 0040f110
+// 0040f110, in f_0040f2b0
 bool ModFolders::Add(const std::string& folder, bool own)
 {
     for (const Folder& known : m_folders) {
@@ -204,7 +204,7 @@ bool ModFolders::IsUnchanged(Database::Results& known, const std::string& path)
     return same;
 }
 
-// 0040f2b0
+// f_0040f2b0
 void ModFolders::FindMods()
 {
     std::vector<std::string> descriptions, packed;

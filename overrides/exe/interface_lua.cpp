@@ -29,7 +29,7 @@ ScriptFunction MakeScriptFunction(lua_State* L, int index)
     return lua_isfunction(L, index) ? std::make_shared<ScriptReference>(L, index) : nullptr;
 }
 
-// 00674bf0
+// f_00674bf0
 static int ObjectToString(lua_State* L)
 {
     if (!lua_getmetatable(L, -1)) {
@@ -67,7 +67,7 @@ static void PushRegistryTable(lua_State* L, const char* name)
     lua_setfield(L, LUA_REGISTRYINDEX, name);
 }
 
-// 00674dc0
+// f_00674dc0
 static int FindMember(lua_State* L)
 {
     PushRegistryTable(L, "ExposedMembers");
@@ -268,7 +268,7 @@ Control* LuaNames::LookUpControl(const char* name) const
     return found;
 }
 
-// A text and what goes into it, from the second argument on (00692a70)
+// A text and what goes into it, from the second argument on (f_00692a70)
 static std::string Localize(lua_State* L)
 {
     Localization::String text = Localization::Lookup(luaL_checkstring(L, 2));
@@ -735,7 +735,7 @@ static const Method s_lineMethods[] = {
 DEFINE_TYPE(Line, s_line, "LineControl", s_base)
 
 static void ClearEntries(PullDown& p) { p.stack.RemoveChildren(); }
-// 006afd30. The third argument is the table for the names.
+// f_006afd30. The third argument is the table for the names.
 static int BuildEntry(lua_State* L)
 {
     PullDown* const p = static_cast<PullDown*>(static_cast<Control*>(CheckCall(L, 2, TypeOf<PullDown>::Get())));

@@ -33,7 +33,7 @@ static int False(lua_State* L) { return PushBool(L, false); }
 static int True(lua_State* L) { return PushBool(L, true); }
 static int MinusOne(lua_State* L) { return PushInt(L, -1); }
 
-// 00771830. Left out: NormalizePath and the separators, which the menus don't use.
+// f_00771830. Left out: NormalizePath and the separators, which the menus don't use.
 static int OpenPath(lua_State* L)
 {
     static const luaL_Reg functions[] = {
@@ -44,7 +44,7 @@ static int OpenPath(lua_State* L)
     return Open(L, functions);
 }
 
-// 0076df00
+// f_0076df00
 static int OpenNetwork(lua_State* L)
 {
     static const luaL_Reg functions[] = {
@@ -55,7 +55,7 @@ static int OpenNetwork(lua_State* L)
     return Open(L, functions);
 }
 
-// 00764240
+// Matchmaking (007659c0)
 static int GetCurrentGameName(lua_State* L) { lua_pushstring(L, ""); return 1; }
 static int OpenMatchmaking(lua_State* L)
 {
@@ -66,7 +66,7 @@ static int OpenMatchmaking(lua_State* L)
     return Open(L, functions);
 }
 
-// 00779900
+// f_00779900
 static int SetOverlayNotificationPosition(lua_State* L)
 {
     static const char* const places[] = {"top_left", "top_right", "bottom_left", "bottom_right", nullptr};
@@ -186,15 +186,22 @@ static int OpenContentManager(lua_State* L)
     return Open(L, functions);
 }
 
-// 00790db0, 00790cd0, 00791500, 007908d0, without sound
+// f_00790db0, 00790cd0, 00791500, 007908d0, without sound
+static int GetVolumeKnobIDFromName(lua_State* L)
+{
+    if (lua_gettop(L) == 1)
+        return PushInt(L, -1);
+    LogError("%s could not be called: requires 1 argument but received %i.", "GetVolumeKnobIDFromName", lua_gettop(L));
+    return 0;
+}
 static int GetVolumeKnobValue(lua_State* L) { lua_pushnumber(L, 0); return 1; }
 
-// 00779e00, 007787f0, 006e2f60
+// f_00779e00, f_007787f0, 006e2f60
 static int GiveEnums(lua_State* L)
 {
     FindThreadKey_0077c9d0(L, static_cast<lua_State*>(lua_touserdata(L, 1)));
     RegisterUIEnums_0064fd80(L);
-    static const luaL_Reg sounds[] = {{"GetVolumeKnobIDFromName", MinusOne}, {"GetVolumeKnobValue", GetVolumeKnobValue},
+    static const luaL_Reg sounds[] = {{"GetVolumeKnobIDFromName", GetVolumeKnobIDFromName}, {"GetVolumeKnobValue", GetVolumeKnobValue},
         {"SetVolumeKnobValue", Nothing}, {"SaveAudioOptions", Nothing}};
     for (const luaL_Reg& sound : sounds) {
         lua_pushcfunction(L, sound.func);

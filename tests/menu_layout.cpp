@@ -142,6 +142,21 @@ static int CountDifferent(const Control& a, const Control& b, int* total)
     return different + (a.children.size() != b.children.size());
 }
 
+// Every screen's ".." is the screen it is in, or itself, also if it is in another control.
+static bool CheckOuter(const Control& control, int* deeper)
+{
+    if (const Context* const screen = dynamic_cast<const Context*>(&control)) {
+        if (screen->flags & FLAG_LAID_OUT && screen->LookUpControl("..") != (screen->context ? screen->context : screen))
+            return false;
+        *deeper += screen->context && screen->parent != screen->context;
+    }
+    for (const Control* child : control.children) {
+        if (!CheckOuter(*child, deeper))
+            return false;
+    }
+    return true;
+}
+
 // What ToolTips.lua does, then the mouse over the top panel
 static const char* CheckTips(Manager& manager)
 {
@@ -225,6 +240,13 @@ int main(int argc, char** argv)
     const Control* const logo = front->LookUpControl("MainMenu/Civ5Logo");
     if (!logo || logo->position.x != width - 630 || logo->position.y != 0)
         return Fail("the logo");
+    const Context* const menu = dynamic_cast<const Context*>(front->LookUpControl("MainMenu"));
+    int deeper = 0;
+    if (!menu || menu->LookUpControl("../MainMenu/Civ5Logo") != logo || menu->LookUpControl("/frontend/MainMenu/Civ5Logo") != logo ||
+        menu->LookUpControl("/FrontEnd") != front || menu->LookUpControl("/InGame") || menu->LookUpControl("/") || front->LookUpControl(".") ||
+        !CheckOuter(*front, &deeper))
+        return Fail("paths");
+    std::printf("Screens inside another control: %d\n", deeper);
     const Stack* const stack = dynamic_cast<const Stack*>(front->LookUpControl("MainMenu/MainStack"));
     Vec2 next;
     float below = 0;

@@ -39,13 +39,11 @@ Nothing.
 
 ## 4. Already in `decomp/`, not ported
 
-`f_006ba040`, `f_006bb640`, `f_006ba3f0`, `f_006c00c0`, `f_006c0a70`, `f_006c0e10`, `f_006c1280`, `f_006c17b0`, `f_006bd200` (text; they need section 2), `f_00682ba0` (the mouse's 3D picture; it needs the map), `f_006c5c90` (world anchors on a hex), `f_0068e860` (scripts told of an animation's end), `f_00686250` (the mouse's pictures), `f_004a1050` (running only once), `f_004b94f0` (advanced settings that are kept).
+`f_006ba040`, `f_006bb640`, `f_006ba3f0`, `f_006c00c0`, `f_006c0a70`, `f_006c0e10`, `f_006c1280`, `f_006c17b0`, `f_006bd200` (text; they need section 2), `f_00682ba0` (the mouse's 3D picture; it needs the map), `f_006c5c90` (world anchors on a hex), `f_0068e860` (scripts told of an animation's end), `f_00686250` (the mouse's pictures), `f_004a1050` (running only once), `f_004b94f0` (advanced settings that are kept), `f_00678680` (reading a screen again when its files change; a setting turns it on), `f_0069a7c0` (sorting more than 32 controls: equal ones can end up in another order), `f_007715d0` and the separators in `f_0067d840` (`Path`; the menus don't use them).
 
 ## 5. Already in `decomp/`, but the port was read from the original
 
-Not guesses. Compare them with the decomp's files, then correct `overrides/README.md`.
-
-`0040f2b0`, `004958b0`, `0049c5c0`, `0049ca00`, `0049d900`, `004d6730`, `00674bf0`, `00674dc0`, `00675a80`, `00675d10`, `006773a0`, `006774f0`, `006786e0`, `00679870`, `00679e80`, `0067a690`, `0067cd80`, `0067d840`, `00692a70`, `0069ff40`, `006afd30`, `006be5d0`, `006c3960`, `006dcca0`, `00764240`, `0076df00`, `00771830`, `007787f0`, `00779900`, `00779e00`, `00790db0`, `007aedc0`
+Nothing. The 32 functions that were here have been compared; what still differs is in section 4 or under "Known differences" in `overrides/README.md`.
 
 ## 6. Ported from the machine code, no source to check against
 
@@ -87,7 +85,7 @@ Not guesses either, but only the original's code can confirm them. Sizes in byte
 | `mod_actions.cpp` | `00408740` (1,455), `00408d50` (401) |
 | `mod_queries.cpp` | `0040abc0` (1,510), `0040b1b0` (1,971), `0040b9e0` (1,175), `0040be80` (1,618) |
 | `mod_switching.cpp` | `007b1220` (1,569) |
-| `mods.cpp` | `0040f110` (169), `004105e0` (5,482) |
+| `mods.cpp` | `00417600` (751) |
 | `packages.cpp` | `006211d0` (84), `006223c0` (991) |
 | `renderer.cpp` | `0082e330` (1,046) |
 | `rules_database.cpp` | `004a7110` (2,156), `00625240` (115) |
