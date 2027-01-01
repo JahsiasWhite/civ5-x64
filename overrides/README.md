@@ -89,6 +89,7 @@ Known differences:
 - `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
   loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
+  In a game: `UI`'s functions listed in section 4 of `GAPS.md`.
 - The last game's settings are read from the player's `config.ini` and `cache/Civ5UserHistoryDatabase.db` (`f_00496cc0`, `f_004b94f0`), but not kept (`f_00494fd0`, `f_004b84f0`). An unknown victory type is skipped; the original writes outside its list. `LoadPreGameSettings` wasn't run against the original's code.
 - Steam, the network and sound are absent: their functions answer as the original does without them.
 - The graphics options' defaults depend on the card, as in the original (`f_004b41e0`). Where nothing draws, and on the web, they are the lowest and `IsAALevelSupported` says no.

@@ -1,5 +1,5 @@
 // UI: what the screens of a running game ask the engine. Read from the original (00760d50).
-// Left out: LocationSelect, saving, the hall of fame, leaderboards, and what only the original's tools use.
+// Left out: what needs the map, sound or Steam, the hall of fame, saving and deleting, and what only tablets or the original's tools use.
 #include "CvGameCoreDLLPCH.h"
 #include "engine_catalog.h"
 #include "engine_ref.h"
@@ -50,6 +50,38 @@ SET_BOOL(SetNoSelectionListCycle, Screen()->setNoSelectionListCycle(value))
 GET_BOOL(IsCombatFocus, Screen()->isCombatFocus())
 GET_BOOL(IsFocused, Screen()->isFocused())
 CALL(MakeInterfaceDirty, Screen()->makeInterfaceDirty())
+
+GET_BOOL(IsNoSelectionListCycle, ::IsNoSelectionListCycle())
+SET_BOOL(SetCombatFocus, Screen()->setCombatFocus(value))
+GET_BOOL(IsHasMovedUnit, Screen()->isHasMovedUnit())
+SET_BOOL(SetHasMovedUnit, Screen()->setHasMovedUnit(value))
+SET_BOOL(SetCanEndTurn, Screen()->setCanEndTurn(value))
+GET_BOOL(UpdateCursorType, Screen()->updateCursorType())
+GET_INT(GetOriginalPlotCount, Screen()->getOriginalPlotCount())
+SET_BOOL(BulkHideUI, SendToScreens("SystemUpdateUI", {value ? 3 : 4, "", 0, 0, "", ""})) // f_00669e70
+CALL(OpenTechTree, Screen()->OpenTechTree())
+// These do nothing in the original either.
+CALL(ClearEventMessages, Screen()->clearEventMessages())
+CALL(ReleaseLockedCamera, Screen()->releaseLockedCamera())
+SET_INT(LookAtCityOffset, Screen()->lookAtCityOffset(value))
+SET_INT(ChangePlotListColumn, Screen()->changePlotListColumn(value))
+GET_INT(GetPlotListColumn, Screen()->getPlotListColumn())
+CALL(VerifyPlotListColumn, Screen()->verifyPlotListColumn())
+GET_INT(GetPlotListOffset, Screen()->getPlotListOffset())
+SET_BOOL(SetDiplomacyLocked, Screen()->setDiplomacyLocked(value))
+GET_BOOL(IsDiplomacyLocked, Screen()->isDiplomacyLocked())
+SET_BOOL(SetForcePopup, Screen()->setForcePopup(value))
+GET_BOOL(IsForcePopup, Screen()->isForcePopup())
+SET_BOOL(SetInAdvancedStart, Screen()->setInAdvancedStart(value))
+GET_BOOL(IsInAdvancedStart, Screen()->isInAdvancedStart())
+SET_BOOL(SetBusy, Screen()->setBusy(value))
+static int SetFlashing(lua_State* L)
+{
+    Screen()->setFlashing(static_cast<PlayerTypes>(lua_tointeger(L, 1)), lua_toboolean(L, 2) != 0);
+    return 0;
+}
+static int IsFlashing(lua_State* L) { return PushBool(L, Screen()->isFlashing(static_cast<PlayerTypes>(lua_tointeger(L, 1)))); }
+static int ExitingToMainMenu(lua_State* L) { Screen()->exitingToMainMenu(luaL_optstring(L, 1, nullptr)); return 0; }
 
 GET_BOOL(IsCityScreenUp, Screen()->isCityScreenUp())
 SET_BOOL(SetCityScreenUp, Screen()->setCityScreenUp(value))
@@ -148,6 +180,36 @@ static int SelectCity(lua_State* L) // 0075cb10
     Screen()->selectCity(Own(Scripts()->GetCvCityInstance(L, 1, true)).get(), lua_toboolean(L, 2) != 0);
     return 0;
 }
+static int GetSelectedUnitID(lua_State* L)
+{
+    const Ref<ICvUnit1> unit = Own(Screen()->GetHeadSelectedUnit());
+    return PushInt(L, unit ? unit->GetID() : -1);
+}
+static int SelectGroup(lua_State* L)
+{
+    const Ref<ICvUnit1> unit = Own(Scripts()->GetCvUnitInstance(L, 1, true));
+    Screen()->selectGroup(unit.get(), lua_toboolean(L, 2) != 0, lua_toboolean(L, 3) != 0, lua_toboolean(L, 4) != 0);
+    return 0;
+}
+static int InsertIntoSelectionList(lua_State* L)
+{
+    const Ref<ICvUnit1> unit = Own(Scripts()->GetCvUnitInstance(L, 1, true));
+    Screen()->InsertIntoSelectionList(unit.get(), lua_toboolean(L, 2) != 0, lua_toboolean(L, 3) != 0, luaL_optinteger(L, 4, 0) != 0,
+        luaL_optinteger(L, 5, 0) != 0, luaL_optinteger(L, 6, 0) != 0);
+    return 0;
+}
+static int GetOriginalPlot(lua_State* L)
+{
+    const Ref<ICvMap1> map = Own(DllGetGameContext()->GetMap());
+    Scripts()->PushCvPlotInstance(L, Own(map->GetPlotByIndex(Screen()->getOriginalPlotIndex())).get());
+    return 1;
+}
+static int AddSelectedCity(lua_State* L)
+{
+    Screen()->addSelectedCity(Own(Scripts()->GetCvCityInstance(L, 1, true)).get(), luaL_optinteger(L, 2, 0) != 0);
+    return 0;
+}
+static int SelectLookAtCity(lua_State* L) { Screen()->selectLookAtCity(luaL_optinteger(L, 1, 0) != 0); return 0; }
 static int UpdateCityScreen(lua_State* L)
 {
     Screen()->updateCityScreen(Own(Scripts()->GetCvCityInstance(L, 1, false)).get());
@@ -251,6 +313,46 @@ static int AddPopup(lua_State* L) // 0075f910
     return 0;
 }
 
+static int IsPopupTypeOpen(lua_State* L) { return PushBool(L, ::IsPopupTypeOpen(luaL_optinteger(L, 1, -1))); }
+static int RegisterPopupType(lua_State* L)
+{
+    return PushInt(L, ::RegisterPopupType(luaL_checkstring(L, 1), !lua_isnoneornil(L, 2) && lua_toboolean(L, 2)));
+}
+GET_INT(GetPopupTypeCount, static_cast<int>(GetPopupNames().size()))
+static int GetPopupTypeByIndex(lua_State* L) // f_00669300
+{
+    int index = luaL_checkinteger(L, 1);
+    for (const auto& popup : GetPopupNames()) {
+        if (index-- == 0)
+            return PushInt(L, static_cast<int>(popup.first));
+    }
+    return PushInt(L, -1);
+}
+static int GetPopupType(lua_State* L) // f_00669280
+{
+    if (lua_type(L, 1) != LUA_TSTRING)
+        return PushInt(L, luaL_checkinteger(L, 1));
+    const char* const name = lua_tostring(L, 1);
+    for (const auto& popup : GetPopupNames()) {
+        if (*name && popup.second == name)
+            return PushInt(L, static_cast<int>(popup.first));
+    }
+    return PushInt(L, -1);
+}
+static int GetPopupTypeName(lua_State* L)
+{
+    const char* name = "";
+    if (lua_type(L, 1) == LUA_TSTRING) {
+        name = lua_tostring(L, 1);
+    } else if (lua_type(L, 1) == LUA_TNUMBER) {
+        const auto popup = GetPopupNames().find(static_cast<unsigned int>(lua_tointeger(L, 1)));
+        if (popup != GetPopupNames().end())
+            name = popup->second.c_str();
+    }
+    lua_pushstring(L, name);
+    return 1;
+}
+
 // Leaders and deals
 SET_BOOL(SetLeaderHeadRootUp, g_screenValues.leaderScreenUp = value)
 GET_BOOL(GetLeaderHeadRootUp, g_screenValues.leaderScreenUp)
@@ -322,6 +424,29 @@ static int LoadHistoricDeal(lua_State* L) { return Load(Own(Deals()->GetHistoric
 static int GetNumCurrentDeals(lua_State* L) { return PushInt(L, Deals()->GetNumCurrentDeals(static_cast<PlayerTypes>(lua_tointeger(L, 1)))); }
 static int GetNumHistoricDeals(lua_State* L) { return PushInt(L, Deals()->GetNumHistoricDeals(static_cast<PlayerTypes>(lua_tointeger(L, 1)))); }
 
+static int DoFinalizePlayerDeal(lua_State* L)
+{
+    SendDealFinalized(static_cast<PlayerTypes>(lua_tointeger(L, 1)), static_cast<PlayerTypes>(lua_tointeger(L, 2)), lua_toboolean(L, 3) != 0);
+    return 0;
+}
+static int TestLeaderMessage(lua_State* L) // f_0075e5d0
+{
+    const int from = lua_tointeger(L, 1), to = lua_tointeger(L, 2);
+    if (from >= 0 && from <= 63 && to >= 0 && to <= 63) {
+        if (const Ref<ICvDiplomacyAI1> leader = Own(Player(static_cast<PlayerTypes>(from))->GetDiplomacyAI()))
+            leader->TestUIDiploStatement(static_cast<PlayerTypes>(to), static_cast<DiploStatementTypes>(lua_tointeger(L, 3)), lua_tointeger(L, 4));
+    }
+    return 1; // the last argument, as in the original
+}
+
+static int GetDllGUID(lua_State* L) // f_0075dfd0
+{
+    const std::string id = GuidText(DllGetGameContext()->GetDLLGUID(), true);
+    lua_pushstring(L, id.substr(1, id.size() - 2).c_str()); // without the braces
+    return 1;
+}
+GET_INT(GetLeaderboardUserDataVersion, 1)
+
 CALL(QuickSave, Saves::QuickSave())
 
 // 004b8320, 004b8360. What the player saw before is only read; what they see now is forgotten at the end.
@@ -376,7 +501,17 @@ void AddGameUI(lua_State* L)
         FUNCTION(OnHumanDemand), FUNCTION(DoProposeDeal), FUNCTION(DoDemand), FUNCTION(DoEqualizeDealWithHuman), FUNCTION(DoWhatWillAIGive),
         FUNCTION(DoWhatDoesAIWant), FUNCTION(HasMadeProposal), FUNCTION(ProposedDealExists), FUNCTION(LoadProposedDeal),
         FUNCTION(LoadCurrentDeal), FUNCTION(LoadHistoricDeal), FUNCTION(GetNumCurrentDeals), FUNCTION(GetNumHistoricDeals),
-        FUNCTION(QuickSave), FUNCTION(SetAdvisorMessageHasBeenSeen), FUNCTION(HasAdvisorMessageBeenSeen), {nullptr, nullptr},
+        FUNCTION(QuickSave), FUNCTION(SetAdvisorMessageHasBeenSeen), FUNCTION(HasAdvisorMessageBeenSeen),
+        FUNCTION(IsNoSelectionListCycle), FUNCTION(SetCombatFocus), FUNCTION(IsHasMovedUnit), FUNCTION(SetHasMovedUnit),
+        FUNCTION(SetCanEndTurn), FUNCTION(UpdateCursorType), FUNCTION(GetOriginalPlotCount), FUNCTION(BulkHideUI), FUNCTION(OpenTechTree),
+        FUNCTION(ClearEventMessages), FUNCTION(ReleaseLockedCamera), FUNCTION(LookAtCityOffset), FUNCTION(ChangePlotListColumn),
+        FUNCTION(GetPlotListColumn), FUNCTION(VerifyPlotListColumn), FUNCTION(GetPlotListOffset), FUNCTION(SetDiplomacyLocked),
+        FUNCTION(IsDiplomacyLocked), FUNCTION(SetForcePopup), FUNCTION(IsForcePopup), FUNCTION(SetInAdvancedStart),
+        FUNCTION(IsInAdvancedStart), FUNCTION(SetBusy), FUNCTION(SetFlashing), FUNCTION(IsFlashing), FUNCTION(ExitingToMainMenu),
+        FUNCTION(GetSelectedUnitID), FUNCTION(SelectGroup), FUNCTION(InsertIntoSelectionList), FUNCTION(GetOriginalPlot),
+        FUNCTION(AddSelectedCity), FUNCTION(SelectLookAtCity), FUNCTION(IsPopupTypeOpen), FUNCTION(RegisterPopupType),
+        FUNCTION(GetPopupTypeCount), FUNCTION(GetPopupTypeByIndex), FUNCTION(GetPopupType), FUNCTION(GetPopupTypeName),
+        FUNCTION(DoFinalizePlayerDeal), FUNCTION(TestLeaderMessage), FUNCTION(GetDllGUID), FUNCTION(GetLeaderboardUserDataVersion), {nullptr, nullptr},
     };
 #undef FUNCTION
     for (const luaL_Reg* function = functions; function->name; ++function) {

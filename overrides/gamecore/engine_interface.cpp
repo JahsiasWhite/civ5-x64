@@ -48,19 +48,24 @@ struct Popup {
     std::vector<int> data;
     std::vector<bool> options;
 };
-// 006716e0: these show while another of the same type does, or while others keep the rest waiting.
-static bool IsAlwaysShown(int type)
-{
-    static const int types[] = {0x0b, 0x10, 0x11, 0x12, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x43, 0x46, 0x47, 0x4c, 0x4d, 0x4e, 0x4f,
-        0x50, 0x51, 0x52, 0x5a, 0x5b, 0x5c, 0x5d, 0x5e};
-    static const char* const names[] = {"BUTTONPOPUP_LEAGUE_OVERVIEW", "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE",
-        "BUTTONPOPUP_CHOOSE_ARCHAEOLOGY", "BUTTONPOPUP_CHOOSE_IDEOLOGY", "BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE",
-        "BUTTONPOPUP_CULTURE_OVERVIEW", "BUTTONPOPUP_CHOOSE_TRADE_UNIT_NEW_HOME", "BUTTONPOPUP_GREAT_WORK_COMPLETED_ACTIVE_PLAYER",
-        "BUTTONPOPUP_TRADE_ROUTE_OVERVIEW", "BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD", "BUTTONPOPUP_LEAGUE_SPLASH",
-        "BUTTONPOPUP_CHOOSE_ADMIRAL_PORT"};
-    return std::find(std::begin(types), std::end(types), type) != std::end(types)
-        || std::any_of(std::begin(names), std::end(names), [type](const char* name) { return static_cast<int>(FString::Hash(name)) == type; });
-}
+// The popups that the rules know, without BUTTONPOPUP_ (00b21598)
+static const char* const s_popupNames[] = {
+    "TEXT", "MAIN_MENU", "CONFIRM_MENU", "DECLAREWARMOVE", "DECLAREWARRANGESTRIKE", "CONFIRMCOMMAND", "CONFIRM_CITY_TASK",
+    "CONFIRM_IMPROVEMENT_REBUILD", "GREAT_PERSON", "LOADUNIT", "LEADUNIT", "CHOOSETECH", "CITY_CAPTURED", "ANNEX_CITY",
+    "LIBERATE_MINOR", "DISBANDCITY", "CHOOSEPRODUCTION", "CHOOSEPOLICY", "CHOOSECITYPURCHASE", "CHOOSEELECTION", "DIPLOVOTE",
+    "ALARM", "DEAL_CANCELED", "PYTHON", "PYTHON_SCREEN", "DETAILS", "ADMIN", "ADMIN_PASSWORD", "EXTENDED_GAME", "DIPLOMACY",
+    "ADDBUDDY", "FORCED_DISCONNECT", "PITBOSS_DISCONNECT", "KICKED", "FREE_COLONY", "LAUNCH", "MINOR_GOLD", "MINOR_CIV_QUEST",
+    "MINOR_CIV_QUEST_COMPLETED", "MINOR_CIV_INTRUSION", "MINOR_CIV_GREETING_AND_WAR", "BARBARIAN_RANSOM",
+    "MINOR_CIV_ENTER_TERRITORY", "TEMP_SPECIALISTS", "NOTIFICATION_LOG", "ECONOMIC_OVERVIEW", "MILITARY_OVERVIEW",
+    "DIPLOMATIC_OVERVIEW", "DEMOGRAPHICS", "VICTORY_INFO", "MINOR_CIVS_LIST", "GIFT_CONFIRM", "RETURN_CIVILIAN",
+    "CONFIRM_POLICY_BRANCH_SWITCH", "WHOS_WINNING", "NEW_ERA", "NATURAL_WONDER_REWARD", "GOODY_HUT_REWARD",
+    "BARBARIAN_CAMP_REWARD", "GOLDEN_AGE_REWARD", "GREAT_PERSON_REWARD", "CITY_STATE_GREETING", "CITY_STATE_MESSAGE",
+    "CITY_STATE_DIPLO", "CITY_PLOT_MANAGEMENT", "DIPLO_VOTE", "VOTE_RESULTS", "TECH_TREE", "TECH_AWARD",
+    "WONDER_COMPLETED_ACTIVE_PLAYER", "ADVISOR_INFO", "ADVISOR_COUNSEL", "ADVISOR_MODAL", "RENAME_CITY", "RENAME_UNIT",
+    "CHOOSE_FREE_GREAT_PERSON", "FOUND_PANTHEON", "FOUND_RELIGION", "ESPIONAGE_OVERVIEW", "RELIGION_OVERVIEW",
+    "CHOOSE_TECH_TO_STEAL", "CHOOSE_MAYA_BONUS", "CHOOSE_FAITH_GREAT_PERSON", "MODDER_0", "MODDER_1", "MODDER_2", "MODDER_3",
+    "MODDER_4", "MODDER_5", "MODDER_6", "MODDER_7", "MODDER_8", "MODDER_9", "MODDER_10", "MODDER_11",
+};
 
 struct LeaderMessage {
     PlayerTypes player;
@@ -72,7 +77,7 @@ struct LeaderMessage {
 class EngineInterface : public ICvUserInterface2 {
 public:
     // 00674210
-    EngineInterface() : m_iScratchDeal(Own(Game()->GetGameDeals())->CreateDeal()) {}
+    EngineInterface() : m_iScratchDeal(Own(Game()->GetGameDeals())->CreateDeal()) { ListPopups(); }
 
     // 00665b20
     void* DLLCALL QueryInterface(GUID id) override
@@ -614,6 +619,11 @@ public:
     bool SelectCityAtPlot(ICvPlot1* plot);
     void EqualizeDeal(bool keepMine, bool keepTheirs);
     void PopupProcessed(int type);
+    int RegisterPopupType(const char* name, bool alwaysShown);
+    // f_0066a810
+    bool IsPopupTypeOpen(int type) const { return type == -1 ? !m_akShownPopups.empty() : m_akShownPopups.count(type) != 0; }
+    const std::map<unsigned int, std::string>& GetPopupNames() const { return m_kPopupNames; }
+    bool IsNoSelectionListCycle() const { return m_bNoSelectionListCycle; }
     const char* GetTempString() const { return m_sTemp.c_str(); }
     void SetInterfaceModeValue(int value) { m_iInterfaceModeValue = value; }
 
@@ -649,7 +659,12 @@ private:
     void ShowPopup(const Popup& popup);
     static void SendPopup(const Popup& popup);
     void SendDirty();
+    void ListPopups();
+    bool IsAlwaysShown(int type) const { return m_akAlwaysShown.count(type) != 0; }
 
+    std::map<unsigned int, std::string> m_kPopupNames; // +b38
+    // +270: these show while another of the same type does, or while others keep the rest waiting.
+    std::set<int> m_akAlwaysShown;
     std::set<int> m_akShownPopups;      // +20c: types that the player hasn't closed
     std::deque<Popup> m_akWaitingPopups; // +1f4: for one of their own type
     std::deque<Popup> m_akHeldPopups;    // +200: while none may show
@@ -814,6 +829,32 @@ void EngineInterface::AddPopup(const Popup& popup)
         m_akHeldPopups.push_back(popup);
     else
         ShowPopup(popup);
+}
+// 006703c0
+int EngineInterface::RegisterPopupType(const char* name, bool alwaysShown)
+{
+    if (!name || !*name)
+        return -1;
+    const int type = static_cast<int>(FString::Hash(name));
+    m_kPopupNames[type] = name;
+    if (alwaysShown)
+        m_akAlwaysShown.insert(type);
+    return type;
+}
+// f_006716e0
+void EngineInterface::ListPopups()
+{
+    m_kPopupNames.clear();
+    for (size_t i = 0; i < sizeof(s_popupNames) / sizeof(*s_popupNames); ++i)
+        m_kPopupNames[static_cast<unsigned int>(i)] = std::string("BUTTONPOPUP_") + s_popupNames[i];
+    m_akAlwaysShown = {0x05, 0x0b, 0x10, 0x11, 0x12, 0x1d, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x43, 0x46, 0x47, 0x4c, 0x4d, 0x4e, 0x4f,
+        0x50, 0x51, 0x52, 0x59, 0x5a, 0x5b, 0x5c, 0x5d, 0x5e};
+    for (const char* name : {"BUTTONPOPUP_LEAGUE_OVERVIEW", "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE", "BUTTONPOPUP_CHOOSE_ARCHAEOLOGY",
+             "BUTTONPOPUP_CHOOSE_IDEOLOGY", "BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE", "BUTTONPOPUP_CULTURE_OVERVIEW",
+             "BUTTONPOPUP_CHOOSE_TRADE_UNIT_NEW_HOME", "BUTTONPOPUP_GREAT_WORK_COMPLETED_ACTIVE_PLAYER", "BUTTONPOPUP_TRADE_ROUTE_OVERVIEW",
+             "BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD", "BUTTONPOPUP_LEAGUE_SPLASH", "BUTTONPOPUP_CHOOSE_ADMIRAL_PORT"})
+        RegisterPopupType(name, true);
+    RegisterPopupType("BUTTONPOPUP_LEAGUE_PROJECT_COMPLETED", false);
 }
 // 006708b0
 void EngineInterface::ShowPopup(const Popup& popup)
@@ -981,6 +1022,7 @@ void EngineInterface::Reset()
     m_eLeader = NO_PLAYER;
     m_bLoadedGame = false;
     // f_00671d90
+    ListPopups();
     m_abDirty.reset();
     m_kLastSelected = IDInfo();
     m_sTemp.clear();
@@ -1013,5 +1055,9 @@ const char* GetTempString() { return g_interface->GetTempString(); }
 bool SelectCityAtPlot(ICvPlot1* plot) { return g_interface->SelectCityAtPlot(plot); }
 void EqualizeDeal(bool keepMine, bool keepTheirs) { g_interface->EqualizeDeal(keepMine, keepTheirs); }
 void PopupProcessed(int type) { g_interface->PopupProcessed(type); }
+int RegisterPopupType(const char* name, bool alwaysShown) { return g_interface->RegisterPopupType(name, alwaysShown); }
+bool IsPopupTypeOpen(int type) { return g_interface->IsPopupTypeOpen(type); }
+const std::map<unsigned int, std::string>& GetPopupNames() { return g_interface->GetPopupNames(); }
+bool IsNoSelectionListCycle() { return g_interface->IsNoSelectionListCycle(); }
 // 0066b0f0, without a map for the mouse to point at
 void SendPathfinderUpdate() { SendToScreens("UIPathFinderUpdate", {EventValue('L', 0, "")}); }

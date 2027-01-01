@@ -291,6 +291,83 @@ static const char* const s_player = R"(
         end
         return UI.CanEndTurn() and 1 or 0
     end
+
+    -- The interface's simple functions
+    shown, hidden = 0, {}
+    function StartUICheck()
+        local function same(what, value, wanted)
+            if value ~= wanted then error(what .. ": " .. tostring(value) .. " instead of " .. tostring(wanted)) end
+        end
+        same("fixed popup type", UI.GetPopupType("BUTTONPOPUP_TECH_TREE"), ButtonPopupTypes.BUTTONPOPUP_TECH_TREE)
+        same("unknown popup type", UI.GetPopupType("BUTTONPOPUP_TEST"), -1)
+        same("popup type of a number", UI.GetPopupType(7), 7)
+        same("popup name", UI.GetPopupTypeName(ButtonPopupTypes.BUTTONPOPUP_TECH_TREE), "BUTTONPOPUP_TECH_TREE")
+        same("name of an unknown popup", UI.GetPopupTypeName(1000), "")
+        same("popup types", UI.GetPopupTypeCount(), 95 + 13)
+        local mine = UI.RegisterPopupType("BUTTONPOPUP_TEST")
+        same("registered popup type", UI.GetPopupType("BUTTONPOPUP_TEST"), mine)
+        same("registered popup name", UI.GetPopupTypeName(mine), "BUTTONPOPUP_TEST")
+        same("popup types with the new one", UI.GetPopupTypeCount(), 95 + 14)
+        same("popup type without a name", UI.RegisterPopupType(""), -1)
+        same("first popup type", UI.GetPopupTypeByIndex(0), 0)
+        same("popup type after the last", UI.GetPopupTypeByIndex(95 + 14), -1)
+        local known = false
+        for i = 0, UI.GetPopupTypeCount() - 1 do known = known or UI.GetPopupTypeByIndex(i) == mine end
+        same("the new type in the list", known, true)
+
+        local player = Players[Game.GetActivePlayer()]
+        local unit
+        for other in player:Units() do unit = other break end
+        if unit then
+            UI.ClearSelectionList()
+            same("no selected unit", UI.GetSelectedUnitID(), -1)
+            UI.InsertIntoSelectionList(unit, true, false)
+            same("selected unit", UI.GetSelectedUnitID(), unit:GetID())
+            same("the selected unit's plot", UI.GetOriginalPlot():GetPlotIndex(), unit:GetPlot():GetPlotIndex())
+            UI.ClearSelectionList()
+            UI.SelectGroup(unit, false, false, false)
+            same("selected group", UI.GetHeadSelectedUnit() ~= nil, true)
+        end
+        for city in player:Cities() do
+            UI.ClearSelectedCities()
+            UI.AddSelectedCity(city)
+            same("selected city", UI.IsCitySelected(city), true)
+            UI.AddSelectedCity(city, 1)
+            same("city that isn't selected anymore", UI.IsCitySelected(city), false)
+        end
+        for _, name in ipairs({"CombatFocus", "HasMovedUnit", "NoSelectionListCycle"}) do
+            local before = UI["Is" .. name]()
+            UI["Set" .. name](not before)
+            same(name, UI["Is" .. name](), not before)
+            UI["Set" .. name](before)
+        end
+        local canEnd = UI.CanEndTurn()
+        UI.SetCanEndTurn(not canEnd)
+        same("end of the turn", UI.CanEndTurn(), not canEnd)
+        UI.SetCanEndTurn(canEnd)
+        same("player's flash", UI.IsFlashing(0), false)
+        same("DLL", UI.GetDllGUID():match("^%x+%-%x+%-%x+%-%x+%-%x+$") ~= nil, true)
+        same("leader's message", UI.TestLeaderMessage(-1, 0, 0, 12), 12)
+
+        -- This type shows while another of it does.
+        Events.SerialEventGameMessagePopup.Add(function(popup)
+            if popup.Type == ButtonPopupTypes.BUTTONPOPUP_MODDER_6 then shown = shown + 1 end
+        end)
+        Events.SystemUpdateUI.Add(function(kind) hidden[kind] = true end)
+        UI.AddPopup({Type = ButtonPopupTypes.BUTTONPOPUP_MODDER_6})
+        UI.AddPopup({Type = ButtonPopupTypes.BUTTONPOPUP_MODDER_6})
+        same("open popup", UI.IsPopupTypeOpen(ButtonPopupTypes.BUTTONPOPUP_MODDER_6), true)
+        same("any open popup", UI.IsPopupTypeOpen(), true)
+        UI.BulkHideUI(true)
+        UI.BulkHideUI(false)
+        return 1
+    end
+    function EndUICheck()
+        Events.SerialEventGameMessagePopupProcessed.CallImmediate(ButtonPopupTypes.BUTTONPOPUP_MODDER_6, 0)
+        if UI.IsPopupTypeOpen(ButtonPopupTypes.BUTTONPOPUP_MODDER_6) then error("the popup stays open") end
+        if not hidden[SystemUpdateUIType.BulkHideUI] or not hidden[SystemUpdateUIType.BulkShowUI] then error("the interface isn't hidden and shown") end
+        return shown
+    end
 )";
 
 int main(int argc, char** argv)
@@ -496,6 +573,11 @@ int main(int argc, char** argv)
                 + std::to_string(ask("GetBlocking")) + ", busy " + std::to_string(ask("IsBusy")) + ", with the screen " + getName());
         if (ask("CountCities") < 1)
             return Fail("found a city");
+        if (ask("StartUICheck") != 1)
+            return Fail("use the interface's simple functions");
+        step();
+        if (ask("EndUICheck") != 2)
+            return Fail("show two popups of one type, and hide and show the interface");
         // Meeting a leader can open their screen too, so they may have to be left twice.
         if (ask("CallLeader") != 1)
             return Fail("call a leader");

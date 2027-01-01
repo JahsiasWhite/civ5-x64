@@ -64,6 +64,11 @@ Nothing.
 | `f_006cc660` | A civilization's own unit pictures | The pictures' file (`f_004fd350`) |
 | The ring of a `Meter` | Its value is kept, but it isn't drawn | Nothing |
 | `UI`'s saving, loading and deleting of games, replays and leaderboards | The save and load menus | Nothing; deleting needs leave to remove the player's files |
+| `UI`'s `HighlightCanPlacePlots`, `CenterCamera`, `AddPopupText` | The map | The map |
+| `UI`'s `PauseSounds`, `IsSoundPaused` | Sound | Sound |
+| `UI`'s `UnlockAchievement` | Achievements | Steam |
+| `UI`'s `DebugKeyHandler` | The debug panel's keys | The debug panel |
+| `UI`'s `PostKeyMessage`, `BindMouse`, `SetNextGameState` | A tablet's number pad; the game's scripts don't use the other two | Nothing |
 | `f_00667cf0`, `f_00667e40` | Offers to another person | The network |
 
 ## 5. Already in `decomp/`, but the port was read from the original
@@ -82,7 +87,7 @@ Not guesses either, but only the original's code can confirm them. Sizes in byte
 | `engine_catalog.cpp` | `00462e20` (231), `00462f10` (171), `00464400` (194), `004644d0` (80), `0046e1b0` (194), `0046e490` (420), `0046ec90` (700), `0046f100` (266), `0046f3c0` (422), `0047fbb0` (105), `0047fc20` (861), `0047ff80` (496), `00480170` (428), `00480680` (173), `00480730` (177), `004807f0` (176), `00480940` (112), `004828d0` (198), `004829a0` (832), `00482e30` (218), `00491a20` (127), `00491aa0` (92) |
 | `engine_config.cpp` | `0046c060` (236), `0046c150` (716), `00483fc0` (340), `00484120` (360) |
 | `engine_files.cpp` | `0045a220` (100), `00461f80` (292), `0046c8b0` (110), `0046c950` (107), `0046c9c0` (40), `0046cf80` (613), `0046d990` (385), `0046db20` (213), `00486a00` (112), `00486a90` (344), `00486bf0` (344), `00490630` (62), `00486920` |
-| `engine_interface.cpp` | `00664ef0`, `00665d00`, `006664c0`, `00666620`, `00666680`, `0066b060`, `0066b640`, `0066b7b0`, `0066b810`, `00671400`, `00671550`, `00672180`, `00672560`, `006725f0`, `00672600`, `00672ae0`, `0066ce00` (407), `006726a0` (418), `00672850` (463), `00674210` (1,305) |
+| `engine_interface.cpp` | `00664ef0`, `00665d00`, `006664c0`, `00666620`, `00666680`, `0066b060`, `0066b640`, `0066b7b0`, `0066b810`, `00671400`, `00671550`, `00672180`, `00672560`, `006725f0`, `00672600`, `00672ae0`, `0066ce00` (407), `006703c0`, `006726a0` (418), `00672850` (463), `00674210` (1,305) |
 | `engine_logs.cpp` | `00468500` (437), `004686c0` (411), `00484670` (114), `00468310`, `00468340` |
 | `engine_settings.cpp` | `00466480` (279), `004776e0` (125) |
 | `fireworks.cpp` | `0045f8e0` (952) |

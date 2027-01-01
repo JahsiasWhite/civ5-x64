@@ -8,6 +8,7 @@
 #include "game_core.h"
 #include "game_saver.h"
 #include "hall_of_fame.h"
+#include "interface_state.h"
 #include "screen_events.h"
 #include "turn_state.h"
 #include "../include/Engine/Packages.h"
@@ -130,6 +131,12 @@ static void SendDeal(PlayerTypes from, PlayerTypes to, ICvDeal1* deal, const std
         accept(*Own(Player(to)->GetDealAI()), Own(deals->GetDeal(id)).get());
         deals->DestroyDeal(id);
     });
+}
+
+void SendDealFinalized(PlayerTypes from, PlayerTypes to, bool accepted)
+{
+    const PlayerTypes active = Game()->GetActivePlayer();
+    Broadcast([=](ICvNetMessageHandler3& handler) { handler.ResponsePlayerDealFinalized(from, to, active, accepted); });
 }
 
 // 007d3270
