@@ -59,14 +59,26 @@
 | `lua_game_core` | How scripts get the gameplay DLL's own functions (`f_007586d0`, `007583e0`) |
 | `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 | `interface` | The interface's styles, colours and screens (`f_006282a0`, `f_00627550`, `f_00681aa0`, `f_006855a0`, `f_006799f0`, `f_00679100`, part of `f_0067a690`) |
+| `app` | Starts what the menus need, and runs them: the window's messages before the interface gets them, and a frame: `f_0049d0d0`, `f_0049c160`, the start of `f_00687920`, parts of `f_0049e690`, `f_00492b60` and `004d3cc0`. `0049f600` has no source and was read from the original. The window itself is in `platform/` |
+| `interface_scripts` | The interface's scripts: when they run, and what they do with their screen, `UIManager` and `TTManager`. Read from the original: `00675a80`, `00675d10`, `006773a0`, `006774f0`, `00677550`, `006786e0`, `00679870`, `00679e80`, `00679f30`, `00679ff0`, `0067a690`, `0067ac70`, `0067cd80`, `0067d840` |
+| `interface_lua` | What scripts do with controls. Read from the original: `00674bf0`, `00674d00`, `00674dc0`, `00678f00`, `00692a70`, `0069ff40`, `006afd30` and the functions they register |
+| `interface_events` | `Events`. Read from the original: `004958b0`, `006dcca0` and the functions of each event |
+| `interface_libs` | `Path`, `Network`, `Matchmaking`, `Steam`, `ContentManager`, the volumes and the interface's enums. Read from the original: `00771830`, `00764240`, `0076df00`, `007787f0`, `00779900`, `00779e00`, `00790db0` and the functions they register |
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, scroll panels, pull-downs, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006b24f0`, `f_006b48c0`, `f_006b39a0`, `f_006af960`, `f_006aed70`, `f_006adb60`, `f_006ad840`, `f_006ad8b0`, `f_006a0790`, …). Animations moving and starting again: `f_0068b500`, `f_0068bf80`, `f_00699cf0`, `f_006a0300`, and `0068bf30`, `00699d40`, `0068b680`, `0068b6f0`, `0068b750` in `f_0068b380`; `0068ce10` in `f_0068cb20`. Pull-down entries: `f_006afd30`. Radio groups: `f_006b0cd0`, `f_006b0c80`. Lines: `f_006aadb0`, `f_006aa8c0`, and `006ab580`, `006ab600`, `006ab750` in `f_006a82b0`. World anchors: `f_006c67d0`, `f_006c5c50`, `f_006c55c0`, `f_006c6780`, `f_005d6fc0`, and `006c5d70` in `f_006b24f0` |
 | `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
 | `interface_drawing` | Drawing pictures, grids and lines into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_00688850`, `f_00688ce0`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`, `f_008293c0`, `f_0082a900`). The decomp's files declare everything as 32-bit memory. `006c3960` and `00689010` were read from the original |
 | `interface_control_drawing` | Drawing the controls and what is in them: `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
+| `interface_frame` | A frame of the interface, in order, and the shaders' numbers for the cameras: `f_00682d80` (matched in civ5-decomp, but newer than `decomp/`), `f_006a56c0`, `f_0067c9f0`. The decomp's files write into 32-bit memory |
 | `interface_input` | What controls do with the mouse and the keyboard: `f_0069d850`, `f_0069ab30`, `f_00699110`, `f_00699d80`, `f_0069aaa0`, `f_0069aaf0`, `f_0069ab10`, `f_00694c70`, `f_00694880`, `f_00694d80`, `f_00695f20`, `f_00696ce0`, `f_006968b0`, `f_006b5b50`, `f_006b7830`, `f_006b3a90`, `f_006ad800`, `f_006adf40`, `f_006adb20`, `f_00683a30`, `f_00682b40`, `f_006957e0`, `f_006b01c0`, `f_006b01e0`, `f_006b4d20`, `f_006b6200`, `f_006950a0`, `f_00695220`, `f_00694f10`, `00693c60` and `00693cf0` in `f_0068b380`, `006b07a0` in `f_006a82b0`, `f_006c4f10`, part of `f_00681d00`. `00686ab0` and `0067f980` have no source and were read from the original |
 | `interface_tips` | The tip beside the mouse, and what scripts and `ToolTipType` make them from: `f_0067bba0`, `f_0067bf20`, `f_0067bf80`, `f_0067c000`, `f_0067c060`, `f_0067c1b0`, `f_0067c520`, `f_0067c5e0`, `f_0067c6b0`, `f_0067b2a0`, `f_0067b2d0`, `f_0067b2f0`, `f_006991f0`, `f_00699e70`, `f_00699950`, `f_0069a090`. The port keeps names where the original keeps their checksums |
 
 Known differences:
+- The menus' scripts were run on both builds, but what the libraries and controls do for them wasn't compared with the original's code.
+- Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
+  starting or loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, mod downloads, and the advanced settings that are kept between starts (`004b94f0`).
+- Steam, the network and sound are absent: their functions answer as the original does without them. `IsAALevelSupported` says no.
+- What the options and languages are set to lasts until the program ends; the player's files are only read.
+- Changing the language doesn't change the fonts (`f_0067cb50`).
 - `EnableLuaDebugLibrary` in `config.ini` isn't read, so the interface's scripts never get `debug`.
 - The rules database is built again each time, as in the original: it counts the map scripts among the files to check but never saves them.
 - `columns StrategicViewType, TileType are not unique` is logged once: the game's file lists the barbarian spearman twice.
@@ -75,30 +87,34 @@ Known differences:
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - Package names are always the English ones.
-- Controls put their pictures and boxes into lists of things to draw, with the same results as the original's code, but nothing puts the lists on the screen. What goes through the screens in order (`00682d80`) has no source and isn't ported.
+- Controls put their pictures and boxes into lists of things to draw, with the same results as the original's code, and `Manager::Draw` goes through everything that is shown, but nothing puts the lists on the screen.
+  It leaves out the mouse's 3D picture (`00682ba0`), the popup that is shown, the icons for yields, and the exception for an `Advisors` screen. What points to the right and up can differ in the last bits, as Microsoft's library rounds differently.
 - Text (`006bf2a0`) isn't drawn, only what is in it: this has no source.
 - The shape of a grid's nine parts and its shader (`f_006a5300`) aren't made yet, nor is the code that sets the cameras for what is drawn in the world.
 - The option that outlines every control (`f_0067d4b0`) isn't there, and nothing sets how full a texture bar is yet.
 - Textures have no format yet (`0082f580`, which reads it, has no source), so the largest value the shader gets for them is 0. Textures split into an index and its tiles aren't read.
 - Textures stay loaded as long as the interface; the original drops those that nothing uses.
 - Nothing ends a frame yet (`f_0082bb10`), so nothing calls `DrawRecordPool::Recycle`, which gives records out again.
-- The interface's scripts don't run. Labels have no size yet, as `006bdb20` (builds text) has no source,
-  so a stack that holds labels is too small. The main menu's own stack holds none.
+- Labels have no size yet, as `006bdb20` (builds text) has no source, so a stack that holds labels is too small,
+  and a button that is only text can't be clicked.
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read (`0082f580` has no source).
 - `ReplayMap` and `Meter` are left out and counted.
 - World anchors follow `Manager::SetWorldCamera`, but nothing calls it yet, and they can't be put on a hex (`f_006c5c90`). An anchor exactly between two pixels can be one pixel off, as Microsoft's library rounds differently.
-- `Manager::HandleMessage` (`00686ab0`) takes the window's messages, but there is no window to send them yet. It has no source in civ5-decomp, so check it again when it does.
+- `Manager::HandleMessage` (`00686ab0`) takes the window's messages. It has no source in civ5-decomp, so check it again when it does.
   Run against the original's code, the mouse, held keys, modals, screens, dragging and what the mouse enters and leaves gave the same results. Not sure or not there:
-  - Left out: the control with the focus (typing, Tab; `006a2940` and `006a2cb0` have no source), popups (`00683860` has no source), handlers that other parts of the engine put before the controls,
+  - Left out: East Asian typing, handlers that other parts of the engine put before the controls,
     telling the engine which key went up, and that an `Advisors` screen doesn't block the others while a setting is on that isn't identified.
   - Not compared: controls that leave the lists while they are told that the mouse enters or leaves.
-  - Let-go mouse buttons are sent at the start of `Manager::Update`. The original sends them once a frame too, but where in the frame isn't known.
-- Edit boxes don't take the focus (`f_006a00b0`, `f_006a08c0`), as that needs the size of their text. Clicks make no sound.
-- Tips work (`ToolTips::Follow`), but the screen's script, which registers the tips' controls, doesn't run. A tip that is only text is too small, as text has no size yet.
-- Scripts fill the pull-downs, so they are empty until then. Scripts aren't told of the end of an animation either (`f_0068e860`).
+  - Let-go mouse buttons are sent at the start of `Manager::Update`. The original sends them in `0049f600` just before it.
+- The window (`App`, `platform/`) shows nothing yet. Not ported: the whole screen and no frame (they need the graphics), Print Screen, the game's own mouse pointers (`f_00686250`), East Asian typing, looking for new graphics hardware (`CheckDevice`),
+  hiding the pointer while starting, running only once (`f_004a1050`), and keyboard shortcuts and dialogs in the loop (`f_00469f70`).
+  Sticky Keys and Mouse Keys stay on: the original turns them off in Windows while it is in front (`f_0046a480`).
+- Edit boxes take typing, read from the original, but a click or key can't move the cursor to a place in the text, as that needs its size. Clicks make no sound.
+- A tip that is only text is too small, as text has no size yet.
+- Scripts aren't told of the end of an animation or of a scroll panel's end (`f_0068e860`), and have no methods for fading and scrolling controls or world anchors.
 - A control that goes away is forgotten by the lists of what is under the mouse and of modals; in the original only buttons do that, and only for one list.
 - A pull-down, or an entry of one, without a button is logged; the original shows a message box, and crashes if the pull-down has none.
-- The interface follows a change of the window's size once the program says so (`Manager::SetScreenSize`, the end of `00681580`); the window itself isn't there yet.
+- The interface follows a change of the window's size (`Manager::SetScreenSize`, the end of `00681580`). Only the browser's changes while the game runs.
 - In the original, a control that asked twice to follow the window's size is still called after it is gone. The port forgets it.
 - These have no source in civ5-decomp; the port's versions were read from the original. All but `00681580` and `00674f90` were also run against its code, with the same results:
   `0044ce60`, `0067c630`, `00681580` (its end), `00674f90`, `00695240`, `0069a120`, `0069a930`, `0067f980`, `00686ab0` (see above), `0069b350`, `006a5ff0`, `006a60c0`, `006a8f90`, `006aaf10`, `006aeea0`, `006b4380`, `006b6270`, `006b6fd0`, `006b75c0`, `006bcc60`, `006be5d0` (without the text's size), `006c5730`
@@ -107,8 +123,7 @@ Known differences:
 - `Modding` has no functions for Steam's downloads, deleting mods, saves, replays, loading a game or `ActivateAllowedDLC`.
 - Opening a mod's saved values for the first time from Lua crashes the original if the mod has `OnCreateModUserData` actions. Here they aren't run.
 - On the web, names of files with saved values depend on small and capital letters.
-- Scripts don't get `ArtInfo`, `UI`, `Network`, `Steam`, `ContentManager`, `FLua`, `OptionsManager`, the interface's enums,
-  the memory functions, or 7 of the `Locale` functions. The interface's stricter set of globals isn't there either.
+- Scripts don't get `ArtInfo`, `FLua`, the memory functions, or some of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
 `overrides/loc/` and `include/Localization/` replace what doesn't work outside 32-bit Visual C++.
 
@@ -137,6 +152,10 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `engine_config` | Settings files such as `config.ini`: reading, defaults and saving |
 | `engine_settings` | The player's folder, and what is taken from `config.ini`: logging, the temporary heap's size, and whether loose files come first |
 | `game_core` | The engine's start of the gameplay DLL (`007b2d50`), with its settings from `config.ini` |
+| `app_start` | Starts the gameplay DLL for a program with the interface (`App`) |
+| `lua_ui` | `UI`: what the menus' scripts ask the engine (`00760d50`) |
+| `lua_options` | `OptionsManager`: the player's options (`00771380`, `004b50d0`, `004b61a0`) |
+| `lua_pregame` | `PreGame`: the choices for the next game (`00775880`) |
 | `engine_utility` | What the DLL asks of the engine (`CvEngineUtilityImpl`) |
 | `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, counters, what needs redrawing, and which leader is talking |
 | `game_starter` | Starting a new single player game (`CvInitMgr`): random settings, players, civilizations and city states, then the DLL's own start |
@@ -152,7 +171,7 @@ Known difference: dates give nothing on the web, and are untested on x64.
 
 Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
-- Only logging, `LooseFilesOverridePAK`, `ValidateGameDatabase`, the two heap sizes, and what the start of the gameplay DLL reads are taken from `config.ini`. No program reads the player's file yet: the engine's start, which does it, isn't ported.
+- Only logging, `LooseFilesOverridePAK`, `ValidateGameDatabase`, the two heap sizes, and what the start of the gameplay DLL reads are taken from `config.ini`. No program reads the player's file yet.
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
 - The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
 - `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.
@@ -160,7 +179,7 @@ Known differences:
 - Messages to the interface and the graphics go nowhere; the tests list them.
 - `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. It isn't shown here, so from then on a game differs from the original's.
 - A talking leader isn't shown. The game waits, as the original's does, until the program leaves the leader.
-- The player's options are the defaults of `UserSettings.ini`; the file isn't read.
+- A game's options are the defaults of `UserSettings.ini`. Only the menus read the player's file.
 - The save and load menus aren't ported. Loading a network game, or a saved setup without a game, stops the program.
 - Saves with mods are untested, and need the mod's own gameplay DLL if they were made with one.
 - Leaving a game doesn't bring back the choices of the last setup.

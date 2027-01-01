@@ -1,5 +1,5 @@
 // The interface's files: styles, colours, textures' sizes and screens. Read from the original.
-#include "Engine/Interface.h"
+#include "interface_lua.h"
 #include <algorithm>
 #include "Database/Connection.h"
 #include "Database/Results.h"
@@ -371,39 +371,12 @@ void Context::SetFile(const char* value)
     Layout();
 }
 
-// 0067a690, without the script
-void Context::Layout()
-{
-    if (flags & CONTEXT_DEFERRED)
-        return;
-    size = Vec2((float)Manager::Get().GetWidth(), (float)Manager::Get().GetHeight());
-    flags |= FLAG_FULL_WIDTH | FLAG_FULL_HEIGHT;
-    Manager::Get().FollowScreenSize(this);
-    if (!LoadFile())
-        Manager::Get().Log("Unable to load " + file + ".xml");
-    Control::Layout();
-    if (parent)
-        Register("..", parent);
-    else
-        Register(".", this);
-}
-
 // 0067a490
 void Context::AddChild(Control* child)
 {
     Control::AddChild(child);
     if (child)
         child->context = this;
-}
-
-// 00675d10, without the script's own handler. A screen that waits is read when it is first shown.
-void Context::SetHidden(bool hidden)
-{
-    Control::SetHidden(hidden);
-    if (!(flags & FLAG_LAID_OUT) && !hidden && (flags & CONTEXT_DEFERRED)) {
-        flags &= ~CONTEXT_DEFERRED;
-        Layout();
-    }
 }
 
 // 006799f0
@@ -482,6 +455,11 @@ void Context::Register(const char* value, Control* control)
     Control*& known = m_names[value];
     if (!known)
         known = control;
+    if (m_thread) {
+        lua_getglobal(m_thread, "Controls");
+        LuaNames(m_thread, lua_gettop(m_thread)).Register(value, control);
+        lua_pop(m_thread, 1);
+    }
 }
 
 // 00679750. Paths that start with a slash, which begin at the screens, aren't ported.

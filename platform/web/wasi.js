@@ -20,12 +20,19 @@ class Exit extends Error {
   }
 }
 
-// Runs a WASM program to the end and returns its exit code. print() gets one line at a time.
+// Runs a WASM program to the end and returns its exit code.
+export async function run(bytes, print, options) {
+  const { exports, finish } = await load(bytes, print, options);
+  return finish(() => exports._start());
+}
+
+// Loads a WASM program. finish(work) does the work and returns the program's exit code. print() gets one line at a time.
 // args are the program's arguments. readFile(path) returns a file's bytes, or null if there is none.
 // listFolder(path) returns its entries as { name, folder }, or null. writeFile(path, bytes) saves a file
 // openFile(path), if given, returns { size, modified (ns since 1970), read(bytes, offset), close() } or null, so big files aren't read whole.
 // removeFile(path) deletes one and makeFolder(path) makes a folder; without them, files can only be read.
-export async function run(bytes, print, { args = [], readFile = () => null, listFolder = () => null, openFile, writeFile, removeFile, makeFolder } = {}) {
+// page has the functions that the program calls on the page.
+export async function load(bytes, print, { args = [], readFile = () => null, listFolder = () => null, openFile, writeFile, removeFile, makeFolder, page = {} } = {}) {
   let memory;
   let line = '';
   const decoder = new TextDecoder();
@@ -273,20 +280,24 @@ export async function run(bytes, print, { args = [], readFile = () => null, list
   const module = await WebAssembly.compile(bytes);
   const wasi = {};
   for (const { module: from, name } of WebAssembly.Module.imports(module)) {
+    if (from === 'page' && page[name]) continue;
     if (from !== 'wasi_snapshot_preview1') throw new Error(`Unknown import ${from}.${name}`);
     // Every other fd_ and path_ call is refused.
     wasi[name] = calls[name] ?? (/^(fd|path)_/.test(name) ? () => EBADF : () => ENOSYS);
   }
-  const instance = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi });
+  const instance = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi, page });
   memory = instance.exports.memory;
 
-  let code = 0;
-  try {
-    instance.exports._start();
-  } catch (error) {
-    if (!(error instanceof Exit)) throw error;
-    code = error.code;
-  }
-  if (line) print(line);
-  return code;
+  const finish = (work) => {
+    let code = 0;
+    try {
+      work();
+    } catch (error) {
+      if (!(error instanceof Exit)) throw error;
+      code = error.code;
+    }
+    if (line) print(line);
+    return code;
+  };
+  return { exports: instance.exports, finish };
 }

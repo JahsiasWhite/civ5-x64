@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sid Meier's Civilization V</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { height: 100%; margin: 0; background: #000; }
+  canvas { display: block; width: 100%; height: 100%; min-width: 1024px; min-height: 768px; outline: none; }
+  p { position: fixed; left: 1rem; bottom: 1rem; margin: 0; color: #ccc; font: 16px system-ui, sans-serif; pointer-events: none; }
+</style>
+<canvas id="window" tabindex="0"></canvas>
+<p id="line" role="status"></p>
+<script type="module">
+  import { listen } from './messages.js';
+
+  const canvas = document.getElementById('window');
+  const worker = new Worker('game_worker.js', { type: 'module' });
+  const capture = listen(canvas, (message) => worker.postMessage(message));
+  worker.onmessage = ({ data }) => {
+    if ('capture' in data) capture(data.capture);
+    else {
+      document.getElementById('line').textContent = data.line;
+      console.log(data.line);
+    }
+  };
+  worker.onerror = (event) => (document.getElementById('line').textContent = event.message || 'The game stopped.');
+  new ResizeObserver(() => worker.postMessage({ size: [canvas.clientWidth, canvas.clientHeight], screen: [screen.width, screen.height] })).observe(canvas);
+  canvas.focus();
+</script>
+</html>

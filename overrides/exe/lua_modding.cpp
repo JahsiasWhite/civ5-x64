@@ -658,11 +658,24 @@ int OpenUserData(lua_State* L)
     return g_mods->database.OpenUserData(mod, *data, mustExist) ? 1 : 0;
 }
 
+// 0076a410: none without Steam
+int GetDownloadingListings(lua_State* L)
+{
+    lua_newtable(L);
+    return 1;
+}
+// 00766e30, 00767890, 007664f0: nothing is being downloaded or installed
+int DoNothing(lua_State*) { return 0; }
+
 // What the browser's pages for mods, Steam, and saved games and replays need isn't ported.
 const luaL_Reg s_functions[] = {
     {"DiscoverMods", DiscoverMods},
     {"GetModBrowserInstalledListings", GetModBrowserInstalledListings},
     {"GetModsBrowserInstalledListingsState", GetListingsState},
+    {"GetModBrowserDownloadingListings", GetDownloadingListings},
+    {"UpdateModdingSystem", DoNothing},
+    {"GetDownloadProgress", DoNothing},
+    {"GetInstallProgress", DoNothing},
     {"GetInstalledModDetails", GetModProperties},
     {"HasPendingInstalls", HasPendingInstalls},
     {"GetActivatedMods", GetActivatedMods},
@@ -749,6 +762,7 @@ void LuaHost::SetMods(Mods* mods)
     if (g_mods)
         g_mods->lua = nullptr;
     g_mods = mods;
+    SetContentMods(mods);
     if (mods)
         mods->lua = this;
 }

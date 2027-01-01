@@ -1,5 +1,7 @@
 // The engine's Lua: one main state, and a thread with its own globals for each script.
 #pragma once
+#include <string>
+#include <vector>
 namespace Database { class Connection; }
 
 struct lua_State;
@@ -19,6 +21,9 @@ public:
     // The gameplay DLL's own functions, for threads made after this.
     void SetGameCore(int (*registerGameData)(lua_State*));
 
+    // Libraries of the interface's threads that need more than the engine, for threads made after this
+    void SetScreenLibraries(void (*give)(lua_State* L, lua_State* thread));
+
     // Modding, for threads made after this
     void SetMods(Mods* mods);
     // Drops what GameInfo and GameDefines have read, before the rules change.
@@ -27,6 +32,8 @@ public:
     void RefreshIncludes();
 
     lua_State* CreateThread(const char* name);
+    // For a screen of the interface
+    lua_State* CreateInterfaceThread(const char* name);
     // The interface's scripts also get GameEvents, where they add functions for the DLL to call.
     void GiveGameEvents(lua_State* thread);
     void DestroyThread(lua_State* thread);
@@ -39,5 +46,19 @@ public:
 private:
     lua_State* m_state;
 };
+
+// What the interface's scripts ask about the program, and ask of it
+struct ScreenMode {
+    int width, height, refresh, scaling, output, adapter;
+};
+struct ScreenState {
+    bool legalShown = false; // the first screen was shown
+    bool exit = false;       // the game should end
+    int height = 768;        // the window's, inside its frame
+    int desktopWidth = 1024, desktopHeight = 768;
+    std::vector<ScreenMode> modes; // what the screen can show
+    std::string spokenLanguage = "en_US";
+};
+ScreenState& GetScreenState();
 
 }

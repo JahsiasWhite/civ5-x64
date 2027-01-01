@@ -145,6 +145,8 @@ public:
 
     // Starts again from the plain rules, then adds these packages and mods. Nothing happens if they are on already, unless always.
     bool SetActive(const std::vector<std::string>& packages, const ModList& mods, bool always);
+    // The rules have the usual packages already, and no mods.
+    void AssumeUsual() { m_packages = GetUsualPackages(); }
     bool ActivateMod(const ModId& mod);
     bool ActivateEnabledMods();
     bool DeactivateMods();

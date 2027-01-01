@@ -1,5 +1,5 @@
 // The tip beside the mouse: which one is shown, and where.
-#include "Engine/Interface.h"
+#include "interface_lua.h"
 
 namespace Engine {
 namespace UI {
@@ -60,7 +60,7 @@ void ToolTips::AddType(const std::string& name, Control* tip)
 }
 
 // f_0067bf80
-void ToolTips::GetTypeControls(const std::string& name, Context& table) const
+void ToolTips::GetTypeControls(const std::string& name, NameTable& table) const
 {
     const auto known = m_tips.find(name);
     if (known != m_tips.end() && known->second)
@@ -212,6 +212,7 @@ void Control::ShowTip()
         tips.SetToolTipString(tip.c_str());
     if (tipHandler)
         tipHandler(*this);
+    CallScript(tipScript, 0, this);
 }
 
 }

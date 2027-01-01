@@ -30,6 +30,10 @@ static void Include(Rect& rect, const Rect& other, Vec2 at)
     rect.bottom = std::max(rect.bottom, other.bottom + at.y);
 }
 
+static float RoundAway(float value)
+{
+    return (float)(value >= 0 ? std::floor((double)value + 0.5) : std::ceil((double)value - 0.5));
+}
 static float Round(float f) { return (float)(f >= 0 ? std::floor(f + 0.5f) : std::ceil(f - 0.5f)); }
 
 // 0069b510
@@ -245,6 +249,41 @@ void Control::RemoveChild(Control* child)
     delete child;
 }
 
+// 0069b8c0
+void Control::RemoveChildren()
+{
+    std::vector<Control*> old;
+    old.swap(children);
+    shownUnderMouse.clear();
+    hiddenUnderMouse.clear();
+    for (Control* child : old)
+        delete child;
+}
+
+// f_0069ec90
+void Control::InsertChild(Control* child, unsigned int place)
+{
+    AddChild(child);
+    if (child && place < children.size() && children.back() == child)
+        std::rotate(children.begin() + place, children.end() - 1, children.end());
+}
+
+// 0069dbf0
+void Control::SetParent(Control* wanted)
+{
+    if (!wanted)
+        return;
+    if (parent)
+        parent->children.erase(std::remove(parent->children.begin(), parent->children.end(), this), parent->children.end());
+    wanted->AddChild(this);
+}
+
+// 0069dce0. The control stays where it is until it is placed again.
+void Control::SetAnchor(const char* text)
+{
+    flags = (flags & ~(FLAG_CENTER_X | FLAG_RIGHT | FLAG_CENTER_Y | FLAG_BOTTOM)) | ReadAnchor(text ? text : "");
+}
+
 // 0069aa30
 void Control::SetName(const char* value)
 {
@@ -258,7 +297,7 @@ void Control::SetHidden(bool hidden)
 }
 
 // 0069a120
-void Control::RegisterNames(Context& owner)
+void Control::RegisterNames(NameTable& owner)
 {
     if (!name.empty())
         owner.Register(name.c_str(), this);
@@ -441,10 +480,6 @@ static Vec2 PlaceOnFlatMap(const WorldCamera& camera, const Vec3& middle, const 
         (y - middle.y) * camera.zoom + (float)(unsigned int)camera.flatHeight * 0.5f);
 }
 
-static float RoundAway(float value)
-{
-    return (float)(value >= 0 ? std::floor((double)value + 0.5) : std::ceil((double)value - 0.5));
-}
 
 // 006c5730. Without a camera the original crashes; here nothing moves.
 void WorldAnchor::Follow()
@@ -607,6 +642,28 @@ void Image::SetSize(Vec2 value)
     Control::SetSize(value);
 }
 
+// 006a8c40
+bool Image::SetTexture(const char* file)
+{
+    const Texture* const texture = Manager::Get().LoadTexture(file);
+    if (!texture)
+        return false;
+    picture.texture = texture;
+    picture.Update();
+    return true;
+}
+
+// 006a8ef0
+bool Image::SetTextureAndResize(const char* file)
+{
+    if (!SetTexture(file))
+        return false;
+    Control::SetSize(Vec2((float)picture.texture->width, (float)picture.texture->height));
+    picture.textureSize = size;
+    picture.Update();
+    return true;
+}
+
 // 006a8f90
 void Image::Resize(Vec2 value)
 {
@@ -692,6 +749,15 @@ void Label::LoadText(const Node& node, Context* owner)
 void Label::SetText(const char* value)
 {
     text = value ? value : "";
+}
+
+// f_006be4c0
+void Label::SetColorByName(const char* value)
+{
+    if (!context)
+        return;
+    flags |= LABEL_OWN_COLORS;
+    context->FindColorSet(value ? value : "", &colors);
 }
 
 // 006bf1a0, without measuring the text (006bb640, 006bdb20)
@@ -964,6 +1030,15 @@ void Grid::UpdateTexture()
     }
 }
 
+// 006a7e40
+void Grid::SetTextureOffset(Vec2 value)
+{
+    textureOffset = value;
+    if (flags & GRID_ONE_STATE)
+        stateStart = value;
+    UpdateTexture();
+}
+
 // 006a7e90
 void Grid::SetState(unsigned int state)
 {
@@ -1064,6 +1139,44 @@ void Button::SetState(unsigned int value)
     }
 }
 
+// 006922c0, 006a3c70. A button without a text gets one.
+void ButtonBase::SetText(const char* value)
+{
+    flags |= BUTTON_HAS_TEXT;
+    if (!label) {
+        label.reset(new Label);
+        label->parent = this;
+        label->context = context;
+        if (GetType() == TYPE_GRID_BUTTON || !(flags & BUTTON_TEXT_ANCHOR))
+            label->flags |= FLAG_CENTER_X | FLAG_CENTER_Y;
+        label->Layout();
+    }
+    label->SetText(value);
+}
+
+// 00691c00
+bool Button::SetTexture(const char* file)
+{
+    const Texture* const texture = Manager::Get().LoadTexture(file);
+    if (!texture)
+        return false;
+    flags &= ~BUTTON_NO_TEXTURE;
+    picture.texture = texture;
+    picture.Update();
+    SetState(state);
+    return true;
+}
+
+// 00691e80
+void Button::SetTextureOffset(Vec2 value)
+{
+    textureOffset = value;
+    if (flags & BUTTON_ONE_STATE) {
+        picture.start = value;
+        picture.Update();
+    }
+}
+
 // 006a3cd0
 void GridButton::Load(const Node& node, Context* context)
 {
@@ -1130,6 +1243,35 @@ static void ReadDirection(const Node& node, int* direction)
         *direction = Bar::TO_LEFT;
 }
 
+// 00690740
+void Bar::SetPercent(float value)
+{
+    const float part = value < 0 ? 0 : value > 1 ? 1 : value;
+    const Vec2 all = size;
+    switch (direction) {
+    case TO_TOP:
+        background.size = Vec2(all.x, RoundAway((1.0f - part) * all.y));
+        foreground.position.y = background.size.y;
+        foreground.size = Vec2(all.x, all.y - background.size.y);
+        break;
+    case TO_BOTTOM:
+        foreground.size = Vec2(all.x, RoundAway(all.y * part));
+        background.position.y = foreground.size.y;
+        background.size = Vec2(all.x, all.y - foreground.size.y);
+        break;
+    case TO_LEFT:
+        background.size = Vec2(RoundAway((1.0f - part) * all.x), all.y);
+        foreground.position.x = background.size.x;
+        foreground.size = Vec2(all.x - background.size.x, all.y);
+        break;
+    case TO_RIGHT:
+        foreground.size = Vec2(RoundAway(all.x * part), all.y);
+        background.position.x = foreground.size.x;
+        background.size = Vec2(all.x - foreground.size.x, all.y);
+        break;
+    }
+}
+
 // 00690ab0
 void Bar::Load(const Node& node, Context* context)
 {
@@ -1179,6 +1321,41 @@ void TextureBar::Layout()
     shadow.Update();
     shadow.color = shadowColor;
     Control::Layout();
+}
+
+static void Fill(Picture& picture, Vec2& offset, int direction, float part, const Vec2& size, const Vec2& start)
+{
+    const bool vertical = direction == Bar::TO_TOP || direction == Bar::TO_BOTTOM;
+    const float length = RoundAway((vertical ? size.y : size.x) * part);
+    (vertical ? picture.size.y : picture.size.x) = length;
+    (vertical ? picture.textureSize.y : picture.textureSize.x) = length;
+    if (direction == Bar::TO_TOP) {
+        picture.start.y = start.y - length;
+        offset.y = size.y - length;
+    } else if (direction == Bar::TO_LEFT) {
+        picture.start.x = start.x - length;
+        offset.x = size.x - length;
+    }
+    picture.Update();
+}
+
+// 006c1e80
+void TextureBar::SetPercent(float value)
+{
+    percent = value < 0 ? 0 : value > 1 ? 1 : value;
+    Fill(picture, pictureOffset, direction, percent, size, textureOffset);
+}
+
+// 006c2090
+void TextureBar::SetShadowPercent(float value)
+{
+    shadowPercent = value < 0 ? 0 : value > 1 ? 1 : value;
+    if (shadowPercent > 0) {
+        flags |= TEXTURE_BAR_HAS_SHADOW;
+        Fill(shadow, shadowOffset, direction, shadowPercent, size, textureOffset);
+    } else {
+        flags &= ~TEXTURE_BAR_HAS_SHADOW;
+    }
 }
 
 // f_006b9610
@@ -1501,7 +1678,7 @@ void ScrollPanel::SetSize(Vec2 value)
 }
 
 // 006b1ee0
-void ScrollPanel::RegisterNames(Context& owner)
+void ScrollPanel::RegisterNames(NameTable& owner)
 {
     if (scrollBar)
         scrollBar->RegisterNames(owner);
@@ -1560,7 +1737,7 @@ void ScrollPanel::CalculateInternalSize()
     SetScrollValue(scrollValue);
 }
 
-// 006b39a0, without the script's functions for going past an end
+// 006b39a0, without the script's functions for reaching an end
 void ScrollPanel::SetScrollValue(float wanted)
 {
     scrollValue = 0 > wanted ? 0 : wanted > 1 ? 1 : wanted;
@@ -1664,7 +1841,7 @@ void PullDown::CalculateInternals()
 }
 
 // f_006afd30, 00674f90
-Control* PullDown::BuildEntry(const char* name, Context& table)
+Control* PullDown::BuildEntry(const char* name, NameTable& table)
 {
     Manager& manager = Manager::Get();
     const auto found = templates.find(name);
@@ -1689,7 +1866,7 @@ Control* PullDown::BuildEntry(const char* name, Context& table)
 }
 
 // f_006ad840
-void PullDown::RegisterNames(Context& owner)
+void PullDown::RegisterNames(NameTable& owner)
 {
     if (button)
         button->RegisterNames(owner);

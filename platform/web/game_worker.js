@@ -1,0 +1,55 @@
+// Runs the game off the page's thread. Takes the window's messages and size from the page.
+import { createFiles, GAME, hasGame } from './files.js';
+import { MOUSE_MOVE } from './messages.js';
+import { load, run } from './wasi.js';
+
+const print = (line) => postMessage({ line });
+let queue = [];
+let size;
+let screenSize;
+let resized = false;
+
+onmessage = ({ data }) => {
+  if (data.size) {
+    size = data.size;
+    screenSize = data.screen;
+    resized = true;
+  } else queue.push(data);
+};
+
+async function program(name) {
+  const response = await fetch(`build/${name}.wasm`);
+  if (!response.ok) throw new Error(`${name}.wasm not found. Build the web preset first.`);
+  return response.arrayBuffer();
+}
+
+async function start() {
+  if (!hasGame()) throw new Error('This needs the installed game.');
+  const files = createFiles();
+  print("Building the game's databases...");
+  const lines = [];
+  if (await run(await program('build_databases'), (line) => lines.push(line), { args: [GAME, 'C:/databases'], ...files })) throw new Error(lines.join('\n'));
+  print('Reading the main menu...');
+  const page = { captureMouse: (capture) => postMessage({ capture: !!capture }) };
+  const { exports: game } = await load(await program('civ5'), print, { ...files, page });
+  game._initialize();
+  resized = false;
+  if (!game.openGame(...size, ...screenSize)) throw new Error("The main menu can't be read.");
+  print('The main menu is there, but not drawn.');
+
+  const frame = () => {
+    if (resized) game.resize(...size);
+    resized = false;
+    const messages = queue;
+    queue = [];
+    // f_00469f70: a move of the mouse with another one right after it is skipped.
+    messages.forEach(({ message, wide, extra }, i) => {
+      if (message !== MOUSE_MOVE || messages[i + 1]?.message !== MOUSE_MOVE) game.handleMessage(message, wide, extra);
+    });
+    if (game.update(performance.now())) requestAnimationFrame(frame);
+    else print('The game is over.');
+  };
+  requestAnimationFrame(frame);
+}
+
+start().catch((error) => print(String(error)));

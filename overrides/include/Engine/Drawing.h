@@ -234,6 +234,35 @@ public:
     DrawQueue* world = nullptr; // where world anchors draw. Without one, they use this queue.
 };
 
+// What a shader knows of the cameras
+struct CameraConstants {
+    float screen[4][4] = {}; // from pixels
+    float projection[4][4] = {}, view[4][4] = {}; // of the world
+    Vec3 right; // on the screen, in the world
+    float unusedCC = 0;
+    Vec3 up;
+    float unusedDC = 0;
+    float pixel = 0; // its size in the world
+    float unusedE4[3] = {};
+};
+static_assert(sizeof(CameraConstants) == 0xf0, "The shader's layout");
+
+// Everything that the interface draws at once
+struct InterfaceFrame {
+    // Entries of a queue, to draw together
+    struct Batch {
+        const DrawQueue* queue;
+        int target; // what to draw on
+        size_t first, end;
+        // For the renderer; what these mean isn't known.
+        int unknown40 = 8, unknown44 = 9;
+        float unknown70 = 1;
+    };
+    CameraConstants pictures, text, grids;
+    float lines[4][4] = {}; // only the screen's
+    std::vector<Batch> batches; // in the order to draw them
+};
+
 // Where a control and everything in it draw: into a batch or a queue, on the screen, clipped or in the world.
 struct DrawPass {
     explicit DrawPass(DrawBatch& batch) : batch(&batch) {}

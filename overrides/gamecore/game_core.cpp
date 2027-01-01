@@ -11,6 +11,7 @@ extern "C" ICvGameContext1* DllGetGameContext();
 
 static GameCoreOwner g_owner;
 const GameCoreOwner& GetGameCoreOwner() { return g_owner; }
+void SetGameCoreOptions(const GameCoreOwner& owner) { g_owner = owner; }
 
 std::string GuidText(const GUID& guid, bool punctuation)
 {

@@ -2,7 +2,19 @@
 #include <cstring>
 #include "Localization/String.h"
 #include "Localization/StringDictionary.h"
+#include "Engine/LuaHost.h"
+#include "Database/Results.h"
 #include "lua_calls.h"
+
+namespace Localization {
+CVLOCALIZATION_API bool SetCurrentLanguage(const char* language);
+}
+// As f_00762930 declares it
+struct EngineOwner_0076c1c0 {
+    char m_pad0000[0x944];
+    Database::Connection m_kLocDb;
+};
+extern EngineOwner_0076c1c0* g_pEngineOwner_0076c1c0;
 
 extern const char g_szBadArgument_00999640[] = "Argument must be [boolean, number, or string].";
 extern const char g_szBadArgument_00999670[] = "Argument must be [boolean, number, or string].";
@@ -168,8 +180,45 @@ int l_GetCurrentLanguage_005e1170(lua_State* L);
 int l_GetSupportedLanguages_005c4d50(lua_State* L);
 int l_GetSupportedSpokenLanguages_0074b3b0(lua_State* L);
 
-// f_00763ec0 without what isn't ported: SetCurrentLanguage, GetCurrentSpokenLanguage, SetCurrentSpokenLanguage,
-// IsUTF8, LocalSystemCPToUTF8, UTF8ToLocalSystemCP and ConvertPosixTimeToString.
+// f_00763930. What is chosen isn't saved: the player's settings are only read.
+static int GetCurrentSpokenLanguage(lua_State* L)
+{
+    Database::Results results(nullptr);
+    if (!g_pEngineOwner_0076c1c0->m_kLocDb.Execute(results, "Select Type, DisplayName, Path from Localization.SpokenLanguages where Type = ? LIMIT 1", -1))
+        return 0;
+    results.Bind(1, Engine::GetScreenState().spokenLanguage.c_str(), true);
+    if (!results.Step())
+        return 0;
+    lua_createtable(L, 0, 3);
+    int place = 0;
+    for (const char* name : {"Type", "DisplayName", "Path"}) {
+        lua_pushstring(L, results.GetText(place++));
+        lua_setfield(L, -2, name);
+    }
+    return 1;
+}
+static int SetCurrentSpokenLanguage(lua_State* L)
+{
+    const char* const language = luaL_checkstring(L, 1);
+    Database::Results results(nullptr);
+    bool changed = false;
+    if (g_pEngineOwner_0076c1c0->m_kLocDb.Execute(results, "Select count(*) from Localization.SpokenLanguages where Type = ?", -1)) {
+        results.Bind(1, language, true);
+        changed = results.Step() && results.GetInt(0) > 0;
+    }
+    if (changed)
+        Engine::GetScreenState().spokenLanguage = language;
+    lua_pushboolean(L, changed);
+    return 1;
+}
+// Without choosing the larger font
+static int SetCurrentLanguage(lua_State* L)
+{
+    lua_pushboolean(L, Localization::SetCurrentLanguage(luaL_checkstring(L, 1)));
+    return 1;
+}
+
+// f_00763ec0 without what isn't ported: IsUTF8, LocalSystemCPToUTF8, UTF8ToLocalSystemCP and ConvertPosixTimeToString.
 int RegisterLocaleLib_00731960(lua_State* L)
 {
     static const luaL_Reg functions[] = {
@@ -197,6 +246,9 @@ int RegisterLocaleLib_00731960(lua_State* L)
         {"GetCurrentLanguage", l_GetCurrentLanguage_005e1170},
         {"GetSupportedLanguages", l_GetSupportedLanguages_005c4d50},
         {"GetSupportedSpokenLanguages", l_GetSupportedSpokenLanguages_0074b3b0},
+        {"SetCurrentLanguage", SetCurrentLanguage},
+        {"GetCurrentSpokenLanguage", GetCurrentSpokenLanguage},
+        {"SetCurrentSpokenLanguage", SetCurrentSpokenLanguage},
         {"IsASCII", IsASCII},
     };
     lua_newtable(L);

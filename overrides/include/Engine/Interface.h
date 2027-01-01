@@ -1,5 +1,4 @@
 // The engine's interface: its controls, the XML files that describe them, and where everything goes on the screen.
-// Text and the interface's scripts aren't drawn or run yet.
 #pragma once
 #include "../../exe/art_xml.h"
 #include "Drawing.h"
@@ -12,7 +11,12 @@
 
 namespace Database { class Connection; }
 
+struct lua_State;
+
 namespace Engine {
+
+class LuaHost;
+
 namespace UI {
 
 struct ColorSet {
@@ -66,11 +70,25 @@ enum ControlFlags : unsigned int {
     LABEL_LOADED = 0x2000000, LABEL_OWN_COLORS = 0x4000000, LABEL_REDUCE = 0x10000000, LABEL_NEVER_IME = 0x20000000,
     LABEL_ALWAYS_IME = 0x40000000, LABEL_OBSCURED = 0x80000000u,
     WORLD_ANCHOR_SCALES = 0x400000,
+    CONTEXT_UPDATES = 0x800000, CONTEXT_STARTS = 0x1000000, CONTEXT_ENDS = 0x2000000, CONTEXT_TAKES_INPUT = 0x4000000, CONTEXT_WATCHES_HIDING = 0x8000000,
     CONTEXT_DEFERRED = 0x10000000,
+    FLAG_POPUP = 0x20000000, // in the queue of popups, for what is put there
 };
 
 class Context;
 typedef XmlNode_004a5200 Node;
+
+struct ScriptReference;
+typedef std::shared_ptr<ScriptReference> ScriptFunction;
+
+// Where controls give their names
+class NameTable {
+public:
+    virtual void Register(const char* name, class Control* control) = 0;
+    virtual Control* LookUpControl(const char* name) const = 0;
+protected:
+    ~NameTable() {}
+};
 
 class Control {
 public:
@@ -84,6 +102,10 @@ public:
     virtual void Layout();
     virtual void AddChild(Control* child); // it now belongs to this control
     void RemoveChild(Control* child); // and deletes it
+    void RemoveChildren();
+    void InsertChild(Control* child, unsigned int place);
+    void SetParent(Control* wanted);
+    void SetAnchor(const char* text); // "R,C"
     virtual void UpdatePosition();
     virtual void SetHidden(bool hidden);
     virtual void SetDisabled(bool disabled);
@@ -118,7 +140,7 @@ public:
     // The mouse is now over the control.
     void ShowTip();
     // Gives the context the names of this control and of those in it.
-    virtual void RegisterNames(Context& context);
+    virtual void RegisterNames(NameTable& table);
 
     std::string name;
     Control* parent = nullptr;
@@ -133,6 +155,7 @@ public:
     std::string tip, tipType;
     bool hasTipText = false; // it can be empty
     std::function<void(Control&)> tipHandler;
+    ScriptFunction tipScript;
     std::vector<Control*> children;
     std::vector<Control*> shownUnderMouse, hiddenUnderMouse; // among the children
 
@@ -185,12 +208,12 @@ public:
     void SetColor(const Color& value) override { picture.color = value; }
     void SetSize(Vec2 size) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    bool SetTexture(const char* file);
+    bool SetTextureAndResize(const char* file);
+    void Resize(Vec2 size); // and its texture, as its stretch says
     Picture picture;
     Stretch stretch = STRETCH_NOT_SET;
     Vec2 textureSize;
-
-private:
-    void Resize(Vec2 size);
 };
 
 class Label : public Control {
@@ -202,6 +225,7 @@ public:
     // The size stays 0 until fonts are ported.
     void Layout() override;
     void SetText(const char* value);
+    void SetColorByName(const char* name);
     std::string text, font, fontStyle;
     ColorSet colors;
     short wrapWidth = -1, truncateWidth = -1, leadingOffset = 0;
@@ -240,6 +264,7 @@ public:
     void SetSize(Vec2 size) override;
     // The state moves the texture, as when the mouse is over a button.
     void SetState(unsigned int state);
+    void SetTextureOffset(Vec2 offset);
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Vec2 partPosition[PARTS], partSize[PARTS], partStart[PARTS], partEnd[PARTS];
     // Of the whole texture
@@ -276,8 +301,10 @@ public:
     // A mouse button went up somewhere after this one was pressed.
     virtual void OnMouseUp(unsigned int message);
     virtual void Click(Event event);
+    void SetText(const char* value);
     // They get the button's two numbers.
     std::function<void(int, int)> handlers[EVENTS];
+    ScriptFunction scripts[EVENTS]; // these also get the button and where it was clicked
     int void1 = 0, void2 = 0;
     unsigned int state = 0;
     Vec2 clickPlace; // where the mouse was on the button at the last click
@@ -298,6 +325,8 @@ public:
     void SetSize(Vec2 size) override;
     void SetState(unsigned int value) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    bool SetTexture(const char* file);
+    void SetTextureOffset(Vec2 offset);
     Vec2 textureOffset, stateOffset;
     Picture picture;
 };
@@ -323,6 +352,7 @@ public:
     void Load(const Node& node, Context* context) override;
     void Layout() override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
+    void SetPercent(float part); // from 0 to 1
     Box foreground, background;
     Color foregroundColor{0, 1, 0, 1}, backgroundColor{0, 0, 0, 1};
     int direction = TO_RIGHT;
@@ -336,7 +366,10 @@ public:
     void Layout() override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     Picture picture, shadow;
-    Vec2 pictureOffset, shadowOffset; // how full the bar is moves these; setting that isn't ported
+    void SetPercent(float part); // from 0 to 1
+    void SetShadowPercent(float part);
+    float percent = 1, shadowPercent = 1;
+    Vec2 pictureOffset, shadowOffset; // how full the bar is moves these
     Vec2 textureOffset;
     Color shadowColor{1, 1, 1, 0.5f};
     int direction = Bar::TO_RIGHT;
@@ -381,6 +414,7 @@ public:
     virtual void SetCheck(bool checked);
     void SetCheckAndTell(bool checked);
     std::function<void(bool, int, int)> checkHandler;
+    ScriptFunction checkScript;
     Picture check;
     Button button;
     TextButton text;
@@ -418,6 +452,7 @@ public:
     void Update(float seconds) override;
     void OnMouseUp(unsigned int message) override;
     std::function<void(float, int, int)> valueHandler;
+    ScriptFunction valueScript;
     // How much of the slider the shuttle takes up
     void SetShuttleRatio(float ratio);
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
@@ -440,7 +475,7 @@ public:
     void Layout() override;
     void UpdatePosition() override;
     void SetSize(Vec2 size) override;
-    void RegisterNames(Context& context) override;
+    void RegisterNames(NameTable& table) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
     // After a change of what is in it
@@ -463,17 +498,18 @@ public:
     ControlType GetType() const override { return TYPE_PULL_DOWN; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
-    void RegisterNames(Context& context) override;
+    void RegisterNames(NameTable& table) override;
     void SetDisabled(bool disabled) override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
     // Opens or closes the list.
     void Toggle();
     // Makes an entry from a template. The table gets the names of its controls. Null if there is no such template.
-    Control* BuildEntry(const char* name, Context& table);
+    Control* BuildEntry(const char* name, NameTable& table);
     // An entry was chosen. The numbers are its button's.
     void Choose(int void1, int void2);
     std::function<void(int, int)> selectionHandler;
+    ScriptFunction selectionScript;
     // After a change of the entries
     void CalculateInternals();
     std::unique_ptr<Control> button;
@@ -500,11 +536,30 @@ public:
     void Layout() override;
     void Draw(const DrawPass& pass, const Vec2& point, float alpha) const override;
     void Update(float seconds) override;
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
+    ~EditBox();
+    void SetText(const char* value);
+    void Clear();
+    // What is typed goes to the box that has the focus.
+    void TakeFocus();
+    void LoseFocus();
+    void OnMouseUp();
+    bool OnKey(int key);
+    bool OnChar(unsigned int character);
+    ScriptFunction textScript; // gets the text, the box and whether it is finished
+    int void1 = 0, void2 = 0;
     Label text;
     Box cursor, highlight;
     float cursorTime = 0; // since the cursor last came or went
     // -1 for no limit in characters
     int maxBytes = 512, maxLength = -1, focusStop = -1;
+
+private:
+    void Call(bool finished);
+    void Erase(size_t from, size_t to);
+    std::string m_saved;   // what Escape brings back
+    size_t m_cursor = 0;   // in bytes
+    Vec2 m_clickPoint;
 };
 
 class Animation : public Control {
@@ -575,8 +630,9 @@ public:
 };
 
 // A screen or a part of one, with an XML file and a script of its own. Its file is read when it is laid out.
-class Context : public Control {
+class Context : public Control, public NameTable {
 public:
+    ~Context() override;
     ControlType GetType() const override { return TYPE_LUA; }
     void Load(const Node& node, Context* context) override;
     void Layout() override;
@@ -585,15 +641,30 @@ public:
     // Without its extension. Reads it at once.
     void SetFile(const char* file);
     // The first control with a name keeps it.
-    void Register(const char* name, Control* control);
+    void Register(const char* name, Control* control) override;
     // A name, or a path such as "MainMenu/MainStack".
-    Control* LookUpControl(const char* path) const;
+    Control* LookUpControl(const char* path) const override;
     bool FindStyle(const char* name, Node* style) const;
     void FindColorSet(const char* name, ColorSet* set) const;
     std::string file, font, fontStyle;
     ColorSet colors;
 
+    bool PassInput(unsigned int message, int wide, int extra, const Vec2& point) override;
+    void Update(float seconds) override;
+    // Makes a control from one of the file's templates, in the parent or in this. The table gets its names.
+    Control* BuildInstance(const char* name, NameTable& table, Control* parent = nullptr, int place = -1);
+    Context* LoadNewContext(const char* file);
+    // Ends its script and what is in it, and reads both files again.
+    void Reload();
+    // Reads it if it still waits.
+    void LoadDeferred();
+    void TellHidden(bool hidden);
+    // Of its script
+    ScriptFunction updateScript, shutdownScript, startScript, inputScript, hideScript;
+
 private:
+    void Shut();
+    void RunScript();
     bool LoadFile();
     void ReadAttributes(const Node& root);
     XmlDocument_004fed30 m_document;
@@ -602,6 +673,7 @@ private:
     std::map<std::string, Node> m_templates;
     std::map<std::string, ColorSet> m_colorSets;
     std::map<std::string, Control*> m_names;
+    lua_State* m_thread = nullptr;
 };
 
 // The screen with the tip that is beside the mouse. Its script calls RegisterBasicControls; until then there are no tips.
@@ -614,7 +686,7 @@ public:
     void AddType(const std::string& name, Control* tip);
     void RemoveType(const std::string& name);
     // Gives the table the names of the controls in a kind of tip.
-    void GetTypeControls(const std::string& name, Context& table) const;
+    void GetTypeControls(const std::string& name, NameTable& table) const;
     void SetToolTipType(const std::string& name);
     void SetToolTipString(const char* text);
     // What the mouse is over. The first one counts, until Follow or null.
@@ -735,6 +807,8 @@ public:
     Manager(int width, int height, const Database::Connection* rules, void (*log)(const char* text));
     ~Manager();
     Manager(const Manager&) = delete;
+    // Screens read after this run their scripts. It must outlive the interface.
+    LuaHost* scripts = nullptr;
     static Manager& Get();
 
     // Null for elements that aren't controls. The control belongs to the caller.
@@ -746,7 +820,7 @@ public:
     void ReadColor(const std::string& text, Color* color) const;
     bool FindColorSet(const std::string& name, ColorSet* set) const;
     const Texture* LoadTexture(const char* file);
-    // Puts a screen on top and shows it.
+    // Shows a screen. It is drawn before the others, and gets input before them.
     void AddScreen(Context* screen);
     void Log(const std::string& text) const;
 
@@ -770,6 +844,9 @@ public:
     // One frame: closed modals go away, then animations move on.
     void Update(float seconds);
 
+    // Puts everything that is shown into the queue, and what is in the world into queue.world, if there is one.
+    void Draw(int target, DrawQueue& queue, InterfaceFrame* frame) const;
+
     // Takes a message of the window, with Windows' numbers. True if the interface used it.
     bool HandleMessage(unsigned int message, int wide, int extra);
     // Tells the buttons that wait for it that a mouse button went up. The message is Windows'.
@@ -787,6 +864,28 @@ public:
     void DropClosedModals();
     const std::vector<Control*>& GetModals() const { return m_modals; }
     const std::vector<Control*>& GetClosedModals() const { return m_closedModals; }
+
+    // One popup is shown at a time, over the screens: the first in the queue, which has the highest priority.
+    struct Popup { Control* control; unsigned int priority; };
+    void QueuePopup(Control* control, unsigned int priority);
+    void DequeuePopup(Control* control);
+    // All popups and modals
+    void PopAllInterrupts();
+    Control* GetShownPopup() const { return m_shownPopup; }
+    const std::vector<Popup>& GetPopups() const { return m_popups; }
+    // A screen, or a context in one, by the name of its file
+    Context* GetNamedContext(const char* name, unsigned int number) const;
+    Context* GetVisibleNamedContext(const char* name) const;
+    unsigned int CountNamedContexts(const char* name) const;
+    int SetCursor(int type); // gives the last one
+    int GetCursor() const { return m_cursor; }
+    bool hotLoad = false; // a screen was read again in this frame
+    // Asks the window for a message with the mouse's place, as what is under it may have changed.
+    std::function<void()> mouseHandler;
+
+    // Null takes the focus away.
+    void SetFocus(EditBox* box);
+    EditBox* GetFocus() const { return m_focus; }
     void RemoveEntered(const Control* control);
     // The control is going away.
     void Forget(const Control* control);
@@ -820,6 +919,8 @@ private:
     bool Drag(unsigned int message, int extra);
     bool PassMessage(unsigned int message, int wide, int extra);
     void UpdateEntered();
+    bool TypeInto(EditBox& box, unsigned int message, int wide);
+    void ShowFirstPopup();
     bool FindAtlasColor(const std::string& name, Color* color) const;
 
     int m_width, m_height;
@@ -828,8 +929,13 @@ private:
     std::vector<Context*> m_screens;
     std::vector<Control*> m_followers;
     std::vector<Control*> m_modals, m_closedModals;
+    EditBox* m_focus = nullptr;
     std::vector<ButtonBase*> m_awaitingMouseUp;
     std::vector<unsigned int> m_releases; // not sent yet
+    std::vector<Popup> m_popups;
+    Control* m_shownPopup = nullptr;
+    int m_cursor = 0;
+    float m_mouseTime = 0;
     bool m_pressed = false, m_dragging = false; // outside the controls
     Vec2 m_pressPlace;
     // By the interface that brings them, the last one first, then by kind

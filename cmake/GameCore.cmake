@@ -97,7 +97,8 @@ if(TARGET civ5_engine)
     overrides/gamecore/engine_script_system.cpp
     overrides/gamecore/engine_interface.cpp
     overrides/gamecore/game_starter.cpp overrides/gamecore/game_view.cpp overrides/gamecore/turn_state.cpp
-    overrides/gamecore/game_saver.cpp overrides/gamecore/hall_of_fame.cpp overrides/gamecore/save_header.cpp overrides/gamecore/save_stream.cpp)
+    overrides/gamecore/game_saver.cpp overrides/gamecore/hall_of_fame.cpp overrides/gamecore/save_header.cpp overrides/gamecore/save_stream.cpp
+    overrides/gamecore/app_start.cpp overrides/gamecore/lua_options.cpp overrides/gamecore/lua_pregame.cpp overrides/gamecore/lua_ui.cpp)
   set_target_properties(civ5_game PROPERTIES CXX_STANDARD 14)
   target_link_libraries(civ5_game PUBLIC civ5_gamecore zlib INTERFACE $<LINK_ONLY:civ5_engine>)
   foreach(test gamecore_start gamecore_game gamecore_turns gamecore_saves)
@@ -111,6 +112,27 @@ if(TARGET civ5_engine)
       set_target_properties(${test} PROPERTIES SUFFIX .wasm)
     endif()
   endforeach()
+
+  # The game's window: a program on x64, and what game.html runs in the browser
+  if(WASI)
+    add_executable(civ5 platform/web/main.cpp)
+    set_target_properties(civ5 PROPERTIES SUFFIX .wasm)
+    target_link_options(civ5 PRIVATE -mexec-model=reactor)
+  else()
+    add_executable(civ5 platform/win64/main.cpp platform/win64/window.cpp)
+    target_link_libraries(civ5 PRIVATE dwmapi dxgi winmm)
+    target_compile_definitions(civ5 PRIVATE
+      "CIV5_GAME=\"${CIV5_GAME_DIR}\"" "CIV5_DATABASES=\"${PROJECT_BINARY_DIR}/databases\"")
+  endif()
+  target_link_libraries(civ5 PRIVATE $<LINK_ONLY:civ5_game> civ5_engine)
+  add_executable(window tests/window.cpp)
+  target_link_libraries(window PRIVATE $<LINK_ONLY:civ5_game> civ5_engine)
+  if(WASI)
+    set_target_properties(window PROPERTIES SUFFIX .wasm)
+  else()
+    target_sources(window PRIVATE platform/win64/window.cpp)
+    target_link_libraries(window PRIVATE dwmapi dxgi winmm)
+  endif()
 endif()
 
 # These need the installed game.
@@ -123,6 +145,13 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
     add_test(NAME ${test} COMMAND ${test} "${CIV5_GAME_DIR}" "${databases}")
     set_tests_properties(${test} PROPERTIES FIXTURES_REQUIRED databases)
   endforeach()
+  # The window's program brings the databases up to date, which would disturb the others.
+  set(window_databases "${PROJECT_BINARY_DIR}/window_test")
+  add_test(NAME window_databases COMMAND ${CMAKE_COMMAND} "-DFROM=${databases}" "-DTO=${window_databases}"
+    -P "${PROJECT_SOURCE_DIR}/cmake/CopyDatabases.cmake")
+  set_tests_properties(window_databases PROPERTIES FIXTURES_REQUIRED databases FIXTURES_SETUP window_databases)
+  add_test(NAME window COMMAND window "${CIV5_GAME_DIR}" "${window_databases}")
+  set_tests_properties(window PROPERTIES FIXTURES_REQUIRED window_databases)
   add_test(NAME fonts COMMAND fonts "${CIV5_GAME_DIR}")
   add_test(NAME map_files COMMAND map_files "${PROJECT_BINARY_DIR}/saved.Civ5Map"
     "${CIV5_GAME_DIR}/Assets" "${CIV5_GAME_DIR}/Tutorials")

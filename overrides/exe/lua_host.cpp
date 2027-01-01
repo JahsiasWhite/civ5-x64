@@ -299,6 +299,23 @@ lua_State* LuaHost::CreateThread(const char* name)
     return thread;
 }
 
+// The start of 0067a690. Left out: Profiler, and what a running game adds (GameEvents and GameCore).
+lua_State* LuaHost::CreateInterfaceThread(const char* name)
+{
+    lua_State* thread = NewLuaThread(m_state);
+    if (!thread)
+        return nullptr;
+    lua_pushstring(thread, name);
+    lua_setglobal(thread, "StateName");
+    CallProtected_0086ac00(m_state, OpenInterfaceThread_007781b0, thread);
+    GiveLuaEvents_0076e410(m_state, thread);
+    RegisterDatabaseLibs_006e41d0(m_state, thread);
+    RegisterLuaLib_0077cb70(m_state, thread, "Locale", RegisterLocaleLib_00731960);
+    GiveModding_0076ae30(m_state, thread);
+    GiveInterfaceLibs(m_state, thread);
+    return thread;
+}
+
 void LuaHost::DestroyThread(lua_State* thread)
 {
     DestroyLuaThread(m_state, thread);

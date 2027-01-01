@@ -1,6 +1,7 @@
 // What controls do with the mouse and the keyboard. Messages have Windows' numbers.
-#include "Engine/Interface.h"
+#include "interface_lua.h"
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 
 namespace Engine {
@@ -9,13 +10,14 @@ namespace UI {
 static Vec2 operator+(Vec2 a, Vec2 b) { return Vec2(a.x + b.x, a.y + b.y); }
 
 enum Message : unsigned int {
-    SET_FOCUS = 7, KEY_DOWN_MESSAGE = 0x100, KEY_UP = 0x101, SYSTEM_KEY_DOWN = 0x104, SYSTEM_KEY_UP = 0x105, LAST_KEY = 0x109,
+    SET_FOCUS = 7, KEY_DOWN_MESSAGE = 0x100, KEY_UP = 0x101, CHARACTER = 0x102, SYSTEM_KEY_DOWN = 0x104, SYSTEM_KEY_UP = 0x105, LAST_KEY = 0x109,
     MOUSE_MOVE = 0x200, LEFT_DOWN = 0x201, LEFT_UP = 0x202, RIGHT_UP = 0x205, LAST_BUTTON = 0x209, WHEEL = 0x20a,
     LEFT_AGAIN = 0x203, RIGHT_DOWN = 0x204, RIGHT_AGAIN = 0x206, MIDDLE_DOWN = 0x207, MIDDLE_UP = 0x208, MIDDLE_AGAIN = 0x209,
     LAST_MOUSE = 0x20e,
     POINTER_MOVE = 0x245, POINTER_DOWN = 0x246, POINTER_UP = 0x247,
 };
-static const int KEY_SHIFT = 0x10, KEY_CONTROL = 0x11, KEY_ALT = 0x12, KEY_ESCAPE = 0x1b, KEY_LEFT = 0x25, KEY_DOWN = 0x28;
+static const int KEY_SHIFT = 0x10, KEY_CONTROL = 0x11, KEY_ALT = 0x12, KEY_ESCAPE = 0x1b, KEY_LEFT = 0x25, KEY_DOWN = 0x28,
+    KEY_BACKSPACE = 8, KEY_TAB = 9, KEY_RETURN = 0xd, KEY_FIRST_MOVE = 0x21, KEY_END = 0x23, KEY_HOME = 0x24, KEY_RIGHT = 0x27, KEY_DELETE = 0x2e;
 static const unsigned int HELD_BUTTONS = 0x13; // left, right and middle
 
 // f_00695150
@@ -46,6 +48,209 @@ bool Control::DispatchInput(unsigned int message, int wide, int extra, const Vec
         manager.tips->SetTarget(this);
     }
     return false;
+}
+
+// 006a00b0
+bool EditBox::PassInput(unsigned int message, int wide, int extra, const Vec2& point)
+{
+    if (!(flags & (EDIT_FOCUSED | FLAG_DISABLED)) && (message == LEFT_DOWN || message == POINTER_DOWN) && Contains(point)) {
+        m_clickPoint = point;
+        TakeFocus();
+        return true;
+    }
+    return Control::PassInput(message, wide, extra, point);
+}
+
+EditBox::~EditBox()
+{
+    if (flags & EDIT_FOCUSED && Manager::Exists())
+        Manager::Get().SetFocus(nullptr);
+}
+
+// 006a1dc0
+void EditBox::Call(bool finished)
+{
+    const std::string value = text.text;
+    CallScript(textScript, 0, value.c_str(), static_cast<Control*>(this), finished);
+}
+
+// 006a0370
+void EditBox::Clear()
+{
+    m_cursor = 0;
+    text.SetText(nullptr);
+    flags &= ~EDIT_SHOWS_HIGHLIGHT;
+}
+
+// 006a0b10. The places of the cursor and the text aren't known, as labels don't measure their text yet.
+void EditBox::SetText(const char* value)
+{
+    if (!value || !*value) {
+        Clear();
+        return;
+    }
+    text.SetText(std::string(value).substr(0, 512).c_str());
+    if (flags & EDIT_SHOWS_HIGHLIGHT)
+        m_cursor = text.text.size();
+}
+
+// 006a08c0
+void EditBox::TakeFocus()
+{
+    Manager::Get().SetFocus(this);
+    if (flags & EDIT_ALWAYS) {
+        m_saved = text.text;
+        flags |= EDIT_SHOWS_HIGHLIGHT;
+        m_cursor = text.text.size();
+    }
+    flags |= EDIT_FOCUSED | EDIT_SHOWS_CURSOR;
+}
+
+// 006a28c0
+void EditBox::LoseFocus()
+{
+    flags &= ~(EDIT_FOCUSED | EDIT_SHOWS_CURSOR);
+    cursorTime = 0;
+    if (flags & EDIT_ALWAYS) {
+        flags &= ~EDIT_SHOWS_HIGHLIGHT;
+        Call(false);
+    }
+}
+
+// 006a2810
+void EditBox::OnMouseUp()
+{
+    if (Contains(m_clickPoint))
+        return;
+    if (flags & EDIT_ALWAYS) {
+        m_saved = text.text;
+        Call(true);
+    }
+    Manager::Get().SetFocus(nullptr);
+}
+
+void EditBox::Erase(size_t from, size_t to)
+{
+    std::string value = text.text;
+    value.erase(from, to - from);
+    text.SetText(value.c_str());
+}
+
+static size_t CharacterBefore(const std::string& text, size_t place)
+{
+    do
+        --place;
+    while (place > 0 && ((unsigned char)text[place] & 0xc0) == 0x80);
+    return place;
+}
+static size_t CharacterAfter(const std::string& text, size_t place)
+{
+    const unsigned char first = (unsigned char)text[place];
+    return std::min(text.size(), place + (first < 0xc0 || first > 0xf4 ? 1 : first < 0xe0 ? 2 : first < 0xf0 ? 3 : 4));
+}
+
+// 006a2940
+bool EditBox::OnKey(int key)
+{
+    const size_t length = text.text.size();
+    m_cursor = std::min(m_cursor, length);
+    size_t place = m_cursor;
+    if (key == KEY_LEFT && place > 0)
+        place = CharacterBefore(text.text, place);
+    else if (key == KEY_RIGHT && place < length)
+        place = CharacterAfter(text.text, place);
+    else if (key == KEY_END)
+        place = length;
+    else if (key == KEY_HOME)
+        place = 0;
+    if (place != m_cursor) {
+        m_cursor = place;
+        flags |= EDIT_SHOWS_CURSOR;
+        cursorTime = 0;
+    }
+    if (key == KEY_DELETE) {
+        if (flags & EDIT_SHOWS_HIGHLIGHT)
+            Clear();
+        if (m_cursor < text.text.size()) {
+            Erase(m_cursor, CharacterAfter(text.text, m_cursor));
+            if (flags & EDIT_CALLS_ON_CHAR)
+                Call(false);
+        }
+    }
+    flags &= ~EDIT_SHOWS_HIGHLIGHT;
+    return true;
+}
+
+// 006a2cb0
+bool EditBox::OnChar(unsigned int character)
+{
+    if (character == KEY_TAB && focusStop >= 0)
+        return false;
+    if (flags & EDIT_SHOWS_HIGHLIGHT)
+        Clear();
+    m_cursor = std::min(m_cursor, text.text.size());
+    if (character == KEY_ESCAPE) {
+        if (flags & EDIT_ALWAYS) {
+            text.SetText(m_saved.c_str());
+            flags &= ~EDIT_SHOWS_HIGHLIGHT;
+            Manager::Get().SetFocus(nullptr);
+        } else if (text.text.empty()) {
+            Manager::Get().SetFocus(nullptr);
+        } else {
+            Clear();
+            if (flags & EDIT_CALLS_ON_CHAR)
+                Call(false);
+        }
+        return true;
+    }
+    if (character == KEY_RETURN) {
+        Call(true);
+        if (flags & EDIT_ALWAYS)
+            m_saved = text.text;
+        if (!(flags & EDIT_KEEPS_FOCUS))
+            Manager::Get().SetFocus(nullptr);
+        return true;
+    }
+    if (character == KEY_BACKSPACE) {
+        if (m_cursor > 0) {
+            const size_t start = CharacterBefore(text.text, m_cursor);
+            Erase(start, m_cursor);
+            m_cursor = start;
+            if (flags & EDIT_CALLS_ON_CHAR)
+                Call(false);
+        }
+        return true;
+    }
+    if (character < ' ')
+        return true;
+    unsigned int count = 0; // 006a0ce0
+    for (size_t place = 0; place < text.text.size(); place = CharacterAfter(text.text, place))
+        ++count;
+    const signed char low = (signed char)character;
+    if (count >= (unsigned int)maxLength || (flags & EDIT_NUMBERS && (low < '0' || low > '9')))
+        return true;
+    unsigned int value = character & 0xffff;
+    if (value >= 0xd800 && value < 0xe000)
+        value = 0xfffd;
+    std::string bytes;
+    if (value < 0x80) {
+        bytes = (char)value;
+    } else {
+        if (value < 0x800) {
+            bytes = (char)(0xc0 | value >> 6);
+        } else {
+            bytes = (char)(0xe0 | value >> 12);
+            bytes += (char)(0x80 | (value >> 6 & 0x3f));
+        }
+        bytes += (char)(0x80 | (value & 0x3f));
+    }
+    std::string changed = text.text;
+    changed.insert(m_cursor, bytes);
+    text.SetText(changed.c_str());
+    if (flags & EDIT_CALLS_ON_CHAR)
+        Call(false);
+    m_cursor += bytes.size();
+    return true;
 }
 
 // f_00699110
@@ -121,11 +326,15 @@ bool Stack::PassInput(unsigned int message, int wide, int extra, const Vec2& poi
     return false;
 }
 
-// f_00694880, without the scripts
+// f_00694880. Either of them can take the button away.
 void ButtonBase::Tell(Event event)
 {
-    if (handlers[event])
-        handlers[event](void1, void2);
+    const ScriptFunction script = scripts[event];
+    const int number1 = void1, number2 = void2;
+    const Vec2 place = clickPlace;
+    if (const std::function<void(int, int)> handler = handlers[event])
+        handler(number1, number2);
+    CallScript(script, 0, number1, number2, (Control*)this, place.x, place.y);
 }
 
 // f_00694c70. The original also asks for the click's sound.
@@ -275,6 +484,7 @@ void CheckBox::SetCheckAndTell(bool checked)
     SetCheck(checked);
     if (checkHandler)
         checkHandler(checked, void1, void2);
+    CallScript(checkScript, 0, checked, void1, void2, (Control*)this);
 }
 
 // f_006b01c0. One that is checked stays so.
@@ -311,6 +521,7 @@ void Slider::SetValueAndTell(float wanted)
     SetValue(wanted);
     if (valueHandler)
         valueHandler(value, void1, void2);
+    CallScript(valueScript, 0, value, void1, void2);
 }
 
 // Part of 006b6270
@@ -447,11 +658,12 @@ void PullDown::Toggle()
         Manager::Get().PopModal(this);
 }
 
-// 006aeea0, without the script
+// 006aeea0
 void PullDown::Choose(int void1, int void2)
 {
     if (selectionHandler)
         selectionHandler(void1, void2);
+    CallScript(selectionScript, 0, void1, void2, (Control*)this);
     Toggle();
 }
 
@@ -488,7 +700,7 @@ bool PullDown::PassInput(unsigned int message, int wide, int extra, const Vec2& 
     return Control::PassInput(message, wide, extra, point);
 }
 
-// f_00683a30, without the scripts
+// f_00683a30
 void Manager::PushModal(Control* control, bool sharesInput)
 {
     if (!control)
@@ -496,9 +708,11 @@ void Manager::PushModal(Control* control, bool sharesInput)
     control->flags |= FLAG_MODAL | FLAG_ONLY_UNDER_MOUSE;
     control->flags = sharesInput ? control->flags | FLAG_SHARES_INPUT : control->flags & ~FLAG_SHARES_INPUT;
     m_modals.push_back(control);
+    if (control->GetType() == TYPE_LUA)
+        static_cast<Context*>(control)->TellHidden(false);
 }
 
-// f_00683a30, without the scripts
+// f_00683ab0
 void Manager::PopModal(Control* control)
 {
     if (std::find(m_closedModals.begin(), m_closedModals.end(), control) != m_closedModals.end())
@@ -506,21 +720,188 @@ void Manager::PopModal(Control* control)
     if (m_modals.size() > m_closedModals.size()) {
         m_closedModals.push_back(control);
         control->flags &= ~(FLAG_MODAL | FLAG_ONLY_UNDER_MOUSE);
+        if (control->GetType() == TYPE_LUA)
+            static_cast<Context*>(control)->TellHidden(true);
     }
 }
 
-// f_00681d00. The original also has the window send where the mouse is every 0.4 seconds, and updates the popup.
+// 00683860
+void Manager::QueuePopup(Control* control, unsigned int priority)
+{
+    enum { AT_FRONT = 9999, LOWEST = 10000 };
+    if (!control)
+        return;
+    if (priority == LOWEST)
+        priority = 0;
+    size_t old = m_popups.size(), place = m_popups.size();
+    if (priority == AT_FRONT) {
+        for (size_t i = 0; i < m_popups.size() && old == m_popups.size(); ++i) {
+            if (m_popups[i].control == control)
+                old = i;
+        }
+        place = 0;
+        priority = m_popups.empty() ? 0 : m_popups[0].priority;
+    } else {
+        for (size_t i = 0; i < m_popups.size(); ++i) {
+            if (place == m_popups.size() && priority >= m_popups[i].priority)
+                place = i;
+            if (m_popups[i].control != control)
+                continue;
+            Log("Redundant popup\n");
+            if (m_popups[i].priority > priority) {
+                Log("---- lower priority, aborting\n");
+                return;
+            }
+            Log("---- Higher priority, replacing\n");
+            old = i;
+            break;
+        }
+    }
+    const bool replaces = old < m_popups.size();
+    control->flags |= FLAG_POPUP;
+    m_popups.insert(m_popups.begin() + place, {control, priority});
+    if (replaces) // the new one comes first
+        m_popups.erase(m_popups.begin() + old + 1);
+    if (place != 0)
+        return;
+    if (Control* const last = m_shownPopup) {
+        last->flags &= ~FLAG_ONLY_UNDER_MOUSE;
+        last->SetHidden(true);
+    }
+    ShowFirstPopup();
+}
+
+// Scripts that it tells can change the queue.
+void Manager::ShowFirstPopup()
+{
+    m_shownPopup = m_popups.empty() ? nullptr : m_popups[0].control;
+    if (Control* const first = m_shownPopup) {
+        first->flags |= FLAG_ONLY_UNDER_MOUSE;
+        first->SetHidden(false);
+    }
+}
+
+// f_00681fc0
+void Manager::DequeuePopup(Control* control)
+{
+    if (!control)
+        return;
+    const auto find = [&] { return std::find_if(m_popups.begin(), m_popups.end(), [control](const Popup& popup) { return popup.control == control; }); };
+    if (find() != m_popups.end()) {
+        control->flags &= ~FLAG_POPUP;
+        if (m_shownPopup == control)
+            m_shownPopup = nullptr;
+        control->flags &= ~FLAG_ONLY_UNDER_MOUSE;
+        control->SetHidden(true);
+        const auto found = find();
+        if (found != m_popups.end())
+            m_popups.erase(found);
+    }
+    if (!m_shownPopup)
+        ShowFirstPopup();
+}
+
+// f_00683bc0
+void Manager::PopAllInterrupts()
+{
+    for (size_t i = entered.size(); i-- > 0;) {
+        if (i < entered.size())
+            entered[i]->MouseLeave();
+    }
+    entered.clear();
+    m_modals.clear();
+    m_closedModals.clear();
+    if (Control* const shown = m_shownPopup) {
+        shown->flags &= ~FLAG_ONLY_UNDER_MOUSE;
+        shown->SetHidden(true);
+    }
+    m_shownPopup = nullptr;
+    m_popups.clear();
+}
+
+static std::string FileName(const std::string& path)
+{
+    const size_t slash = path.find_last_of("/\\");
+    return slash == std::string::npos ? path : path.substr(slash + 1);
+}
+
+// f_0067e2b0
+static Context* FindNamedContext(Control* control, const std::string& name, unsigned int* number)
+{
+    if (control->GetType() == TYPE_LUA) {
+        Context* const context = static_cast<Context*>(control);
+        const std::string file = FileName(context->file);
+        const bool same = file.size() == name.size()
+            && std::equal(file.begin(), file.end(), name.begin(), [](unsigned char a, unsigned char b) { return std::tolower(a) == std::tolower(b); });
+        if (same && (*number)-- == 0)
+            return context;
+    }
+    for (Control* child : control->children) {
+        if (Context* const found = FindNamedContext(child, name, number))
+            return found;
+    }
+    return nullptr;
+}
+
+// f_0067e5d0
+Context* Manager::GetNamedContext(const char* name, unsigned int number) const
+{
+    const std::string wanted = FileName(name ? name : "");
+    for (Context* screen : m_screens) {
+        if (Context* const found = FindNamedContext(screen, wanted, &number))
+            return found;
+    }
+    return nullptr;
+}
+
+// f_0067fcb0
+Context* Manager::GetVisibleNamedContext(const char* name) const
+{
+    for (unsigned int i = 0;; ++i) {
+        Context* const found = GetNamedContext(name, i);
+        if (!found || !(found->flags & FLAG_HIDDEN))
+            return found;
+    }
+}
+
+// 0067e530
+unsigned int Manager::CountNamedContexts(const char* name) const
+{
+    unsigned int count = 0;
+    while (GetNamedContext(name, count))
+        ++count;
+    return count;
+}
+
+// f_00686250, without the pictures
+int Manager::SetCursor(int type)
+{
+    const int old = m_cursor;
+    m_cursor = type;
+    return old;
+}
+
+// f_00681d00
 void Manager::Update(float seconds)
 {
+    hotLoad = false;
     SendReleases();
     DropClosedModals();
     for (size_t i = 0; i < m_modals.size(); ++i)
         m_modals[i]->Update(seconds);
+    if (m_shownPopup)
+        m_shownPopup->Update(seconds);
     for (size_t i = 0; i < m_screens.size(); ++i) {
         if (!(m_screens[i]->flags & FLAG_HIDDEN))
             m_screens[i]->Update(seconds);
     }
     tips->Update(seconds);
+    m_mouseTime += seconds;
+    if (m_mouseTime >= 0.4) {
+        m_mouseTime = 0;
+        if (mouseHandler)
+            mouseHandler();
+    }
 }
 
 // f_006950a0, f_00695220
@@ -536,7 +917,54 @@ void Manager::StopAwaitingMouseUp(const Control* button)
     m_awaitingMouseUp.erase(std::remove(m_awaitingMouseUp.begin(), m_awaitingMouseUp.end(), button), m_awaitingMouseUp.end());
 }
 
-// 00686ab0. Left out: the control with the focus, popups, and handlers that go before the controls.
+// 0067cbe0
+void Manager::SetFocus(EditBox* box)
+{
+    if (m_focus)
+        m_focus->LoseFocus();
+    m_focus = box;
+}
+
+// 0069a1a0: the next box with a FocusStop after this one, or before it
+static void FindFocusStop(const Control& parent, int stop, bool back, EditBox** found)
+{
+    for (Control* const child : parent.children) {
+        EditBox* const box = child->flags & (FLAG_HIDDEN | FLAG_DISABLED) ? nullptr : dynamic_cast<EditBox*>(child);
+        if (!box || box->focusStop < 0)
+            continue;
+        const int other = box->focusStop;
+        if (back ? other < stop && (!*found || other > (*found)->focusStop) : other > stop && (!*found || other < (*found)->focusStop))
+            *found = box;
+    }
+    for (const Control* const child : parent.children)
+        FindFocusStop(*child, stop, back, found);
+}
+
+// Part of 00686ab0
+bool Manager::TypeInto(EditBox& box, unsigned int message, int wide)
+{
+    if (message == CHARACTER)
+        return box.OnChar((unsigned int)wide);
+    if (message != KEY_DOWN_MESSAGE)
+        return true;
+    if (wide >= KEY_FIRST_MOVE && wide <= KEY_DELETE)
+        return box.OnKey(wide);
+    if (wide == KEY_TAB && box.focusStop >= 0 && box.context) {
+        const bool back = heldKeys & HELD_SHIFT;
+        EditBox* next = nullptr;
+        FindFocusStop(*box.context, box.focusStop, back, &next);
+        if (!next)
+            FindFocusStop(*box.context, back ? 0x7fffffff : -1, back, &next); // 0069a270
+        if (next) {
+            box.LoseFocus();
+            m_focus = next;
+            next->TakeFocus();
+        }
+    }
+    return true;
+}
+
+// 00686ab0. Left out: handlers that go before the controls, and input methods for other alphabets.
 bool Manager::HandleMessage(unsigned int message, int wide, int extra)
 {
     if (message == SET_FOCUS) {
@@ -561,7 +989,13 @@ bool Manager::HandleMessage(unsigned int message, int wide, int extra)
     else if (message == KEY_UP || message == SYSTEM_KEY_UP)
         heldKeys &= ~held;
 
-    const bool taken = PassMessage(message, wide, extra);
+    const bool typing = m_focus && !isMouse;
+    // The controls get Return and Escape too.
+    if (typing && !(message == KEY_DOWN_MESSAGE && (wide == KEY_RETURN || wide == KEY_ESCAPE)))
+        return TypeInto(*m_focus, message, wide);
+    if (message == LEFT_UP && m_focus)
+        m_focus->OnMouseUp();
+    const bool taken = PassMessage(message, wide, extra) || typing;
     if (!taken && message == LEFT_DOWN) {
         m_pressed = true;
         m_pressPlace = mouse;
@@ -611,7 +1045,7 @@ bool Manager::Drag(unsigned int message, int extra)
     return true;
 }
 
-// Part of 00686ab0: to the modal on top, then to the screens
+// Part of 00686ab0: to the modal on top, the popup, then the screens
 bool Manager::PassMessage(unsigned int message, int wide, int extra)
 {
     if (!m_modals.empty() && m_modals.back()->flags & FLAG_MODAL) {
@@ -620,6 +1054,8 @@ bool Manager::PassMessage(unsigned int message, int wide, int extra)
         if (taken || !(top->flags & FLAG_SHARES_INPUT))
             return taken;
     }
+    if (m_shownPopup && m_shownPopup->PassInput(message, wide, extra, Vec2()))
+        return true;
     for (size_t i = 0; i < m_screens.size(); ++i) {
         if (!(m_screens[i]->flags & FLAG_HIDDEN) && m_screens[i]->PassInput(message, wide, extra, Vec2()))
             return true;
@@ -681,9 +1117,14 @@ void Manager::Forget(const Control* control)
 {
     for (std::vector<Control*>* const list : {&entered, &hovered, &m_modals, &m_closedModals})
         list->erase(std::remove(list->begin(), list->end(), control), list->end());
+    m_popups.erase(std::remove_if(m_popups.begin(), m_popups.end(), [control](const Popup& popup) { return popup.control == control; }), m_popups.end());
+    if (m_shownPopup == control)
+        m_shownPopup = nullptr;
     if (tips)
         tips->Forget(control);
     StopAwaitingMouseUp(control);
+    if (m_focus == control)
+        m_focus = nullptr;
     m_screens.erase(std::remove(m_screens.begin(), m_screens.end(), control), m_screens.end());
 }
 

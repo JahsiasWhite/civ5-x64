@@ -280,6 +280,39 @@ static void PrintQueue(const DrawQueue& queue, size_t constants, size_t entries)
     }
 }
 
+static void PrintCamera(const char* name, const CameraConstants& camera)
+{
+    Print("%s", name);
+    PrintFloats(camera.screen, 48);
+    // Microsoft's library differs in the last bits.
+    for (const Vec3& axis : {camera.right, camera.up})
+        Print(" %.2f %.2f %.2f", axis.x + 1e-5, axis.y + 1e-5, axis.z + 1e-5);
+    PrintFloats(&camera.pixel, 1);
+    Print("\n");
+}
+
+static void PrintFrame(const Manager& manager, DrawQueue& queue)
+{
+    InterfaceFrame frame;
+    const size_t constants = queue.constants.bytes.size(), entries = queue.entries.size();
+    const size_t worldConstants = queue.world ? queue.world->constants.bytes.size() : 0, worldEntries = queue.world ? queue.world->entries.size() : 0;
+    manager.Draw(7, queue, &frame);
+    Print("present\n");
+    PrintCamera("pictures", frame.pictures);
+    PrintCamera("text", frame.text);
+    PrintCamera("grids", frame.grids);
+    Print("lines");
+    PrintFloats(frame.lines, 16);
+    Print("\n");
+    for (const InterfaceFrame::Batch& batch : frame.batches)
+        Print("batch %d on %d as %d %d %g from %d to %d\n", batch.queue == &queue, batch.target, batch.unknown40, batch.unknown44, batch.unknown70, (int)batch.first, (int)batch.end);
+    PrintQueue(queue, constants, entries);
+    if (queue.world) {
+        Print("in the world\n");
+        PrintQueue(*queue.world, worldConstants, worldEntries);
+    }
+}
+
 static std::vector<Control*> s_controls;
 
 static void GetParts(Control* control, Control* parts[3])
@@ -404,6 +437,7 @@ static bool RunTips(Manager& manager, const std::string& what)
 }
 
 static std::vector<Context*> s_screens;
+static std::vector<Control*> s_inTips;
 
 static void PrintMouse(const Manager& manager)
 {
@@ -693,6 +727,13 @@ int main(int argc, char** argv)
             manager.AddScreen(screen);
             screen->SetHidden(ReadInt() != 0);
             s_screens.push_back(screen);
+        } else if (what == "intips") {
+            s_inTips.push_back(controls[ReadInt()]);
+            manager.tips->AddChild(s_inTips.back());
+        } else if (what == "present") {
+            queue.world = ReadInt() ? &worldQueue : nullptr;
+            PrintFrame(manager, queue);
+            queue.world = &worldQueue;
         } else if (what == "message") {
             const unsigned int message = ReadFlags();
             const int wide = ReadInt(), x = ReadInt(), y = ReadInt();
@@ -719,6 +760,9 @@ int main(int argc, char** argv)
             for (Context* const screen : s_screens)
                 delete screen;
             s_screens.clear();
+            for (Control* const control : s_inTips)
+                manager.tips->RemoveChild(control);
+            s_inTips.clear();
             controls.clear();
         } else {
             const int number = ReadInt();

@@ -203,13 +203,24 @@ decomp_sources(engine_sources exe
   006e3b80 006e3e40 006e3f70 006e40e0 006e41d0
   # The name of a map script
   004d66f0 004d67a0
+  # Path
+  004d68b0 007713a0 007713f0 00771440 00771490 00771660
   # Drawing
   0082ee30
+  # The interface's enums
+  00779f50
   # Locale
   00762500 00762770 00762810 00762890 00762930 00762d30 00762dc0 00762ed0 00762fe0 00763180 00763260 00763780
 )
+# The texts of the enums: their names in that file have them.
+file(STRINGS decomp/modules/exe/src/auto/f_00779f50.cpp enum_texts REGEX "^extern const char g_str_")
+list(TRANSFORM enum_texts REPLACE "^(extern const char g_str_(.+)_[0-9a-f]+\\[\\]).*$" "\\1 = \"\\2\"|")
+string(REPLACE ";" "" enum_texts "${enum_texts}")
+string(REPLACE "|" ";\n" enum_texts "${enum_texts}")
+file(CONFIGURE OUTPUT "${PROJECT_BINARY_DIR}/interface_enum_texts.cpp" CONTENT "${enum_texts}" @ONLY)
 file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
-add_library(civ5_engine STATIC ${engine_sources} ${engine_port} "${package_key}")
+add_library(civ5_engine STATIC ${engine_sources} ${engine_port} "${package_key}"
+  "${PROJECT_BINARY_DIR}/interface_enum_texts.cpp")
 target_link_libraries(civ5_engine PUBLIC civ5_loc civ5_files)
 if(NOT WASI)
   target_link_libraries(civ5_engine PUBLIC shlwapi)
@@ -259,6 +270,8 @@ add_test(NAME control_input COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/control_input.txt" "${PROJECT_SOURCE_DIR}/tests/control_input_expected.txt")
 add_test(NAME window_messages COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/window_messages.txt" "${PROJECT_SOURCE_DIR}/tests/window_messages_expected.txt")
+add_test(NAME interface_frame COMMAND control_drawing
+  "${PROJECT_SOURCE_DIR}/tests/interface_frame.txt" "${PROJECT_SOURCE_DIR}/tests/interface_frame_expected.txt")
 else()
   message(STATUS "Civ V not found: skipping the engine and the tests that need the game. Set CIV5_GAME_DIR to build them.")
 endif()

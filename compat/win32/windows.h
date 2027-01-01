@@ -480,6 +480,23 @@ inline BOOL SystemTimeToFileTime(const SYSTEMTIME* time, FILETIME* file)
     file->dwHighDateTime = static_cast<DWORD>(ticks >> 32);
     return TRUE;
 }
+inline BOOL FileTimeToSystemTime(const FILETIME* file, SYSTEMTIME* time)
+{
+    const ULONGLONG ticks = (ULONGLONG)file->dwHighDateTime << 32 | file->dwLowDateTime;
+    const time_t seconds = (time_t)(ticks / 10000000) - 11644473600LL;
+    tm parts;
+    if (!gmtime_r(&seconds, &parts))
+        return FALSE;
+    time->wYear = (WORD)(parts.tm_year + 1900);
+    time->wMonth = (WORD)(parts.tm_mon + 1);
+    time->wDayOfWeek = (WORD)parts.tm_wday;
+    time->wDay = (WORD)parts.tm_mday;
+    time->wHour = (WORD)parts.tm_hour;
+    time->wMinute = (WORD)parts.tm_min;
+    time->wSecond = (WORD)parts.tm_sec;
+    time->wMilliseconds = (WORD)(ticks / 10000 % 1000);
+    return TRUE;
+}
 inline BOOL SystemTimeToTzSpecificLocalTime(const void*, SYSTEMTIME*, SYSTEMTIME*) { return FALSE; }
 inline int GetDateFormatW(DWORD, DWORD, const SYSTEMTIME*, LPCWSTR, LPWSTR, int) { return 0; }
 inline int GetTimeFormatW(DWORD, DWORD, const SYSTEMTIME*, LPCWSTR, LPWSTR, int) { return 0; }

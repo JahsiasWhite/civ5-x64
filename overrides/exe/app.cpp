@@ -1,0 +1,172 @@
+#include "interface_events.h"
+#include "Engine/App.h"
+#include "Engine/Packages.h"
+#include "Database/BinaryIO.h"
+#include "sqlite3.h"
+#include <windows.h>
+#include <unistd.h>
+
+namespace Localization {
+bool Initialize(const wchar_t* icuData, Database::Connection& database, const char* languageTable, const char* language, bool localizedText);
+bool ShutdownDictionary();
+}
+
+namespace Engine {
+
+enum Message : unsigned int {
+    CLOSE = 0x10, END_SESSION = 0x16, KEY_DOWN_MESSAGE = 0x100, KEY_UP = 0x101, SYSTEM_KEY_DOWN = 0x104, START_COMPOSITION = 0x10d,
+};
+enum { KEY_PRINT_SCREEN = 0x2c, KEY_F4 = 0x73 };
+
+static void (*s_log)(const char* text);
+static void LogError(const char* text, int level)
+{
+    if (level >= 2)
+        s_log(text);
+}
+
+// Parts of f_0049e690, f_00492b60 and 004d3cc0. The rules are the saved ones with all packages, where the original makes them again.
+bool App::Open(const std::string& game, const std::string& databases, int width, int height, void (*log)(const char* text))
+{
+    s_log = log;
+    const std::string user = databases + "/user/";
+    m_rules.reset(new Database::Connection(":memory:", 0x8006));
+    if (chdir(game.c_str()) != 0 || !Database::BinaryIO((databases + "/Civ5DebugDatabase.db").c_str()).Load(*m_rules)) {
+        log("The rules can't be read.");
+        return false;
+    }
+    m_rules->SetLogger(NewLogger(LogError));
+    OpenGameFiles(false, false);
+    OpenPackages(true);
+
+    for (const char* folder : {"", "cache", "MODS", "ModUserData"})
+        CreateDirectoryW(Wide((user + folder).c_str()).c_str(), nullptr);
+    m_mods.reset(new Mods);
+    m_mods->database.rules = m_rules.get();
+    m_mods->switchedOff = {"CBE91AF606834326BC7758BB489E509F"}; // the tablet interface
+    m_mods->userMaps = user + "Maps";
+    SetActivePackages(m_mods->GetUsualPackages());
+    m_mods->AssumeUsual();
+    const std::string icu = game + "/Locale/icudt44l.dat";
+    {
+        // This also loads ICU's data. The texts that are used are attached to the rules.
+        Database::Connection texts((databases + "/Localization-Merged.db").c_str(), SQLITE_OPEN_READONLY);
+        const bool started = Localization::Initialize(Wide(icu.c_str()).c_str(), texts, "Languages", "en_US", true);
+        Localization::ShutdownDictionary();
+        if (!started) {
+            log("The texts can't be read.");
+            return false;
+        }
+    }
+    if (!AttachTexts(*m_rules, databases, "en_US", LogError)) {
+        log("The texts can't be added to the rules.");
+        return false;
+    }
+    if (!m_mods->Start(Wide((user + "cache").c_str()), Wide((user + "MODS").c_str()), Wide((user + "ModUserData").c_str()), LogError)) {
+        log("The mods can't be read.");
+        return false;
+    }
+
+    ScreenState& state = GetScreenState();
+    state.legalShown = state.exit = false;
+    state.height = height;
+    m_lua.reset(new LuaHost(*m_rules, log));
+    m_lua->SetMods(m_mods.get());
+    m_coreStarted = m_gameCore.start({m_rules.get(), &m_mods->database.connection, m_lua.get(), user, settings});
+    if (!m_coreStarted) {
+        log("The gameplay DLL didn't start.");
+        return false;
+    }
+
+    m_interface.reset(new UI::Manager(width, height, m_rules.get(), log));
+    m_interface->scripts = m_lua.get();
+    m_interface->smallInterface = smallInterface;
+    m_interface->autoSmallInterface = autoSmallInterface;
+    m_interface->SetScreenSize(width, height);
+    m_interface->mouseHandler = [this] { // 0x200 is a move of the mouse
+        m_interface->HandleMessage(0x200, (int)m_interface->mouseButtons, (int)m_interface->mouse.y << 16 | ((int)m_interface->mouse.x & 0xffff));
+    };
+    m_front = new UI::Context;
+    m_front->SetFile("Assets/UI/FrontEnd/FrontEnd");
+    m_interface->AddScreen(m_front);
+    state.legalShown = true;
+    return m_front->LookUpControl("MainMenu") != nullptr;
+}
+
+App::~App()
+{
+    m_interface.reset();
+    ForgetEvents();
+    m_lua.reset();
+    if (m_coreStarted) {
+        m_gameCore.stop();
+        // The gameplay DLL's static objects use the rules until the program ends.
+        m_rules.release();
+    }
+}
+
+void App::SetSize(int width, int height)
+{
+    GetScreenState().height = height;
+    m_interface->SetScreenSize(width, height);
+}
+
+// f_0049d0d0, f_0049c160
+bool App::HandleMessage(unsigned int message, int wide, int extra)
+{
+    if (message == CLOSE || (message == SYSTEM_KEY_DOWN && wide == KEY_F4)) {
+        if (m_interface)
+            SendEvent("UserRequestClose");
+        else
+            m_finished = true;
+        return true;
+    }
+    if (!m_interface)
+        return false;
+    if (message == KEY_UP && wide == KEY_PRINT_SCREEN)
+        return true;
+    // The start of f_00687920
+    if (message == START_COMPOSITION || m_interface->HandleMessage(message, wide, extra))
+        return true;
+    if ((message == KEY_DOWN_MESSAGE && wide == KEY_F4 && m_interface->heldKeys & UI::Manager::HELD_ALT) || (message == END_SESSION && wide == 1)) {
+        m_finished = true;
+        return true;
+    }
+    return false;
+}
+
+const UI::Control* App::GetTopScreen() const
+{
+    const auto& modals = m_interface->GetModals();
+    return modals.empty() ? m_interface->GetShownPopup() : modals.back();
+}
+
+std::string App::GetScreenName() const
+{
+    const UI::Control* const screen = GetTopScreen();
+    const UI::Context* const context = dynamic_cast<const UI::Context*>(screen);
+    if (!context)
+        return screen ? screen->name : "";
+    return context->file.substr(context->file.find_last_of('/') + 1);
+}
+
+// Parts of 0049f600
+bool App::Update(unsigned int now)
+{
+    if (!m_started)
+        m_last = now;
+    m_started = true;
+    const unsigned int passed = now < m_last ? now : now - m_last;
+    m_last = now;
+    if (m_interface) {
+        m_interface->Update((float)passed * 0.001f);
+        DispatchEvents_004958b0();
+        const std::string screen = GetScreenName();
+        if (screen != m_screen && screenHandler)
+            screenHandler(screen);
+        m_screen = screen;
+    }
+    return !m_finished && !GetScreenState().exit;
+}
+
+}
