@@ -1,4 +1,4 @@
-// Opens the main menu, clicks its screens open and plays two games. On x64 the messages go through a real window that isn't shown, and
+// Opens the main menu, clicks its screens open and plays two games, one of which is saved and loaded. On x64 the messages go through a real window that isn't shown, and
 // each screen is drawn.
 // usage: window <game folder> <databases folder> [<folder for pictures of the screens>]
 #include "Engine/App.h"
@@ -57,6 +57,7 @@ static bool SavePicture(const std::string& file, const std::vector<unsigned char
 #endif
 
 int OpenUI_00760d50(lua_State* L);
+namespace Saves { bool SaveReplay(); }
 
 // How many files a call of the UI library lists, or -1
 static int CountFiles(const char* call)
@@ -368,7 +369,76 @@ static const char* const s_player = R"(
         if not hidden[SystemUpdateUIType.BulkHideUI] or not hidden[SystemUpdateUIType.BulkShowUI] then error("the interface isn't hidden and shown") end
         return shown
     end
+
+    local function find(files, name)
+        for _, file in ipairs(files) do
+            if file:find(name, 1, true) then return file end
+        end
+        error("no file " .. name)
+    end
+    local function checkNeeds(packages, mods)
+        if #packages == 0 or #mods ~= 0 then error("wrong packages or mods") end
+        for _, package in ipairs(packages) do
+            if not package.DescriptionKey:match("^TXT_KEY_%x+_DESCRIPTION$") or not Locale.HasTextKey(package.DescriptionKey) then
+                error("no description of " .. package.Title)
+            end
+        end
+    end
+    local function saved()
+        local files = {}
+        UI.SaveFileList(files, GameTypes.GAME_SINGLE_PLAYER, false, false)
+        return files
+    end
+    function CheckSave()
+        local file = find(saved(), "window test.Civ5Save")
+        if PreGame.GetFileHeader(file).TurnNumber ~= Game.GetGameTurn() then error("wrong turn") end
+        if Modding.CanLoadSavedGame(file) ~= 0 then error("the save can't be loaded") end
+        if Modding.CanLoadSavedGame("nothing") ~= 1 then error("a missing save") end
+        checkNeeds(Modding.GetSavedGameRequirements(file))
+        if UI.CopyLastAutoSave("window copy") ~= false then error("the copy") end
+        find(saved(), "window copy.Civ5Save")
+        UI.SaveGame("")
+        return 1
+    end
+    function CheckReplay()
+        local file = find(UI.GetReplayFiles(), Players[Game.GetActivePlayer()]:GetName() .. "_")
+        local header = UI.GetReplayFileHeader(file)
+        if header.TurnNumber ~= Game.GetGameTurn() or #header.ActivatedMods ~= 0
+            or GameInfo.Civilizations[header.PlayerCivilization].ID ~= PreGame.GetCivilization() then error("wrong header") end
+        if Modding.CanLoadReplay(file) ~= 0 then error("the replay can't be loaded") end
+        checkNeeds(Modding.GetReplayRequirements(file))
+        if type(UI.GetReplayInfo(file)) ~= "table" then error("no replay") end
+        if UI.GetReplayFileHeader("nothing") or UI.GetReplayInfo("nothing") then error("a missing replay") end
+        return 1
+    end
+    function LoadOther()
+        local file = find(saved(), "window other.Civ5Save")
+        if Modding.CanLoadSavedGame(file) ~= 2 then error("a package that isn't there") end
+        Events.PlayerChoseToLoadGame(file)
+        return 1
+    end
+    function SaveMap() return UI.SaveMap("window test") and 1 or 0 end
 )";
+
+// A copy of the save that needs a package nobody has. The package's ID, version and the length of its name come before the name.
+static bool WriteOtherSave(const std::string& folder)
+{
+    std::ifstream in(folder + "window test.Civ5Save", std::ios::binary);
+    std::string data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const size_t name = data.find("Expansion - Brave New World");
+    if (name == std::string::npos || name < 24)
+        return false;
+    data[name - 24] ^= 1;
+    return (bool)(std::ofstream(folder + "window other.Civ5Save", std::ios::binary) << data);
+}
+
+// Removes what this test saved.
+static void RemoveSaves(const std::string& user)
+{
+    for (const char* file : {"Saves/single/window test.Civ5Save", "Saves/single/window copy.Civ5Save",
+        "Saves/single/window other.Civ5Save", "Maps/window test.Civ5Map"})
+        std::remove((user + file).c_str());
+}
 
 int main(int argc, char** argv)
 {
@@ -444,8 +514,7 @@ int main(int argc, char** argv)
     };
     const auto getName = [&] { return app.GetScreenName(); };
     // Clicks the middle of a control.
-    const auto clickIn = [&](const Engine::UI::Context* screen, const char* name) {
-        const Engine::UI::Control* const button = screen ? screen->LookUpControl(name) : nullptr;
+    const auto clickControl = [&](const Engine::UI::Control* button) {
         if (!button)
             return false;
         float x = button->size.x / 2, y = button->size.y / 2;
@@ -474,6 +543,9 @@ int main(int argc, char** argv)
         return true;
     };
     // In the screen that is shown
+    const auto clickIn = [&](const Engine::UI::Context* screen, const char* name) {
+        return clickControl(screen ? screen->LookUpControl(name) : nullptr);
+    };
     const auto click = [&](const char* name) { return clickIn(dynamic_cast<const Engine::UI::Context*>(app.GetTopScreen()), name); };
 
     const auto type = [&](const char* text) {
@@ -537,40 +609,70 @@ int main(int argc, char** argv)
         send(0x101, key, 0);
         step();
     };
-    for (int game = 0; game < 2; ++game) {
-        if (!click("SinglePlayerButton") || !click("GameSetupButton") || !click("StartButton"))
-            return Fail("start a game: the screen is " + getName());
-        for (int i = 0; i < 50 && Engine::GetScreenState().gameState != 9; ++i)
+    lua_State* player = nullptr;
+    const auto ask = [&](const char* function) {
+        lua_getglobal(player, function);
+        const bool failed = lua_pcall(player, 0, 1, 0) != 0;
+        if (failed)
+            std::printf("%s: %s\n", function, lua_tostring(player, -1));
+        const int answer = failed ? -1 : (int)lua_tointeger(player, -1);
+        lua_settop(player, 0);
+        return answer;
+    };
+    // Waits until a game is loaded, and gives it the player's script.
+    const auto enter = [&] {
+        for (int i = 0; i < 50 && (Engine::GetScreenState().gameState != 9 || !app.GetGameScreen()); ++i)
             step();
         if (Engine::GetScreenState().gameState != 9 || !app.GetGameScreen())
-            return Fail("load a game");
+            return false;
         press(0x0d); // the loading screen's button
-        lua_State* const player = app.GetInterface()->scripts->CreateInterfaceThread("Player");
-        if (luaL_dostring(player, s_player))
-            return Fail(std::string("read the player's script: ") + lua_tostring(player, -1));
-        const auto ask = [&](const char* function) {
-            lua_getglobal(player, function);
-            const bool failed = lua_pcall(player, 0, 1, 0) != 0;
-            if (failed)
-                std::printf("%s: %s\n", function, lua_tostring(player, -1));
-            const int answer = failed ? -1 : (int)lua_tointeger(player, -1);
-            lua_settop(player, 0);
-            return answer;
-        };
+        player = app.GetInterface()->scripts->CreateInterfaceThread("Player");
+        if (luaL_dostring(player, s_player) == 0)
+            return true;
+        std::printf("The player's script: %s\n", lua_tostring(player, -1));
+        return false;
+    };
+    const auto play = [&](int wanted) {
         const int first = ask("GetTurn");
-        const int wanted = game == 0 ? 4 : 1;
         int turn = first;
         for (int i = 0; i < 1000 && turn >= first && turn < first + wanted; ++i) {
             if (ask("IsBusy") == 1 || !getName().empty())
                 press(0x1b); // closes a popup, or leaves a leader
             else if (ask("Play") == 1 && !clickIn(app.GetGameScreen(), "WorldView/ActionInfoPanel/EndTurnButton"))
-                return Fail("find the End Turn button");
+                return false;
             step();
             turn = ask("GetTurn");
         }
-        if (first < 0 || turn != first + wanted)
-            return Fail("play: turn " + std::to_string(first) + " became " + std::to_string(turn) + ", waiting for "
-                + std::to_string(ask("GetBlocking")) + ", busy " + std::to_string(ask("IsBusy")) + ", with the screen " + getName());
+        if (first >= 0 && turn == first + wanted)
+            return true;
+        std::printf("Turn %d became %d, waiting for %d, busy %d, with the screen %s\n", first, turn, ask("GetBlocking"), ask("IsBusy"),
+            getName().c_str());
+        return false;
+    };
+    const auto openMenu = [&] {
+        for (int i = 0; i < 10 && getName() != "GameMenu"; ++i)
+            press(0x1b);
+        return getName() == "GameMenu";
+    };
+    // Loads the first save in the list, which is the only one.
+    const auto load = [&] {
+        if (getName() != "LoadMenu")
+            return false;
+        const auto* const screen = dynamic_cast<const Engine::UI::Context*>(app.GetTopScreen());
+        const Engine::UI::Control* entry = screen->LookUpControl("LoadFileButtonStack");
+        while (entry && !dynamic_cast<const Engine::UI::ButtonBase*>(entry))
+            entry = entry->children.empty() ? nullptr : entry->children[0];
+        return clickControl(entry) && click("StartButton") && enter();
+    };
+    const std::string user = std::string(argv[2]) + "/user/";
+    RemoveSaves(user);
+    for (int game = 0; game < 2; ++game) {
+        if (!click("SinglePlayerButton") || !click("GameSetupButton") || !click("StartButton"))
+            return Fail("start a game: the screen is " + getName());
+        if (!enter())
+            return Fail("load a game");
+        if (!play(game == 0 ? 4 : 1))
+            return Fail("play");
         if (ask("CountCities") < 1)
             return Fail("found a city");
         if (ask("StartUICheck") != 1)
@@ -588,9 +690,48 @@ int main(int argc, char** argv)
             press(0x1b);
         if (!getName().empty())
             return Fail("leave a leader: the screen is " + getName());
-        app.GetInterface()->scripts->DestroyThread(player);
-        for (int i = 0; i < 10 && getName() != "GameMenu"; ++i)
+        if (game == 0) {
+            // Save, go on, and load that in place of the running game.
+            const int turn = ask("GetTurn");
+            if (!openMenu() || !click("SaveGameButton") || getName() != "SaveMenu")
+                return Fail("open the save menu: the screen is " + getName());
+            press(0x23); // to the end of the name that is there
+            type(std::string(40, '\b').c_str());
+            type("window test");
+            if (!click("SaveButton") || getName() != "GameMenu" || ask("CheckSave") != 1)
+                return Fail("save the game: the screen is " + getName());
+            std::remove((user + "Saves/single/window copy.Civ5Save").c_str());
+            if (!WriteOtherSave(user + "Saves/single/") || ask("LoadOther") != 1)
+                return Fail("check a save with another package");
+            step();
+            if (ask("GetTurn") != turn || Engine::GetScreenState().gameState != 9 || getName() != "GameMenu")
+                return Fail("refuse a save with another package");
+            std::remove((user + "Saves/single/window other.Civ5Save").c_str());
+            if (!Saves::SaveReplay() || ask("CheckReplay") != 1)
+                return Fail("read a replay");
+            if (ask("SaveMap") != 1 || !std::ifstream(user + "Maps/window test.Civ5Map"))
+                return Fail("save the map");
             press(0x1b);
+            Engine::GetScreenState().queuePopup("InGame/GameMenu/SaveMenu", 0x38);
+            step();
+            if (getName() != "SaveMenu" || !click("BackButton"))
+                return Fail("open the save menu without the game's: the screen is " + getName());
+            if (!play(1))
+                return Fail("play after saving");
+            app.GetInterface()->scripts->DestroyThread(player);
+            if (!openMenu() || !click("LoadGameButton") || !load() || ask("GetTurn") != turn || !play(1))
+                return Fail("load over the running game: the screen is " + getName());
+            app.GetInterface()->scripts->DestroyThread(player);
+            if (!openMenu() || !click("MainMenuButton") || !click("Yes"))
+                return Fail("leave the loaded game: the screen is " + getName());
+            for (int i = 0; i < 10 && getName() != "MainMenu"; ++i)
+                step();
+            if (!click("SinglePlayerButton") || !click("LoadGameButton") || !load() || ask("GetTurn") != turn || !play(1))
+                return Fail("load a game from the main menu: the screen is " + getName());
+            RemoveSaves(user);
+        }
+        app.GetInterface()->scripts->DestroyThread(player);
+        openMenu();
         if (!click("MainMenuButton") || !click("Yes"))
             return Fail("leave the game: the screen is " + getName());
         for (int i = 0; i < 10 && getName() != "MainMenu"; ++i)

@@ -37,3 +37,7 @@ void WriteSaveHeader(FDataStream& stream, const SaveHeader& header);
 void WriteReplayHeader(FDataStream& stream);
 // False if it isn't a saved game.
 bool ReadSaveHeader(FDataStream& stream, SaveHeader& header);
+// False if it isn't a replay.
+bool ReadReplayHeader(FDataStream& stream, SaveHeader& header);
+// Whether the packages and the mods that a save was made with are the active ones
+bool HasActivePackages(const SaveHeader& header);

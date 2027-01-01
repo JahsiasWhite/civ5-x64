@@ -204,5 +204,6 @@ int OpenUI_00760d50(lua_State* L)
         lua_setfield(L, -2, function->name);
     }
     AddGameUI(L);
+    AddSavesUI(L);
     return 1;
 }

@@ -5,6 +5,7 @@
 #include "game_core.h"
 #include "save_header.h"
 #include "../include/Engine/Packages.h"
+#include <algorithm>
 
 static const char g_magic[] = "CIV5";
 static const GUID g_oldDLL = { 0x478f7a6e, 0x9126, 0x4a1c, { 0x8e, 0xcd, 0x7b, 0x97, 0x1e, 0x99, 0xa2, 0xb1 } }; // 009a6df4
@@ -44,6 +45,31 @@ static void AddPackage(std::vector<SavedPackage>& packages, const std::string& i
     }
 }
 
+// The active packages, and the mods that saves depend on
+static void AddActive(SaveHeader& header)
+{
+    for (const std::string& id : Engine::GetActivePackages())
+        AddPackage(header.packages, id);
+
+    if (const Database::Connection* database = GetGameCoreOwner().m_pModsDatabase) {
+        Database::Results mods, names;
+        if (database->Execute(mods, "select Mods.ModID, Mods.Version from mods inner join ModProperties on "
+                "Mods.ModID = ModProperties.ModID and Mods.Version = ModProperties.Version where Mods.Activated = 1 and "
+                "ModProperties.Name = \"AffectsSavedGames\" and ModProperties.Value = \"1\"")
+            && database->Execute(names, "SELECT Value from ModProperties where Name = 'Name' and ModID = ? and Version = ? LIMIT 1")) {
+            while (mods.Step()) {
+                SavedMod mod = { mods.GetText(0), "", mods.GetInt(1) };
+                names.Bind(1, mod.id.c_str());
+                names.Bind(2, mod.version);
+                if (names.Step())
+                    mod.name = names.GetText(0);
+                names.Reset();
+                header.mods.push_back(mod);
+            }
+        }
+    }
+}
+
 void FillSaveHeader(SaveHeader& header)
 {
     ICvGameContext1* context = DllGetGameContext();
@@ -75,26 +101,7 @@ void FillSaveHeader(SaveHeader& header)
         header.worldSize = find("SELECT Type from Worlds where ID = ? LIMIT 1", pregame->worldSize());
     }
     header.mapScript = pregame->mapScriptName();
-    for (const std::string& id : Engine::GetActivePackages())
-        AddPackage(header.packages, id);
-
-    if (const Database::Connection* database = owner.m_pModsDatabase) {
-        Database::Results mods, names;
-        if (database->Execute(mods, "select Mods.ModID, Mods.Version from mods inner join ModProperties on "
-                "Mods.ModID = ModProperties.ModID and Mods.Version = ModProperties.Version where Mods.Activated = 1 and "
-                "ModProperties.Name = \"AffectsSavedGames\" and ModProperties.Value = \"1\"")
-            && database->Execute(names, "SELECT Value from ModProperties where Name = 'Name' and ModID = ? and Version = ? LIMIT 1")) {
-            while (mods.Step()) {
-                SavedMod mod = { mods.GetText(0), "", mods.GetInt(1) };
-                names.Bind(1, mod.id.c_str());
-                names.Bind(2, mod.version);
-                if (names.Step())
-                    mod.name = names.GetText(0);
-                names.Reset();
-                header.mods.push_back(mod);
-            }
-        }
-    }
+    AddActive(header);
 
     header.civilizationName = pregame->civilizationDescription(player);
     header.leaderName = pregame->leaderName(player);
@@ -144,16 +151,83 @@ void WriteReplayHeader(FDataStream& stream)
     WriteStart(stream, header, 1, !pregame->isNetworkMultiplayerGame());
 }
 
-// 007992e0
-bool ReadSaveHeader(FDataStream& stream, SaveHeader& header)
+static bool ReadMagic(FDataStream& stream)
 {
-    header = SaveHeader();
     for (int i = 0; i < 4; ++i) {
         char letter = 0;
         stream >> letter;
         if (letter != g_magic[i])
             return false;
     }
+    return true;
+}
+static void ReadPackages(FDataStream& stream, std::vector<SavedPackage>& packages)
+{
+    unsigned int count = 0;
+    stream >> count;
+    for (unsigned int i = 0; i < count; ++i) {
+        SavedPackage package;
+        Read(stream, package.id);
+        stream >> package.version >> package.name;
+        packages.push_back(package);
+    }
+}
+static void ReadMods(FDataStream& stream, std::vector<SavedMod>& mods)
+{
+    unsigned int count = 0;
+    stream >> count;
+    for (unsigned int i = 0; i < count; ++i) {
+        SavedMod mod;
+        stream >> mod.id >> mod.version >> mod.name;
+        mods.push_back(mod);
+    }
+}
+
+// f_00796f20
+bool ReadReplayHeader(FDataStream& stream, SaveHeader& header)
+{
+    header = SaveHeader();
+    if (!ReadMagic(stream))
+        return false;
+    char single = 0;
+    stream >> header.fileVersion >> header.appVersion >> header.appBuild >> header.turn >> single;
+    header.gameType = single == 0;
+    stream >> header.civilization >> header.handicap >> header.startEra >> header.currentEra >> header.gameSpeed >> header.worldSize
+        >> header.mapScript;
+    ReadPackages(stream, header.packages);
+    ReadMods(stream, header.mods);
+    stream >> header.civilizationName >> header.leaderName >> header.playerColor;
+    return true;
+}
+
+bool HasActivePackages(const SaveHeader& header)
+{
+    // 007b58f0 adds packages to those of saves from older versions (007b10f0).
+    const int version = atoi(header.appVersion.c_str());
+    if (version > 0 && version <= 0x401df)
+        return false;
+    SaveHeader active = SaveHeader();
+    AddActive(active);
+    if (header.packages.size() != active.packages.size() || header.mods.size() != active.mods.size())
+        return false;
+    for (const SavedPackage& package : header.packages) {
+        if (std::none_of(active.packages.begin(), active.packages.end(), [&](const SavedPackage& other) { return other.id == package.id; }))
+            return false;
+    }
+    for (const SavedMod& mod : header.mods) {
+        if (std::none_of(active.mods.begin(), active.mods.end(),
+                [&](const SavedMod& other) { return other.id == mod.id && other.version == mod.version; }))
+            return false;
+    }
+    return true;
+}
+
+// 007992e0
+bool ReadSaveHeader(FDataStream& stream, SaveHeader& header)
+{
+    header = SaveHeader();
+    if (!ReadMagic(stream))
+        return false;
     stream >> header.fileVersion;
     if (header.fileVersion >= 6)
         stream >> header.appVersion >> header.appBuild;
@@ -166,24 +240,11 @@ bool ReadSaveHeader(FDataStream& stream, SaveHeader& header)
         stream >> header.currentEra;
     stream >> header.gameSpeed >> header.worldSize >> header.mapScript;
     if (header.fileVersion >= 4) {
-        unsigned int count = 0;
-        stream >> count;
-        for (unsigned int i = 0; i < count; ++i) {
-            SavedPackage package;
-            Read(stream, package.id);
-            stream >> package.version >> package.name;
-            header.packages.push_back(package);
-        }
+        ReadPackages(stream, header.packages);
         if (header.fileVersion == 4)
             AddPackage(header.packages, GuidText(g_babylon, false));
     }
-    unsigned int count = 0;
-    stream >> count;
-    for (unsigned int i = 0; i < count; ++i) {
-        SavedMod mod;
-        stream >> mod.id >> mod.version >> mod.name;
-        header.mods.push_back(mod);
-    }
+    ReadMods(stream, header.mods);
     if (header.fileVersion >= 2)
         stream >> header.civilizationName >> header.leaderName >> header.playerColor;
     if (header.fileVersion < 8) {

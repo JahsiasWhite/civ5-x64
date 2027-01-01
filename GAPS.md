@@ -31,6 +31,8 @@ Changed on purpose (Sticky Keys, `FrontEndPopup`, controls that go away, missing
 | `006bbaf0` | 2,121 | Drawing text; `006bf2a0` calls it |
 | `006bf2a0` | 3,591 | Drawing text |
 | `0066dc20` | 1,775 | `PlayerSummary`; only counted now |
+| `007b58f0` | 1,534 | Switching on the packages and mods that a save needs; such a save is refused now |
+| `007b5ef0` | 1,417 | The same for a replay (`ActivateModsAndDLCForReplay`) |
 | `007d79a0` | 1,724 | Preparing the network for a game; left out, as a single player game needs none |
 
 Scripts of a running game that stop because they ask for the map's drawing. Each stops at one line, and what follows it isn't set up:
@@ -63,7 +65,8 @@ Nothing.
 | `f_00494fd0`, `f_004b84f0` | Keeping the last game's settings. Reading them is ported | Leave to write the player's files |
 | `f_006cc660` | A civilization's own unit pictures | The pictures' file (`f_004fd350`) |
 | The ring of a `Meter` | Its value is kept, but it isn't drawn | Nothing |
-| `UI`'s saving, loading and deleting of games, replays and leaderboards | The save and load menus | Nothing; deleting needs leave to remove the player's files |
+| `UI`'s `DeleteSavedGame`, `DeleteReplayFile` | The save, load and replay menus | Leave to remove the player's files |
+| `UI`'s leaderboards, and saves in Steam's cloud | The Hall of Fame, the save and load menus | Steam |
 | `UI`'s `HighlightCanPlacePlots`, `CenterCamera`, `AddPopupText` | The map | The map |
 | `UI`'s `PauseSounds`, `IsSoundPaused` | Sound | Sound |
 | `UI`'s `UnlockAchievement` | Achievements | Steam |
@@ -133,7 +136,7 @@ The gameplay DLL's libraries (`fireworks`, `flua`, `util`, `world_builder_map`) 
 - The picture on screen. The web's was compared with x64's by hand in eight screens of the menus, not in a game
 - A new game and its turns with the same seeds
 - The screens of a running game, and `UI` and `Network` there
-- The port's saves and replays, opened in the original
+- The port's saves, replays and maps, opened in the original
 - Starting from a map file, with random settings or as a scenario; saves with mods
 - The choice of graphics options for a real card, next to the original. Its tests use made-up cards
 - Script functions listed under "Known differences" in `overrides/README.md`

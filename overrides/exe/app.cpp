@@ -132,7 +132,12 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
         if (m_state != STATE_MENU)
             m_gameCore.popupProcessed(values[0].number);
     });
+    OnEvent("PlayerChoseToLoadGame", [this](const std::vector<EventValue>& values) { m_save = values[0].text; });
     state.sendEvent = SendEvent;
+    state.queuePopup = [](const char* path, unsigned int priority) {
+        if (UI::Control* const control = UI::Manager::Get().LookUpControl(path))
+            UI::Manager::Get().QueuePopup(control, priority);
+    };
     OpenMenu();
     state.legalShown = true;
     return m_front->LookUpControl("MainMenu") != nullptr;
@@ -146,6 +151,7 @@ App::~App()
     if (m_loading && m_interface)
         CloseScreen(m_loading);
     GetScreenState().sendEvent = nullptr;
+    GetScreenState().queuePopup = nullptr;
     m_interface.reset();
     ForgetEvents();
     m_lua.reset();
@@ -172,6 +178,34 @@ void App::CloseScreen(UI::Context*& screen)
     screen = nullptr;
 }
 
+// f_004cecc0, f_004c9240
+void App::CloseGame()
+{
+    m_game->SetHidden(true);
+    CloseScreen(m_loading);
+    m_interface->PopAllInterrupts();
+    CloseScreen(m_leader); // f_004bb170
+    CloseScreen(m_game);
+}
+
+// 0066afb0 in f_0066adf0
+void App::LoadGame()
+{
+    std::string path;
+    path.swap(m_save);
+    if (m_state == STATE_LOADING || !m_gameCore.canLoad(path)) {
+        s_log(("The game wasn't loaded: " + path).c_str());
+        m_interface->SetCursor(0);
+        return;
+    }
+    if (m_state == STATE_GAME)
+        CloseGame();
+    if (m_gameCore.loadGame(path))
+        m_next = STATE_LOADING;
+    else if (m_state == STATE_GAME)
+        m_next = STATE_MENU;
+}
+
 void App::ChangeState(State next)
 {
     if (m_state == STATE_MENU) { // f_004b9b00
@@ -180,13 +214,11 @@ void App::ChangeState(State next)
     } else if (m_state == STATE_LOADING) { // f_004d2100
         m_interface->PopAllInterrupts();
         m_gameCore.selectFirst();
-    } else { // f_004cecc0, f_004c9240
-        m_game->SetHidden(true);
-        CloseScreen(m_loading);
-        m_interface->PopAllInterrupts();
-        CloseScreen(m_leader); // f_004bb170
-        CloseScreen(m_game);
-        m_gameCore.leaveGame();
+    } else {
+        if (m_game)
+            CloseGame();
+        if (next == STATE_MENU)
+            m_gameCore.leaveGame();
     }
     m_state = next;
     GetScreenState().gameState = next;
@@ -299,7 +331,10 @@ bool App::Update(unsigned int now)
         m_interface->Update((float)passed * 0.001f);
         DispatchEvents_004958b0();
         GetScreenState().heldKeys = (int)m_interface->heldKeys;
-        UpdateState((float)passed * 0.001f);
+        if (m_save.empty())
+            UpdateState((float)passed * 0.001f);
+        else
+            LoadGame();
         if (m_next != m_state)
             ChangeState(m_next);
         const std::string screen = GetScreenName();

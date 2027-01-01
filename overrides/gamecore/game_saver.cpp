@@ -17,6 +17,7 @@
 #include "save_header.h"
 #include "save_stream.h"
 #include "turn_state.h"
+#include "../include/Engine/LuaHost.h"
 #include "../include/Engine/Packages.h"
 #include <memory>
 
@@ -202,6 +203,56 @@ void Load(const std::wstring& path)
         NotPorted("Loading a setup without a game");
 }
 
+// 0075eb10
+void SaveNamed(const std::wstring& name)
+{
+    if (name.empty())
+        return;
+    const Ref<ICvPreGame1> pregame = PreGame();
+    Save(Folder(pregame->isHotSeatGame() ? L"Saves\\hotseat" : pregame->isNetworkMultiplayerGame() ? L"Saves\\multi"
+        : ModsHave("AffectsSavedGames") ? L"ModdedSaves\\single" : L"Saves\\single") + name + g_extension);
+}
+
+bool CanLoad(const std::wstring& path)
+{
+    FFileStream stream;
+    SaveHeader header;
+    if (!stream.Open(path.c_str(), FIFile::modeRead) || !ReadSaveHeader(stream, header))
+        return false;
+    if (header.gameType == GAME_NETWORK_MULTIPLAYER || !HasActivePackages(header)) {
+        MessageNotPorted("LoadNetworkGameOrOtherPackages");
+        return false;
+    }
+    return true;
+}
+
+// f_006c8560
+static void EmptyGame()
+{
+    ICvGameContext1* context = DllGetGameContext();
+    Game()->Uninit();
+    Own(context->GetMap())->Uninit();
+    for (int i = 0; i < MAX_PLAYERS; ++i)
+        Own(Game()->GetPlayer(static_cast<PlayerTypes>(i)))->Uninit();
+    for (int i = 0; i < MAX_TEAMS; ++i)
+        Own(context->GetTeam(static_cast<TeamTypes>(i)))->Uninit();
+    const Ref<ICvNetworkSyncronization1> changes = Own(context->GetNetworkSyncronizer());
+    changes->ClearPlotDeltas();
+    changes->ClearCityDeltas();
+    changes->ClearUnitDeltas();
+    changes->ClearPlayerDeltas();
+}
+
+// 0066afb0 in f_0066adf0, without 007b58f0, which switches packages and mods
+bool LoadOver(const std::wstring& path)
+{
+    if (IsInGameView())
+        LeaveGameView();
+    EmptyGame();
+    Load(path);
+    return PreGame()->gameStarted();
+}
+
 void QuickSave()
 {
     if (ModsHave("DisableQuickSave"))
@@ -258,6 +309,38 @@ static void Copy(const std::wstring& from, const std::wstring& to)
     const std::unique_ptr<FIFile> file(FFILESYSTEM.Create(to.c_str(), FIFile::modeWrite));
     file->Write(data, static_cast<uint>(size));
     delete[] data;
+}
+
+// f_0079bf00 and f_0079c100
+static std::wstring FindNewestSave(const std::wstring& folder)
+{
+    std::wstring newest;
+    FILETIME newestTime = {};
+    for (const std::wstring& file : FindFiles(folder, "*.Civ5Save")) {
+        WIN32_FILE_ATTRIBUTE_DATA data;
+        if (file.rfind(L'\\') != folder.length() - 1 || !GetFileAttributesExW(file.c_str(), GetFileExInfoStandard, &data))
+            continue;
+        if (newest.empty() || CompareFileTime(&data.ftLastWriteTime, &newestTime) == 1) {
+            newest = file;
+            newestTime = data.ftLastWriteTime;
+        }
+    }
+    return newest;
+}
+// 0075ec90
+void CopyLastAutoSave(const std::wstring& name)
+{
+    const Ref<ICvPreGame1> pregame = PreGame();
+    std::wstring from, to;
+    if (pregame->isNetworkMultiplayerGame()) {
+        from = FindNewestSave(Folder(L"Saves\\multi\\auto"));
+        to = Folder(L"Saves\\multi");
+    } else if (!pregame->isHotSeat()) {
+        from = FindNewestSave(Folder(ModsHave("AffectsSavedGames") ? L"ModdedSaves\\single\\auto" : L"Saves\\single\\auto"));
+        to = Folder(L"Saves\\single");
+    }
+    if (!from.empty())
+        Copy(from, to + name + g_extension);
 }
 
 // 006cbbf0 and 0079b010
@@ -338,15 +421,20 @@ bool SaveReplay()
     return true;
 }
 
-// 006c8c10, 006c8c60
+// f_006c8c10, f_006c8c60
+static void QueuePopup(const char* path, unsigned int priority)
+{
+    if (const auto queue = Engine::GetScreenState().queuePopup)
+        queue(path, priority);
+}
 void OpenSaveMenu()
 {
     if (!ModsHave("DisableSaveGameOption"))
-        MessageNotPorted("SaveMenu");
+        QueuePopup("InGame/GameMenu/SaveMenu", 0x38);
 }
 void OpenLoadMenu()
 {
     if (!ModsHave("DisableLoadGameOption"))
-        MessageNotPorted("LoadMenu");
+        QueuePopup("InGame/GameMenu/LoadMenu", 0x39);
 }
 }

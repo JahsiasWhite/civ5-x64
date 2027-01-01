@@ -82,13 +82,14 @@ Known differences:
   - Controls: text methods and `LocalizeAndSet…`, as text has no size yet.
   - Screens: `LoadNewContext`, `Reload` and `DoDeferredLoad`.
   - `PreGame`: `SetLoadFileName`, `GetFileHeader`, `ReadActiveSlotCountFromSaveGame`, `Reset`, `RandomizeMapSeed`, `SetDLCAllowed`.
+  - `Modding`: `CanLoadSavedGame`, `CanLoadReplay`, `GetSavedGameRequirements`, `GetReplayRequirements`.
   - `UI`: all but `CompareFileTime` and the functions that only give a setting.
   - `Network`, `Matchmaking`, `Steam` and `ContentManager`: what needs a network game, Steam or installed packages.
 - Scripts find nil for these methods: `SetTextureHandle`, `SetPlot`, `SetMapSize`, `ContextPtr`'s `DestroyChild`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`,
   `UIManager`'s for the strategic view's grid, fonts, printing and reloading, `OptionsManager.ResetTutorial`, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
 - `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
-- Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
-  loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
+- Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), deleting saves and replays,
+  hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
   In a game: `UI`'s functions listed in section 4 of `GAPS.md`.
 - The last game's settings are read from the player's `config.ini` and `cache/Civ5UserHistoryDatabase.db` (`f_00496cc0`, `f_004b94f0`), but not kept (`f_00494fd0`, `f_004b84f0`). An unknown victory type is skipped; the original writes outside its list. `LoadPreGameSettings` wasn't run against the original's code.
 - Steam, the network and sound are absent: their functions answer as the original does without them.
@@ -140,7 +141,7 @@ Known differences:
   `0044ce60`, `0067c630`, `00681580` (its end), `00674f90`, `00695240`, `0069a930`, `0067f980`, `00686ab0` (see above), `0069b350`, `006a8f90`, `006aaf10`, `006aeea0`, `006b4380`, `006b6270`, `006b6fd0`, `006b75c0`, `006bcc60`, `006c5730`
 - Switching mods leaves out what needs parts that aren't ported: loading graphics and sound (spoken languages too) again, the setup of a game, and `modding.log` (messages go to the program's log). The program is told when to close the game, load the interface and have the gameplay DLL read the rules.
 - The action `ExecuteScript` is only logged. Packed mods (`.civ5mod`) are noticed but not unpacked.
-- `Modding` has no functions for Steam's downloads, deleting mods, saves, replays, loading a game or `ActivateAllowedDLC`.
+- `Modding` has no functions for Steam's downloads, deleting mods, `ActivateModsAndDLCForReplay` or `ActivateAllowedDLC`.
 - Opening a mod's saved values for the first time from Lua crashes the original if the mod has `OnCreateModUserData` actions. Here they aren't run.
 - Scripts don't get `ArtInfo`, `FLua`, the memory functions, or some of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
@@ -184,8 +185,9 @@ Known difference: dates are untested.
 | `turn_state` | Who has ended their turn, and the player's commands to the DLL, for one player |
 | `game_view` | One frame of a running game: when the DLL updates and when the turn ends; leaving the game |
 | `game_saver` | Saving and loading a game, quick saves and automatic saves, and the replay of a finished game |
+| `lua_saves` | `UI` and `Modding`: saving, loading, copying and checking saves, a replay's details, and saving the map (`f_0075dbf0`, `f_0075c6f0`, `f_0075fc80`, `f_00766510`) |
 | `hall_of_fame` | Adding a finished game to `HallOfFameDatabase.db` |
-| `save_header` | The start of a saved game: versions 1 to 8 |
+| `save_header` | The start of a saved game, versions 1 to 8, and of a replay (`f_00796f20`) |
 | `save_stream` | The packed part of a saved game |
 | `engine_ref.h` | Holds one of the DLL's objects |
 | `engine_script_system` | The DLL's way into the engine's Lua, and its calls to `GameEvents` |
@@ -202,7 +204,8 @@ Known differences:
 - `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. Without the interface it isn't shown, so from then on a game differs from the original's.
 - A talking leader's screen opens (`f_004bb200`), without the leader. The game waits, as the original's does, until the leader is left.
 - A game's options are the defaults of `UserSettings.ini`. Only the menus read the player's file.
-- The save and load menus aren't ported. Loading a network game, or a saved setup without a game, stops the program.
+- The menus only load a save whose packages and mods are the active ones: what switches them (`007b58f0`) has no source in civ5-decomp. Any other save, one from before version 262624, and a network game are refused, and the program's log says so.
+- Loading a saved setup without a game stops the program.
 - Saves with mods are untested, and need the mod's own gameplay DLL if they were made with one.
 - Leaving a game doesn't bring back the choices of the last setup.
 - A save isn't put off while a fight is shown, as no fight is.

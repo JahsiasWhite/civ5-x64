@@ -8,6 +8,9 @@ int OpenPreGame_00774d50(lua_State* L);
 int OpenOptions_0076fef0(lua_State* L);
 int OpenUI_00760d50(lua_State* L);
 void AddGameUI(lua_State* L); // what needs a running game, to the table on top
+// Saved games and replays, to the table on top
+void AddSavesUI(lua_State* L);
+void AddSavesModding(lua_State* L);
 int OpenNetwork_0076d690(lua_State* L);
 int OpenMatchmaking_00765690(lua_State* L);
 const std::string& GetHistoryFile(); // the player's, or ""

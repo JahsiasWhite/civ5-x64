@@ -3,6 +3,7 @@
 #include "engine_settings.h"
 #include "engine_ref.h"
 #include "game_core.h"
+#include "game_saver.h"
 #include "game_starter.h"
 #include "game_view.h"
 #include "interface_state.h"
@@ -27,6 +28,10 @@ static void GiveLibraries(lua_State* L, lua_State* thread)
     RegisterLuaLib_0077cb70(L, thread, "Network", OpenNetwork_0076d690);
     RegisterLuaLib_0077cb70(L, thread, "Matchmaking", OpenMatchmaking_00765690);
     RegisterLuaLib_0077cb70(L, thread, "PreGame", OpenPreGame_00774d50);
+    lua_getglobal(thread, "Modding");
+    if (lua_istable(thread, -1))
+        AddSavesModding(thread);
+    lua_pop(thread, 1);
     lua_register(thread, "IsGameCoreBusy", IsGameCoreBusy);
     lua_register(thread, "getEndTurnTimerLength", GetEndTurnTimerLength);
 }
@@ -99,5 +104,9 @@ static void Leave()
     RestoreGameSetup();
 }
 
+static bool CanLoad(const std::string& path) { return Saves::CanLoad(Wide(path.c_str())); }
+static bool LoadGame(const std::string& path) { return Saves::LoadOver(Wide(path.c_str())); }
+
 const Engine::GameCoreStart g_gameCoreStart
-    = {Start, Stop, StartGame, RunMessages, EnterGameView, Finish, SelectFirstUnit, UpdateGameView, Leave, IsGridOn, PopupProcessed};
+    = {Start, Stop, StartGame, RunMessages, EnterGameView, Finish, SelectFirstUnit, UpdateGameView, Leave, IsGridOn, PopupProcessed,
+        CanLoad, LoadGame};

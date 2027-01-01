@@ -69,6 +69,7 @@ struct ScreenState {
     int gameState = 3;       // CIV5_GS_…: 2 while a game loads, 3 in the menus, 9 in a game
     int heldKeys = 0;        // 1 control, 2 alt, 4 shift
     void (*sendEvent)(const char* name, const std::vector<EventValue>& values) = nullptr; // to the scripts, at the end of the frame
+    void (*queuePopup)(const char* path, unsigned int priority) = nullptr; // a part of a screen
     bool debugPanel = false; // screens are read again when their files change
 };
 ScreenState& GetScreenState();

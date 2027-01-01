@@ -29,6 +29,9 @@ struct GameCoreStart {
     void (*leaveGame)();
     bool (*isGridOn)();     // the player's option
     void (*popupProcessed)(int type); // the player closed it
+
+    bool (*canLoad)(const std::string& path); // false if it isn't a save, or other packages and mods have to be on
+    bool (*loadGame)(const std::string& path); // in place of the running game; true if a game was made
 };
 
 }

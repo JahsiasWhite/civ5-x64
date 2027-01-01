@@ -53,6 +53,8 @@ private:
     void ChangeState(State next);
     void UpdateState(float seconds);
     void OpenMenu();
+    void CloseGame();
+    void LoadGame();
     void CloseScreen(UI::Context*& screen);
     const GameCoreStart& m_gameCore;
     std::unique_ptr<Database::Connection> m_rules;
@@ -62,6 +64,7 @@ private:
     UI::Context *m_front = nullptr, *m_loading = nullptr, *m_game = nullptr, *m_leader = nullptr;
     State m_state = STATE_MENU, m_next = STATE_MENU;
     int m_step = 0; // of loading
+    std::string m_save; // to load at the end of this frame
     std::string m_screen;
     std::vector<std::string> m_cursors;
     UI::DrawQueue m_queue, m_worldQueue;
