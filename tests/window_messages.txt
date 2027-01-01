@@ -1,0 +1,594 @@
+record 256 512 71
+record 2048 512 74
+record 64 48 77
+record 1000 48 87
+record 2048 512 28
+record 2048 48 10
+record 4 900 2
+record 256 48 61
+record 2048 48 54
+record 2048 4 0
+record 100 4 98
+record 4 512 265
+record 100 128 71
+record 64 900 74
+record 100 4 77
+record 100 48 87
+record 256 4 28
+record 256 128 10
+record 256 512 2
+record 64 128 61
+record 1000 512 54
+record 256 900 0
+record 4 128 98
+record 64 900 265
+texture 100 77 12 13 8
+texture 1024 256 13 7 16
+texture 333 256 7 7 0
+texture 333 1024 14 24 8
+texture 16 77 7 9 16
+texture 1024 1024 6 15 4
+texture 1024 16 6 21 8
+texture 256 256 3 14 16
+texture 256 77 18 18 0
+texture 1024 77 22 9 4
+texture 333 1024 5 21 8
+texture 1024 256 12 12 0
+view 0.002 0 0 0 0 -0.00333333333 0 0 0 0 1 0 -1 1 0 1 0 -1.5 0 0.078125 1.25 1 0.75 -0.109375 0.5 -1.5 -1.25 -0.4375 2 0.5 -1 7.5 0.7265625 0.5234375 0.484375 -0.4765625 0.5703125 0.0625 -0.5 -0.75 -1.5 -0.84375 1.75 0.25 -1.25 -0.796875 2 -1.25 1.25 0.25 1.75 -0.5 1 7.75 -0.765625 -0.8671875 -0.1953125 -0.5078125 -0.2734375 0.0546875
+control -1 2 118.0 54.75 <X AnchorSide="O,O" Offset="60,38" Disabled="0" Size="50,35" WrapGrowth="Right" />
+control -1 15 23.5 12.25 <X MaxLength="32" BranchAlpha=".5" Offset="14,59" CursorColor="255,0,0" />
+control 1 3 138.75 36.5 <X RSize="108,3" LRSize="72,27" UCSize="79,54" LLTexStart="76,179" Hidden="1" URSize="7,16" Offset="-10,10" LCSize="24,21" RTexStart="258,70" HKerning="15,9" URTexStart="148,67" LLSize="3,19" AutoSize="0" ULSize="0,17" UCTexStart="61,72" Size="76,229" CSize="65,29" CTexStart="300,28" />
+flags 2 800
+control 1 18 66.0 0.0 <X Anchor="C,C" AnchorSide="I,O" Offset="52,22" ScrollThreshold="400" SpaceForScroll="1" BranchAlpha=".75" Hidden="1" AutoSizePopUp="0"><ButtonData><GridButton LRTexStart="168,61" Size="186,246" LRSize="45,41" Offset="52,1" RTexStart="11,88" BranchAlpha=".5" TextureOffset="-30,22" UCSize="100,2" LTexStart="210,166" CTexStart="156,164" CSize="106,29" NoStateChange="1" ULSize="20,4" RSize="43,8" VKerning="12,4" ULTexStart="21,4" Color="255,0,0,12" StateOffsetIncrement="-28,12" LLSize="47,55" /></ButtonData><GridData LRSize="101,55" ULSize="61,28" ULTexStart="162,137" LSize="29,33" LTexStart="198,185" VKerning="-7,13" LRTexStart="79,4" LLSize="95,5" Size="89,200" HKerning="3,-4" CTexStart="70,167" NoStateChange="1" URTexStart="166,187" UCSize="24,51" RSize="26,37" StateOffsetIncrement="179,33" RTexStart="151,152" URSize="8,50" Offset="-9,55" TextureOffset="105,26" /><ScrollPanelData HideScrollBar="0" NoClip="1" FullClip="0" Vertical="0" AutoScrollBar="1" Size="49,100"><UpButton Color="255,227,73" NoStateChange="0" Size="Full,50" Anchor="L,B" Offset="-5,30" BranchAlpha=".5"/><ScrollBar LSize="81,52" LCTexStart="66,43" TextureOffset="88,25" RSize="106,16" BranchAlpha="0" StateOffsetIncrement="69,-38" Gutter="18" VKerning="-6,17" URSize="3,35" LCSize="75,20" Value="0" URTexStart="133,175" Size="8,90" LLTexStart="1,89" Color="0,255,169,0" Offset="12,1" LRSize="12,35"><Shuttle LCSize="113,20" Offset="29,9" LSize="92,53" UCTexStart="239,162" UCSize="84,1" URSize="88,43" NoStateChange="1" AutoSize="0" StateOffsetIncrement="-53,-10" HKerning="6,-1" LRTexStart="274,14" ULSize="54,17" Anchor="C,C" Size="189,135" LCTexStart="62,159" LLTexStart="34,40" LRSize="40,32"/></ScrollBar></ScrollPanelData></X>
+flags 3 1c00
+control -1 13 128.5 43.25 <X BranchAlpha="1" Anchor="R,T" Offset="33,49" Size="Full,50" HideBox="1" Color="0,68,0,255" />
+entry 3 4
+flags 4 c000
+control -1 13 159.5 31.5 <X HideBox="0" Color="113,0,0" Offset="48,44" Size="138,53" Anchor="C,B" />
+entry 3 5
+flags 5 c000
+layoutof 0
+layoutof 1
+underlist 0 1 2
+underlist 3 0 0
+listen 4 78
+listen 5 162
+flags 1 c000
+flags 2 8000
+flags 3 c000
+onscreen 0 0
+onscreen 1 0
+message 102 9 0 0
+message 202 1 2 3
+modal 2 0
+message 205 2 6 -3
+message 200 19 6 -3
+message 200 16 6 -3
+message 200 19 82 31
+message 202 2 71 136
+message 205 0 71 136
+modal 0 2
+message 200 16 75 137
+message 201 16 76 130
+message 200 0 82 128
+message 202 0 201 112
+message 200 16 194 140
+message 207 0 86 195
+message 101 17 0 0
+message 206 1 90 199
+message 200 1 92 204
+message 200 1 96 199
+message 102 18 0 0
+message 200 1 96 199
+deliver
+message 200 1 90 199
+message 200 2 90 199
+deliver
+deliver
+message 200 16 90 199
+deliver
+message 200 19 96 203
+message 200 16 95 203
+deliver
+end
+control -1 17 134.0 31.75 <X AnchorSide="O,O" Size="108,119" AutoScrollBar="0" HideScrollBar="0" Vertical="1" FullClip="1" Offset="3,7"><UpButton Size="Full,50" Color="255,136,255,0" NoStateChange="0" BranchAlpha="0" /><DownButton StateOffsetIncrement="-9,-43" Color="0,56,255,0" NoClip="0" BranchAlpha="0" NoStateChange="1" Offset="31,20" TextureOffset="196,-41" Anchor="R,T" Size="54,190" /></X>
+flags 0 1c00
+control 0 10 86.5 41.5 <X Offset="47,53" TextAnchorSide="I,I" Size="60,222" ButtonSize="0,25" CheckOffset="117,145" TextOffset="95,73" />
+control -1 16 136.25 3.0 <X AutoSize="0" LRTexStart="179,150" LSize="75,40" LCSize="118,16" LLTexStart="283,57" TextureOffset="36,141" UCTexStart="44,130" BranchAlpha=".75" Offset="2,-6" CSize="77,32" Size="Full,0" URTexStart="84,108" LTexStart="134,7" UCSize="67,6" ULSize="49,15" WheelSteps="1" LRSize="3,29" URSize="55,24" Vertical="0" ULTexStart="103,50" RTexStart="251,156" LCTexStart="46,157" RSize="44,30" Value=".5"><Shuttle LCTexStart="250,169" Size="44,144" LRTexStart="145,35" Anchor="L,T" LCSize="93,9" AutoSize="0" HKerning="-6,6" Offset="57,-1" LTexStart="218,76" BranchAlpha=".5" LSize="44,25" NoClip="1" ULSize="114,50" VKerning="0,-6" LLTexStart="89,100" UCTexStart="66,141" NoStateChange="1" CTexStart="214,145" TextureOffset="120,-58" CSize="105,3" LLSize="20,42" /></X>
+flags 2 dc00
+layoutof 0
+layoutof 2
+underlist 0 0 2
+listen 2 212
+underlist 2 0 1
+flags 0 c000
+flags 2 8000
+onscreen 0 0
+onscreen 2 0
+message 200 2 235 -8
+message 105 18 0 0
+message 202 2 168 177
+message 203 16 168 177
+message 102 18 0 0
+message 200 0 170 173
+message 200 0 164 166
+message 20a 7864320 177 102
+message 205 2 182 98
+disable 0 0
+message 200 0 182 98
+message 200 2 175 94
+message 245 0 32 116
+message 200 2 26 120
+message 200 0 23 117
+message 200 1 26 116
+message 204 1 33 115
+message 202 0 36 95
+message 20a -7864320 172 94
+message 200 0 240 30
+deliver
+message 208 1 245 25
+message 200 0 250 19
+message 201 0 257 23
+message 205 2 257 23
+message 206 16 257 23
+message 200 19 250 22
+message 105 13 0 0
+message 201 1 256 18
+message 201 16 260 16
+disable 0 0
+message 7 0 260 16
+message 200 0 209 3
+message 101 9 0 0
+message 200 19 207 0
+message 200 0 213 3
+message 205 1 213 3
+message 200 2 213 3
+message 200 1 216 -5
+end
+control -1 17 191.75 29.5 <X Anchor="C,B" HideScrollBar="0" Offset="11,-2" Size="70,Full" AutoScrollBar="1" FullClip="0"><ScrollBar URSize="106,27" LSize="12,30" Length="50" Size="12,166" RTexStart="153,47" BranchAlpha=".75" LCTexStart="73,88" Gutter="7" LLTexStart="57,0" HKerning="-3,5" LRSize="99,3" LCSize="101,28" AutoSize="0" LTexStart="256,15" Offset="-4,24" CSize="95,1" Vertical="1" TextureOffset="-32,6"><Shuttle LCTexStart="115,81" LRTexStart="89,196" Size="Full,Full" NoStateChange="0" StateOffsetIncrement="79,136" URTexStart="198,27" HKerning="-9,-9" Offset="31,50" BranchAlpha="0" LLTexStart="39,180" CSize="12,44" LSize="96,3" Anchor="R,B" ULSize="116,38" VKerning="3,-7" /></ScrollBar></X>
+flags 0 dc00
+control 0 5 161.0 17.25 <X Size="228,242" Offset="51,-2" NoClip="1" StateOffsetIncrement="8,142" Color="114,33,255" />
+control -1 4 68.0 53.0 <X URTexStart="46,141" RTexStart="290,6" UCSize="79,34" ULSize="112,10" LRSize="61,54" URSize="84,28" RSize="47,54" LCSize="36,58" Size="63,43" TextureOffset="118,175" AnchorSide="I,O" LTexStart="220,38" CSize="14,37" VKerning="-4,-1" BranchAlpha="0" Color="0,255,93,255" />
+control 0 13 171.25 38.75 <X Offset="1,4" HideBox="0" Size="231,111" />
+control 3 5 164.25 35.25 <X Color="110,255,0,0" Offset="50,57" NoStateChange="0" Size="127,140" />
+flags 4 400
+layoutof 0
+layoutof 2
+scroll 0 1.0
+listen 2 198
+listen 3 29
+listen 4 78
+flags 0 8000
+flags 2 8000
+flags 3 8000
+onscreen 0 0
+onscreen 2 0
+message 200 2 189 109
+message 202 2 192 110
+message 201 2 188 112
+deliver
+message 102 16 0 0
+message 202 1 187 109
+message 105 16 0 0
+message 20a -7864320 187 109
+message 200 0 187 109
+message 200 16 187 109
+message 200 1 48 111
+message 200 16 48 111
+message 204 1 129 152
+message 20b 16 125 151
+message 104 65 0 0
+message 207 1 62 14
+message 200 0 120 117
+message 200 19 121 116
+message 207 2 124 116
+message 206 16 101 101
+deliver
+deliver
+message 200 16 97 107
+modal 3 1
+message 245 0 97 107
+message 201 16 202 48
+message 200 1 202 48
+message 200 2 241 65
+message 1ff 16 241 65
+message 202 16 241 65
+message 201 1 241 65
+message 202 16 245 63
+message 200 0 249 67
+message 201 2 249 67
+message 204 1 249 67
+message 102 17 0 0
+message 104 13 0 0
+message 202 2 249 67
+message 200 16 256 69
+message 200 0 121 38
+end
+control -1 0 30.75 21.0 <X BranchAlpha="1" Anchor="R,T" Offset="52,7" Size="16,127" />
+control 0 5 112.75 20.0 <X AnchorSide="O,I" StateOffsetIncrement="164,83" Size="238,238" Anchor="C,B" TextureOffset="37,-16" NoStateChange="0" />
+control 0 2 163.0 34.5 <X WrapGrowth="Down" WrapWidth="100" Padding="18,73" Size="Full,50" StackGrowth="Down" Offset="-1,36" />
+layoutof 0
+listen 1 204
+flags 0 c000
+flags 1 9c00
+flags 2 9c00
+onscreen 0 0
+message 209 0 -7 -2
+modal 2 2
+message 205 2 102 150
+message 102 18 0 0
+message 200 19 102 150
+message 208 2 213 103
+message 200 19 215 101
+message 200 19 215 101
+message 20a -7864320 215 101
+message 200 0 95 87
+message 20a -7864320 246 31
+message 208 2 250 27
+message 200 2 60 29
+message 200 0 60 29
+message 102 9 0 0
+modal 0 2
+modal 2 2
+message 208 2 63 30
+message 200 19 62 25
+message 200 16 62 26
+message 209 16 91 164
+message 201 16 243 190
+message 200 16 237 184
+message 200 0 20 102
+message 200 0 54 162
+deliver
+message 204 1 54 162
+message 201 2 54 162
+modal 1 1
+deliver
+message 206 16 54 162
+message 204 16 60 163
+message 101 18 0 0
+message 205 16 56 166
+message 200 0 50 170
+end
+control -1 17 88.0 26.5 <X AnchorSide="I,O" BranchAlpha=".75" Vertical="1" FullClip="1" Size="106,66" HideScrollBar="0"><DownButton Anchor="C,T" Size="89,118" Offset="52,19" NoStateChange="0" /><ScrollBar URSize="80,49" WheelSteps="0" URTexStart="124,157" LTexStart="272,28" HKerning="18,0" Vertical="1" LCSize="102,4" ULTexStart="211,170" LLSize="60,0" BranchAlpha="0" RTexStart="204,42" LSize="40,9" CSize="103,4" LRTexStart="207,186" UCSize="6,7" Size="181,107" RSize="18,48" Offset="51,59" Color="0,255,255,190"><Shuttle LLTexStart="141,81" TextureOffset="104,67" ULSize="95,57" RTexStart="148,46" CSize="31,51" UCSize="66,11" Offset="57,14" VKerning="15,-5" URSize="33,60" Size="217,37" NoStateChange="0" StateOffsetIncrement="119,-17" LRTexStart="100,95" /></ScrollBar></X>
+flags 0 4000
+control 0 2 29.5 38.5 <X WrapGrowth="Bottom" Offset="30,-4" BranchAlpha="1" Size="70,Full" WrapWidth="0" />
+control -1 9 170.5 38.25 <X Offset="5,44" Size="240,159" Anchor="R,T" Void1="0" BranchAlpha=".5" />
+control -1 17 38.25 45.75 <X Vertical="1" AutoScrollBar="0" HideScrollBar="0" Disabled="0" Size="135,168" FullClip="1" Offset="0,21"><UpButton Size="102,145" Color="255,255,0,11" TextureOffset="136,-18" Offset="11,16" StateOffsetIncrement="160,-11" Anchor="L,B" BranchAlpha=".5" /><DownButton StateOffsetIncrement="7,84" Offset="39,41" Size="6,45" /><ScrollBar ULSize="107,56" RSize="91,29" LTexStart="91,2" Gutter="24" CSize="80,8" RTexStart="58,195" CTexStart="190,31" StateOffsetIncrement="-27,183" NoStateChange="1" Value="2" Size="58,7" LCSize="15,9" ULTexStart="196,4" LLTexStart="258,174" LCTexStart="114,198" HKerning="0,0" Offset="50,25" LLSize="27,47" Color="0,0,0" URTexStart="135,30"><Shuttle URTexStart="12,28" LSize="54,29" LCTexStart="208,139" VKerning="0,5" StateOffsetIncrement="-46,56" LRTexStart="208,115" ULSize="71,38" LCSize="46,45" AutoSize="0" LLTexStart="190,15" Offset="58,-6" Size="Full,0" HKerning="13,8" LTexStart="176,156" NoStateChange="0" RTexStart="7,54" ULTexStart="66,176" LLSize="3,49" CSize="42,15" UCTexStart="176,36" BranchAlpha="1" LRSize="30,12" /></ScrollBar></X>
+control 3 1 150.5 8.75 <X Offset="-3,-9" StretchMode="Uniform" Anchor="C,C" Color="229,0,156" Sampler="Point" />
+flags 4 c000
+control -1 1 160.75 23.25 <X Offset="54,17" Anchor="C,C" Size="38,151" BranchAlpha=".5" StretchMode="Uniform" />
+control 5 3 39.5 13.5 <X CSize="46,58" Offset="15,40" Size="Full,0" AutoSize="0" LCTexStart="259,105" URSize="79,33" StateOffsetIncrement="39,22" TextureOffset="119,36" RTexStart="92,139" LCSize="93,20" URTexStart="299,19" LRTexStart="32,40" LLSize="29,51" VKerning="7,13" />
+flags 6 c000
+control 4 5 165.0 27.0 <X TextureOffset="90,179" Anchor="L,C" Size="70,Full" BranchAlpha="1" StateOffsetIncrement="36,-34" NoStateChange="1" Offset="29,34" />
+flags 7 dc00
+control 5 3 184.5 21.75 <X AnchorSide="O,I" BranchAlpha="0" TextureOffset="174,133" VKerning="19,5" CSize="36,7" RTexStart="278,95" URSize="115,60" Size="78,185" UCTexStart="68,19" LSize="9,30" CTexStart="204,195" LRTexStart="156,20" ULSize="28,60" URTexStart="26,154" LCTexStart="218,35" LRSize="101,29" />
+layoutof 0
+layoutof 2
+layoutof 3
+layoutof 5
+underlist 0 0 0
+scroll 0 0.1875
+underlist 1 1 2
+underlist 2 0 4
+scroll 3 0.0
+underlist 6 1 5
+listen 7 15
+underlist 8 1 5
+flags 2 c000
+flags 4 8000
+flags 7 c000
+onscreen 0 0
+onscreen 2 1
+onscreen 3 0
+onscreen 5 0
+message 200 16 -5 -4
+message 203 0 -12 -6
+message 200 16 212 182
+message 203 16 212 182
+message 200 16 60 1
+message 200 16 67 6
+message 200 19 67 10
+message 200 0 5 184
+message 200 2 5 184
+message 204 2 12 178
+deliver
+message 200 16 124 99
+message 200 16 120 98
+message 200 16 125 170
+message 200 2 125 170
+message 200 16 130 169
+end
+control -1 18 11.25 58.0 <X BranchAlpha="1" SpaceForScroll="0" Size="27,182"><ButtonData><TextButton Offset="-5,-9" AnchorSide="O,I" Void1="0" Size="70,Full" /></ButtonData><ScrollPanelData BranchAlpha=".5" AutoScrollBar="0" Size="Full,Full" HideScrollBar="0"><DownButton BranchAlpha="0" NoStateChange="0" Size="Full,50" TextureOffset="82,53" Color="255,0,255"/><ScrollBar RSize="109,28" RTexStart="203,133" CSize="27,2" LLTexStart="59,126" Length="67" Anchor="C,T" VKerning="-5,-4" LTexStart="228,86" UCSize="16,42" Size="213,219" LSize="34,23" Offset="-1,-5" Color="31,0,0,71" WheelSteps="1" LRTexStart="203,83" LCSize="76,54"><Shuttle CSize="2,17" ULSize="49,10" LLSize="84,4" ULTexStart="194,79" LCSize="61,45" RSize="99,53" AutoSize="1" NoStateChange="1" VKerning="-1,-8" LLTexStart="240,24" RTexStart="184,49" Offset="20,23" URTexStart="96,114" LSize="58,51" CTexStart="94,152" StateOffsetIncrement="-32,94" Size="72,153" LTexStart="170,48"/></ScrollBar></ScrollPanelData><StackData Size="115,4" WrapWidth="100" Hidden="1" WrapGrowth="Top" Offset="-3,1" Padding="176,-44" /></X>
+flags 0 8000
+control -1 2 101.75 25.75 <X WrapWidth="300" StackGrowth="Top" Offset="52,19" BranchAlpha="0" Anchor="L,T" />
+entry 0 1
+control 1 17 171.5 41.25 <X AutoScrollBar="1" FullClip="1" Anchor="R,T" Vertical="0" Size="60,232" HideScrollBar="0"><UpButton Offset="38,27" NoStateChange="1" StateOffsetIncrement="-53,32" Color="0,196,255,255" Anchor="C,T" TextureOffset="86,-44" BranchAlpha="0" /><DownButton Anchor="R,B" StateOffsetIncrement="51,-20" Color="80,255,0,255" Offset="-5,2" Size="Full,0" /></X>
+control 1 3 1.0 54.25 <X LLSize="66,13" URTexStart="9,19" LRSize="5,1" LLTexStart="137,154" Offset="34,4" TextureOffset="75,-12" LRTexStart="165,12" HKerning="18,-9" LCSize="13,10" UCSize="60,60" VKerning="15,-7" CSize="102,37" />
+control -1 17 29.5 53.0 <X AutoScrollBar="0" FullClip="1" Anchor="R,B" HideScrollBar="0" Offset="25,48" Vertical="1" Size="97,232"><UpButton StateOffsetIncrement="55,144" Size="200,245" TextureOffset="-4,163" NoStateChange="1" Color="63,0,255,0" Offset="40,22" /><DownButton Anchor="R,C" Size="71,198" /></X>
+entry 0 4
+flags 4 1c00
+control -1 3 100.5 36.0 <X AnchorSide="O,I" UCSize="21,37" URSize="97,51" Size="Full,0" LSize="119,33" LRTexStart="192,145" LCSize="77,15" CSize="106,19" Offset="44,41" HKerning="5,13" ULSize="68,14" StateOffsetIncrement="9,133" CTexStart="292,183" LLTexStart="44,165" TextureOffset="37,41" NoStateChange="0" AutoSize="0" RTexStart="200,136" />
+entry 0 5
+control -1 1 19.5 51.5 <X StretchMode="None" Size="114,217" Color="136,0,255,0" />
+entry 0 6
+layoutof 0
+underlist 0 0 3
+underlist 1 1 3
+scroll 4 0.125
+flags 0 c000
+flags 1 c000
+flags 6 9c00
+onscreen 0 0
+message 200 2 116 167
+message 100 9 0 0
+message 101 27 0 0
+message 200 0 118 168
+message 200 19 156 40
+message 204 1 161 47
+message 200 16 164 50
+message 206 16 170 53
+message 208 1 74 74
+message 201 2 49 10
+message 200 16 49 10
+message 200 0 132 -4
+message 205 2 132 -4
+message 1ff 0 125 0
+message 200 16 125 0
+frame
+message 200 19 125 0
+message 200 19 122 5
+message 204 1 20 194
+message 200 1 19 191
+message 104 18 0 0
+message 202 0 19 191
+message 202 0 19 191
+deliver
+message 201 1 25 196
+message 201 2 30 200
+message 200 2 30 200
+message 201 2 37 207
+end
+control -1 0 136.75 50.5 <X Color="255,255,255,255" Size="116,249" HideBox="1" BranchAlpha="1" Hidden="1" />
+control 0 15 79.5 41.0 <X Offset="35,32" MaxLength="32" HighlightColor="150,89,255,106" NoClip="0" Size="194,27" />
+flags 1 1c00
+layoutof 0
+underlist 1 0 0
+flags 1 9c00
+onscreen 0 0
+message 200 1 6 4
+message 202 16 13 0
+message 200 1 18 1
+message 206 2 18 1
+message 200 0 18 1
+message 204 2 29 198
+message 200 0 29 198
+message 200 0 24 200
+message 200 19 109 -5
+message 10a 1 123 86
+disable 1 1
+message 105 9 0 0
+message 200 1 33 20
+message 206 16 26 20
+message 200 16 29 13
+message 201 1 22 8
+message 204 16 176 21
+message 200 0 176 21
+message 200 16 173 23
+message 200 0 26 104
+message 200 16 20 100
+message 102 65 0 0
+message 20a 7864320 20 100
+message 200 0 25 101
+message 201 0 173 89
+message 101 65 0 0
+message 200 2 178 94
+message 104 65 0 0
+message 201 0 178 96
+message 200 16 171 100
+message 200 0 71 128
+message 201 2 3 12
+message 200 16 -3 11
+message 201 1 180 45
+end
+control -1 17 34.25 20.0 <X AnchorSide="O,I" HideScrollBar="0" Offset="26,2" FullClip="0" Hidden="0" Vertical="0" AutoScrollBar="0" Size="156,29"><UpButton Anchor="R,T" TextureOffset="68,-8" StateOffsetIncrement="59,-14" NoStateChange="1" /><DownButton Size="191,219" TextureOffset="197,87" Offset="-10,1" NoStateChange="1" StateOffsetIncrement="45,184" BranchAlpha="1" /><ScrollBar VKerning="9,8" Anchor="L,C" TextureOffset="35,170" UCTexStart="200,38" Value="0" HKerning="8,15" Offset="45,41" LRSize="27,39" URTexStart="220,7" RTexStart="200,7" CSize="2,56" Vertical="1" UCSize="42,37" ULTexStart="84,67" CTexStart="240,103" BranchAlpha=".5" LRTexStart="202,185" RSize="59,29" Size="80,218"><Shuttle LRSize="1,12" StateOffsetIncrement="-24,84" LCSize="64,20" HKerning="-8,-5" CTexStart="104,90" LLSize="89,54" AutoSize="0" VKerning="-5,17" LSize="92,38" RTexStart="284,44" UCTexStart="296,26" Offset="29,-10" LTexStart="29,111" URTexStart="0,5" LRTexStart="66,5" UCSize="66,9" /></ScrollBar></X>
+flags 0 c000
+control 0 3 136.5 51.5 <X Size="90,128" ULTexStart="246,151" RSize="88,48" RTexStart="222,88" CSize="118,57" StateOffsetIncrement="186,-40" LSize="74,51" TextureOffset="175,98" CTexStart="209,128" AutoSize="0" LRTexStart="291,184" Offset="1,14" ULSize="108,16" LCTexStart="138,165" />
+layoutof 0
+flags 1 8000
+onscreen 0 0
+message 200 2 -6 3
+message 201 0 -10 -3
+message 20a -7864320 -10 -3
+message 204 16 -10 -3
+message 200 19 -17 -2
+message 100 18 0 0
+message 102 9 0 0
+deliver
+message 200 16 1 167
+message 207 2 185 28
+message 100 16 0 0
+frame
+message 100 18 0 0
+message 202 1 189 25
+message 200 16 185 21
+message 207 2 185 21
+message 203 1 62 26
+message 105 27 0 0
+message 201 0 62 26
+message 202 1 62 26
+message 200 16 62 26
+message 200 16 62 26
+message 101 18 0 0
+message 202 16 109 106
+message 200 1 104 101
+end
+control -1 18 193.25 19.75 <X Offset="-6,21" BranchAlpha=".5" Size="75,115" SpaceForScroll="0"><ButtonData><BoxButton Size="17,131" Offset="59,38" /></ButtonData><ScrollPanelData HideScrollBar="0" Offset="31,-7" AutoScrollBar="0" BranchAlpha=".5" Size="99,101" Vertical="1" NoClip="0"><UpButton Offset="20,22" BranchAlpha=".5" Anchor="R,T" NoStateChange="0" Size="Full,50"/></ScrollPanelData><StackData Offset="27,0" WrapGrowth="Left" StackGrowth="Top" Size="42,168" Disabled="0" /></X>
+flags 0 c000
+control -1 3 194.25 17.5 <X RTexStart="80,124" UCSize="80,52" LSize="49,21" URTexStart="170,55" Offset="52,40" NoStateChange="0" LRSize="26,58" LTexStart="75,10" ULTexStart="261,195" CSize="48,46" LRTexStart="94,164" ULSize="42,57" CTexStart="203,153" UCTexStart="4,103" Size="35,177" NoClip="1" LLSize="35,53" AutoSize="1" VKerning="8,15" />
+entry 0 1
+flags 1 4000
+control -1 14 8.0 30.5 <X TextAnchorSide="I,I" Offset="46,32" ButtonSize="41,249" CheckTextureOffset="35,21" RadioGroup="one" IsChecked="0" BranchAlpha="0" />
+entry 0 2
+control -1 17 138.75 4.0 <X HideScrollBar="0" Anchor="R,B" FullClip="0" Offset="53,58" Hidden="1" Size="Full,Full" Vertical="1"><DownButton NoStateChange="0" Size="70,Full" Color="146,255,255,255" Offset="-1,16" TextureOffset="194,126" BranchAlpha=".5" /></X>
+entry 0 3
+layoutof 0
+fit 0
+listen 2 155
+underlist 3 1 3
+flags 2 9c00
+flags 3 9c00
+onscreen 0 0
+message 200 0 61 41
+message 20a -7864320 68 37
+disable 2 1
+message 204 16 68 37
+message 200 1 190 131
+message 200 0 52 187
+message 200 2 -7 38
+message 100 27 0 0
+message 200 1 232 88
+message 200 2 232 88
+message 101 16 0 0
+message 200 0 233 84
+message 200 19 231 74
+message 209 16 231 74
+message 101 9 0 0
+message 203 1 231 74
+message 100 16 0 0
+message 200 1 236 72
+message 205 2 0 130
+disable 2 0
+message 201 0 0 130
+frame
+message 20a 7864320 0 130
+message 202 16 7 132
+message 200 2 9 137
+message 202 2 9 137
+message 207 16 8 14
+message 201 0 13 15
+message 200 19 6 8
+message 104 18 0 0
+message 100 18 0 0
+message 200 2 8 14
+frame
+message 202 1 8 14
+message 200 16 14 21
+message 200 2 19 27
+message 200 16 201 37
+deliver
+deliver
+end
+control -1 3 136.75 3.5 <X TextureOffset="55,148" HKerning="-6,-4" URSize="61,49" LCSize="8,48" NoStateChange="1" LSize="69,14" URTexStart="241,27" Offset="44,5" LCTexStart="152,18" LRSize="1,33" UCSize="11,52" Size="128,221" RTexStart="228,184" LLTexStart="192,131" StateOffsetIncrement="-22,109" CSize="12,34" CTexStart="242,107" UCTexStart="288,37" />
+control 0 0 55.0 50.5 <X BranchAlpha=".5" Color="240,79,211,133" Size="136,195" Offset="58,30" />
+flags 1 dc00
+control 1 1 98.25 25.75 <X NoClip="1" Size="199,198" />
+control -1 1 179.25 59.0 <X Offset="27,30" Color="255,255,121" Sampler="Point" Size="188,19" />
+flags 3 4000
+layoutof 0
+layoutof 3
+underlist 1 1 2
+flags 0 8000
+flags 3 9c00
+onscreen 0 0
+onscreen 3 0
+message 202 1 42 95
+message 200 0 44 92
+message 207 2 49 92
+message 200 19 49 92
+message 200 0 54 89
+message 200 19 58 88
+message 205 16 115 56
+message 104 16 0 0
+message 200 1 121 57
+modal 1 2
+message 202 1 16 156
+message 209 2 9 157
+modal 3 2
+message 104 17 0 0
+end
+control -1 17 0.75 54.5 <X BranchAlpha=".5" Size="215,214"><DownButton Size="97,104" TextureOffset="17,142" StateOffsetIncrement="47,23" Color="250,246,101" BranchAlpha=".5" /><ScrollBar UCSize="78,6" RSize="31,24" AutoSize="0" CSize="115,33" ULSize="25,20" Gutter="14" NoStateChange="1" LLSize="54,31" VKerning="3,4" WheelSteps="1" Disabled="1" Offset="56,43" TextureOffset="10,20" Size="138,168" Color="81,165,0,255" LSize="109,43"><Shuttle AutoSize="0" LLSize="37,15" UCSize="97,11" ULTexStart="192,104" StateOffsetIncrement="-52,90" LTexStart="24,53" Anchor="L,C" NoStateChange="0" Offset="60,-3" LCSize="117,43" UCTexStart="207,90" RTexStart="143,40" CSize="84,21" URSize="15,39" LCTexStart="221,68" RSize="102,28" TextureOffset="18,95" VKerning="-2,18" /></ScrollBar></X>
+control 0 10 159.0 7.5 <X IsChecked="1" TextAnchorSide="I,I" TextAnchor="L,C" Anchor="C,B" CheckOffset="19,20" Size="166,87" CheckSize="317,21" CheckTextureOffset="-41,68" Offset="34,53" />
+flags 1 8000
+control 1 14 62.75 7.75 <X RadioGroup="one" TextAnchorSide="I,I" Offset="55,28" CheckSize="303,376" Anchor="L,C" BranchAlpha=".75" ButtonSize="0,56" Size="14,64" />
+layoutof 0
+underlist 0 1 2
+scroll 0 0.75
+listen 1 92
+flags 0 9c00
+flags 1 8000
+onscreen 0 0
+message 207 1 4 -3
+message 200 16 5 2
+message 200 2 5 2
+message 20a -7864320 176 183
+modal 1 0
+message 200 19 182 190
+message 200 0 176 197
+message 200 0 172 72
+message 200 1 165 77
+message 201 0 167 72
+message 200 16 165 77
+message 200 2 171 71
+message 200 19 167 78
+message 101 9 0 0
+message 202 16 167 78
+message 200 16 167 78
+message 201 2 163 72
+message 200 19 166 66
+deliver
+message 200 16 49 139
+message 200 19 35 168
+message 200 19 33 175
+message 202 16 33 175
+message 200 0 33 175
+message 203 16 40 170
+deliver
+message 200 1 40 170
+message 20a -7864320 42 167
+message 200 16 42 167
+message 201 0 8 165
+message 202 2 14 162
+message 200 1 59 106
+end
+control -1 18 22.75 25.75 <X NoClip="0" AutoSizePopUp="0" BranchAlpha="0" SpaceForScroll="1" Offset="33,43" Size="Full,0"><ButtonData><TextButton Offset="25,57" BranchAlpha="1" Size="32,61" /></ButtonData><GridData LRTexStart="106,88" UCSize="76,20" CTexStart="142,104" UCTexStart="88,125" LTexStart="58,137" URTexStart="79,63" RTexStart="287,30" ULSize="64,40" ULTexStart="49,24" NoStateChange="1" HKerning="15,13" LLTexStart="95,90" Size="94,169" Offset="-3,48" VKerning="15,13" LLSize="108,48" RSize="43,7" /><ScrollPanelData Anchor="L,T" Size="15,85"><UpButton Offset="-7,25" NoStateChange="0" StateOffsetIncrement="45,-4" Anchor="C,T" TextureOffset="145,-21" BranchAlpha=".75"/><DownButton TextureOffset="101,-58" StateOffsetIncrement="59,170" Offset="33,-10" Size="234,33"/></ScrollPanelData><StackData WrapGrowth="Bottom" Anchor="L,C" StackGrowth="Left" Size="59,124" Offset="6,56" Padding="-24,-40" /></X>
+flags 0 8000
+control 0 3 190.5 52.75 <X UCTexStart="16,74" CTexStart="106,12" VKerning="2,-7" CSize="20,11" Offset="6,44" RTexStart="166,48" LLTexStart="295,70" LLSize="0,38" BranchAlpha="0" AutoSize="0" Anchor="C,T" UCSize="63,27" LRSize="73,27" ULSize="114,6" LCTexStart="83,81" Size="224,202" LTexStart="206,1" HKerning="0,19" />
+control 0 1 80.75 8.5 <X BranchAlpha=".75" Offset="-8,48" Anchor="L,T" Size="210,173" StretchMode="None" />
+flags 2 dc00
+control 1 2 146.75 2.5 <X Anchor="R,T" Padding="54,163" StackGrowth="Down" BranchAlpha="1" Offset="24,28" />
+flags 3 400
+control -1 5 68.5 17.0 <X AnchorSide="O,I" TextureOffset="-52,70" NoStateChange="0" Offset="43,9" Color="255,0,255" StateOffsetIncrement="20,56" />
+entry 0 4
+flags 4 1c00
+control -1 2 174.25 35.5 <X Anchor="C,B" BranchAlpha="0" WrapGrowth="Left" Size="Full,0" StackGrowth="Bottom" WrapWidth="0" />
+entry 0 5
+control -1 0 175.0 39.0 <X BranchAlpha="0" Offset="40,1" Size="Full,50" Disabled="0" />
+entry 0 6
+control -1 17 3.75 50.75 <X Offset="31,4" Anchor="C,T" AnchorSide="I,O" FullClip="1" Size="86,69" AutoScrollBar="0" BranchAlpha="0"><UpButton Offset="-9,20" StateOffsetIncrement="61,110" Color="98,53,255,210" Size="144,46" /><DownButton Size="70,Full" TextureOffset="125,163" StateOffsetIncrement="154,-13" Offset="31,30" NoStateChange="0" Color="160,176,255,255" Anchor="L,T" /><ScrollBar WheelSteps="1" Offset="-2,45" NoStateChange="0" StateOffsetIncrement="-8,33" CSize="110,55" VKerning="3,-3" LCSize="74,32" LTexStart="249,171" BranchAlpha="0" HKerning="15,-5" LCTexStart="135,105" TextureOffset="35,-13" LLTexStart="27,157" UCTexStart="152,159" RTexStart="270,125" RSize="62,36" Color="69,0,255" LRTexStart="181,160" Size="Full,Full" Anchor="L,B"><Shuttle TextureOffset="134,129" LCTexStart="290,159" Offset="36,36" LCSize="22,28" Anchor="C,B" AutoSize="0" VKerning="-1,17" Size="148,179" LSize="80,24" ULTexStart="139,89" LRSize="50,16" ULSize="67,52" RSize="91,28" UCSize="92,14" StateOffsetIncrement="158,176" /></ScrollBar></X>
+entry 0 7
+flags 7 2
+control 6 4 79.25 13.0 <X LLSize="111,57" NoStateChange="1" HKerning="-4,16" CTexStart="32,196" CSize="19,52" URSize="30,23" TextureOffset="123,193" LTexStart="55,37" Size="123,189" Offset="-7,-9" ULSize="36,52" UCSize="60,56" UCTexStart="291,111" LRSize="117,21" LRTexStart="205,130" LLTexStart="164,68" />
+flags 8 8000
+layoutof 0
+fit 0
+underlist 4 1 2
+listen 8 240
+flags 0 c000
+flags 1 8000
+flags 6 8000
+flags 7 9c00
+flags 8 8000
+onscreen 0 0
+message 110 0 0 0
+message 202 16 0 0
+message 200 1 -7 -5
+message 20f 16 135 134
+message 201 2 23 5
+message 200 2 23 5
+message 200 2 26 -1
+message 200 0 230 111
+message 104 17 0 0
+message 200 0 228 117
+message 200 19 228 117
+message 245 0 228 123
+end

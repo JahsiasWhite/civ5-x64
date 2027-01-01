@@ -29,7 +29,7 @@ enum ControlType {
 enum ControlFlags : unsigned int {
     FLAG_LAID_OUT = 1,
     FLAG_HIDDEN = 2,
-    FLAG_EXCLUSIVE = 4, // a modal
+    FLAG_SHARES_INPUT = 4, // a modal that lets the screens have what it doesn't take
     FLAG_LOADED = 8,
     // The anchor, and whether the control is outside its parent on that side
     FLAG_CENTER_X = 0x10, FLAG_RIGHT = 0x20, FLAG_OUTSIDE_X = 0x40,
@@ -770,14 +770,18 @@ public:
     // One frame: closed modals go away, then animations move on.
     void Update(float seconds);
 
+    // Takes a message of the window, with Windows' numbers. True if the interface used it.
+    bool HandleMessage(unsigned int message, int wide, int extra);
     // Tells the buttons that wait for it that a mouse button went up. The message is Windows'.
     void ReleaseMouse(unsigned int message);
+    // Does that for the messages since the last time. Update calls it.
+    void SendReleases();
     void AwaitMouseUp(ButtonBase* button);
     void StopAwaitingMouseUp(const Control* button);
     std::vector<RadioButton*> radioButtons; // those that are laid out
 
     // Modals get input before everything else.
-    void PushModal(Control* control, bool exclusive);
+    void PushModal(Control* control, bool sharesInput);
     // It stays in the list until DropClosedModals, which is for the start of a frame.
     void PopModal(Control* control);
     void DropClosedModals();
@@ -789,9 +793,19 @@ public:
     static bool Exists();
 
     Vec2 mouse;
+    Vec2 mouseChange; // the last one, from the new place to the old one
+    Vec2 mousePlace, mousePlaceChange; // from -1 to 1, to the right and up. This change is from the old place to the new one.
     unsigned int mouseButtons = 0; // those that are down, with Windows' numbers
-    // Those under the mouse that watch it: as of the last message, and those that know it. What makes the second list
-    // from the first (00686ab0) isn't decompiled yet.
+    enum HeldKey { HELD_CONTROL = 1, HELD_ALT = 2, HELD_SHIFT = 4 };
+    unsigned int heldKeys = 0;
+    // The mouse is dragged outside the controls: where it was and is, as in mousePlace
+    std::function<void(const Vec2& from, const Vec2& to)> dragHandler;
+    // Whether the window should get the mouse outside it too
+    std::function<void(bool capture)> captureHandler;
+    bool IsPressed() const { return m_pressed; }
+    bool IsDragging() const { return m_dragging; }
+    Vec2 GetPressPlace() const { return m_pressPlace; }
+    // Those under the mouse that watch it: as of the last message, and those that know it
     std::vector<Control*> hovered, entered;
     std::unique_ptr<ToolTips> tips;
 
@@ -802,6 +816,10 @@ public:
 
 private:
     bool LoadColors(const char* file, ColorFile* colors) const;
+    void MoveMouse(int extra);
+    bool Drag(unsigned int message, int extra);
+    bool PassMessage(unsigned int message, int wide, int extra);
+    void UpdateEntered();
     bool FindAtlasColor(const std::string& name, Color* color) const;
 
     int m_width, m_height;
@@ -811,6 +829,9 @@ private:
     std::vector<Control*> m_followers;
     std::vector<Control*> m_modals, m_closedModals;
     std::vector<ButtonBase*> m_awaitingMouseUp;
+    std::vector<unsigned int> m_releases; // not sent yet
+    bool m_pressed = false, m_dragging = false; // outside the controls
+    Vec2 m_pressPlace;
     // By the interface that brings them, the last one first, then by kind
     typedef std::pair<int, int> Rank;
     std::map<Rank, std::unique_ptr<XmlDocument_004fed30>> m_skinStyles;

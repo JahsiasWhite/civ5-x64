@@ -257,6 +257,8 @@ add_test(NAME control_drawing COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/control_drawing.txt" "${PROJECT_SOURCE_DIR}/tests/control_drawing_expected.txt")
 add_test(NAME control_input COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/control_input.txt" "${PROJECT_SOURCE_DIR}/tests/control_input_expected.txt")
+add_test(NAME window_messages COMMAND control_drawing
+  "${PROJECT_SOURCE_DIR}/tests/window_messages.txt" "${PROJECT_SOURCE_DIR}/tests/window_messages_expected.txt")
 else()
   message(STATUS "Civ V not found: skipping the engine and the tests that need the game. Set CIV5_GAME_DIR to build them.")
 endif()

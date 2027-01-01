@@ -1,6 +1,7 @@
 // What controls do with the mouse and the keyboard. Messages have Windows' numbers.
 #include "Engine/Interface.h"
 #include <algorithm>
+#include <cmath>
 
 namespace Engine {
 namespace UI {
@@ -8,12 +9,13 @@ namespace UI {
 static Vec2 operator+(Vec2 a, Vec2 b) { return Vec2(a.x + b.x, a.y + b.y); }
 
 enum Message : unsigned int {
-    KEY_UP = 0x101,
+    SET_FOCUS = 7, KEY_DOWN_MESSAGE = 0x100, KEY_UP = 0x101, SYSTEM_KEY_DOWN = 0x104, SYSTEM_KEY_UP = 0x105, LAST_KEY = 0x109,
     MOUSE_MOVE = 0x200, LEFT_DOWN = 0x201, LEFT_UP = 0x202, RIGHT_UP = 0x205, LAST_BUTTON = 0x209, WHEEL = 0x20a,
     LEFT_AGAIN = 0x203, RIGHT_DOWN = 0x204, RIGHT_AGAIN = 0x206, MIDDLE_DOWN = 0x207, MIDDLE_UP = 0x208, MIDDLE_AGAIN = 0x209,
+    LAST_MOUSE = 0x20e,
     POINTER_MOVE = 0x245, POINTER_DOWN = 0x246, POINTER_UP = 0x247,
 };
-static const int KEY_ESCAPE = 0x1b, KEY_LEFT = 0x25, KEY_DOWN = 0x28;
+static const int KEY_SHIFT = 0x10, KEY_CONTROL = 0x11, KEY_ALT = 0x12, KEY_ESCAPE = 0x1b, KEY_LEFT = 0x25, KEY_DOWN = 0x28;
 static const unsigned int HELD_BUTTONS = 0x13; // left, right and middle
 
 // f_00695150
@@ -487,12 +489,12 @@ bool PullDown::PassInput(unsigned int message, int wide, int extra, const Vec2& 
 }
 
 // f_00683a30, without the scripts
-void Manager::PushModal(Control* control, bool exclusive)
+void Manager::PushModal(Control* control, bool sharesInput)
 {
     if (!control)
         return;
     control->flags |= FLAG_MODAL | FLAG_ONLY_UNDER_MOUSE;
-    control->flags = exclusive ? control->flags | FLAG_EXCLUSIVE : control->flags & ~FLAG_EXCLUSIVE;
+    control->flags = sharesInput ? control->flags | FLAG_SHARES_INPUT : control->flags & ~FLAG_SHARES_INPUT;
     m_modals.push_back(control);
 }
 
@@ -507,9 +509,10 @@ void Manager::PopModal(Control* control)
     }
 }
 
-// f_00681d00. The original also has the window send where the mouse is every 0.4 seconds, and updates what is dragged.
+// f_00681d00. The original also has the window send where the mouse is every 0.4 seconds, and updates the popup.
 void Manager::Update(float seconds)
 {
+    SendReleases();
     DropClosedModals();
     for (size_t i = 0; i < m_modals.size(); ++i)
         m_modals[i]->Update(seconds);
@@ -531,6 +534,124 @@ void Manager::AwaitMouseUp(ButtonBase* button)
 void Manager::StopAwaitingMouseUp(const Control* button)
 {
     m_awaitingMouseUp.erase(std::remove(m_awaitingMouseUp.begin(), m_awaitingMouseUp.end(), button), m_awaitingMouseUp.end());
+}
+
+// 00686ab0. Left out: the control with the focus, popups, and handlers that go before the controls.
+bool Manager::HandleMessage(unsigned int message, int wide, int extra)
+{
+    if (message == SET_FOCUS) {
+        heldKeys = 0;
+        return true;
+    }
+    const bool isMouse = message >= MOUSE_MOVE && message <= LAST_MOUSE;
+    if (!isMouse && !(message >= KEY_DOWN_MESSAGE && message <= LAST_KEY))
+        return false;
+    if (isMouse)
+        mouseButtons = wide;
+    if (message == MOUSE_MOVE)
+        MoveMouse(extra);
+    else if (message == LEFT_UP || message == RIGHT_UP || message == MIDDLE_UP)
+        m_releases.push_back(message);
+    if (m_pressed && Drag(message, extra))
+        return true;
+
+    const unsigned int held = wide == KEY_CONTROL ? HELD_CONTROL : wide == KEY_ALT ? HELD_ALT : wide == KEY_SHIFT ? HELD_SHIFT : 0;
+    if (message == KEY_DOWN_MESSAGE || message == SYSTEM_KEY_DOWN)
+        heldKeys |= held;
+    else if (message == KEY_UP || message == SYSTEM_KEY_UP)
+        heldKeys &= ~held;
+
+    const bool taken = PassMessage(message, wide, extra);
+    if (!taken && message == LEFT_DOWN) {
+        m_pressed = true;
+        m_pressPlace = mouse;
+        return true;
+    }
+    if (message == MOUSE_MOVE) {
+        UpdateEntered();
+        tips->Follow();
+    }
+    return taken;
+}
+
+void Manager::MoveMouse(int extra)
+{
+    const Vec2 old = mouse;
+    const float width = (float)m_width, height = (float)m_height;
+    mouse = Vec2((float)(short)extra, (float)(short)((unsigned int)extra >> 16));
+    mouseChange = Vec2(old.x - mouse.x, old.y - mouse.y);
+    mousePlace = Vec2(mouse.x * 2.0f / width - 1.0f, 1.0f - mouse.y * 2.0f / height);
+    mousePlaceChange = Vec2(mouseChange.x * -2.0f / width, mouseChange.y * 2.0f / height);
+}
+
+// 0067f980
+bool Manager::Drag(unsigned int message, int extra)
+{
+    if (message == MOUSE_MOVE) {
+        if (!m_dragging) {
+            const float x = (float)(short)extra, y = (float)(short)((unsigned int)extra >> 16);
+            if (std::fabs(m_pressPlace.x - x) <= 4.0f && std::fabs(m_pressPlace.y - y) <= 4.0f)
+                return false;
+            m_dragging = true;
+            if (captureHandler)
+                captureHandler(true);
+        }
+        if (dragHandler)
+            dragHandler(Vec2(mousePlace.x - mousePlaceChange.x, mousePlace.y - mousePlaceChange.y), mousePlace);
+        return true;
+    }
+    if (message != LEFT_UP)
+        return false;
+    m_pressed = false;
+    if (!m_dragging)
+        return false;
+    if (captureHandler)
+        captureHandler(false);
+    m_dragging = false;
+    return true;
+}
+
+// Part of 00686ab0: to the modal on top, then to the screens
+bool Manager::PassMessage(unsigned int message, int wide, int extra)
+{
+    if (!m_modals.empty() && m_modals.back()->flags & FLAG_MODAL) {
+        Control* const top = m_modals.back();
+        const bool taken = top->PassInput(message, wide, extra, Vec2());
+        if (taken || !(top->flags & FLAG_SHARES_INPUT))
+            return taken;
+    }
+    for (size_t i = 0; i < m_screens.size(); ++i) {
+        if (!(m_screens[i]->flags & FLAG_HIDDEN) && m_screens[i]->PassInput(message, wide, extra, Vec2()))
+            return true;
+    }
+    return false;
+}
+
+// Part of 00686ab0. Controls can leave the lists meanwhile.
+void Manager::UpdateEntered()
+{
+    const auto tell = [](const std::vector<Control*>& list, const std::vector<Control*>& other, void (Control::*event)()) {
+        for (size_t i = 0; i < list.size();) {
+            Control* const control = list[i];
+            if (std::find(other.begin(), other.end(), control) == other.end())
+                (control->*event)();
+            if (i < list.size() && list[i] == control)
+                ++i;
+        }
+    };
+    tell(hovered, entered, &Control::MouseEnter);
+    tell(entered, hovered, &Control::MouseLeave);
+    entered = hovered;
+    hovered.clear();
+}
+
+// The original puts them in the engine's queue of messages, which is emptied once a frame (f_004958b0).
+void Manager::SendReleases()
+{
+    std::vector<unsigned int> releases;
+    releases.swap(m_releases);
+    for (const unsigned int message : releases)
+        ReleaseMouse(message);
 }
 
 void Manager::ReleaseMouse(unsigned int message)
@@ -563,6 +684,7 @@ void Manager::Forget(const Control* control)
     if (tips)
         tips->Forget(control);
     StopAwaitingMouseUp(control);
+    m_screens.erase(std::remove(m_screens.begin(), m_screens.end(), control), m_screens.end());
 }
 
 }

@@ -403,6 +403,16 @@ static bool RunTips(Manager& manager, const std::string& what)
     return true;
 }
 
+static std::vector<Context*> s_screens;
+
+static void PrintMouse(const Manager& manager)
+{
+    Print("mouse");
+    for (const Vec2 value : {manager.mouse, manager.GetPressPlace(), manager.mouseChange, manager.mousePlace, manager.mousePlaceChange})
+        PrintFloats(&value, 2);
+    Print(" buttons %x keys %x pressed %d dragging %d\n", manager.mouseButtons, manager.heldKeys, manager.IsPressed(), manager.IsDragging());
+}
+
 static void PrintInput(const Manager& manager)
 {
     for (size_t i = 0; i < s_controls.size(); ++i) {
@@ -581,6 +591,13 @@ int main(int argc, char** argv)
         return 1;
     }
     Manager manager(1920, 1080, nullptr, nullptr);
+    manager.captureHandler = [](bool capture) { Print("capture %d\n", capture); };
+    manager.dragHandler = [](const Vec2& from, const Vec2& to) {
+        Print("drag");
+        PrintFloats(&from, 2);
+        PrintFloats(&to, 2);
+        Print("\n");
+    };
     DrawBatch batch;
     DrawQueue queue;
     batch.owner = 77;
@@ -668,17 +685,40 @@ int main(int argc, char** argv)
             Print("release %x\n", message);
             manager.ReleaseMouse(message);
             PrintInput(manager);
+        } else if (what == "layoutof") {
+            controls[ReadInt()]->Layout();
+        } else if (what == "onscreen") { // in a screen of its own, on top of the others
+            Context* const screen = new Context;
+            screen->AddChild(controls[ReadInt()]);
+            manager.AddScreen(screen);
+            screen->SetHidden(ReadInt() != 0);
+            s_screens.push_back(screen);
+        } else if (what == "message") {
+            const unsigned int message = ReadFlags();
+            const int wide = ReadInt(), x = ReadInt(), y = ReadInt();
+            const bool taken = manager.HandleMessage(message, wide, (int)((unsigned int)y << 16 | (x & 0xffff)));
+            Print("message %x taken %d\n", message, taken);
+            PrintMouse(manager);
+            PrintInput(manager);
+        } else if (what == "deliver") {
+            manager.SendReleases();
+            Print("deliver\n");
+            PrintInput(manager);
         } else if (what == "frame") {
             Print("frame\n");
             manager.hovered.clear();
             manager.tips->SetTarget(nullptr);
-            manager.DropClosedModals();
+            manager.Update(0);
             PrintInput(manager);
         } else if (RunTips(manager, what)) {
         } else if (what == "end") {
             manager.tips->Reset();
             s_tipText.SetText("");
-            delete controls[0];
+            if (s_screens.empty())
+                delete controls[0];
+            for (Context* const screen : s_screens)
+                delete screen;
+            s_screens.clear();
             controls.clear();
         } else {
             const int number = ReadInt();

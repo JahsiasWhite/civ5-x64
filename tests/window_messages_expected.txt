@@ -1,0 +1,2542 @@
+message 102 taken 0
+mouse 0 0 0 0 0 0 0 0 0 0 buttons 0 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 0 0 0 0 0 0 0 0 0 0 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals closed
+modal 2
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+message 205 taken 0
+mouse 0 0 0 0 0 0 0 0 0 0 buttons 2 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+message 200 taken 0
+mouse 40c00000 c0400000 0 0 c0c00000 40400000 bf7e6666 3f80b60b 3bcccccd 3bb60b61 buttons 13 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+message 200 taken 0
+mouse 40c00000 c0400000 0 0 0 0 bf7e6666 3f80b60b 0 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+message 200 taken 0
+mouse 42a40000 41f80000 0 0 c2980000 c2080000 bf6a2222 3f714dc0 3da22222 bd80f2ba buttons 13 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+message 202 taken 0
+mouse 42a40000 41f80000 0 0 c2980000 c2080000 bf6a2222 3f714dc0 3da22222 bd80f2ba buttons 2 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+message 205 taken 0
+mouse 42a40000 41f80000 0 0 c2980000 c2080000 bf6a2222 3f714dc0 3da22222 bd80f2ba buttons 0 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed
+modal 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42960000 43090000 0 0 40e00000 c2d40000 bf6c0000 3f3f0d46 bbeeeeef be4901e5 buttons 10 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 201 taken 1
+mouse 42960000 43090000 42960000 43090000 40e00000 c2d40000 bf6c0000 3f3f0d46 bbeeeeef be4901e5 buttons 10 keys 0 pressed 1 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+capture 1
+drag bf6c0000 3f3f0d46 bf6a2222 3f43518a
+message 200 taken 1
+mouse 42a40000 43000000 42960000 43090000 c0e00000 41100000 bf6a2222 3f43518a 3beeeeef 3c888889 buttons 0 keys 0 pressed 1 dragging 1
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+capture 0
+message 202 taken 1
+mouse 42a40000 43000000 42960000 43090000 c0e00000 41100000 bf6a2222 3f43518a 3beeeeef 3c888889 buttons 0 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 43420000 430c0000 42960000 43090000 c2e00000 c1400000 bf4c4444 3f3da130 3deeeeef bcb60b61 buttons 10 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 207 taken 0
+mouse 43420000 430c0000 42960000 43090000 c2e00000 c1400000 bf4c4444 3f3da130 3deeeeef bcb60b61 buttons 0 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 101 taken 0
+mouse 43420000 430c0000 42960000 43090000 c2e00000 c1400000 bf4c4444 3f3da130 3deeeeef bcb60b61 buttons 0 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 206 taken 0
+mouse 43420000 430c0000 42960000 43090000 c2e00000 c1400000 bf4c4444 3f3da130 3deeeeef bcb60b61 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42b80000 434c0000 42960000 43090000 42cc0000 c2800000 bf677778 3f1f49f4 bdd9999a bdf2b9d6 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42c00000 43470000 42960000 43090000 c0800000 40a00000 bf666666 3f21a8c5 3b888889 3c17b426 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 102 taken 0
+mouse 42c00000 43470000 42960000 43090000 c0800000 40a00000 bf666666 3f21a8c5 3b888889 3c17b426 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42c00000 43470000 42960000 43090000 0 0 bf666666 3f21a8c5 0 0 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+deliver
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42b40000 43470000 42960000 43090000 40c00000 0 bf680000 3f21a8c5 bbcccccd 0 buttons 1 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42b40000 43470000 42960000 43090000 0 0 bf680000 3f21a8c5 0 0 buttons 2 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+deliver
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+deliver
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42b40000 43470000 42960000 43090000 0 0 bf680000 3f21a8c5 0 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+deliver
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42c00000 434b0000 42960000 43090000 c0c00000 c0800000 bf666666 3f1fc352 3bcccccd bbf2b9d6 buttons 13 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 42be0000 434b0000 42960000 43090000 3f800000 0 bf66aaab 3f1fc352 ba888889 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+deliver
+control 0 249
+control 1 c009 0
+control 2 8a80b
+control 3 200de9b part 8009 0 0 0 800001 40091 0 0 0 part 10108109 0 part 8009 0 0
+control 4 10c029 state 0 0 0
+control 5 c019 state 0 0 0
+hovered entered tip none modals 2 closed 0
+message 200 taken 0
+mouse 436b0000 c1000000 42960000 43090000 c30c0000 43530000 bf415555 3f81e574 3e155555 3ec80f2c buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 105 taken 0
+mouse 436b0000 c1000000 42960000 43090000 c30c0000 43530000 bf415555 3f81e574 3e155555 3ec80f2c buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 436b0000 c1000000 42960000 43090000 c30c0000 43530000 bf415555 3f81e574 3e155555 3ec80f2c buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 203 taken 0
+mouse 436b0000 c1000000 42960000 43090000 c30c0000 43530000 bf415555 3f81e574 3e155555 3ec80f2c buttons 10 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 102 taken 0
+mouse 436b0000 c1000000 42960000 43090000 c30c0000 43530000 bf415555 3f81e574 3e155555 3ec80f2c buttons 10 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 432a0000 432d0000 42960000 43090000 42820000 c3350000 bf52aaab 3f2dfc35 bd8aaaab beab9d65 buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 43240000 43260000 42960000 43090000 40c00000 40e00000 bf544444 3f314dc0 bbcccccd 3c54629b buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 20a taken 0
+mouse 43240000 43260000 42960000 43090000 40c00000 40e00000 bf544444 3f314dc0 bbcccccd 3c54629b buttons 780000 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 205 taken 0
+mouse 43240000 43260000 42960000 43090000 40c00000 40e00000 bf544444 3f314dc0 bbcccccd 3c54629b buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 43360000 42c40000 42960000 43090000 c1900000 42880000 bf4f7778 3f518a6e 3c99999a 3e00f2ba buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 432f0000 42bc0000 42960000 43090000 40e00000 40800000 bf515555 3f536fe2 bbeeeeef 3bf2b9d6 buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 245 taken 0
+mouse 432f0000 42bc0000 42960000 43090000 40e00000 40800000 bf515555 3f536fe2 bbeeeeef 3bf2b9d6 buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered tip none modals closed
+message 200 taken 1
+mouse 41d00000 42f00000 42960000 43090000 43150000 c1d00000 bf791111 3f471c72 be1eeeef bd4536fe buttons 2 keys 0 pressed 0 dragging 0
+control 0 4c1de49 0 0 0 part 10128009 3 part b0038029 3
+control 1 8009 state 0 0 0
+control 2 10fc09 state 0 0 0 3f000000 0
+hovered entered 0.part1 0 tip 0 modals closed
+message 200 taken 1
+mouse 41b80000 42ea0000 42960000 43090000 40400000 40400000 bf79ddde 3f488888 bb4ccccd 3bb60b61 buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c1de49 0 0 0 part 10128009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10fc09 state 0 0 0 3f000000 0
+hovered entered 0 tip 0 modals closed
+message 200 taken 1
+mouse 41d00000 42e80000 42960000 43090000 c0400000 3f800000 bf791111 3f4901e6 3b4ccccd 3af2b9d6 buttons 1 keys 0 pressed 0 dragging 0
+control 0 4c1de49 0 0 0 part 10128009 3 part b0038029 3
+control 1 8009 state 0 0 0
+control 2 10fc09 state 0 0 0 3f000000 0
+hovered entered 0.part1 0 tip 0 modals closed
+message 204 taken 1
+mouse 41d00000 42e80000 42960000 43090000 c0400000 3f800000 bf791111 3f4901e6 3b4ccccd 3af2b9d6 buttons 1 keys 0 pressed 0 dragging 0
+control 0 4c1de49 0 0 0 part 10128009 3 part b0038029 3
+control 1 8009 state 0 0 0
+control 2 10fc09 state 0 0 0 3f000000 0
+hovered entered 0.part1 0 tip 0 modals closed
+message 202 taken 1
+mouse 41d00000 42e80000 42960000 43090000 c0400000 3f800000 bf791111 3f4901e6 3b4ccccd 3af2b9d6 buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c1de49 0 0 0 part 10128009 3 part b0038029 3
+control 1 8009 state 0 0 0
+control 2 10fc09 state 0 0 0 3f000000 0
+hovered entered 0.part1 0 tip 0 modals closed
+message 20a taken 1
+mouse 41d00000 42e80000 42960000 43090000 c0400000 3f800000 bf791111 3f4901e6 3b4ccccd 3af2b9d6 buttons ff880000 keys 0 pressed 0 dragging 0
+control 0 4c1de49 0 0 3f000000 part 10128009 3 part b0038029 3
+control 1 8009 state 0 0 0
+control 2 10fc09 state 0 0 0 3f000000 0
+hovered entered 0.part1 0 tip 0 modals closed
+message 200 taken 0
+mouse 43700000 41f00000 42960000 43090000 c3560000 42ac0000 bf400000 3f71c71c 3e644444 3e2314dc buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+deliver
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 208 taken 0
+mouse 43700000 41f00000 42960000 43090000 c3560000 42ac0000 bf400000 3f71c71c 3e644444 3e2314dc buttons 1 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 200 taken 0
+mouse 437a0000 41980000 42960000 43090000 c1200000 41300000 bf3d5556 3f76fe1b 3c2aaaab 3ca6dfc3 buttons 0 keys 0 pressed 0 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 201 taken 1
+mouse 437a0000 41980000 437a0000 41980000 c1200000 41300000 bf3d5556 3f76fe1b 3c2aaaab 3ca6dfc3 buttons 0 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 205 taken 0
+mouse 437a0000 41980000 437a0000 41980000 c1200000 41300000 bf3d5556 3f76fe1b 3c2aaaab 3ca6dfc3 buttons 2 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 206 taken 0
+mouse 437a0000 41980000 437a0000 41980000 c1200000 41300000 bf3d5556 3f76fe1b 3c2aaaab 3ca6dfc3 buttons 10 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 200 taken 0
+mouse 437a0000 41b00000 437a0000 41980000 0 c0400000 bf3d5556 3f759204 0 bbb60b61 buttons 13 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 105 taken 0
+mouse 437a0000 41b00000 437a0000 41980000 0 c0400000 bf3d5556 3f759204 0 bbb60b61 buttons 13 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 201 taken 1
+mouse 437a0000 41b00000 437a0000 41b00000 0 c0400000 bf3d5556 3f759204 0 bbb60b61 buttons 1 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 201 taken 1
+mouse 437a0000 41b00000 437a0000 41b00000 0 c0400000 bf3d5556 3f759204 0 bbb60b61 buttons 10 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 7 taken 1
+mouse 437a0000 41b00000 437a0000 41b00000 0 c0400000 bf3d5556 3f759204 0 bbb60b61 buttons 10 keys 0 pressed 1 dragging 0
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+capture 1
+drag bf3d5555 3f759204 bf484444 3f7e93e9
+message 200 taken 1
+mouse 43510000 40400000 437a0000 41b00000 42240000 41980000 bf484444 3f7e93e9 bd2eeeef 3d101e57 buttons 0 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 101 taken 0
+mouse 43510000 40400000 437a0000 41b00000 42240000 41980000 bf484444 3f7e93e9 bd2eeeef 3d101e57 buttons 0 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+drag bf484444 3f7e93e9 bf48cccd 3f800000
+message 200 taken 1
+mouse 434f0000 0 437a0000 41b00000 40000000 40400000 bf48cccd 3f800000 bb088889 3bb60b61 buttons 13 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+drag bf48cccd 3f800000 bf473333 3f7e93e9
+message 200 taken 1
+mouse 43550000 40400000 437a0000 41b00000 c0c00000 c0400000 bf473333 3f7e93e9 3bcccccd bbb60b61 buttons 0 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+message 205 taken 0
+mouse 43550000 40400000 437a0000 41b00000 c0c00000 c0400000 bf473333 3f7e93e9 3bcccccd bbb60b61 buttons 1 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+drag bf473333 3f7e93e9 bf473333 3f7e93e9
+message 200 taken 1
+mouse 43550000 40400000 437a0000 41b00000 0 0 bf473333 3f7e93e9 0 0 buttons 2 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+drag bf473333 3f7e93e9 bf466666 3f812f68
+message 200 taken 1
+mouse 43580000 c0a00000 437a0000 41b00000 c0400000 41000000 bf466666 3f812f68 3b4ccccd 3c72b9d6 buttons 1 keys 0 pressed 1 dragging 1
+control 0 4c0de49 0 0 3f000000 part 10138009 3 part b0028029 3
+control 1 8009 state 0 0 0
+control 2 10dc09 state 0 0 0 3f000000 0
+hovered entered 0.part0 tip 0 modals closed
+drag bf466667 3f812f68 bf4d999a 3f4c5370
+message 200 taken 1
+mouse 433d0000 42da0000 437a0000 41b00000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons 2 keys 0 pressed 1 dragging 1
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+capture 0
+message 202 taken 1
+mouse 433d0000 42da0000 437a0000 41b00000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons 2 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 433d0000 42da0000 433d0000 42da0000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons 2 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+deliver
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 102 taken 0
+mouse 433d0000 42da0000 433d0000 42da0000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons 2 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 433d0000 42da0000 433d0000 42da0000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons 1 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 105 taken 0
+mouse 433d0000 42da0000 433d0000 42da0000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons 1 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 20a taken 0
+mouse 433d0000 42da0000 433d0000 42da0000 41d80000 c2e40000 bf4d999a 3f4c5370 bce66666 be582d83 buttons ff880000 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 433b0000 42da0000 433d0000 42da0000 40000000 0 bf4e2222 3f4c5370 bb088889 0 buttons 0 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 433b0000 42da0000 433d0000 42da0000 0 0 bf4e2222 3f4c5370 0 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42400000 42de0000 433d0000 42da0000 430b0000 c0000000 bf733333 3f4b60b6 be144444 bb72b9d6 buttons 1 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30058009 state 1 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered 1 tip none modals closed
+message 200 taken 0
+mouse 42400000 42de0000 433d0000 42da0000 0 0 bf733333 3f4b60b6 0 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30058009 state 1 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered 1 tip none modals closed
+message 204 taken 0
+mouse 42400000 42de0000 433d0000 42da0000 0 0 bf733333 3f4b60b6 0 0 buttons 1 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30058009 state 1 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered 1 tip none modals closed
+message 20b taken 0
+mouse 42400000 42de0000 433d0000 42da0000 0 0 bf733333 3f4b60b6 0 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30058009 state 1 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered 1 tip none modals closed
+message 104 taken 0
+mouse 42400000 42de0000 433d0000 42da0000 0 0 bf733333 3f4b60b6 0 0 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30058009 state 1 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered 1 tip none modals closed
+message 207 taken 0
+mouse 42400000 42de0000 433d0000 42da0000 0 0 bf733333 3f4b60b6 0 0 buttons 1 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30058009 state 1 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered 1 tip none modals closed
+message 200 taken 0
+mouse 42f00000 42ea0000 433d0000 42da0000 c2900000 c0c00000 bf600000 3f488888 3d99999a bc360b61 buttons 0 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42f20000 42e80000 433d0000 42da0000 bf800000 3f800000 bf5fbbbc 3f4901e6 3a888889 3af2b9d6 buttons 13 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 207 taken 0
+mouse 42f20000 42e80000 433d0000 42da0000 bf800000 3f800000 bf5fbbbc 3f4901e6 3a888889 3af2b9d6 buttons 2 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 206 taken 0
+mouse 42f20000 42e80000 433d0000 42da0000 bf800000 3f800000 bf5fbbbc 3f4901e6 3a888889 3af2b9d6 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+deliver
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+deliver
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42c20000 42d60000 433d0000 42da0000 41c00000 41100000 bf662222 3f4d462a bccccccd 3c888889 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8009 state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals closed
+modal 3
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 245 taken 0
+mouse 42c20000 42d60000 433d0000 42da0000 41c00000 41100000 bf662222 3f4d462a bccccccd 3c888889 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 201 taken 1
+mouse 42c20000 42d60000 433d0000 42da0000 41c00000 41100000 bf662222 3f4d462a bccccccd 3c888889 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 200 taken 0
+mouse 434a0000 42400000 433d0000 42da0000 c2d20000 426c0000 bf4a2222 3f693e94 3de00000 3ddfc352 buttons 1 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 9a00d state 1 0 0
+control 4 10008409 state 0 0 0
+hovered entered 3 tip none modals 3 closed
+message 200 taken 0
+mouse 43710000 42820000 433d0000 42da0000 c21c0000 c1880000 bf3fbbbc 3f612f68 3d266666 bd00f2ba buttons 2 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 1ff taken 0
+mouse 43710000 42820000 433d0000 42da0000 c21c0000 c1880000 bf3fbbbc 3f612f68 3d266666 bd00f2ba buttons 2 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 202 taken 0
+mouse 43710000 42820000 433d0000 42da0000 c21c0000 c1880000 bf3fbbbc 3f612f68 3d266666 bd00f2ba buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 201 taken 1
+mouse 43710000 42820000 43710000 42820000 c21c0000 c1880000 bf3fbbbc 3f612f68 3d266666 bd00f2ba buttons 1 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 202 taken 0
+mouse 43710000 42820000 43710000 42820000 c21c0000 c1880000 bf3fbbbc 3f612f68 3d266666 bd00f2ba buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 200 taken 0
+mouse 43790000 42860000 43710000 42820000 c1000000 c0000000 bf3d999a 3f603cae 3c088889 bb72b9d6 buttons 0 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 201 taken 1
+mouse 43790000 42860000 43790000 42860000 c1000000 c0000000 bf3d999a 3f603cae 3c088889 bb72b9d6 buttons 2 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 204 taken 0
+mouse 43790000 42860000 43790000 42860000 c1000000 c0000000 bf3d999a 3f603cae 3c088889 bb72b9d6 buttons 1 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 102 taken 0
+mouse 43790000 42860000 43790000 42860000 c1000000 c0000000 bf3d999a 3f603cae 3c088889 bb72b9d6 buttons 1 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 104 taken 0
+mouse 43790000 42860000 43790000 42860000 c1000000 c0000000 bf3d999a 3f603cae 3c088889 bb72b9d6 buttons 1 keys 0 pressed 1 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 202 taken 0
+mouse 43790000 42860000 43790000 42860000 c1000000 c0000000 bf3d999a 3f603cae 3c088889 bb72b9d6 buttons 2 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 200 taken 0
+mouse 43800000 428a0000 43790000 42860000 c0e00000 c0000000 bf3bbbbc 3f5f49f4 3beeeeef bb72b9d6 buttons 10 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10008009 0 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 8a00d state 0 0 0
+control 4 10008409 state 0 0 0
+hovered entered tip none modals 3 closed
+message 200 taken 0
+mouse 42f20000 42180000 43790000 42860000 43070000 41f80000 bf5fbbbc 3f6dfc35 be100000 3d6b2408 buttons 0 keys 0 pressed 0 dragging 0
+control 0 20dd19 c3510000 0 3f800000 part 10018009 1 3f800000
+control 1 30048009 state 0 0 0
+control 2 8209 state 0 0 0
+control 3 9a00d state 1 0 0
+control 4 10008409 state 0 0 0
+hovered entered 3 0.part2 tip none modals 3 closed
+message 209 taken 1
+mouse 42f20000 42180000 43790000 42860000 43070000 41f80000 bf5fbbbc 3f6dfc35 be100000 3d6b2408 buttons 0 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+modal 2
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 205 taken 1
+mouse 42f20000 42180000 43790000 42860000 43070000 41f80000 bf5fbbbc 3f6dfc35 be100000 3d6b2408 buttons 2 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 102 taken 0
+mouse 42f20000 42180000 43790000 42860000 43070000 41f80000 bf5fbbbc 3f6dfc35 be100000 3d6b2408 buttons 2 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42cc0000 43160000 43790000 42860000 41980000 c2e00000 bf64cccd 3f38e38e bca22222 be54629b buttons 13 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 208 taken 0
+mouse 42cc0000 43160000 43790000 42860000 41980000 c2e00000 bf64cccd 3f38e38e bca22222 be54629b buttons 2 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 43570000 42ca0000 43790000 42860000 c2e20000 42440000 bf46aaab 3f501e57 3df11111 3db9d648 buttons 13 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 43570000 42ca0000 43790000 42860000 0 0 bf46aaab 3f501e57 0 0 buttons 13 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 20a taken 0
+mouse 43570000 42ca0000 43790000 42860000 0 0 bf46aaab 3f501e57 0 0 buttons ff880000 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 200 taken 1
+mouse 42be0000 42ae0000 43790000 42860000 42f00000 41600000 bf66aaab 3f56c16c be000000 3cd4629b buttons 0 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 20a taken 1
+mouse 42be0000 42ae0000 43790000 42860000 42f00000 41600000 bf66aaab 3f56c16c be000000 3cd4629b buttons ff880000 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 208 taken 1
+mouse 42be0000 42ae0000 43790000 42860000 42f00000 41600000 bf66aaab 3f56c16c be000000 3cd4629b buttons 2 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 200 taken 1
+mouse 42700000 41e80000 43790000 42860000 420c0000 42680000 bf700000 3f724079 bd155555 3ddbf86a buttons 2 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 200 taken 1
+mouse 42700000 41e80000 43790000 42860000 0 0 bf700000 3f724079 0 0 buttons 0 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 102 taken 0
+mouse 42700000 41e80000 43790000 42860000 0 0 bf700000 3f724079 0 0 buttons 0 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+modal 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+modal 2
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 208 taken 1
+mouse 42700000 41e80000 43790000 42860000 0 0 bf700000 3f724079 0 0 buttons 2 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 200 taken 1
+mouse 42780000 41c80000 43790000 42860000 c0000000 40800000 bf6f7778 3f7425ed 3b088889 3bf2b9d6 buttons 13 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 200 taken 1
+mouse 42780000 41d00000 43790000 42860000 0 bf800000 bf6f7778 3f73ac90 0 baf2b9d6 buttons 10 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 30019d59 state 1 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 209 taken 1
+mouse 42780000 41d00000 43790000 42860000 0 bf800000 bf6f7778 3f73ac90 0 baf2b9d6 buttons 10 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 31019d59 state 2 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+message 201 taken 1
+mouse 42780000 41d00000 43790000 42860000 0 bf800000 bf6f7778 3f73ac90 0 baf2b9d6 buttons 10 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 31419d59 state 2 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+told 1 event 6 101 201
+message 200 taken 0
+mouse 436d0000 43380000 43790000 42860000 c32f0000 c31e0000 bf40cccd 3f28c537 3e3aaaab be95ceb2 buttons 10 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 31409d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 200 taken 1
+mouse 41a00000 42cc0000 43790000 42860000 43590000 42a40000 bf7aaaab 3f4fa4fa be677777 3e1b7f0d buttons 0 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 31419d59 state 2 0 0
+control 2 109c09
+hovered entered 1 tip none modals closed
+told 1 event 6 101 201
+message 200 taken 0
+mouse 42580000 43220000 43790000 42860000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 0 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 31409d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+told 1 event 6 101 201
+told 1 event 6 101 201
+told 1 event 6 101 201
+deliver
+control 0 c029
+control 1 34009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 204 taken 0
+mouse 42580000 43220000 43790000 42860000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 1 keys 0 pressed 0 dragging 0
+control 0 c029
+control 1 34009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 42580000 43220000 42580000 43220000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 2 keys 0 pressed 1 dragging 0
+control 0 c029
+control 1 34009d59 state 0 0 0
+control 2 109c09
+hovered entered tip none modals closed
+modal 1
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+deliver
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+message 206 taken 0
+mouse 42580000 43220000 42580000 43220000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 10 keys 0 pressed 1 dragging 0
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+message 204 taken 0
+mouse 42580000 43220000 42580000 43220000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 10 keys 0 pressed 1 dragging 0
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+message 101 taken 0
+mouse 42580000 43220000 42580000 43220000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 10 keys 0 pressed 1 dragging 0
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+message 205 taken 0
+mouse 42580000 43220000 42580000 43220000 c2080000 c2700000 bf71999a 3f333333 3d111111 bde38e39 buttons 10 keys 0 pressed 1 dragging 0
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+capture 1
+drag bf71999a 3f333333 bf72aaab 3f2f684c
+message 200 taken 1
+mouse 42480000 432a0000 42580000 43220000 40800000 c1000000 bf72aaab 3f2f684c bb888889 bc72b9d6 buttons 0 keys 0 pressed 1 dragging 1
+control 0 c029
+control 1 3408bd5d state 0 0 0
+control 2 109c09
+hovered entered tip none modals 1 closed
+drag bf72aaab 3f2f684c bf80aaab 3f80f2ba
+message 200 taken 1
+mouse c0a00000 c0800000 42580000 43220000 425c0000 432e0000 bf80aaab 3f80f2ba bd6aaaab 3ea4fa50 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+message 203 taken 0
+mouse c0a00000 c0800000 42580000 43220000 425c0000 432e0000 bf80aaab 3f80f2ba bd6aaaab 3ea4fa50 buttons 0 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf80aaab 3f80f2ba bf477778 3f29b7f1
+message 200 taken 1
+mouse 43540000 43360000 42580000 43220000 c3590000 c33a0000 bf477778 3f29b7f1 3e677777 beb05b06 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+message 203 taken 0
+mouse 43540000 43360000 42580000 43220000 c3590000 c33a0000 bf477778 3f29b7f1 3e677777 beb05b06 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf477778 3f29b7f0 bf700000 3f7f86a3
+message 200 taken 1
+mouse 42700000 3f800000 42580000 43220000 43180000 43350000 bf700000 3f7f86a3 be222222 3eab9d65 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf700000 3f7f86a3 bf6e2222 3f7d27d2
+message 200 taken 1
+mouse 42860000 40c00000 42580000 43220000 c0e00000 c0a00000 bf6e2222 3f7d27d2 3beeeeef bc17b426 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf6e2222 3f7d27d3 bf6e2222 3f7b425f
+message 200 taken 1
+mouse 42860000 41200000 42580000 43220000 0 c0800000 bf6e2222 3f7b425f 0 bbf2b9d6 buttons 13 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf6e2222 3f7b425f bf7eaaab 3f28c537
+message 200 taken 1
+mouse 40a00000 43380000 42580000 43220000 42780000 c32e0000 bf7eaaab 3f28c537 bd844444 bea4fa50 buttons 0 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf7eaaab 3f28c537 bf7eaaab 3f28c537
+message 200 taken 1
+mouse 40a00000 43380000 42580000 43220000 0 0 bf7eaaab 3f28c537 0 0 buttons 2 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+message 204 taken 0
+mouse 40a00000 43380000 42580000 43220000 0 0 bf7eaaab 3f28c537 0 0 buttons 2 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+deliver
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf7eaaab 3f28c537 bf5eeeef 3f511111
+message 200 taken 1
+mouse 42f80000 42c60000 42580000 43220000 c2ee0000 42aa0000 bf5eeeef 3f511111 3dfdddde 3e212f68 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf5eeeef 3f511111 bf600000 3f518a6e
+message 200 taken 1
+mouse 42f00000 42c40000 42580000 43220000 40800000 3f800000 bf600000 3f518a6e bb888889 3af2b9d6 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf600000 3f518a6e bf5eaaab 3f2f684c
+message 200 taken 1
+mouse 42fa0000 432a0000 42580000 43220000 c0a00000 c2900000 bf5eaaab 3f2f684c 3baaaaab be088889 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf5eaaab 3f2f684c bf5eaaab 3f2f684c
+message 200 taken 1
+mouse 42fa0000 432a0000 42580000 43220000 0 0 bf5eaaab 3f2f684c 0 0 buttons 2 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf5eaaaa 3f2f684c bf5d5555 3f2fe1a9
+message 200 taken 1
+mouse 43020000 43290000 42580000 43220000 c0a00000 3f800000 bf5d5555 3f2fe1a9 3baaaaab 3af2b9d6 buttons 10 keys 0 pressed 1 dragging 1
+control 0 4404209 0 c33f0000 3e400000 part 10008019 0 part 10008009 0 3e400000
+control 1 200009
+control 2 e029 state 0 0 0
+control 3 4c00009 0 0 0 part 30028109 3 part 30028009 3 part 28009 3 0
+control 4 c099
+control 5 2099
+control 6 10c009
+control 7 b020dc89 state 0 0 0
+control 8 49
+hovered entered tip none modals closed
+drag bf5d5555 3f2fe1a8 bf611111 3f30d462
+message 200 taken 1
+mouse 42e80000 43270000 42580000 43220000 41600000 40000000 bf611111 3f30d462 bc6eeeef 3b72b9d6 buttons 2 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 100 taken 0
+mouse 42e80000 43270000 42580000 43220000 41600000 40000000 bf611111 3f30d462 bc6eeeef 3b72b9d6 buttons 2 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 101 taken 0
+mouse 42e80000 43270000 42580000 43220000 41600000 40000000 bf611111 3f30d462 bc6eeeef 3b72b9d6 buttons 2 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf611111 3f30d463 bf608888 3f305b06
+message 200 taken 1
+mouse 42ec0000 43280000 42580000 43220000 c0000000 bf800000 bf608888 3f305b06 3b088889 baf2b9d6 buttons 0 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf608888 3f305b06 bf566666 3f6d097b
+message 200 taken 1
+mouse 431c0000 42200000 42580000 43220000 c2180000 43000000 bf566666 3f6d097b 3d222222 3e72b9d6 buttons 13 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 204 taken 0
+mouse 431c0000 42200000 42580000 43220000 c2180000 43000000 bf566666 3f6d097b 3d222222 3e72b9d6 buttons 1 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf566666 3f6d097b bf544444 3f684bda
+message 200 taken 1
+mouse 43240000 42480000 42580000 43220000 c1000000 c1200000 bf544444 3f684bda 3c088889 bc97b426 buttons 10 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 206 taken 0
+mouse 43240000 42480000 42580000 43220000 c1000000 c1200000 bf544444 3f684bda 3c088889 bc97b426 buttons 10 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 208 taken 0
+mouse 43240000 42480000 42580000 43220000 c1000000 c1200000 bf544444 3f684bda 3c088889 bc97b426 buttons 1 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 43240000 42480000 43240000 42480000 c1000000 c1200000 bf544444 3f684bda 3c088889 bc97b426 buttons 2 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf544444 3f684bda bf72eeef 3f7b425f
+message 200 taken 1
+mouse 42440000 41200000 43240000 42480000 42e60000 42200000 bf72eeef 3f7b425f bdf55555 3d97b426 buttons 10 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf72eeef 3f7b425f bf5ccccd 3f80f2ba
+message 200 taken 1
+mouse 43040000 c0800000 43240000 42480000 c2a60000 41600000 bf5ccccd 3f80f2ba 3db11111 3cd4629b buttons 0 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 205 taken 0
+mouse 43040000 c0800000 43240000 42480000 c2a60000 41600000 bf5ccccd 3f80f2ba 3db11111 3cd4629b buttons 2 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 1ff taken 0
+mouse 43040000 c0800000 43240000 42480000 c2a60000 41600000 bf5ccccd 3f80f2ba 3db11111 3cd4629b buttons 2 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf5ccccd 3f80f2ba bf5eaaab 3f800000
+message 200 taken 1
+mouse 42fa0000 0 43240000 42480000 40e00000 c0800000 bf5eaaab 3f800000 bbeeeeef bbf2b9d6 buttons 10 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+frame
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf5eaaab 3f800000 bf5eaaab 3f800000
+message 200 taken 1
+mouse 42fa0000 0 43240000 42480000 0 0 bf5eaaab 3f800000 0 0 buttons 13 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf5eaaab 3f800000 bf5f7778 3f7da12f
+message 200 taken 1
+mouse 42f40000 40a00000 43240000 42480000 40400000 c0a00000 bf5f7778 3f7da12f bb4ccccd bc17b426 buttons 13 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 204 taken 0
+mouse 42f40000 40a00000 43240000 42480000 40400000 c0a00000 bf5f7778 3f7da12f bb4ccccd bc17b426 buttons 1 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf5f7778 3f7da12f bf7aeeef 3f2573ac
+message 200 taken 1
+mouse 41980000 433f0000 43240000 42480000 42ce0000 c33a0000 bf7aeeef 3f2573ac bddbbbbc beb05b06 buttons 1 keys 0 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 104 taken 0
+mouse 41980000 433f0000 43240000 42480000 42ce0000 c33a0000 bf7aeeef 3f2573ac bddbbbbc beb05b06 buttons 1 keys 2 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+capture 0
+message 202 taken 1
+mouse 41980000 433f0000 43240000 42480000 42ce0000 c33a0000 bf7aeeef 3f2573ac bddbbbbc beb05b06 buttons 0 keys 2 pressed 0 dragging 0
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 41980000 433f0000 43240000 42480000 42ce0000 c33a0000 bf7aeeef 3f2573ac bddbbbbc beb05b06 buttons 0 keys 2 pressed 0 dragging 0
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+deliver
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 41980000 433f0000 41980000 433f0000 42ce0000 c33a0000 bf7aeeef 3f2573ac bddbbbbc beb05b06 buttons 1 keys 2 pressed 1 dragging 0
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 41980000 433f0000 41980000 433f0000 42ce0000 c33a0000 bf7aeeef 3f2573ac bddbbbbc beb05b06 buttons 2 keys 2 pressed 1 dragging 0
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+capture 1
+drag bf7aeeef 3f2573ac bf780000 3f212f68
+message 200 taken 1
+mouse 41f00000 43480000 41980000 433f0000 c1300000 c1100000 bf780000 3f212f68 3c3bbbbc bc888889 buttons 2 keys 2 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 41f00000 43480000 41f00000 43480000 c1300000 c1100000 bf780000 3f212f68 3c3bbbbc bc888889 buttons 2 keys 2 pressed 1 dragging 1
+control 0 c009 part 208049 0 0 0 1 b00091 0 0 0 part 10128009 3 part 28019 3 0
+control 1 c009
+control 2 5000029 0 0 0 part b0008019 0 part 30108129 0
+control 3 2009
+control 4 4c01c29 0 0 3e000000 part b0028009 3 part 100280a9 3
+control 5 100049
+control 6 9c09
+hovered entered tip none modals closed
+drag bf780000 3f212f68 bf7e6666 3f7e1a8c
+message 200 taken 1
+mouse 40c00000 40800000 41f00000 43480000 41c00000 43440000 bf7e6666 3f7e1a8c bccccccd 3eb9d648 buttons 1 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+capture 0
+message 202 taken 1
+mouse 40c00000 40800000 41f00000 43480000 41c00000 43440000 bf7e6666 3f7e1a8c bccccccd 3eb9d648 buttons 10 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41900000 3f800000 41f00000 43480000 c1400000 40400000 bf7b3333 3f7f86a3 3c4ccccd 3bb60b61 buttons 1 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 206 taken 0
+mouse 41900000 3f800000 41f00000 43480000 c1400000 40400000 bf7b3333 3f7f86a3 3c4ccccd 3bb60b61 buttons 2 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41900000 3f800000 41f00000 43480000 0 0 bf7b3333 3f7f86a3 0 0 buttons 0 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 204 taken 0
+mouse 41900000 3f800000 41f00000 43480000 0 0 bf7b3333 3f7f86a3 0 0 buttons 2 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41e80000 43460000 41f00000 43480000 c1300000 c3450000 bf784444 3f222222 3c3bbbbc bebac902 buttons 0 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41c00000 43480000 41f00000 43480000 40a00000 c0000000 bf79999a 3f212f68 bbaaaaab bb72b9d6 buttons 0 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42da0000 c0a00000 41f00000 43480000 c2aa0000 434d0000 bf62eeef 3f812f68 3db55555 3ec25ed1 buttons 13 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 10a taken 0
+mouse 42da0000 c0a00000 41f00000 43480000 c2aa0000 434d0000 bf62eeef 3f812f68 3db55555 3ec25ed1 buttons 13 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 9c09 0
+hovered entered tip none modals closed
+message 105 taken 0
+mouse 42da0000 c0a00000 41f00000 43480000 c2aa0000 434d0000 bf62eeef 3f812f68 3db55555 3ec25ed1 buttons 13 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42040000 41a00000 41f00000 43480000 42980000 c1c80000 bf773333 3f7684be bda22222 bd3da12f buttons 1 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 206 taken 0
+mouse 42040000 41a00000 41f00000 43480000 42980000 c1c80000 bf773333 3f7684be bda22222 bd3da12f buttons 10 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41e80000 41500000 41f00000 43480000 40800000 40e00000 bf784444 3f79d648 bb888889 3c54629b buttons 10 keys 2 pressed 0 dragging 0
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 41e80000 41500000 41e80000 41500000 40800000 40e00000 bf784444 3f79d648 bb888889 3c54629b buttons 1 keys 2 pressed 1 dragging 0
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 204 taken 0
+mouse 41e80000 41500000 41e80000 41500000 40800000 40e00000 bf784444 3f79d648 bb888889 3c54629b buttons 10 keys 2 pressed 1 dragging 0
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+capture 1
+drag bf784444 3f79d648 bf511111 3f760b61
+message 200 taken 1
+mouse 43300000 41a80000 41e80000 41500000 c3130000 c1000000 bf511111 3f760b61 3e1ccccd bc72b9d6 buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf511111 3f760b61 bf51ddde 3f7518a7
+message 200 taken 1
+mouse 432d0000 41b80000 41e80000 41500000 40400000 c0000000 bf51ddde 3f7518a7 bb4ccccd bb72b9d6 buttons 10 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf51ddde 3f7518a6 bf791111 3f4eb240
+message 200 taken 1
+mouse 41d00000 42d00000 41e80000 41500000 43130000 c2a20000 bf791111 3f4eb240 be1ccccd be19999a buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf791111 3f4eb240 bf7aaaab 3f5097b4
+message 200 taken 1
+mouse 41a00000 42c80000 41e80000 41500000 40c00000 40800000 bf7aaaab 3f5097b4 bbcccccd 3bf2b9d6 buttons 10 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 102 taken 0
+mouse 41a00000 42c80000 41e80000 41500000 40c00000 40800000 bf7aaaab 3f5097b4 bbcccccd 3bf2b9d6 buttons 10 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 20a taken 0
+mouse 41a00000 42c80000 41e80000 41500000 40c00000 40800000 bf7aaaab 3f5097b4 bbcccccd 3bf2b9d6 buttons 780000 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf7aaaaa 3f5097b4 bf795555 3f501e57
+message 200 taken 1
+mouse 41c80000 42ca0000 41e80000 41500000 c0a00000 bf800000 bf795555 3f501e57 3baaaaab baf2b9d6 buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 41c80000 42ca0000 41c80000 42ca0000 c0a00000 bf800000 bf795555 3f501e57 3baaaaab baf2b9d6 buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 101 taken 0
+mouse 41c80000 42ca0000 41c80000 42ca0000 c0a00000 bf800000 bf795555 3f501e57 3baaaaab baf2b9d6 buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf795555 3f501e58 bf508888 3f536fe2
+message 200 taken 1
+mouse 43320000 42bc0000 41c80000 42ca0000 c3190000 40e00000 bf508888 3f536fe2 3e233333 3c54629b buttons 2 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 104 taken 0
+mouse 43320000 42bc0000 41c80000 42ca0000 c3190000 40e00000 bf508888 3f536fe2 3e233333 3c54629b buttons 2 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 43320000 42bc0000 43320000 42bc0000 c3190000 40e00000 bf508888 3f536fe2 3e233333 3c54629b buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf508888 3f536fe2 bf526666 3f5097b4
+message 200 taken 1
+mouse 432b0000 42c80000 43320000 42bc0000 40e00000 c0c00000 bf526666 3f5097b4 bbeeeeef bc360b61 buttons 10 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf526666 3f5097b4 bf6d1111 3f43518a
+message 200 taken 1
+mouse 428e0000 43000000 43320000 42bc0000 42c80000 c1e00000 bf6d1111 3f43518a bdd55555 bd54629b buttons 0 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 428e0000 43000000 428e0000 43000000 42c80000 c1e00000 bf6d1111 3f43518a bdd55555 bd54629b buttons 2 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf6d1110 3f43518a bf806666 3f7ac902
+message 200 taken 1
+mouse c0400000 41300000 428e0000 43000000 42940000 42ea0000 bf806666 3f7ac902 bd9dddde 3e5dddde buttons 10 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse c0400000 41300000 c0400000 41300000 42940000 42ea0000 bf806666 3f7ac902 bd9dddde 3e5dddde buttons 1 keys 2 pressed 1 dragging 1
+control 0 40000b
+control 1 29c09 0
+hovered entered tip none modals closed
+drag bf806667 3f7ac902 bf80cccd 3f7e93e9
+message 200 taken 1
+mouse c0c00000 40400000 c0400000 41300000 40400000 41000000 bf80cccd 3f7e93e9 bb4ccccd 3c72b9d6 buttons 2 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 201 taken 1
+mouse c0c00000 40400000 c0c00000 40400000 40400000 41000000 bf80cccd 3f7e93e9 bb4ccccd 3c72b9d6 buttons 0 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 20a taken 0
+mouse c0c00000 40400000 c0c00000 40400000 40400000 41000000 bf80cccd 3f7e93e9 bb4ccccd 3c72b9d6 buttons ff880000 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 204 taken 0
+mouse c0c00000 40400000 c0c00000 40400000 40400000 41000000 bf80cccd 3f7e93e9 bb4ccccd 3c72b9d6 buttons 10 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+drag bf80cccd 3f7e93e9 bf824444 3f80795d
+message 200 taken 1
+mouse c1880000 c0000000 c0c00000 40400000 41300000 40a00000 bf824444 3f80795d bc3bbbbc 3c17b426 buttons 13 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 100 taken 0
+mouse c1880000 c0000000 c0c00000 40400000 41300000 40a00000 bf824444 3f80795d bc3bbbbc 3c17b426 buttons 13 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 102 taken 0
+mouse c1880000 c0000000 c0c00000 40400000 41300000 40a00000 bf824444 3f80795d bc3bbbbc 3c17b426 buttons 13 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+deliver
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+drag bf824444 3f80795c bf7fbbbc 3f30d462
+message 200 taken 1
+mouse 3f800000 43270000 c0c00000 40400000 c1900000 c3290000 bf7fbbbc 3f30d462 3c99999a bea03cae buttons 10 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 207 taken 0
+mouse 3f800000 43270000 c0c00000 40400000 c1900000 c3290000 bf7fbbbc 3f30d462 3c99999a bea03cae buttons 2 keys 2 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 100 taken 0
+mouse 3f800000 43270000 c0c00000 40400000 c1900000 c3290000 bf7fbbbc 3f30d462 3c99999a bea03cae buttons 2 keys 6 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+frame
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 100 taken 0
+mouse 3f800000 43270000 c0c00000 40400000 c1900000 c3290000 bf7fbbbc 3f30d462 3c99999a bea03cae buttons 2 keys 6 pressed 1 dragging 1
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+capture 0
+message 202 taken 1
+mouse 3f800000 43270000 c0c00000 40400000 c1900000 c3290000 bf7fbbbc 3f30d462 3c99999a bea03cae buttons 1 keys 6 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0028009 3 part 10028089 3 0
+control 1 8009
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 43390000 41a80000 c0c00000 40400000 c3380000 43120000 bf4eaaab 3f760b61 3e444444 3e8a6dfc buttons 10 keys 6 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip none modals closed
+message 207 taken 0
+mouse 43390000 41a80000 c0c00000 40400000 c3380000 43120000 bf4eaaab 3f760b61 3e444444 3e8a6dfc buttons 2 keys 6 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip none modals closed
+message 203 taken 0
+mouse 43390000 41a80000 c0c00000 40400000 c3380000 43120000 bf4eaaab 3f760b61 3e444444 3e8a6dfc buttons 1 keys 6 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip none modals closed
+message 105 taken 0
+mouse 43390000 41a80000 c0c00000 40400000 c3380000 43120000 bf4eaaab 3f760b61 3e444444 3e8a6dfc buttons 1 keys 6 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip none modals closed
+message 201 taken 1
+mouse 43390000 41a80000 43390000 41a80000 c3380000 43120000 bf4eaaab 3f760b61 3e444444 3e8a6dfc buttons 0 keys 6 pressed 1 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip none modals closed
+message 202 taken 0
+mouse 43390000 41a80000 43390000 41a80000 c3380000 43120000 bf4eaaab 3f760b61 3e444444 3e8a6dfc buttons 1 keys 6 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip none modals closed
+message 200 taken 0
+mouse 42780000 41d00000 43390000 41a80000 42f60000 c0a00000 bf6f7778 3f73ac90 be033333 bc17b426 buttons 10 keys 6 pressed 0 dragging 0
+control 0 81c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 18009
+hovered entered 0.part1 1 0 tip 0 modals closed
+message 200 taken 0
+mouse 42780000 41d00000 43390000 41a80000 0 0 bf6f7778 3f73ac90 0 0 buttons 10 keys 6 pressed 0 dragging 0
+control 0 81c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 18009
+hovered entered 0.part1 1 0 tip 0 modals closed
+message 101 taken 0
+mouse 42780000 41d00000 43390000 41a80000 0 0 bf6f7778 3f73ac90 0 0 buttons 10 keys 4 pressed 0 dragging 0
+control 0 81c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 18009
+hovered entered 0.part1 1 0 tip 0 modals closed
+message 202 taken 0
+mouse 42780000 41d00000 43390000 41a80000 0 0 bf6f7778 3f73ac90 0 0 buttons 10 keys 4 pressed 0 dragging 0
+control 0 81c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 18009
+hovered entered 0.part1 1 0 tip 0 modals closed
+message 200 taken 0
+mouse 42d00000 42ca0000 43390000 41a80000 c2280000 c2960000 bf644444 3f501e57 3d333333 be0e38e4 buttons 1 keys 4 pressed 0 dragging 0
+control 0 80c049 0 0 0 part b0028029 3 part b0038009 3 part 10028089 3 0
+control 1 8009
+hovered entered 0.part1 tip 0 modals closed
+message 200 taken 0
+mouse 42740000 42240000 43390000 41a80000 422c0000 42700000 bf6fbbbc 3f6c901e bd377777 3de38e39 buttons 0 keys 4 pressed 0 dragging 0
+control 0 1c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered 0 tip 0 modals closed
+message 20a taken 0
+mouse 42740000 42240000 43390000 41a80000 422c0000 42700000 bf6fbbbc 3f6c901e bd377777 3de38e39 buttons ff880000 keys 4 pressed 0 dragging 0
+control 0 1c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered 0 tip 0 modals closed
+message 204 taken 0
+mouse 42740000 42240000 43390000 41a80000 422c0000 42700000 bf6fbbbc 3f6c901e bd377777 3de38e39 buttons 10 keys 4 pressed 0 dragging 0
+control 0 1c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered 0 tip 0 modals closed
+message 200 taken 0
+mouse 433e0000 43030000 43390000 41a80000 c3010000 c2b40000 bf4d5555 3f41e574 3e09999a be2aaaab buttons 1 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse 42500000 433b0000 43390000 41a80000 430a0000 c2600000 bf722222 3f275920 be133333 bdd4629b buttons 0 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse c0e00000 42180000 43390000 41a80000 426c0000 43150000 bf80eeef 3f6dfc35 bd7bbbbc 3e8d462a buttons 2 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 100 taken 0
+mouse c0e00000 42180000 43390000 41a80000 426c0000 43150000 bf80eeef 3f6dfc35 bd7bbbbc 3e8d462a buttons 2 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse 43680000 42b00000 43390000 41a80000 c36f0000 c2480000 bf422222 3f56480f 3e7eeeef bdbda12f buttons 1 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse 43680000 42b00000 43390000 41a80000 0 0 bf422222 3f56480f 0 0 buttons 2 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 101 taken 0
+mouse 43680000 42b00000 43390000 41a80000 0 0 bf422222 3f56480f 0 0 buttons 2 keys 0 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse 43690000 42a80000 43390000 41a80000 bf800000 40800000 bf41ddde 3f582d83 3a888889 3bf2b9d6 buttons 0 keys 0 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse 43670000 42940000 43390000 41a80000 40000000 41200000 bf426666 3f5ceb24 bb088889 3c97b426 buttons 13 keys 0 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 209 taken 0
+mouse 43670000 42940000 43390000 41a80000 40000000 41200000 bf426666 3f5ceb24 bb088889 3c97b426 buttons 10 keys 0 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 101 taken 0
+mouse 43670000 42940000 43390000 41a80000 40000000 41200000 bf426666 3f5ceb24 bb088889 3c97b426 buttons 10 keys 0 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 203 taken 0
+mouse 43670000 42940000 43390000 41a80000 40000000 41200000 bf426666 3f5ceb24 bb088889 3c97b426 buttons 1 keys 0 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 100 taken 0
+mouse 43670000 42940000 43390000 41a80000 40000000 41200000 bf426666 3f5ceb24 bb088889 3c97b426 buttons 1 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 200 taken 0
+mouse 436c0000 42900000 43390000 41a80000 c0a00000 40000000 bf411111 3f5dddde 3baaaaab 3b72b9d6 buttons 1 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 205 taken 0
+mouse 436c0000 42900000 43390000 41a80000 c0a00000 40000000 bf411111 3f5dddde 3baaaaab 3b72b9d6 buttons 2 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 29c09 state 3 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 201 taken 1
+mouse 436c0000 42900000 436c0000 42900000 c0a00000 40000000 bf411111 3f5dddde 3baaaaab 3b72b9d6 buttons 0 keys 4 pressed 1 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+frame
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 20a taken 0
+mouse 436c0000 42900000 436c0000 42900000 c0a00000 40000000 bf411111 3f5dddde 3baaaaab 3b72b9d6 buttons 780000 keys 4 pressed 1 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 436c0000 42900000 436c0000 42900000 c0a00000 40000000 bf411111 3f5dddde 3baaaaab 3b72b9d6 buttons 10 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41100000 43090000 436c0000 42900000 43630000 c2820000 bf7d999a 3f3f0d46 be722222 bdf684be buttons 2 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 41100000 43090000 436c0000 42900000 43630000 c2820000 bf7d999a 3f3f0d46 be722222 bdf684be buttons 2 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 207 taken 0
+mouse 41100000 43090000 436c0000 42900000 43630000 c2820000 bf7d999a 3f3f0d46 be722222 bdf684be buttons 10 keys 4 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse 41100000 43090000 41100000 43090000 43630000 c2820000 bf7d999a 3f3f0d46 be722222 bdf684be buttons 0 keys 4 pressed 1 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+capture 1
+drag bf7d9999 3f3f0d46 bf7e6666 3f7c3519
+message 200 taken 1
+mouse 40c00000 41000000 41100000 43090000 40400000 43010000 bf7e6666 3f7c3519 bb4ccccd 3e749f4a buttons 13 keys 4 pressed 1 dragging 1
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 104 taken 0
+mouse 40c00000 41000000 41100000 43090000 40400000 43010000 bf7e6666 3f7c3519 bb4ccccd 3e749f4a buttons 13 keys 6 pressed 1 dragging 1
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 100 taken 0
+mouse 40c00000 41000000 41100000 43090000 40400000 43010000 bf7e6666 3f7c3519 bb4ccccd 3e749f4a buttons 13 keys 6 pressed 1 dragging 1
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+drag bf7e6667 3f7c3519 bf7dddde 3f795ceb
+message 200 taken 1
+mouse 41000000 41600000 41100000 43090000 c0000000 c0c00000 bf7dddde 3f795ceb 3b088889 bc360b61 buttons 2 keys 6 pressed 1 dragging 1
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+frame
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+capture 0
+message 202 taken 1
+mouse 41000000 41600000 41100000 43090000 c0000000 c0c00000 bf7dddde 3f795ceb 3b088889 bc360b61 buttons 1 keys 6 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 41600000 41a80000 41100000 43090000 c0c00000 c0e00000 bf7c4444 3f760b61 3bcccccd bc54629b buttons 10 keys 6 pressed 0 dragging 0
+control 0 1c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered 0 tip 0 modals closed
+message 200 taken 0
+mouse 41980000 41d80000 41100000 43090000 c0a00000 c0c00000 bf7aeeef 3f733333 3baaaaab bc360b61 buttons 2 keys 6 pressed 0 dragging 0
+control 0 1c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered 0 tip 0 modals closed
+message 200 taken 0
+mouse 43490000 42140000 41100000 43090000 c3360000 c1200000 bf4a6666 3f6e7592 3e422222 bc97b426 buttons 10 keys 6 pressed 0 dragging 0
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+deliver
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+deliver
+control 0 c009 part 8009 0 0 0 1 c00091 0 0 0 part 10108029 0
+control 1 444009
+control 2 9c09 state 0 0 0
+control 3 170bc2b 0 0 0 part 10208009 0
+hovered entered tip 0 modals closed
+message 202 taken 1
+mouse 43490000 42140000 41100000 43090000 c3360000 c1200000 bf4a6666 3f6e7592 3e422222 bc97b426 buttons 1 keys 6 pressed 0 dragging 0
+control 0 808009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered tip none modals closed
+message 200 taken 0
+mouse 42300000 42b80000 41100000 43090000 431d0000 c25c0000 bf744444 3f54629c be277777 bdd097b4 buttons 0 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 207 taken 0
+mouse 42300000 42b80000 41100000 43090000 431d0000 c25c0000 bf744444 3f54629c be277777 bdd097b4 buttons 2 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 200 taken 0
+mouse 42440000 42b80000 41100000 43090000 c0a00000 0 bf72eeef 3f54629c 3baaaaab 0 buttons 13 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 200 taken 0
+mouse 42580000 42b20000 41100000 43090000 c0a00000 40400000 bf71999a 3f55ceb2 3baaaaab 3bb60b61 buttons 0 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 200 taken 0
+mouse 42680000 42b00000 41100000 43090000 c0800000 3f800000 bf708889 3f56480f 3b888889 3af2b9d6 buttons 13 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 205 taken 0
+mouse 42680000 42b00000 41100000 43090000 c0800000 3f800000 bf708889 3f56480f 3b888889 3af2b9d6 buttons 10 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 104 taken 0
+mouse 42680000 42b00000 41100000 43090000 c0800000 3f800000 bf708889 3f56480f 3b888889 3af2b9d6 buttons 10 keys 6 pressed 0 dragging 0
+control 0 818009
+control 1 dc09
+control 2 42009
+control 3 dc09
+hovered entered 0 tip none modals closed
+message 200 taken 1
+mouse 42f20000 42640000 41100000 43090000 c27c0000 41f80000 bf5fbbbc 3f64fa50 3d866666 3d6b2408 buttons 1 keys 6 pressed 0 dragging 0
+control 0 808009
+control 1 1dc09
+control 2 40009
+control 3 dc09
+hovered entered 1 tip 1 modals closed
+modal 1
+control 0 808009
+control 1 1dc09
+control 2 40009
+control 3 dc09
+hovered entered 1 tip 1 modals closed
+message 202 taken 1
+mouse 42f20000 42640000 41100000 43090000 c27c0000 41f80000 bf5fbbbc 3f64fa50 3d866666 3d6b2408 buttons 1 keys 6 pressed 0 dragging 0
+control 0 808009
+control 1 1dc09
+control 2 40009
+control 3 dc09
+hovered entered 1 tip 1 modals closed
+message 209 taken 1
+mouse 42f20000 42640000 41100000 43090000 c27c0000 41f80000 bf5fbbbc 3f64fa50 3d866666 3d6b2408 buttons 2 keys 6 pressed 0 dragging 0
+control 0 808009
+control 1 1dc09
+control 2 40009
+control 3 dc09
+hovered entered 1 tip 1 modals closed
+modal 3
+control 0 808009
+control 1 1dc09
+control 2 40009
+control 3 dc09
+hovered entered 1 tip 1 modals closed
+message 104 taken 0
+mouse 42f20000 42640000 41100000 43090000 c27c0000 41f80000 bf5fbbbc 3f64fa50 3d866666 3d6b2408 buttons 2 keys 7 pressed 0 dragging 0
+control 0 808009
+control 1 1dc09
+control 2 40009
+control 3 dc09
+hovered entered 1 tip 1 modals closed
+message 207 taken 1
+mouse 42f20000 42640000 41100000 43090000 c27c0000 41f80000 bf5fbbbc 3f64fa50 3d866666 3d6b2408 buttons 1 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f400000 part 30008009 0 part 28009 0 3f400000
+control 1 8008119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 1
+mouse 40a00000 40000000 41100000 43090000 42e80000 425c0000 bf7eaaab 3f7f0d46 bdf77777 3dd097b4 buttons 10 keys 7 pressed 0 dragging 0
+control 0 1019c09 0 0 3f400000 part 30008009 0 part 28009 0 3f400000
+control 1 8008119 state 0 0 0
+control 2 8089 state 0 0 0
+hovered entered 0 tip none modals closed
+message 200 taken 1
+mouse 40a00000 40000000 41100000 43090000 0 0 bf7eaaab 3f7f0d46 0 0 buttons 2 keys 7 pressed 0 dragging 0
+control 0 1019c09 0 0 3f400000 part 30008009 0 part 28009 0 3f400000
+control 1 8008119 state 0 0 0
+control 2 8089 state 0 0 0
+hovered entered 0 tip none modals closed
+message 20a taken 1
+mouse 40a00000 40000000 41100000 43090000 0 0 bf7eaaab 3f7f0d46 0 0 buttons ff880000 keys 7 pressed 0 dragging 0
+control 0 1019c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 8008119 state 0 0 0
+control 2 8089 state 0 0 0
+hovered entered 0 tip none modals closed
+modal 1
+control 0 1019c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 8089 state 0 0 0
+hovered entered 0 tip none modals 1 closed
+message 200 taken 0
+mouse 43360000 433e0000 41100000 43090000 c3310000 c33c0000 bf4f7778 3f25ed0a 3e3ccccd beb24079 buttons 13 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 43300000 43450000 41100000 43090000 40c00000 c0e00000 bf511111 3f229b7f bbcccccd bc54629b buttons 0 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 432c0000 42900000 41100000 43090000 40800000 42fa0000 bf522222 3f5dddde bb888889 3e6d097b buttons 0 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 43250000 429a0000 41100000 43090000 40e00000 c0a00000 bf540000 3f5b7f0d bbeeeeef bc17b426 buttons 1 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 201 taken 1
+mouse 43250000 429a0000 43250000 429a0000 40e00000 c0a00000 bf540000 3f5b7f0d bbeeeeef bc17b426 buttons 0 keys 7 pressed 1 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 43250000 429a0000 43250000 429a0000 0 0 bf540000 3f5b7f0d 0 0 buttons 10 keys 7 pressed 1 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+capture 1
+drag bf540000 3f5b7f0d bf526666 3f5e573b
+message 200 taken 1
+mouse 432b0000 428e0000 43250000 429a0000 c0c00000 40c00000 bf526666 3f5e573b 3bcccccd 3c360b61 buttons 2 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+drag bf526667 3f5e573a bf537778 3f5b05b0
+message 200 taken 1
+mouse 43270000 429c0000 43250000 429a0000 40800000 c0e00000 bf537778 3f5b05b0 bb888889 bc54629b buttons 13 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 101 taken 0
+mouse 43270000 429c0000 43250000 429a0000 40800000 c0e00000 bf537778 3f5b05b0 bb888889 bc54629b buttons 13 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+capture 0
+message 202 taken 1
+mouse 43270000 429c0000 43250000 429a0000 40800000 c0e00000 bf537778 3f5b05b0 bb888889 bc54629b buttons 10 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 43270000 429c0000 43250000 429a0000 0 0 bf537778 3f5b05b0 0 0 buttons 10 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 201 taken 1
+mouse 43270000 429c0000 43270000 429c0000 0 0 bf537778 3f5b05b0 0 0 buttons 2 keys 7 pressed 1 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+capture 1
+drag bf537778 3f5b05b0 bf53bbbc 3f60b60b
+message 200 taken 1
+mouse 43260000 42840000 43270000 429c0000 3f800000 41400000 bf53bbbc 3f60b60b ba888889 3cb60b61 buttons 13 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+deliver
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+drag bf53bbbc 3f60b60b bf72eeef 3f3e1a8c
+message 200 taken 1
+mouse 42440000 430b0000 43270000 429c0000 42ea0000 c2920000 bf72eeef 3f3e1a8c bdf9999a be0a6dfc buttons 10 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+drag bf72eeef 3f3e1a8d bf76aaab 3f305b06
+message 200 taken 1
+mouse 420c0000 43280000 43270000 429c0000 41600000 c1e80000 bf76aaab 3f305b06 bc6eeeef bd5bf86a buttons 13 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+drag bf76aaaa 3f305b06 bf773333 3f2d097c
+message 200 taken 1
+mouse 42040000 432f0000 43270000 429c0000 40000000 c0e00000 bf773333 3f2d097c bb088889 bc54629b buttons 13 keys 7 pressed 1 dragging 1
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+capture 0
+message 202 taken 1
+mouse 42040000 432f0000 43270000 429c0000 40000000 c0e00000 bf773333 3f2d097c bb088889 bc54629b buttons 10 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 42040000 432f0000 43270000 429c0000 0 0 bf773333 3f2d097c 0 0 buttons 0 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 203 taken 0
+mouse 42040000 432f0000 43270000 429c0000 0 0 bf773333 3f2d097c 0 0 buttons 10 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+deliver
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 42200000 432a0000 43270000 429c0000 c0e00000 40a00000 bf755555 3f2f684c 3beeeeef 3c17b426 buttons 1 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 20a taken 0
+mouse 42200000 432a0000 43270000 429c0000 c0e00000 40a00000 bf755555 3f2f684c 3beeeeef 3c17b426 buttons ff880000 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 42280000 43270000 43270000 429c0000 c0000000 40400000 bf74cccd 3f30d462 3b088889 3bb60b61 buttons 10 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 201 taken 1
+mouse 42280000 43270000 42280000 43270000 c0000000 40400000 bf74cccd 3f30d462 3b088889 3bb60b61 buttons 0 keys 7 pressed 1 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 202 taken 0
+mouse 42280000 43270000 42280000 43270000 c0000000 40400000 bf74cccd 3f30d462 3b088889 3bb60b61 buttons 2 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 200 taken 0
+mouse 426c0000 42d40000 42280000 43270000 c1880000 42740000 bf704444 3f4dbf87 3c911111 3de75920 buttons 1 keys 7 pressed 0 dragging 0
+control 0 1009c09 0 0 3f800000 part 30008009 0 part 28009 0 3f800000
+control 1 808a119 state 0 0 0
+control 2 a089 state 0 0 0
+hovered entered tip none modals 1 closed
+message 110 taken 0
+mouse 426c0000 42d40000 42280000 43270000 c1880000 42740000 bf704444 3f4dbf87 3c911111 3de75920 buttons 1 keys 7 pressed 0 dragging 0
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+message 202 taken 0
+mouse 426c0000 42d40000 42280000 43270000 c1880000 42740000 bf704444 3f4dbf87 3c911111 3de75920 buttons 10 keys 7 pressed 0 dragging 0
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+message 200 taken 0
+mouse c0e00000 c0a00000 42280000 43270000 42840000 42de0000 bf80eeef 3f812f68 bd8ccccd 3e527d28 buttons 1 keys 7 pressed 0 dragging 0
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+message 20f taken 0
+mouse c0e00000 c0a00000 42280000 43270000 42840000 42de0000 bf80eeef 3f812f68 bd8ccccd 3e527d28 buttons 1 keys 7 pressed 0 dragging 0
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+message 201 taken 1
+mouse c0e00000 c0a00000 c0e00000 c0a00000 42840000 42de0000 bf80eeef 3f812f68 bd8ccccd 3e527d28 buttons 2 keys 7 pressed 1 dragging 0
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+capture 1
+drag bf80eeef 3f812f68 bf79ddde 3f7da12f
+message 200 taken 1
+mouse 41b80000 40a00000 c0e00000 c0a00000 c1f00000 c1200000 bf79ddde 3f7da12f 3d000000 bc97b426 buttons 2 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+drag bf79ddde 3f7da12e bf791111 3f803cae
+message 200 taken 1
+mouse 41d00000 bf800000 c0e00000 c0a00000 c0400000 40c00000 bf791111 3f803cae 3b4ccccd 3c360b61 buttons 2 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+drag bf791112 3f803cae bf42aaab 3f4b60b6
+message 200 taken 1
+mouse 43660000 42de0000 c0e00000 c0a00000 c34c0000 c2e00000 bf42aaab 3f4b60b6 3e59999a be54629b buttons 0 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+message 104 taken 0
+mouse 43660000 42de0000 c0e00000 c0a00000 c34c0000 c2e00000 bf42aaab 3f4b60b6 3e59999a be54629b buttons 0 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+drag bf42aaaa 3f4b60b6 bf433333 3f488888
+message 200 taken 1
+mouse 43640000 42ea0000 c0e00000 c0a00000 40000000 c0c00000 bf433333 3f488888 bb088889 bc360b61 buttons 0 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+drag bf433333 3f488888 bf433333 3f488888
+message 200 taken 1
+mouse 43640000 42ea0000 c0e00000 c0a00000 0 0 bf433333 3f488888 0 0 buttons 13 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
+message 245 taken 0
+mouse 43640000 42ea0000 c0e00000 c0a00000 0 0 bf433333 3f488888 0 0 buttons 13 keys 7 pressed 1 dragging 1
+control 0 210c009 part 8009 0 0 0 800001 91 0 0 0 part 30008019 0 part 30008009 0
+control 1 8019
+control 2 fc09
+control 3 429
+control 4 30009c49 state 0 0 0
+control 5 100109
+control 6 108009
+control 7 4809e0b 0 0 0 part 30028009 3 part 30228009 3 part 328109 3 0
+control 8 8009 state 0 0 0
+hovered entered tip none modals closed
