@@ -1,0 +1,1617 @@
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+place 2 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+control 2 8
+hovered entered tip none modals closed
+n 44f00000 n 44870000
+
+log Incorrect type for pointer argument.  Using NULL instead.
+ControlBase unknown
+'x' StackControl unknown 'x' n 0 n 0
+n 42a00000 n 42640000
+'y' AlphaAnim unknown 'y' n 44f00000 n 41f00000
+n bf800000 n 42600000
+n 40000000
+
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 42ac0000 under none
+control 0 1000009
+control 1 8000009
+control 2 9
+hovered entered tip none modals closed
+frame
+control 0 1000009
+control 1 8000009
+control 2 9
+hovered entered tip none modals closed
+
+
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 42ac0000 under none
+control 0 1000009
+control 1 8000009
+control 2 9
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 1000009
+control 1 8000009
+control 2 9
+hovered entered tip none modals closed
+ControlBase none
+n 40000000
+ControlBase none
+n 40000000
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 42ac0000 under none
+control 0 1000009
+control 1 8000009
+control 2 9
+hovered entered tip none modals closed
+frame
+control 0 1000009
+control 1 8000009
+control 2 9
+hovered entered tip none modals closed
+
+
+'SetShowHideHandler1' false
+
+
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 42ac0000 under none
+control 0 1000009
+control 1 8082009
+control 2 4000009
+hovered entered tip none modals 1 closed
+frame
+control 0 1000009
+control 1 8082009
+control 2 4000009
+hovered entered tip none modals 1 closed
+
+
+ControlBase unknown
+'x' StackControl unknown 'x' n 0 n 0
+n 40400000 n 42080000
+n 40400000
+false
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 43770000 under none
+control 0 1000009
+control 1 8082009
+control 2 24002009
+hovered entered tip none modals 1 closed
+frame
+control 0 1000009
+control 1 8082009
+control 2 24002009
+hovered entered tip none modals 1 closed
+n 44f00000 n 44870000
+
+
+false
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 43770000 under none
+control 0 9000009
+control 1 8082009
+control 2 25002009
+hovered entered tip none modals 1 closed
+'SetPostInit0'
+log Runtime Error: s:1: bad 
+update 0
+control 0 9000009
+control 1 8082009
+control 2 25002009
+hovered entered tip none modals 1 closed
+log Incorrect type for pointer argument.  Using NULL instead.
+ControlBase none
+n 40000000
+n 0 n 0
+'SetShowHideHandler1' true
+
+
+script
+place 0 0 0 0 0 0 0 c1400000 c1880000 44f76000 42be0000 under none
+place 1 0 0 0 0 0 0 0 0 44f8c000 432f0000 under none
+place 2 0 0 0 0 0 0 c1a00000 0 44f52000 43770000 under none
+control 0 9000009
+control 1 8000009
+control 2 25002009
+hovered entered tip none modals 1 closed 1
+'SetPostInit2'
+update 2
+control 0 9000009
+control 1 8000009
+control 2 25002009
+hovered entered tip none modals 1 closed 1
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 8000009
+hovered entered tip none modals closed
+pass 0 204 taken 0
+control 0 8000009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 9000009
+hovered entered tip none modals closed
+'SetPostInit0'
+update 0
+control 0 9000009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 9000009
+hovered entered tip none modals closed
+frame
+control 0 9000009
+hovered entered tip none modals closed
+
+ControlBase unknown
+'x' ImageControl unknown 'x' n 0 n 0
+n 41f00000 n 41000000
+'y' ImageControl unknown 'y' n 42480000 n 41a00000
+n bf800000 n 41700000
+'z' AlphaAnim unknown 'z' n 42f00000 n 42b40000
+n 41100000 n 41000000
+n 3f800000
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 b000009
+hovered entered tip none modals closed
+frame
+control 0 b000009
+hovered entered tip none modals closed
+
+'SetShowHideHandler0' false
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 2b002009
+hovered entered tip none modals closed
+frame
+control 0 2b002009
+hovered entered tip none modals closed
+log LuaContext::BuildInstanceForControl could not be called: 5 values on stack.  Expected 1 parent table and 3 arguments.
+
+n 3f800000
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42480000 n 41a00000
+n 41f80000 n 42680000
+'y' AlphaAnim unknown 'y' n 42f00000 n 42b40000
+n 428a0000 n c0000000
+n 3f800000
+ControlBase none
+n 3f800000
+'SetShowHideHandler0' false
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 2b002009
+hovered entered tip none modals closed
+pass 0 201 taken 0
+control 0 2b002009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' ImageControl unknown 'x' n 0 n 0
+n 41f00000 n 41000000
+'y' ImageControl unknown 'y' n 42480000 n 41a00000
+n bf800000 n 41700000
+'z' AlphaAnim unknown 'z' n 42f00000 n 42b40000
+n 41100000 n 41000000
+n 3f800000
+
+'SetShowHideHandler0' true
+'SetShowHideHandler0' false
+
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 2f802009
+hovered entered tip none modals closed
+'SetUpdate0' n 3e000000
+update 0
+control 0 2f802009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4f78000 c2a80000 432e0000 42dc0000 under none
+control 0 2f802009
+hovered entered tip none modals closed
+frame
+'SetUpdate0' n 0
+control 0 2f802009
+hovered entered tip none modals closed
+'SetShutdown0'
+'SetShowHideHandler0' true
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+n 0 n 0
+
+
+ControlBase unknown
+'x' ImageControl unknown 'x' n 44f00000 n 41f00000
+n 41700000 n c1100000
+'y' AlphaAnim unknown 'y' n 44f00000 n 41f00000
+n 429c0000 n 424c0000
+'z' ImageControl unknown 'z' n 42480000 n 41a00000
+n c1100000 n c1200000
+'w' SlideAnim unknown 'w' n 44f00000 n 41f00000
+n 0 n 0
+n 40800000
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 1000009
+hovered entered tip none modals closed
+pass 0 201 taken 0
+control 0 1000009
+hovered entered tip none modals closed
+log LuaContext::BuildInstanceForControlAtIndex could not be called: 4 values on stack.  Expected 1 parent table and 4 arguments.
+
+n 40800000
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 1000009
+hovered entered tip none modals closed
+frame
+control 0 1000009
+hovered entered tip none modals closed
+false
+false
+
+
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 5000009
+hovered entered tip none modals closed
+frame
+control 0 5000009
+hovered entered tip none modals closed
+ControlBase none
+n 40800000
+ControlBase none
+n 40800000
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 5000009
+hovered entered tip none modals closed
+'SetPostInit0'
+update 0
+control 0 5000009
+hovered entered tip none modals closed
+ControlBase none
+n 40800000
+log LuaContext::BuildInstance could not be called: 2 values on stack.  Expected 1 parent table and 2 arguments.
+
+n 40800000
+
+
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 7000009
+hovered entered tip none modals closed
+frame
+control 0 7000009
+hovered entered tip none modals closed
+false
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 7000009
+hovered entered tip none modals closed
+'SetInputHandler0' n 44010000 n 42820000 n 40e00000
+log Runtime Error: s:1: bad 
+pass 0 204 taken 0
+control 0 7000009
+hovered entered tip none modals closed
+
+ControlBase unknown
+'x' ImageControl unknown 'x' n 44f00000 n 41f00000
+n 41700000 n c1100000
+'y' AlphaAnim unknown 'y' n 44f00000 n 41f00000
+n 429c0000 n 424c0000
+'z' ImageControl unknown 'z' n 42480000 n 41a00000
+n c1100000 n c1200000
+'w' SlideAnim unknown 'w' n 44f00000 n 41f00000
+n 0 n 0
+n 40a00000
+script
+place 0 0 0 0 0 0 0 c1700000 c25c0000 44fa6000 43a88000 under none
+control 0 7800009
+hovered entered tip none modals closed
+'SetUpdate0' n 3ff00000
+update 0
+control 0 7800009
+hovered entered tip none modals closed
+'SetShutdown0'
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+place 2 0 0 0 0 0 0 0 0 0 0 under 0
+control 0 8
+control 1 8
+control 2 8
+hovered entered tip none modals closed
+
+
+script
+place 0 0 0 0 0 0 0 c4eda000 c2b60000 43060000 42ae0000 under none
+place 1 0 0 0 0 0 0 c1980000 c1300000 44efc000 43460000 under none
+place 2 0 0 0 0 0 0 c1900000 c1200000 42cc0000 42ae0000 under 0
+control 0 9
+control 1 9
+control 2 1000009
+hovered entered tip none modals closed
+frame
+control 0 9
+control 1 9
+control 2 1000009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' StackControl unknown 'x' n 42480000 n 41a00000
+n 42100000 n c1500000
+n 40800000
+
+
+
+script
+place 0 0 0 0 0 0 0 c4eda000 c2b60000 43060000 42ae0000 under none
+place 1 0 0 0 0 0 0 c1980000 c1300000 44efc000 43460000 under none
+place 2 0 0 0 0 0 0 c1900000 c1200000 42cc0000 42ae0000 under 0
+control 0 2000009
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals closed
+frame
+control 0 2000009
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals closed
+
+ControlBase unknown
+'x' StackControl unknown 'x' n 0 n 0
+n 42900000 n 42a60000
+'y' TextButtonControl unknown 'y' n 0 n 0
+n 41800000 n 421c0000
+n 40000000
+script
+place 0 0 0 0 0 0 0 c4eda000 c2b60000 43060000 42ae0000 under none
+place 1 0 0 0 0 0 0 c1980000 c1300000 44efc000 43460000 under none
+place 2 0 0 0 0 0 0 c1900000 c1200000 42cc0000 42ae0000 under 0
+control 0 2000009
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals closed
+update 1
+control 0 2000009
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' StackControl unknown 'x' n 43000000 n 42c60000
+n 41e00000 n 41c80000
+n 40400000
+false
+ControlBase none
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4eda000 c2b60000 431f0000 43a00000 under none
+place 1 0 0 0 0 0 0 c1980000 c1300000 44efc000 43460000 under none
+place 2 0 0 0 0 0 0 c1d80000 c1200000 431f0000 43a00000 under 0
+control 0 2000009
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals closed
+pass 0 100 taken 0
+control 0 2000009
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals closed
+
+false
+ControlBase unknown
+'x' StackControl unknown 'x' n 42480000 n 41a00000
+n 42100000 n c1500000
+n 40a00000
+
+script
+place 0 0 0 0 0 0 0 c4eda000 c2b60000 431f0000 43a00000 under none
+place 1 0 0 0 0 0 0 c1980000 c1300000 44efc000 43460000 under none
+place 2 0 0 0 0 0 0 c1d80000 c1200000 431f0000 43a00000 under 0
+control 0 208200d
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals 0 closed
+'SetPostInit2'
+update 0
+control 0 208200d
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals 0 closed
+log Incorrect type for pointer argument.  Using NULL instead.
+ControlBase none
+n 40000000
+ControlBase unknown
+'x' StackControl unknown 'x' n 43000000 n 42c60000
+n 41e00000 n 41c80000
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4eda000 c2b60000 431f0000 43a00000 under none
+place 1 0 0 0 0 0 0 c1980000 c1300000 44efc000 43460000 under none
+place 2 0 0 0 0 0 0 c1d80000 c1200000 431f0000 43a00000 under 0
+control 0 208200d
+control 1 8000009
+control 2 3000009
+hovered entered tip none modals 0 closed
+'SetShutdown0'
+'SetShutdown2'
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+ControlBase unknown
+'x' ImageControl unknown 'x' n 44f00000 n 41f00000
+n 42a00000 n 42680000
+n 3f800000
+ControlBase none
+n 3f800000
+
+
+script
+place 0 0 0 0 0 0 0 c45a0000 c1c00000 44f1a000 43240000 under none
+place 1 0 0 0 0 0 0 c4e28000 c1a00000 44fb2000 42e00000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+frame
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+false
+script
+place 0 0 0 0 0 0 0 c45a0000 c1c00000 44f1a000 43240000 under none
+place 1 0 0 0 0 0 0 c4e28000 c1a00000 44fb2000 42e00000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+update 0
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+ControlBase unknown
+'x' StackControl unknown 'x' n 42fe0000 n 42580000
+n 42700000 n bf800000
+'y' GridControl unknown 'y' n 0 n 0
+n 42000000 n 40400000
+n 40400000
+
+
+ControlBase unknown
+'x' StackControl unknown 'x' n 42fe0000 n 42580000
+n 42700000 n bf800000
+'y' GridControl unknown 'y' n 0 n 0
+n 42000000 n 40400000
+n 40800000
+script
+place 0 0 0 0 0 0 0 c4ef8000 c1c00000 44f1a000 432b0000 under none
+place 1 0 0 0 0 0 0 c4e28000 c1a00000 44fb2000 42e00000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+pass 1 200 taken 0
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4ef8000 c1c00000 44f1a000 432b0000 under none
+place 1 0 0 0 0 0 0 c4e28000 c1a00000 44fb2000 42e00000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+n 0
+script
+place 0 0 0 0 0 0 0 c4ef8000 c1c00000 44f1a000 432b0000 under none
+place 1 0 0 0 0 0 0 c4e28000 c1a00000 44fb2000 42e00000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+update 1
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+false
+script
+place 0 0 0 0 0 0 0 c4ef8000 c1c00000 44f1a000 432b0000 under none
+place 1 0 0 0 0 0 0 c4e28000 c1a00000 44fb2000 42e00000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+frame
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under 0
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+
+
+script
+place 0 0 0 0 0 0 0 c0e00000 c2480000 44fac000 43050000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8200d
+control 1 9
+hovered entered tip none modals 0 closed
+update 0
+control 0 8200d
+control 1 9
+hovered entered tip none modals 0 closed
+ControlBase unknown
+'x' SlideAnim unknown 'x' n 44f00000 n 41f00000
+n 0 n 0
+n 40400000
+log LuaContext::SetShowHideHandler could not be called: 1 values on stack.  Expected 1 parent table and 1 argument.
+
+
+'SetShowHideHandler1' false
+
+script
+place 0 0 0 0 0 0 0 c0e00000 c2480000 44fac000 43050000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8200d
+control 1 28002009
+hovered entered tip none modals 0 closed
+pass 0 101 taken 0
+control 0 8200d
+control 1 28002009
+hovered entered tip none modals 0 closed
+
+
+script
+place 0 0 0 0 0 0 0 c0e00000 c2480000 44fac000 43050000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 808200d
+control 1 2a002009
+hovered entered tip none modals 0 closed
+pass 0 201 taken 0
+control 0 808200d
+control 1 2a002009
+hovered entered tip none modals 0 closed
+false
+ControlBase unknown
+'x' GridControl unknown 'x' n 42f00000 n 42b40000
+n c0400000 n 42680000
+'y' GridControl unknown 'y' n 44f00000 n 41f00000
+n 42680000 n 40c00000
+'z' AlphaAnim unknown 'z' n 44f00000 n 41f00000
+n 41a80000 n c1200000
+n 40400000
+script
+place 0 0 0 0 0 0 0 c0e00000 c2480000 44fac000 43050000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 808200d
+control 1 2a002009
+hovered entered tip none modals 0 closed
+pass 0 200 taken 0
+control 0 808200d
+control 1 2a002009
+hovered entered tip none modals 0 closed
+'SetShowHideHandler0' false
+
+script
+place 0 0 0 0 0 0 0 c0e00000 c2480000 44fac000 43050000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8082009
+control 1 2a002009
+hovered entered tip none modals 0 0 closed
+update 0
+control 0 8082009
+control 1 2a002009
+hovered entered tip none modals 0 0 closed
+ControlBase none
+n 40400000
+script
+place 0 0 0 0 0 0 0 c0e00000 c2480000 44fac000 43050000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8082009
+control 1 2a002009
+hovered entered tip none modals 0 0 closed
+pass 0 200 taken 0
+control 0 8082009
+control 1 2a002009
+hovered entered tip none modals 0 0 closed
+
+script
+place 0 0 0 0 0 0 0 c46e8000 c2480000 44fac000 43140000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8082009
+control 1 2a002009
+hovered entered tip none modals 0 0 closed
+frame
+control 0 8082009
+control 1 2a002009
+hovered entered tip none modals 0 0 closed
+
+'SetShowHideHandler1' true
+
+
+false
+script
+place 0 0 0 0 0 0 0 c46e8000 c2480000 44fac000 43140000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+frame
+control 0 8082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+
+
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n 42700000 n 429a0000
+'y' ImageControl unknown 'y' n 0 n 0
+n 42680000 n 41200000
+'z' TextButtonControl unknown 'z' n 0 n 0
+n 42740000 n 42840000
+n 40400000
+script
+place 0 0 0 0 0 0 0 c46e8000 c2480000 44fac000 43140000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 8082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+update 0
+control 0 8082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+ControlBase unknown
+'x' GridControl unknown 'x' n 0 n 0
+n c1600000 n 3f800000
+'y' ImageControl unknown 'y' n 42480000 n 41a00000
+n 41100000 n 41d80000
+n 40800000
+
+script
+place 0 0 0 0 0 0 0 c46e8000 c2480000 44fac000 43140000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 9082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+frame
+'SetPostInit0'
+log Runtime Error: s:1: bad 
+control 0 9082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+
+'SetShowHideHandler0' false
+
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n 42700000 n 429a0000
+'y' ImageControl unknown 'y' n 0 n 0
+n 42680000 n 41200000
+'z' TextButtonControl unknown 'z' n 0 n 0
+n 42740000 n 42840000
+n 40a00000
+
+script
+place 0 0 0 0 0 0 0 c46e8000 c2480000 44fac000 43140000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 9082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+n 0 n 0
+script
+place 0 0 0 0 0 0 0 c46e8000 c2480000 44fac000 43140000 under none
+place 1 0 0 0 0 0 0 c0e00000 c2480000 44fac000 42dc0000 under 0
+control 0 9082009
+control 1 a00000b
+hovered entered tip none modals 0 0 closed
+'SetShutdown1'
+log Runtime Error: s:1: bad 
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+place 2 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+control 2 8
+hovered entered tip none modals closed
+ControlBase unknown
+'x' GridControl unknown 'x' n 0 n 0
+n 42a60000 n 41c00000
+'y' StackControl unknown 'y' n 432d0000 n 42c80000
+n 424c0000 n c1880000
+'z' AlphaAnim unknown 'z' n 0 n 0
+n 41f00000 n 41000000
+'w' ImageControl unknown 'w' n 44f00000 n 41f00000
+n 42080000 n 40000000
+n 40000000
+ControlBase none
+n 40400000
+
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n 42a20000 n c1980000
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43390000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 9
+control 1 9
+control 2 9
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 9
+control 1 9
+control 2 9
+hovered entered tip none modals closed
+ControlBase unknown
+'x' GridControl unknown 'x' n 0 n 0
+n 42a60000 n 41c00000
+'y' StackControl unknown 'y' n 432d0000 n 42c80000
+n 424c0000 n c1880000
+'z' AlphaAnim unknown 'z' n 0 n 0
+n 41f00000 n 41000000
+'w' ImageControl unknown 'w' n 44f00000 n 41f00000
+n 42080000 n 40000000
+n 40800000
+
+n 0
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43390000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 9
+control 2 9
+hovered entered tip none modals closed
+pass 0 204 taken 0
+control 0 20002009
+control 1 9
+control 2 9
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43390000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 9
+control 2 9
+hovered entered tip none modals closed
+update 2
+control 0 20002009
+control 1 9
+control 2 9
+hovered entered tip none modals closed
+
+ControlBase unknown
+'x' SlideAnim unknown 'x' n 42f00000 n 42b40000
+n 0 n 0
+'y' ButtonControl unknown 'y' n 42480000 n 41a00000
+n 42140000 n c1100000
+'z' SlideAnim unknown 'z' n 42f00000 n 42b40000
+n 0 n 0
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43390000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 closed
+pass 2 102 taken 0
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 closed
+
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43390000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 2 closed
+ControlBase unknown
+'x' GridControl unknown 'x' n 0 n 0
+n 42a60000 n 41c00000
+'y' StackControl unknown 'y' n 432d0000 n 42c80000
+n 424c0000 n c1880000
+'z' AlphaAnim unknown 'z' n 0 n 0
+n 41f00000 n 41000000
+'w' ImageControl unknown 'w' n 44f00000 n 41f00000
+n 42080000 n 40000000
+n 40a00000
+false
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43b08000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 2 closed
+pass 0 202 taken 0
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 2 closed
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 44f00000 n 41f00000
+n 42740000 n 40a00000
+'y' SlideAnim unknown 'y' n 44f00000 n 41f00000
+n 0 n 0
+n 40800000
+
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43b08000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 2 closed
+pass 2 101 taken 0
+control 0 20002009
+control 1 9
+control 2 8200d
+hovered entered tip none modals 2 2 closed
+log LuaContext::BuildInstanceForControl could not be called: 3 values on stack.  Expected 1 parent table and 3 arguments.
+
+n 40800000
+
+
+
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43b08000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 2000009
+control 2 8200d
+hovered entered tip none modals 2 2 2 closed
+pass 2 102 taken 0
+control 0 20002009
+control 1 2000009
+control 2 8200d
+hovered entered tip none modals 2 2 2 closed
+ControlBase unknown
+'x' GridControl unknown 'x' n 0 n 0
+n 42a60000 n 41c00000
+'y' StackControl unknown 'y' n 432d0000 n 42c80000
+n 424c0000 n c1880000
+'z' AlphaAnim unknown 'z' n 0 n 0
+n 41f00000 n 41000000
+'w' ImageControl unknown 'w' n 44f00000 n 41f00000
+n 42080000 n 40000000
+n 40c00000
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n 42a20000 n c1980000
+n 40e00000
+script
+place 0 0 0 0 0 0 0 c4fb0000 c36d0000 44f92000 43380000 under none
+place 1 0 0 0 0 0 0 c45e8000 c3160000 44f46000 43b08000 under none
+place 2 0 0 0 0 0 0 c1400000 c3ac0000 44ff4000 43380000 under none
+control 0 20002009
+control 1 2000009
+control 2 8200d
+hovered entered tip none modals 2 2 2 closed
+update 1
+control 0 20002009
+control 1 2000009
+control 2 8200d
+hovered entered tip none modals 2 2 2 closed
+'SetShutdown1'
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+
+false
+
+
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 21002009
+hovered entered tip none modals closed
+frame
+'SetPostInit0'
+control 0 21002009
+hovered entered tip none modals closed
+
+
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 2500000b
+hovered entered tip none modals closed
+'SetInputHandler0' n 43808000 n 41500000 n 41100000
+pass 0 101 taken 0
+control 0 2500000b
+hovered entered tip none modals closed
+ControlBase unknown
+n 40000000
+
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 2500000b
+hovered entered tip none modals closed
+frame
+control 0 2500000b
+hovered entered tip none modals closed
+ControlBase none
+n 40000000
+ControlBase unknown
+'x' GridControl unknown 'x' n 42480000 n 41a00000
+n c1700000 n 41e80000
+'y' ImageControl unknown 'y' n 0 n 0
+n 42300000 n 42920000
+n 40400000
+
+
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 2500000b
+hovered entered tip none modals closed
+'SetInputHandler0' n 44028000 n 49d80000 n 40800000
+pass 0 20a taken 0
+control 0 2500000b
+hovered entered tip none modals closed
+
+ControlBase unknown
+n 40400000
+
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 2580000b
+hovered entered tip none modals closed
+frame
+control 0 2580000b
+hovered entered tip none modals closed
+ControlBase unknown
+n 40400000
+false
+ControlBase unknown
+'x' GridControl unknown 'x' n 42480000 n 41a00000
+n c1700000 n 41e80000
+'y' ImageControl unknown 'y' n 0 n 0
+n 42300000 n 42920000
+n 40800000
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 2580000b
+hovered entered tip none modals closed
+pass 0 2 taken 0
+control 0 2580000b
+hovered entered tip none modals closed
+log Bad argument: Expected function but got nil
+log LuaContext::SetPostInit could not be called: received an invalid argument.
+
+script
+place 0 0 0 0 0 0 0 c28e0000 c1900000 42b00000 42b00000 under none
+control 0 2580000b
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+
+log LuaContext::BuildInstanceForControl could not be called: 3 values on stack.  Expected 1 parent table and 3 arguments.
+
+n 40000000
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43300000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+update 0
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+log LuaContext::BuildInstanceForControlAtIndex could not be called: 4 values on stack.  Expected 1 parent table and 4 arguments.
+
+n 3f800000
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42480000 n 41a00000
+n 42300000 n c1a00000
+'y' GridControl unknown 'y' n 42480000 n 41a00000
+n 42580000 n 42a40000
+n 40000000
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43300000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+pass 1 20a taken 0
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+
+ControlBase unknown
+'x' TextButtonControl unknown 'x' n 0 n 0
+n 422c0000 n 42ac0000
+'y' ColorBoxControl unknown 'y' n 42f00000 n 42b40000
+n 41300000 n 42480000
+'z' SlideAnim unknown 'z' n 42f00000 n 42b40000
+n 0 n 0
+n 40000000
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+pass 0 100 taken 0
+control 0 9
+control 1 9
+hovered entered tip none modals closed
+
+
+n 0 n 0
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2000009
+control 1 9
+hovered entered tip none modals closed
+pass 1 101 taken 0
+control 0 2000009
+control 1 9
+hovered entered tip none modals closed
+ControlBase none
+n 40000000
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42480000 n 41a00000
+n 42300000 n c1a00000
+'y' GridControl unknown 'y' n 42480000 n 41a00000
+n 42580000 n 42a40000
+n 40000000
+ControlBase unknown
+'x' TextButtonControl unknown 'x' n 0 n 0
+n 422c0000 n 42ac0000
+'y' ColorBoxControl unknown 'y' n 42f00000 n 42b40000
+n 41300000 n 42480000
+'z' SlideAnim unknown 'z' n 42f00000 n 42b40000
+n 0 n 0
+n 40400000
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2000009
+control 1 9
+hovered entered tip none modals closed
+frame
+control 0 2000009
+control 1 9
+hovered entered tip none modals closed
+
+
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 22002009
+control 1 9
+hovered entered tip none modals closed
+
+ControlBase none
+n 40400000
+n 40000000
+n 0 n 0
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2a002009
+control 1 9
+hovered entered tip none modals closed
+update 1
+control 0 2a002009
+control 1 9
+hovered entered tip none modals closed
+
+log LuaContext::BuildInstanceForControl could not be called: 5 values on stack.  Expected 1 parent table and 3 arguments.
+
+n 40000000
+
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+frame
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42480000 n 41a00000
+n 42300000 n c1a00000
+'y' GridControl unknown 'y' n 42480000 n 41a00000
+n 42580000 n 42a40000
+n 40000000
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+update 0
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+
+'SetShowHideHandler0' true
+'SetShowHideHandler0' false
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+pass 1 200 taken 0
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2e002009
+control 1 9
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c3010000 c1a00000 44fe0000 43460000 under none
+place 1 0 0 0 0 0 0 0 0 42a00000 42b80000 under none
+control 0 2e002009
+control 1 1000009
+hovered entered tip none modals closed
+frame
+control 0 2e002009
+control 1 1000009
+hovered entered tip none modals closed
+'SetShutdown0'
+'SetShowHideHandler0' true
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n c0000000 n 41880000
+'y' ImageControl unknown 'y' n 42f00000 n 42b40000
+n 429e0000 n 423c0000
+n 40400000
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9
+hovered entered tip none modals closed
+pass 0 205 taken 0
+control 0 9
+hovered entered tip none modals closed
+
+true
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 82009
+hovered entered tip none modals 0 closed
+frame
+control 0 82009
+hovered entered tip none modals 0 closed
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9
+hovered entered tip none modals 0 closed 0
+frame
+control 0 9
+hovered entered tip none modals closed
+
+ControlBase unknown
+'x' AlphaAnim unknown 'x' n 44f00000 n 41f00000
+n 42a20000 n 42b40000
+'y' ButtonControl unknown 'y' n 44f00000 n 41f00000
+n 424c0000 n 41b00000
+'z' AlphaAnim unknown 'z' n 44f00000 n 41f00000
+n 42100000 n c1880000
+n 40400000
+
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9
+hovered entered tip none modals closed
+frame
+control 0 9
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9
+hovered entered tip none modals closed
+pass 0 205 taken 0
+control 0 9
+hovered entered tip none modals closed
+
+
+n 40400000
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9000009
+hovered entered tip none modals closed
+'SetPostInit0'
+update 0
+control 0 9000009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9000009
+hovered entered tip none modals closed
+pass 0 2 taken 0
+control 0 9000009
+hovered entered tip none modals closed
+n 0 n 0
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 9000009
+hovered entered tip none modals closed
+pass 0 100 taken 0
+control 0 9000009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c460c000 c2f20000 44f94000 432d0000 under none
+control 0 d000009
+hovered entered tip none modals closed
+frame
+control 0 d000009
+hovered entered tip none modals closed
+
+log Bad argument: Negative number passed for uint
+log UIManager::QueuePopup could not be called: received an invalid argument.
+
+script
+place 0 0 0 0 0 42b40000 42a00000 c460c000 c2f20000 44fa2000 432d0000 under none
+control 0 d000009
+hovered entered tip none modals closed
+'SetInputHandler0' n 44010000 n 42820000 n 40400000
+pass 0 204 taken 1
+control 0 d000009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n c0000000 n 41880000
+'y' ImageControl unknown 'y' n 42f00000 n 42b40000
+n 429e0000 n 423c0000
+n 40800000
+'SetShowHideHandler0' false
+
+
+ControlBase unknown
+'x' AlphaAnim unknown 'x' n 44f00000 n 41f00000
+n 42a20000 n 42b40000
+'y' ButtonControl unknown 'y' n 44f00000 n 41f00000
+n 424c0000 n 41b00000
+'z' AlphaAnim unknown 'z' n 44f00000 n 41f00000
+n 42100000 n c1880000
+n 40800000
+script
+place 0 0 0 0 0 42b40000 42a00000 c460c000 c2f20000 44fa2000 432d0000 under none
+control 0 2d002009
+hovered entered tip none modals closed
+'SetInputHandler0' n 44008000 n 42820000 n 40800000
+pass 0 202 taken 0
+control 0 2d002009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' ColorBoxControl unknown 'x' n 42f00000 n 42b40000
+n c0000000 n 41880000
+'y' ImageControl unknown 'y' n 42f00000 n 42b40000
+n 429e0000 n 423c0000
+n 40800000
+ControlBase none
+n 40800000
+false
+script
+place 0 0 0 0 0 42b40000 42a00000 c460c000 c2f20000 44fa2000 432d0000 under none
+control 0 2d002009
+hovered entered tip none modals closed
+'SetInputHandler0' n 43808000 n 42820000 n 41000000
+pass 0 101 taken 0
+control 0 2d002009
+hovered entered tip none modals closed
+'SetShowHideHandler0' true
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+
+n 0 n 0
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 9
+hovered entered tip none modals closed
+pass 0 102 taken 0
+control 0 9
+hovered entered tip none modals closed
+n 44f00000 n 44870000
+
+
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 3000009
+hovered entered tip none modals closed
+pass 0 2 taken 0
+control 0 3000009
+hovered entered tip none modals closed
+
+n 0
+n 0
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 b000009
+hovered entered tip none modals closed
+pass 0 200 taken 0
+control 0 b000009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 b000009
+hovered entered tip none modals closed
+pass 0 2 taken 0
+control 0 b000009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' GridControl unknown 'x' n 42f00000 n 42b40000
+n c1300000 n 42900000
+n 3f800000
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 b000009
+hovered entered tip none modals closed
+frame
+control 0 b000009
+hovered entered tip none modals closed
+n 0
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 b000009
+hovered entered tip none modals closed
+'SetPostInit0'
+update 0
+control 0 b000009
+hovered entered tip none modals closed
+n 3f800000
+
+ControlBase unknown
+'x' GridControl unknown 'x' n 42f00000 n 42b40000
+n c1300000 n 42900000
+n 40000000
+
+script
+place 0 0 0 0 0 0 0 0 c0000000 42920000 42480000 under none
+control 0 b000009
+hovered entered tip none modals closed
+pass 0 20a taken 0
+control 0 b000009
+hovered entered tip none modals closed
+'SetShutdown0'
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+hovered entered tip none modals closed
+script
+place 0 0 0 0 0 0 0 0 0 0 0 under none
+place 1 0 0 0 0 0 0 0 0 0 0 under none
+control 0 8
+control 1 8
+hovered entered tip none modals closed
+
+
+
+script
+place 0 0 0 0 0 0 0 c4718000 c2960000 44fc6000 43540000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 9
+control 1 d000009
+hovered entered tip none modals closed
+frame
+control 0 9
+control 1 d000009
+hovered entered tip none modals closed
+
+
+script
+place 0 0 0 0 0 0 0 c4718000 c2960000 44fc6000 43540000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 9
+control 1 d000009
+hovered entered tip none modals closed
+update 0
+control 0 9
+control 1 d000009
+hovered entered tip none modals closed
+false
+
+
+script
+place 0 0 0 0 0 0 0 c4718000 c2960000 44fc6000 43540000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 20002009
+control 1 f000009
+hovered entered tip none modals closed
+update 0
+control 0 20002009
+control 1 f000009
+hovered entered tip none modals closed
+log LuaContext::BuildInstance could not be called: 4 values on stack.  Expected 1 parent table and 2 arguments.
+
+n 40400000
+'SetShowHideHandler1' false
+
+n 0
+
+script
+place 0 0 0 0 0 0 0 c4718000 c2960000 44fc6000 43540000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+update 0
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+ControlBase none
+n 40400000
+
+ControlBase none
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4718000 c2960000 44fc6000 43540000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+'SetInputHandler1' n 44010000 n 41500000 n 40c00000
+pass 1 204 taken 0
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+ControlBase unknown
+'x' StackControl unknown 'x' n 434c0000 n 439a0000
+n 42ac0000 n 426c0000
+'y' AlphaAnim unknown 'y' n 42f00000 n 42b40000
+n 42a80000 n 42480000
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4718000 c29c0000 44fc6000 43b78000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+frame
+'SetPostInit1'
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+
+script
+place 0 0 0 0 0 0 0 c4718000 c29c0000 44fc6000 43b78000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+frame
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+ControlBase none
+n 40400000
+script
+place 0 0 0 0 0 0 0 c4718000 c29c0000 44fc6000 43b78000 under none
+place 1 0 0 0 0 0 0 c3090000 c3000000 44fac000 42ce0000 under none
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+frame
+control 0 2000000b
+control 1 2f002009
+hovered entered tip none modals closed
+'SetShutdown1'
+'SetShowHideHandler1' true

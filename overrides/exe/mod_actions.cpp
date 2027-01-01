@@ -18,8 +18,8 @@ static std::wstring ToWide(const std::string& text)
     return wide;
 }
 
-// f_004d6df0
-static std::string CleanPath(const std::string& path)
+// f_004d6df0, f_004d6600
+std::string CleanPath(const std::string& path)
 {
     wchar_t text[2 * MAX_PATH], clean[MAX_PATH] = L"";
     wcscpy(text, ToWide(path).c_str());

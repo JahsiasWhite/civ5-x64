@@ -260,6 +260,14 @@ void Picture::Update()
     sizePart = Vec2(textureSize.x / width, textureSize.y / height);
 }
 
+// 006c4dc0
+void Picture::SetTexture(const Texture* value)
+{
+    texture = value;
+    record = 0;
+    Update();
+}
+
 // 006c3890. The original counts the texture's users here and in 006c3850; the port keeps textures as long as the interface.
 void Picture::SetRecord(int number)
 {

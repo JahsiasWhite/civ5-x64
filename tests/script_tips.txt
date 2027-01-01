@@ -1,0 +1,762 @@
+record 1000 4 71
+record 4 900 74
+record 100 900 77
+record 64 900 87
+record 1000 900 28
+record 1000 48 10
+record 100 512 2
+record 1000 128 61
+record 256 900 54
+record 100 48 0
+record 2048 512 98
+record 1000 48 265
+record 100 900 71
+record 1000 4 74
+record 64 128 77
+record 2048 512 87
+record 256 900 28
+record 256 4 10
+record 64 4 2
+record 64 48 61
+record 2048 128 54
+record 1000 512 0
+record 64 128 98
+record 1000 900 265
+texture 1024 77 9 4 4
+texture 1024 16 12 12 0
+texture 256 77 1 3 4
+texture 333 1024 23 14 16
+texture 100 77 24 24 0
+texture 100 77 4 3 4
+texture 256 16 5 2 16
+texture 16 77 24 24 0
+texture 16 16 21 21 0
+texture 333 256 4 4 0
+texture 256 16 13 22 4
+texture 100 1024 99 5 0
+view 0.001953125 0 0 0 0 -0.00260416667 0 0 0 0 1 0 -1 1 0 1 -0.25 2 -2 0.546875 1.75 2 -0.75 0.828125 -1 -0.25 2 0.125 0.75 -1.25 -2 6.25 -0.84375 -0.9375 0.234375 -0.5546875 0.09375 -0.234375 -0.5 -0.25 0 -0.90625 2 2 -1.25 0.25 -2 1.25 1.25 -0.140625 -1 1.75 -0.5 8.75 -0.7578125 -0.1328125 -0.2265625 0.1328125 0.3828125 -0.9453125
+control -1 6 0 0 <X ToolTipType="c" Cycle="Once" Pause=".5" AlphaStart="0" Size="0,45" Offset="49,171" />
+control 0 7 0 0 <X AnchorSide="I,O" Size="Full,50" End="319,-25" Speed=".5" Start="200,499" />
+control 1 3 0 0 <X UCSize="39,48" Size="197,349" LCTexStart="211,20" URSize="8,24" CSize="119,20" BranchAlpha="1" Anchor="R,B" TextureOffset="106,31" NoStateChange="0" LLSize="52,42" LLTexStart="298,88" CTexStart="96,94" Offset="125,54" ULTexStart="266,199" LCSize="50,8" LRTexStart="76,47" RTexStart="93,123" URTexStart="74,105" HKerning="12,5" RSize="8,6" />
+control 0 3 0 0 <X RSize="78,15" StateOffsetIncrement="-51,-50" BranchAlpha=".75" LLSize="76,29" UCSize="22,4" Size="Full,50" LRTexStart="263,162" ULTexStart="294,112" Offset="81,54" RTexStart="262,105" LSize="68,21" LCSize="75,22" URSize="80,27" LLTexStart="146,118" CTexStart="110,57" />
+control 0 2 0 0 <X StackGrowth="Up" Size="Full,50" WrapGrowth="Up" WrapWidth="300" Offset="54,105" />
+control 0 0 0 0 <X Color="255,255,255,0" Size="191,312" HideBox="1" Offset="21,-20" Anchor="R,B" />
+control 2 5 0 0 <X NoStateChange="1" StateOffsetIncrement="-24,46" Color="0,0,213,255" Size="0,11" TextureOffset="68,141" />
+control 0 3 0 0 <X ToolTipType="c" RSize="32,14" LLTexStart="38,107" URTexStart="138,177" UCSize="48,46" LLSize="119,50" Size="3,0" ULSize="31,0" Offset="86,179" Anchor="R,T" LCSize="117,31" UCTexStart="176,141" CSize="34,22" CTexStart="278,186" StateOffsetIncrement="74,-8" LCTexStart="249,68" LRTexStart="14,126" ULTexStart="50,194" LTexStart="159,51" HKerning="7,-7" LRSize="43,58" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+mouse 40.25 0
+tipfollow
+mouse 0 111.75
+tipfollow
+tipforget 7
+script p(tt:SetToolTipString(true)) p(c[6]:SetToolTipString(true)) p(c[7]:SetToolTipString())
+tiptarget -1
+tiptarget 5
+mouse 0 0
+tipfollow
+mouse 906.25 372.0
+tipfollow
+mouse 321.5 371.75
+tipfollow
+size 2 598.25 315.0
+control -1 3 0 0 <X LSize="61,13" AutoSize="0" ULTexStart="280,178" Anchor="C,C" UCTexStart="69,182" LCTexStart="146,42" BranchAlpha=".75" Size="163,59" ULSize="66,6" NoClip="1" Offset="178,139" CTexStart="11,22" LLSize="117,20" />
+tipadd 8 -1 c
+script p(c[5]:SetToolTipCallback(function(...) p("tip",...) end)) p(c[7]:SetToolTipType("d"))
+script p(c[7]:SetToolTipType("zz")) p(c[6]:EnableToolTip(true)) p(c[6]:IsToolTipEnabled()) p(c[3]:SetToolTipCallback(nil)) p(c[5]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end))
+tipforget 4
+control -1 1 0 0 <X Size="0,178" Offset="60,160" BranchAlpha=".75" Color="0,42,66,0" StretchMode="Uniform" Sampler="Point" />
+tipadd 9 -1 b
+mouse 0 576.5
+tipfollow
+mouse 483.0 751.0
+tipfollow
+tiptarget 6
+script p(c[7]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[4]:GetToolTipString())
+script p(c[7]:SetToolTipType("")) p(c[7]:EnableToolTip(false)) p(c[7]:IsToolTipEnabled()) p(c[6]:SetToolTipString(2.5))
+script p(c[5]:SetToolTipType())
+script p(c[7]:EnableToolTip()) p(c[7]:IsToolTipEnabled()) p(c[7]:GetToolTipString()) p(c[4]:SetToolTipType(5)) p(c[5]:SetToolTipString(2.5))
+script p(c[4]:SetToolTipCallback(function(...) p("tip",...) end)) p(c[3]:SetToolTipType()) p(c[6]:SetToolTipString(5)) p(c[3]:SetToolTipString({}))
+script p(c[4]:SetToolTipType("")) t={} p(tt:GetTypeControlTable(nil,t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end))
+script p(tt:SetToolTipType("b"))
+tiptarget 5
+script p(c[7]:SetToolTipType("c")) p(tt:SetToolTipString("")) p(c[4]:SetToolTipString("hello")) p(c[5]:SetToolTipString(""))
+control -1 3 0 0 <X ULSize="91,58" RSize="101,34" RTexStart="120,46" URTexStart="226,179" LCSize="112,17" LSize="12,25" UCTexStart="136,118" LTexStart="271,89" LLSize="38,37" LRTexStart="5,74" Offset="89,-52" UCSize="115,17" LRSize="16,28" Size="227,237" LLTexStart="40,107" />
+tipadd 10 -1 d
+script p(c[3]:GetToolTipString()) p(c[5]:GetToolTipString())
+tiptarget 5
+end
+control -1 6 0 0 <X Cycle="Once" AlphaStart="0" Disabled="1" Size="312,266" Pause=".25" BranchAlpha=".5" AlphaEnd=".25" />
+control 0 7 0 0 <X Speed=".5" Offset="-6,-3" Start="200,-25" Size="0,52" />
+control 1 3 0 0 <X ToolTipType="a" LCTexStart="278,137" ULSize="93,8" NoClip="1" Anchor="L,C" LLTexStart="79,143" UCTexStart="174,184" URTexStart="34,46" TextureOffset="121,72" RTexStart="298,63" LRSize="5,51" HKerning="20,-6" LRTexStart="170,38" Size="80,5" Disabled="0" LLSize="29,31" RSize="17,55" ULTexStart="119,102" BranchAlpha=".5" StateOffsetIncrement="59,3" Offset="50,196" />
+control 2 1 0 0 <X Color="39,0,0" Offset="-8,27" Size="Full,50" StretchMode="Uniform" NoClip="0" Sampler="Point" />
+control 0 0 0 0 <X Size="full,full" Color="255,205,0" BranchAlpha=".75" Offset="199,37" HideBox="0" />
+control 0 0 0 0 <X Size="100,230" Anchor="L,B" BranchAlpha="0" />
+control 0 2 0 0 <X StackGrowth="Bottom" Anchor="R,T" WrapWidth="100" />
+control 0 0 0 0 <X Color="255,255,255,225" Size="141,209" Anchor="L,B" HideBox="1" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+mouse 0 73.75
+tipfollow
+mouse 0 384.25
+tipfollow
+control -1 1 0 0 <X Size="70,Full" StretchMode="Fill" Offset="-45,151" Color="255,45,0,56" />
+tipadd 8 -1 b
+script p(c[5]:SetToolTipString("")) p(c[7]:SetToolTipType("zz")) p(c[5]:GetToolTipString())
+tiptarget -1
+mouse 433.25 997.75
+tipfollow
+script p(c[6]:SetToolTipCallback(function() error("x") end)) p(c[7]:EnableToolTip()) p(c[7]:IsToolTipEnabled()) p(tt:SetToolTipType(5))
+mouse 1400.75 365.75
+tipfollow
+script p(c[7]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[5]:SetToolTipType()) p(c[5]:SetToolTipCallback(function() error("x") end)) p(c[3]:SetToolTipString(true))
+script p(tt:SetToolTipType("b")) p(tt:SetToolTipString(true))
+mouse 1548.0 0
+tipfollow
+script p(c[6]:SetToolTipType("zz")) p(tt:SetToolTipString(5))
+script p(c[5]:GetToolTipString()) p(tt:SetToolTipType()) p(c[4]:SetToolTipType(5)) p(tt:SetToolTipType("a"))
+script p(c[5]:SetToolTipType(5)) p(c[6]:SetToolTipString(2.5)) p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled())
+script p(c[6]:SetToolTipString("a")) p(c[5]:EnableToolTip(nil)) p(c[5]:IsToolTipEnabled()) p(c[4]:EnableToolTip()) p(c[4]:IsToolTipEnabled()) p(c[3]:SetToolTipString(5))
+mouse 856.25 400.5
+tipfollow
+end
+control -1 6 0 0 <X ToolTipType="b" Size="Full,Full" AnchorSide="I,O" Speed="1" Cycle="Loop" Offset="-34,8" />
+control 0 7 0 0 <X Size="187,6" Speed="0" End="200,77.25" Offset="93,186" />
+control 1 3 0 0 <X RSize="72,44" LCSize="44,54" LLTexStart="180,179" StateOffsetIncrement="89,6" ULSize="47,58" AutoSize="0" LLSize="21,39" LCTexStart="206,161" BranchAlpha="0" URSize="10,20" ULTexStart="32,75" LRTexStart="264,174" CTexStart="145,130" TextureOffset="191,42" Offset="32,-18" NoStateChange="1" URTexStart="182,149" Size="Full,0" HKerning="-1,-7" Anchor="R,B" />
+control 2 2 0 0 <X Padding="0,43" WrapGrowth="Right" WrapWidth="300" StackGrowth="Left" />
+control 0 2 0 0 <X StackGrowth="Right" Size="49,9" Offset="98,145" WrapWidth="100" />
+control 0 2 0 0 <X WrapGrowth="Bottom" BranchAlpha=".75" Offset="188,-11" Size="275,2" Padding="60,48" Anchor="R,T" WrapWidth="100" />
+control 0 3 0 0 <X ULTexStart="177,109" AutoSize="0" Hidden="0" NoClip="0" CSize="14,12" RTexStart="252,17" LLTexStart="267,61" UCSize="95,11" TextureOffset="-38,47" LRTexStart="21,52" LCTexStart="163,113" HKerning="7,18" NoStateChange="0" LRSize="20,60" LTexStart="130,187" URSize="39,16" UCTexStart="68,76" Size="Full,Full" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+tiptarget 3
+mouse 0 0
+tipfollow
+mouse 44.0 307.75
+tipfollow
+script p(c[4]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[6]:SetToolTipType(nil)) p(c[6]:SetToolTipString("world"))
+script p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled()) p(tt:SetToolTipString())
+script p(c[4]:GetToolTipString()) t={} p(tt:GetTypeControlTable("zz",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:GetToolTipString()) p(tt:SetToolTipType("zz"))
+mouse 1247.25 0
+tipfollow
+control -1 3 0 0 <X CTexStart="274,12" AutoSize="0" NoStateChange="1" LTexStart="0,120" UCSize="50,50" CSize="69,28" HKerning="-9,20" LRSize="38,26" URTexStart="255,87" TextureOffset="-15,156" LCSize="116,47" Offset="-45,46" RTexStart="218,64" ULSize="21,10" LRTexStart="241,13" ULTexStart="177,132" VKerning="19,1" />
+tipadd 7 -1 a
+script p(c[3]:SetToolTipString({})) p(c[6]:SetToolTipCallback(function() error("x") end)) t={} p(tt:GetTypeControlTable("zz",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[5]:GetToolTipString())
+mouse 716.25 0
+tipfollow
+script p(c[6]:SetToolTipString("a")) p(c[5]:SetToolTipType(nil))
+script p(c[6]:SetToolTipType("c")) t={} p(tt:GetTypeControlTable("zz",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:SetToolTipString("hello"))
+size 3 835.0 547.75
+script p(c[4]:SetToolTipType()) p(c[6]:SetToolTipType("b")) p(c[6]:SetToolTipCallback(nil)) p(c[6]:GetToolTipString())
+mouse 1773.25 213.0
+tipfollow
+tipforget 5
+script p(c[6]:SetToolTipString(5))
+script p(c[6]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end))
+mouse 0 537.25
+tipfollow
+script p(c[3]:SetToolTipType("")) p(c[5]:GetToolTipString())
+mouse 1503.0 0
+tipfollow
+control -1 3 0 0 <X LLSize="47,23" HKerning="8,-3" LCSize="105,5" RSize="120,40" BranchAlpha="1" AnchorSide="I,I" ULSize="103,53" LTexStart="126,114" LSize="32,16" LCTexStart="68,57" CSize="20,50" NoStateChange="0" LLTexStart="187,51" Offset="60,159" Disabled="1" AutoSize="0" URTexStart="258,159" ULTexStart="174,8" />
+tipadd 8 -1 c
+mouse 1646.75 486.5
+tipfollow
+tiptarget 6
+mouse 0 55.25
+tipfollow
+control -1 1 0 0 <X ToolTipType="b" Anchor="C,B" Sampler="Point" StretchMode="Uniform" BranchAlpha="1" Offset="43,157" Size="2,26" />
+tipadd 9 -1 d
+end
+control -1 6 0 0 <X ToolTipType="a" Cycle="Bounce" AlphaStart="0" BranchAlpha="0" Speed="0" Offset="72,185" Pause=".5" AlphaEnd="1" />
+control 0 7 0 0 <X Hidden="1" End="-40,77.25" Size="35,24" Offset="-30,41" Disabled="1" Speed=".5" Start="10,0" />
+control 1 3 0 0 <X Offset="-51,142" RSize="99,49" StateOffsetIncrement="-10,61" RTexStart="11,17" LSize="65,36" VKerning="-7,-3" AutoSize="0" LCTexStart="247,21" TextureOffset="22,193" NoStateChange="0" ULTexStart="20,157" LRSize="33,52" UCSize="32,36" HKerning="-7,20" LRTexStart="14,105" CTexStart="37,107" />
+control 2 0 0 0 <X Size="Full,0" Color="0,0,255" Offset="-36,106" HideBox="0" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+script p(c[3]:SetToolTipString(true))
+script p(c[3]:EnableToolTip(false)) p(c[3]:IsToolTipEnabled()) p(c[3]:SetToolTipType("d")) p(c[3]:SetToolTipType("zz"))
+control -1 3 0 0 <X UCSize="51,30" URTexStart="12,63" HKerning="-5,10" AutoSize="0" LRSize="45,0" LRTexStart="217,98" URSize="52,22" NoStateChange="1" VKerning="20,13" Size="Full,50" ULSize="118,5" Anchor="R,T" LLSize="7,8" LTexStart="163,34" CTexStart="53,110" LCTexStart="58,37" LCSize="69,12" />
+tipadd 4 -1 a
+control -1 1 0 0 <X Offset="-58,40" Color="255,255,255" BranchAlpha="1" Sampler="Linear" />
+tipadd 5 -1 d
+tipforget 3
+tiptarget 3
+tiptarget 3
+script p(c[3]:SetToolTipCallback(function(...) p("tip",...) end)) p(tt:SetToolTipString("s")) p(tt:SetToolTipString("s")) p(c[3]:SetToolTipType("d"))
+script t={} p(tt:GetTypeControlTable("a")) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[3]:SetToolTipCallback(function() error("x") end))
+mouse 1324.0 385.0
+tipfollow
+end
+control -1 6 0 0 <X ToolTipType="b" Size="0,144" AlphaStart="1" Disabled="1" Anchor="C,C" />
+control 0 7 0 0 <X Size="0,387" Disabled="1" Offset="96,48" Speed=".25" />
+control 1 3 0 0 <X LCSize="83,33" UCTexStart="110,137" AutoSize="0" LLTexStart="15,94" Offset="86,62" LCTexStart="94,123" UCSize="116,30" RSize="24,31" URSize="30,55" LSize="79,39" VKerning="-1,16" CTexStart="254,70" HKerning="-2,19" Size="Full,0" NoStateChange="0" ULSize="56,8" CSize="83,27" />
+control 0 1 0 0 <X Sampler="Point" Size="full,full" Color="255,0,241,0" Offset="172,179" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+script p(tt:SetToolTipString(5)) p(c[3]:SetToolTipCallback(function(...) p("tip",...) end))
+script p(c[3]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[3]:SetToolTipString(5))
+script p(c[3]:SetToolTipCallback(function(...) p("tip",...) end)) p(c[3]:SetToolTipString("a")) p(c[3]:SetToolTipString("world"))
+tiptarget 3
+tipforget 3
+size 3 202.25 622.5
+mouse 0 0
+tipfollow
+script p(c[3]:SetToolTipCallback(function() error("x") end)) p(c[3]:SetToolTipString("hello")) p(c[3]:SetToolTipCallback(function() error("x") end)) p(tt:SetToolTipString(2.5))
+mouse 0 43.25
+tipfollow
+tiptarget -1
+mouse 1411.0 563.25
+tipfollow
+control -1 3 0 0 <X LSize="87,40" UCSize="99,10" ULTexStart="200,139" Size="241,45" NoStateChange="0" CTexStart="101,141" LRSize="76,40" RSize="100,48" StateOffsetIncrement="125,165" LRTexStart="265,116" LLTexStart="41,102" ULSize="112,29" Anchor="L,T" LCTexStart="151,46" RTexStart="146,152" LTexStart="142,121" URTexStart="57,74" LLSize="55,16" />
+tipadd 4 -1 c
+mouse 344.75 379.5
+tipfollow
+tiptarget -1
+script p(c[3]:SetToolTipString("a")) p(c[3]:GetToolTipString()) t={} p(tt:GetTypeControlTable(nil,t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end))
+mouse 0 956.75
+tipfollow
+size 2 383.75 179.25
+script p(c[3]:SetToolTipType("a")) p(tt:SetToolTipString(true)) p(c[3]:SetToolTipType("b"))
+script p(c[3]:EnableToolTip()) p(c[3]:IsToolTipEnabled()) p(c[3]:SetToolTipString(true)) p(c[3]:SetToolTipCallback(function(...) p("tip",...) end)) p(c[3]:SetToolTipType(""))
+script t={} p(tt:GetTypeControlTable("a")) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:SetToolTipString(5)) t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+script t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+script p(c[3]:SetToolTipString(true)) p(c[3]:SetToolTipType("a")) p(tt:SetToolTipType(5)) p(c[3]:EnableToolTip(nil)) p(c[3]:IsToolTipEnabled())
+script p(c[3]:SetToolTipString("hello")) p(c[3]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled())
+tiptarget 3
+size 3 625.5 609.75
+end
+control -1 6 0 0 <X ToolTipType="a" Anchor="L,C" Size="268,364" AlphaEnd=".25" AlphaStart="1" BranchAlpha=".75" Speed=".5" />
+control 0 7 0 0 <X Start="0,0" BranchAlpha="1" End="0,10" Anchor="L,C" />
+control 1 3 0 0 <X LTexStart="187,20" AutoSize="0" NoStateChange="0" VKerning="3,14" LLTexStart="292,10" LCSize="15,59" URSize="85,32" LRTexStart="114,196" CSize="21,47" Offset="-11,116" RSize="103,35" ULTexStart="180,40" TextureOffset="48,176" LLSize="41,27" HKerning="-7,14" RTexStart="259,19" StateOffsetIncrement="74,34" />
+control 2 1 0 0 <X ToolTipType="c" Sampler="Point" Anchor="C,C" StretchMode="Fill" BranchAlpha=".5" Offset="-8,-20" Size="54,360" Color="46,255,0,255" />
+control 2 0 0 0 <X Color="255,182,0,255" Size="0,172" Anchor="R,C" Offset="185,133" Hidden="0" HideBox="0" />
+control 2 2 0 0 <X StackGrowth="Down" Size="full,full" WrapGrowth="Down" Anchor="R,T" />
+control 0 5 0 0 <X NoStateChange="0" Color="0,255,0,255" BranchAlpha=".5" Offset="0,-18" Size="0,37" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+script p(c[6]:SetToolTipString("world")) t={} p(tt:GetTypeControlTable(nil,t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:SetToolTipString(true))
+script p(c[4]:EnableToolTip(nil)) p(c[4]:IsToolTipEnabled()) p(c[5]:SetToolTipCallback(function() error("x") end))
+script p(c[6]:EnableToolTip(nil)) p(c[6]:IsToolTipEnabled()) p(c[6]:SetToolTipString(nil)) p(c[3]:SetToolTipType("b")) p(c[6]:SetToolTipType("b"))
+control -1 3 0 0 <X ToolTipType="d" Size="358,116" LRTexStart="177,124" LCTexStart="205,40" LTexStart="275,161" StateOffsetIncrement="138,175" RSize="39,17" ULSize="25,56" HKerning="18,6" NoStateChange="1" CTexStart="111,121" Hidden="0" Offset="-20,106" CSize="41,11" RTexStart="274,34" UCTexStart="150,167" VKerning="0,0" ULTexStart="111,78" LLSize="107,27" BranchAlpha=".75" LSize="120,37" />
+tipadd 7 -1 b
+mouse 11.0 680.25
+tipfollow
+mouse 1223.0 782.5
+tipfollow
+script p(c[4]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end))
+mouse 0 0
+tipfollow
+control -1 3 0 0 <X Offset="142,148" HKerning="-4,6" TextureOffset="150,160" LRTexStart="39,171" URTexStart="272,4" Disabled="1" RSize="29,24" NoStateChange="1" UCTexStart="116,70" StateOffsetIncrement="126,124" CTexStart="172,163" BranchAlpha=".75" Size="230,320" LCSize="115,15" LLTexStart="91,43" CSize="120,8" RTexStart="203,124" LSize="32,44" />
+tipadd 8 -1 a
+mouse 0 625.0
+tipfollow
+tiptarget 4
+mouse 714.0 521.75
+tipfollow
+mouse 533.25 210.0
+tipfollow
+control -1 3 0 0 <X ToolTipType="b" URSize="117,6" ULTexStart="20,57" URTexStart="148,180" CSize="74,57" LTexStart="128,198" LCSize="9,19" RTexStart="183,123" Size="full,full" AutoSize="0" Anchor="C,C" NoStateChange="0" BranchAlpha="0" LRSize="101,31" />
+tipadd 9 -1 d
+tiptarget 3
+script p(c[3]:SetToolTipType(5)) p(c[6]:SetToolTipCallback(function(...) p("tip",...) end))
+size 3 449.75 196.0
+size 3 286.5 547.75
+tipforget 6
+mouse 0 641.25
+tipfollow
+mouse 18.75 291.25
+tipfollow
+tiptarget -1
+mouse 329.5 685.75
+tipfollow
+control -1 3 0 0 <X HKerning="15,9" RSize="32,57" UCTexStart="30,54" UCSize="49,25" LCTexStart="211,84" TextureOffset="54,127" CSize="4,14" LLSize="48,4" ULTexStart="219,180" RTexStart="260,111" CTexStart="267,45" AutoSize="0" LSize="4,45" Disabled="1" ULSize="25,59" Anchor="R,T" />
+tipadd 10 8 a
+end
+control -1 6 0 0 <X Pause="1" AlphaStart=".25" Offset="64,-58" BranchAlpha="1" Speed=".25" Size="29,156" />
+control 0 7 0 0 <X Size="30,33" Anchor="R,B" Start="10,-231" Offset="-31,82" Disabled="1" Speed=".25" />
+control 1 3 0 0 <X ToolTipType="c" Offset="72,0" HKerning="0,20" AutoSize="0" LSize="9,1" LTexStart="231,190" ULTexStart="173,34" RSize="68,50" ULSize="4,38" TextureOffset="100,172" LRTexStart="97,190" LLSize="109,56" Size="26,3" StateOffsetIncrement="-5,194" URSize="88,52" UCSize="72,15" BranchAlpha="1" />
+control 2 0 0 0 <X Color="255,255,96,0" Anchor="C,B" Size="0,52" Offset="119,-42" />
+control 2 0 0 0 <X ToolTipType="a" Disabled="0" Size="208,53" Offset="111,6" Color="0,255,0,82" Anchor="L,B" />
+control 0 0 0 0 <X HideBox="0" Size="101,338" Offset="-30,60" Anchor="C,B" Color="138,255,255,0" />
+control 0 1 0 0 <X AnchorSide="I,I" Sampler="Point" Size="41,30" Anchor="L,C" />
+layout
+tipbasics 0 1 2
+screen 800 600
+control -1 0 0 0 <X HideBox="1" Offset="-25,-10" Color="255,137,0" />
+tipadd 7 -1 b
+tiptarget -1
+mouse 0 945.25
+tipfollow
+mouse 1232.5 0
+tipfollow
+script p(c[5]:SetToolTipType(5)) p(c[6]:SetToolTipType(5)) p(tt:SetToolTipString())
+control -1 3 0 0 <X LLSize="56,39" ULTexStart="250,51" Anchor="L,T" UCTexStart="294,20" NoStateChange="1" Offset="139,120" CTexStart="134,124" LRSize="104,8" RSize="48,27" TextureOffset="-36,9" VKerning="15,-3" AutoSize="0" LCTexStart="101,171" BranchAlpha="1" URSize="30,18" AnchorSide="I,O" LCSize="111,18" ULSize="87,20" HKerning="-8,16" />
+tipadd 8 -1 a
+script p(c[5]:SetToolTipType())
+script t={} p(tt:GetTypeControlTable("zz",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(tt:SetToolTipType())
+mouse 47.5 0
+tipfollow
+script t={} p(tt:GetTypeControlTable("zz",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:SetToolTipType("zz")) p(c[4]:EnableToolTip(false)) p(c[4]:IsToolTipEnabled())
+end
+control -1 6 0 0 <X BranchAlpha="1" Offset="115,163" AlphaEnd="0" Pause="0" />
+control 0 7 0 0 <X Start="628,77.25" Speed=".5" Offset="128,-26" End="-40,90" Size="Full,Full" />
+control 1 3 0 0 <X CTexStart="75,72" URSize="76,5" ULTexStart="68,23" ULSize="46,32" TextureOffset="-29,127" NoStateChange="1" Anchor="L,B" Size="1,257" LRSize="75,37" RTexStart="190,17" Offset="46,37" LRTexStart="137,138" LLSize="44,26" RSize="52,11" UCSize="71,45" VKerning="4,4" />
+control 2 5 0 0 <X Color="166,0,161" Size="76,57" StateOffsetIncrement="86,158" BranchAlpha="0" />
+control 0 1 0 0 <X Disabled="1" BranchAlpha=".75" Sampler="Point" Hidden="0" StretchMode="None" Size="Full,Full" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+mouse 469.5 589.5
+tipfollow
+script p(tt:SetToolTipString(2.5))
+script p(c[4]:GetToolTipString()) p(c[3]:EnableToolTip(false)) p(c[3]:IsToolTipEnabled()) t={} p(tt:GetTypeControlTable(nil,t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:SetToolTipCallback(function() error("x") end))
+tiptarget 3
+control -1 1 0 0 <X ToolTipType="d" Sampler="Point" BranchAlpha="1" Anchor="C,T" Color="0,255,255,54" />
+tipadd 5 -1 a
+tiptarget 3
+script p(c[4]:SetToolTipString(nil)) p(tt:SetToolTipString("a")) p(c[4]:SetToolTipType("a")) p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled())
+tiptarget 3
+script p(tt:SetToolTipType("c"))
+mouse 0 126.5
+tipfollow
+script p(c[3]:SetToolTipCallback(nil))
+end
+control -1 6 0 0 <X ToolTipType="a" Size="0,116" BranchAlpha=".75" Speed=".25" AlphaStart=".5" Cycle="OneBounce" Pause=".25" />
+control 0 7 0 0 <X End="114,10" Size="Full,Full" Speed="1" BranchAlpha=".5" />
+control 1 3 0 0 <X Size="full,full" Offset="169,77" BranchAlpha="0" URTexStart="65,152" StateOffsetIncrement="91,-11" CTexStart="288,138" TextureOffset="79,167" UCSize="79,2" RSize="11,17" LRTexStart="138,168" NoStateChange="1" LCTexStart="206,168" AutoSize="0" RTexStart="14,19" VKerning="15,-4" CSize="93,60" />
+control 0 2 0 0 <X Padding="-52,4" WrapWidth="300" WrapGrowth="Bottom" Size="Full,0" StackGrowth="Bottom" />
+control 0 0 0 0 <X BranchAlpha="0" Color="89,39,0,0" Size="35,249" />
+control 0 2 0 0 <X Anchor="R,C" StackGrowth="Left" Offset="67,125" Size="full,full" BranchAlpha=".75" />
+control 0 5 0 0 <X BranchAlpha="0" Size="70,Full" Offset="49,58" Color="96,255,121" StateOffsetIncrement="145,103" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+script p(c[6]:SetToolTipString("hello")) p(c[3]:GetToolTipString()) p(c[6]:SetToolTipString(nil)) p(c[6]:SetToolTipType("a"))
+script p(c[4]:SetToolTipString(nil)) p(tt:SetToolTipType(5))
+control -1 3 0 0 <X LCTexStart="228,158" LLSize="84,60" BranchAlpha=".75" Offset="153,131" StateOffsetIncrement="156,37" ULTexStart="285,117" LCSize="43,23" LTexStart="99,15" URTexStart="221,117" URSize="78,48" RTexStart="191,22" VKerning="13,8" ULSize="1,19" TextureOffset="66,156" LLTexStart="268,96" LRSize="5,10" RSize="4,58" Size="384,163" />
+tipadd 7 -1 a
+script p(tt:SetToolTipString()) p(tt:SetToolTipString("world")) p(tt:SetToolTipType(""))
+script p(c[6]:SetToolTipString("a")) p(c[6]:SetToolTipString("a")) p(c[3]:SetToolTipType("d"))
+script p(c[3]:SetToolTipString(5)) p(c[4]:SetToolTipCallback(nil)) p(tt:SetToolTipString(2.5))
+size 4 657.5 300.5
+tiptarget 6
+control -1 3 0 0 <X URTexStart="177,170" HKerning="1,-2" ULSize="77,27" NoStateChange="0" VKerning="12,18" AutoSize="1" LCSize="51,46" LLTexStart="105,108" ULTexStart="132,81" LLSize="61,31" UCTexStart="179,19" RTexStart="104,3" UCSize="110,39" BranchAlpha="1" RSize="44,48" AnchorSide="O,I" LSize="27,55" LTexStart="274,154" Size="24,284" StateOffsetIncrement="-51,149" Offset="-16,29" LRSize="85,51" LRTexStart="31,101" />
+tipadd 8 -1 d
+script p(c[3]:SetToolTipCallback(nil)) p(c[5]:SetToolTipString({}))
+tiptarget 4
+script p(c[5]:SetToolTipString(5)) p(c[6]:SetToolTipType("")) p(c[5]:SetToolTipString({}))
+mouse 602.0 0
+tipfollow
+tipforget 4
+control -1 3 0 0 <X ToolTipType="b" Size="Full,Full" URTexStart="255,140" LLTexStart="147,9" Disabled="1" CTexStart="52,24" URSize="97,4" BranchAlpha="0" VKerning="7,-1" LCSize="55,13" HKerning="-7,-9" UCSize="55,16" NoStateChange="0" AutoSize="0" Offset="184,178" LRTexStart="120,134" LRSize="81,30" RSize="34,30" StateOffsetIncrement="-7,106" />
+tipadd 9 8 d
+mouse 314.5 0
+tipfollow
+control -1 3 0 0 <X LLSize="91,52" ULSize="44,15" URSize="2,56" Size="70,Full" LLTexStart="138,11" StateOffsetIncrement="-54,192" NoStateChange="1" URTexStart="200,32" VKerning="3,-5" LTexStart="165,181" LSize="39,0" CTexStart="288,62" ULTexStart="36,18" LCSize="74,36" UCTexStart="179,106" />
+tipadd 10 -1 c
+script p(c[5]:GetToolTipString())
+mouse 992.0 870.5
+tipfollow
+mouse 557.75 967.5
+tipfollow
+script p(c[5]:SetToolTipCallback(function(...) p("tip",...) end)) p(c[6]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[3]:SetToolTipType("a"))
+control -1 3 0 0 <X UCSize="79,31" LLSize="92,25" LRSize="48,53" Size="54,27" CSize="111,26" LCTexStart="50,28" LCSize="117,41" BranchAlpha="0" LTexStart="271,151" URSize="87,5" RSize="21,24" URTexStart="236,10" ULSize="116,23" UCTexStart="295,71" Anchor="L,C" Offset="178,164" AutoSize="1" StateOffsetIncrement="6,-57" />
+tipadd 11 9 d
+script p(c[6]:SetToolTipType("zz")) p(c[6]:SetToolTipString({})) t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+script p(c[6]:EnableToolTip()) p(c[6]:IsToolTipEnabled()) p(tt:SetToolTipType("a")) p(c[5]:SetToolTipType("d"))
+tiptarget -1
+script p(tt:SetToolTipString(5))
+mouse 1769.5 983.0
+tipfollow
+mouse 0 764.75
+tipfollow
+end
+control -1 6 0 0 <X Cycle="Loop" BranchAlpha=".75" Speed=".25" Size="Full,50" AlphaStart=".5" />
+control 0 7 0 0 <X Offset="160,66" Start="200,90" Size="18,19" />
+control 1 3 0 0 <X CSize="32,1" LCSize="104,46" CTexStart="91,193" LSize="39,43" RTexStart="84,75" ULSize="54,55" NoStateChange="0" UCSize="28,25" UCTexStart="296,28" VKerning="7,8" LRSize="117,22" LCTexStart="35,192" StateOffsetIncrement="-50,-9" NoClip="1" />
+control 2 5 0 0 <X StateOffsetIncrement="23,125" Offset="-4,195" TextureOffset="121,56" Hidden="0" Size="52,45" />
+control 2 2 0 0 <X WrapGrowth="Right" BranchAlpha="1" Anchor="C,B" />
+control 0 5 0 0 <X TextureOffset="67,165" Color="0,255,129,255" Size="Full,Full" NoStateChange="1" Offset="29,145" />
+control 0 2 0 0 <X WrapWidth="0" NoClip="0" Offset="-34,107" WrapGrowth="Left" Size="Full,50" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+script p(c[6]:EnableToolTip(true)) p(c[6]:IsToolTipEnabled())
+mouse 942.25 142.75
+tipfollow
+script p(c[4]:SetToolTipType(5)) p(c[5]:SetToolTipString(""))
+mouse 0 0
+tipfollow
+mouse 288.5 223.5
+tipfollow
+tiptarget 3
+tiptarget -1
+mouse 492.75 624.75
+tipfollow
+script p(c[4]:EnableToolTip()) p(c[4]:IsToolTipEnabled())
+mouse 0 0
+tipfollow
+tiptarget 4
+control -1 1 0 0 <X Size="70,Full" Sampler="Point" Color="0,255,255,0" Offset="93,110" StretchMode="Fill" />
+tipadd 7 -1 b
+mouse 0 32.75
+tipfollow
+mouse 0 0
+tipfollow
+mouse 0 0
+tipfollow
+tiptarget 4
+tiptarget 6
+script p(c[5]:SetToolTipString(true)) p(c[4]:SetToolTipString("a"))
+script p(c[3]:SetToolTipString(nil)) p(c[3]:SetToolTipType("d"))
+tiptarget 3
+script p(tt:SetToolTipString("")) p(tt:SetToolTipString({}))
+control -1 3 0 0 <X LCTexStart="170,25" ULSize="8,13" TextureOffset="198,43" NoStateChange="0" LCSize="23,17" URTexStart="15,3" UCTexStart="112,110" RTexStart="17,119" URSize="76,9" LLSize="4,43" Size="10,0" ULTexStart="65,193" RSize="28,17" LTexStart="248,75" LLTexStart="283,82" CTexStart="114,25" />
+tipadd 8 7 b
+tiptarget 4
+mouse 706.0 1028.5
+tipfollow
+mouse 0 0
+tipfollow
+tiptarget 6
+tiptarget 4
+end
+control -1 6 0 0 <X Size="227,21" AlphaEnd=".25" Offset="159,96" Speed="0" AlphaStart=".25" BranchAlpha="1" />
+control 0 7 0 0 <X ToolTipType="d" Offset="55,-11" Speed="0" Start="0,90" Disabled="1" />
+control 1 3 0 0 <X TextureOffset="-58,108" RSize="42,21" URTexStart="220,47" LCTexStart="202,165" StateOffsetIncrement="146,27" CTexStart="16,92" Anchor="L,T" URSize="41,10" ULTexStart="15,170" LLSize="110,46" LCSize="31,15" Size="1,43" ULSize="75,42" />
+control 0 5 0 0 <X NoStateChange="1" TextureOffset="174,59" Color="255,90,255,255" StateOffsetIncrement="17,-29" Offset="-51,69" />
+control 2 2 0 0 <X Offset="16,-5" Disabled="0" WrapWidth="300" Size="40,171" />
+control 2 5 0 0 <X Size="Full,0" NoStateChange="0" BranchAlpha=".5" Color="0,0,255,67" />
+control 2 2 0 0 <X Offset="-54,139" StackGrowth="Up" Size="Full,50" BranchAlpha=".75" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+control -1 3 0 0 <X LTexStart="250,86" LSize="59,55" BranchAlpha=".5" Anchor="C,B" Size="0,154" LCTexStart="28,78" UCTexStart="275,169" Offset="49,13" CTexStart="264,143" LRTexStart="38,70" StateOffsetIncrement="144,189" NoClip="1" ULTexStart="70,42" LLTexStart="15,153" URTexStart="139,182" NoStateChange="1" AutoSize="0" />
+tipadd 7 -1 b
+script p(c[5]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(c[5]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end))
+tiptarget 6
+script p(c[6]:GetToolTipString()) p(c[6]:SetToolTipType("b")) p(c[4]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(c[4]:SetToolTipType("a"))
+mouse 332.25 0
+tipfollow
+script p(c[6]:SetToolTipString(2.5)) t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[5]:SetToolTipType("d"))
+size 5 809.25 266.25
+mouse 367.75 613.25
+tipfollow
+size 2 416.0 101.0
+mouse 0 476.25
+tipfollow
+tiptarget -1
+tipforget 4
+tiptarget 6
+script p(c[3]:SetToolTipString()) p(c[3]:SetToolTipCallback(nil)) p(c[5]:GetToolTipString())
+script p(tt:SetToolTipString(true))
+script p(c[4]:SetToolTipType(nil)) p(tt:SetToolTipType("")) p(c[5]:SetToolTipType(5))
+script p(c[3]:SetToolTipType("zz")) p(tt:SetToolTipString(5)) p(c[5]:SetToolTipString(nil))
+script p(c[6]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end))
+script p(c[3]:SetToolTipString(true)) p(c[4]:SetToolTipCallback(nil))
+script p(c[6]:EnableToolTip(true)) p(c[6]:IsToolTipEnabled()) p(tt:SetToolTipType("d")) p(c[3]:SetToolTipCallback(nil)) p(tt:SetToolTipType())
+script p(c[3]:SetToolTipString()) p(c[4]:SetToolTipCallback(function(...) p("tip",...) end)) t={} p(tt:GetTypeControlTable("a")) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+control -1 1 0 0 <X Sampler="Linear" Size="263,36" Color="82,255,10,255" Anchor="R,B" />
+tipadd 8 7 b
+script p(tt:SetToolTipString(true)) p(c[4]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end))
+mouse 0 412.75
+tipfollow
+end
+control -1 6 0 0 <X Offset="110,47" BranchAlpha=".5" Cycle="Once" Speed=".5" Pause=".5" />
+control 0 7 0 0 <X Offset="180,90" AnchorSide="I,O" Start="333.5,-25" End="200,253" Speed="1" Hidden="1" BranchAlpha="0" />
+control 1 3 0 0 <X ToolTipType="b" Offset="179,82" StateOffsetIncrement="-54,168" LCSize="51,22" VKerning="-6,-7" URSize="10,27" LRSize="33,15" LLTexStart="100,37" NoStateChange="0" AutoSize="0" LSize="27,25" ULTexStart="23,14" LTexStart="20,75" URTexStart="225,132" BranchAlpha=".5" RSize="43,59" LRTexStart="161,29" UCSize="26,25" LCTexStart="63,69" ULSize="15,51" />
+control 0 0 0 0 <X Offset="69,59" Size="33,348" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+mouse 0 315.5
+tipfollow
+mouse 817.5 292.25
+tipfollow
+mouse 0 0
+tipfollow
+mouse 187.75 92.25
+tipfollow
+tiptarget 3
+tiptarget -1
+tipforget 3
+tiptarget 3
+size 3 664.5 630.25
+script p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[3]:SetToolTipString(true))
+mouse 0 483.0
+tipfollow
+script t={} p(tt:GetTypeControlTable("a")) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:SetToolTipCallback(function(...) p("tip",...) end)) p(c[3]:SetToolTipString(2.5))
+mouse 569.5 394.0
+tipfollow
+script p(c[3]:SetToolTipCallback(function() error("x") end)) p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled()) p(c[3]:SetToolTipType("c"))
+script p(c[3]:SetToolTipType(nil))
+script p(c[3]:SetToolTipString(true))
+mouse 0 368.25
+tipfollow
+script p(c[3]:SetToolTipString(true)) p(c[3]:SetToolTipCallback(function(...) p("tip",...) end))
+script p(c[3]:SetToolTipType(""))
+mouse 765.25 868.5
+tipfollow
+mouse 0 983.75
+tipfollow
+tiptarget 3
+mouse 0 0
+tipfollow
+tipforget 3
+end
+control -1 6 0 0 <X Speed="0" Offset="-12,-22" Size="Full,Full" BranchAlpha="1" Anchor="L,T" />
+control 0 7 0 0 <X Size="138,0" BranchAlpha="0" Speed=".25" Start="10,10" />
+control 1 3 0 0 <X ToolTipType="d" CSize="56,38" UCTexStart="189,67" RTexStart="113,199" LRSize="85,56" UCSize="112,54" AutoSize="0" BranchAlpha="0" LSize="29,44" Hidden="1" Offset="-56,102" ULTexStart="96,173" LLSize="89,26" ULSize="36,4" RSize="38,32" StateOffsetIncrement="37,50" NoStateChange="1" Size="24,13" HKerning="17,-8" LCTexStart="10,20" Anchor="R,B" LLTexStart="106,151" TextureOffset="118,28" />
+control 2 3 0 0 <X LCSize="33,23" LRTexStart="56,181" NoClip="0" RSize="104,12" UCTexStart="82,56" ULSize="39,57" Offset="155,172" Anchor="L,B" LSize="103,53" HKerning="18,-7" URSize="21,46" TextureOffset="169,-28" LLSize="56,47" Hidden="1" LCTexStart="21,66" BranchAlpha="0" StateOffsetIncrement="191,128" VKerning="6,20" RTexStart="216,111" />
+control 0 2 0 0 <X Padding="66,101" WrapGrowth="Right" StackGrowth="Up" Disabled="1" BranchAlpha="0" />
+control 0 2 0 0 <X Anchor="R,T" Size="full,full" WrapWidth="100" Offset="174,-27" Padding="-48,74" StackGrowth="Right" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+script t={} p(tt:GetTypeControlTable("b",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+control -1 3 0 0 <X LLSize="33,49" AutoSize="0" ULTexStart="249,40" Offset="3,192" HKerning="9,1" TextureOffset="-52,91" LLTexStart="79,125" UCSize="54,29" LSize="44,23" RSize="42,33" LCTexStart="110,86" VKerning="14,12" Size="15,111" LRSize="2,57" URSize="50,57" RTexStart="23,180" CSize="32,37" LRTexStart="189,176" />
+tipadd 6 -1 d
+mouse 0 711.0
+tipfollow
+control -1 0 0 0 <X Color="150,33,0" Offset="158,77" Size="0,147" HideBox="1" />
+tipadd 7 -1 c
+control -1 1 0 0 <X Color="162,149,255" Sampler="Point" AnchorSide="I,I" Size="0,243" />
+tipadd 8 -1 a
+mouse 0 216.0
+tipfollow
+mouse 0 190.5
+tipfollow
+tiptarget 3
+mouse 0 485.5
+tipfollow
+end
+control -1 6 0 0 <X Size="Full,50" Anchor="L,B" Offset="-45,-47" AlphaStart="1" AlphaEnd=".25" BranchAlpha="0" />
+control 0 7 0 0 <X Start="0,77.25" Size="25,384" End="200,90" Speed=".25" Offset="92,52" />
+control 1 3 0 0 <X LSize="81,25" UCTexStart="135,128" Offset="171,-25" ULSize="17,8" StateOffsetIncrement="55,53" ULTexStart="299,20" CSize="72,24" HKerning="-9,3" CTexStart="31,104" NoStateChange="1" LRTexStart="128,168" LCSize="60,51" LLTexStart="204,13" Size="70,Full" LRSize="75,43" RTexStart="198,147" />
+control 0 0 0 0 <X Size="19,22" Offset="20,173" Color="0,0,0" HideBox="0" />
+layout
+screen 800 600
+mouse 0 0
+tipfollow
+tipforget 3
+script p(tt:SetToolTipString("s")) p(c[3]:SetToolTipString(2.5))
+tiptarget -1
+size 3 244.75 60.5
+script p(c[3]:SetToolTipType("b")) p(c[3]:SetToolTipType("d")) p(c[3]:SetToolTipType()) p(c[3]:EnableToolTip(nil)) p(c[3]:IsToolTipEnabled())
+size 3 364.0 148.5
+mouse 1729.75 128.75
+tipfollow
+mouse 0 154.25
+tipfollow
+script p(tt:SetToolTipType(5)) p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end)) p(c[3]:SetToolTipCallback(function(...) p("tip",...) end))
+end
+control -1 6 0 0 <X NoClip="0" Speed=".25" AlphaEnd="0" Offset="-1,128" AlphaStart="1" Cycle="Loop" Size="0,12" Anchor="R,T" />
+control 0 7 0 0 <X Size="148,31" Offset="142,93" End="200,0" BranchAlpha="1" Start="200,90" />
+control 1 3 0 0 <X RSize="44,57" BranchAlpha=".5" VKerning="-9,2" Offset="197,63" AutoSize="0" ULTexStart="136,25" UCSize="113,29" LCTexStart="57,94" UCTexStart="121,52" LSize="41,2" StateOffsetIncrement="59,52" Size="5,3" LLSize="96,59" ULSize="61,13" TextureOffset="84,87" NoStateChange="1" LCSize="28,53" />
+control 2 1 0 0 <X Color="255,0,176,255" Sampler="Point" Offset="164,190" Anchor="C,B" NoClip="0" />
+control 0 0 0 0 <X Size="377,19" Anchor="R,C" BranchAlpha=".5" Color="255,0,89" Offset="106,153" />
+control 0 3 0 0 <X LTexStart="135,76" LLSize="108,23" UCSize="70,31" RTexStart="251,80" URTexStart="283,183" LLTexStart="264,41" VKerning="13,3" ULTexStart="296,75" StateOffsetIncrement="187,198" HKerning="10,0" LRSize="43,31" CTexStart="121,112" LSize="20,36" AutoSize="0" Offset="87,2" TextureOffset="114,115" NoStateChange="1" />
+layout
+tipbasics 0 1 2
+screen 1920 1080
+control -1 3 0 0 <X VKerning="18,16" RSize="16,9" BranchAlpha=".5" AutoSize="0" LTexStart="131,139" LCSize="116,39" LLTexStart="33,127" UCSize="62,44" Offset="197,73" CSize="102,28" LSize="87,55" URTexStart="206,23" NoClip="1" RTexStart="88,182" />
+tipadd 6 -1 c
+script p(c[5]:SetToolTipType()) p(c[4]:SetToolTipString(nil)) p(tt:SetToolTipString("a"))
+tiptarget 4
+size 3 689.5 205.75
+mouse 1079.75 115.25
+tipfollow
+script p(c[5]:SetToolTipType()) p(c[4]:EnableToolTip(false)) p(c[4]:IsToolTipEnabled()) p(c[5]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) t={} p(tt:GetTypeControlTable("a")) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+tiptarget -1
+tiptarget -1
+mouse 377.25 535.5
+tipfollow
+mouse 0 786.75
+tipfollow
+control -1 1 0 0 <X Size="49,59" Color="255,0,0,255" />
+tipadd 7 -1 d
+mouse 0 775.25
+tipfollow
+control -1 1 0 0 <X Color="0,0,255" Size="Full,Full" Offset="31,131" StretchMode="UniformToFill" />
+tipadd 8 -1 b
+script p(c[4]:SetToolTipString(2.5)) p(c[3]:SetToolTipString({}))
+script p(c[5]:SetToolTipType()) p(tt:SetToolTipString(5)) p(c[5]:SetToolTipType("d"))
+tiptarget -1
+mouse 0 0
+tipfollow
+script t={} p(tt:GetTypeControlTable("c",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:EnableToolTip(false)) p(c[4]:IsToolTipEnabled()) p(c[4]:GetToolTipString()) p(c[4]:GetToolTipString())
+tiptarget 5
+control -1 3 0 0 <X ULSize="58,29" LRTexStart="299,55" LTexStart="150,186" AnchorSide="O,I" AutoSize="1" URSize="1,56" URTexStart="127,0" LRSize="109,32" LCSize="25,2" NoStateChange="0" UCTexStart="285,43" CTexStart="25,0" LSize="117,48" RSize="82,24" Size="Full,0" UCSize="77,57" LCTexStart="261,191" LLTexStart="256,49" Offset="92,142" RTexStart="283,8" />
+tipadd 9 6 c
+tipforget 3
+mouse 563.0 0
+tipfollow
+script p(tt:SetToolTipType("b")) p(c[5]:GetToolTipString()) p(c[3]:GetToolTipString())
+end
+control -1 6 0 0 <X Pause="0" Size="0,128" AlphaEnd="0" Offset="67,41" BranchAlpha="1" Speed=".5" />
+control 0 7 0 0 <X Speed=".5" Size="120,7" NoClip="0" Offset="59,91" End="0,-25" />
+control 1 3 0 0 <X ULSize="51,39" RTexStart="13,121" TextureOffset="-9,51" CTexStart="235,93" Offset="112,70" VKerning="11,-1" Size="0,21" CSize="16,35" LLSize="120,13" LCTexStart="183,15" AutoSize="0" UCTexStart="105,152" StateOffsetIncrement="-23,96" LLTexStart="36,95" RSize="81,28" LSize="5,14" />
+control 2 3 0 0 <X Size="0,2" BranchAlpha=".75" RSize="43,49" ULSize="106,14" AutoSize="1" Offset="175,-50" VKerning="-2,13" LRSize="7,11" LTexStart="215,56" TextureOffset="71,163" LCSize="71,14" RTexStart="69,108" LLTexStart="135,191" CSize="44,50" LSize="26,36" LCTexStart="249,158" />
+control 2 3 0 0 <X RSize="84,36" NoClip="1" URSize="10,33" TextureOffset="36,160" LLTexStart="141,95" HKerning="5,8" LRSize="34,36" AutoSize="0" LTexStart="210,14" CTexStart="86,25" RTexStart="281,45" CSize="18,12" URTexStart="263,194" Offset="189,162" LLSize="79,46" UCSize="83,39" />
+control 0 1 0 0 <X Color="180,255,255,0" Anchor="C,C" Size="250,243" Offset="28,115" Sampler="Point" BranchAlpha="0" />
+control 0 0 0 0 <X HideBox="0" Color="56,0,0,0" Size="0,54" Offset="106,-53" Hidden="1" BranchAlpha=".5" />
+control 2 1 0 0 <X BranchAlpha="0" Offset="-3,118" Size="0,13" />
+layout
+tipbasics 0 1 2
+screen 800 600
+control -1 3 0 0 <X LSize="109,44" Offset="13,95" LRTexStart="251,182" ULTexStart="94,88" Size="Full,Full" RSize="82,21" UCTexStart="159,132" CSize="2,5" LRSize="119,24" Anchor="C,C" URSize="39,17" StateOffsetIncrement="148,182" LLTexStart="14,105" LCTexStart="96,200" BranchAlpha=".5" LLSize="14,10" TextureOffset="69,19" UCSize="95,60" />
+tipadd 8 -1 c
+script p(c[6]:GetToolTipString()) p(c[7]:SetToolTipCallback(function(...) p("tip",...) end))
+tipforget 5
+control -1 0 0 0 <X Offset="185,147" Size="2,21" Color="255,255,76,169" NoClip="0" HideBox="1" />
+tipadd 9 -1 a
+mouse 0 436.75
+tipfollow
+control -1 0 0 0 <X Offset="-56,42" HideBox="0" Size="14,44" />
+tipadd 10 9 a
+control -1 1 0 0 <X Color="0,189,0,0" StretchMode="UniformToFill" Offset="60,-17" Sampler="Linear" BranchAlpha=".75" Size="0,34" />
+tipadd 11 10 a
+mouse 175.25 1077.0
+tipfollow
+tiptarget -1
+control -1 1 0 0 <X Offset="-2,42" Color="70,0,0,14" Disabled="0" Sampler="Linear" StretchMode="None" BranchAlpha="0" />
+tipadd 12 11 a
+script p(c[4]:SetToolTipString(nil)) p(c[6]:SetToolTipType("d")) p(c[6]:SetToolTipString({}))
+tipforget 5
+mouse 418.5 299.0
+tipfollow
+script p(c[5]:SetToolTipType(5))
+size 5 249.25 188.75
+control -1 3 0 0 <X UCSize="81,24" LRTexStart="210,156" CTexStart="250,131" RSize="79,29" TextureOffset="4,-34" LCTexStart="292,119" RTexStart="238,23" UCTexStart="201,177" HKerning="-5,-8" ULSize="109,1" LSize="94,5" BranchAlpha="1" URTexStart="60,34" NoStateChange="0" CSize="2,30" VKerning="12,7" Offset="2,77" LTexStart="14,187" Anchor="C,B" LRSize="9,37" LLTexStart="71,105" Size="4,23" ULTexStart="192,27" />
+tipadd 13 8 c
+size 6 187.5 383.75
+script p(c[7]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(tt:SetToolTipString("hello")) t={} p(tt:GetTypeControlTable("zz",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:GetToolTipString())
+size 3 104.25 399.5
+end
+control -1 6 0 0 <X BranchAlpha="1" Offset="86,188" Anchor="R,B" Pause="1" Cycle="Once" />
+control 0 7 0 0 <X Start="200,-25" Offset="53,-15" BranchAlpha=".5" End="200,77.25" Size="53,40" />
+control 1 3 0 0 <X CTexStart="52,162" URSize="0,28" LLTexStart="143,38" LCTexStart="259,65" TextureOffset="27,180" Offset="131,-38" LLSize="32,57" ULSize="119,25" UCTexStart="72,149" HKerning="3,-4" URTexStart="282,105" StateOffsetIncrement="34,-30" RTexStart="224,108" LTexStart="3,180" AutoSize="0" CSize="97,36" ULTexStart="17,48" NoStateChange="1" />
+control 0 3 0 0 <X ToolTipType="b" LRSize="29,6" HKerning="9,17" LSize="64,8" NoStateChange="1" ULSize="13,13" LRTexStart="173,192" StateOffsetIncrement="124,10" CSize="25,36" ULTexStart="269,158" CTexStart="142,119" Size="282,42" Anchor="C,T" URSize="17,18" UCSize="0,22" URTexStart="266,29" VKerning="16,-8" LLSize="109,22" LCSize="20,52" LLTexStart="201,191" />
+control 0 2 0 0 <X ToolTipType="d" WrapGrowth="Bottom" Offset="101,137" Size="16,30" Anchor="L,C" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+script t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+script p(c[4]:EnableToolTip(true)) p(c[4]:IsToolTipEnabled())
+tiptarget -1
+mouse 0 0
+tipfollow
+script p(c[4]:GetToolTipString())
+script p(c[4]:GetToolTipString())
+script p(c[4]:EnableToolTip(false)) p(c[4]:IsToolTipEnabled())
+mouse 120.75 271.25
+tipfollow
+control -1 1 0 0 <X BranchAlpha="1" AnchorSide="I,I" Anchor="R,C" StretchMode="Uniform" Size="8,379" />
+tipadd 5 -1 a
+tipforget 3
+size 3 224.25 123.25
+script p(c[3]:SetToolTipType(nil))
+tiptarget 3
+script p(tt:SetToolTipString(2.5))
+tiptarget 3
+end
+control -1 6 0 0 <X Disabled="0" Pause=".5" Offset="177,34" />
+control 0 7 0 0 <X ToolTipType="b" Disabled="1" Size="1,34" End="333.5,-25" />
+control 1 3 0 0 <X URSize="98,47" LLTexStart="49,149" RSize="24,9" BranchAlpha=".5" NoStateChange="0" CSize="2,35" CTexStart="141,77" UCSize="2,10" Offset="31,12" LRSize="87,11" Size="Full,Full" LCTexStart="26,177" StateOffsetIncrement="119,20" URTexStart="98,9" AutoSize="0" TextureOffset="174,146" />
+control 0 3 0 0 <X LRSize="20,29" LSize="63,31" Disabled="0" ULTexStart="268,122" LRTexStart="107,31" LTexStart="35,96" Offset="68,31" LCTexStart="98,90" URSize="51,29" StateOffsetIncrement="8,83" ULSize="45,4" NoStateChange="0" UCTexStart="250,145" LLSize="39,32" RTexStart="69,193" AutoSize="0" CSize="24,0" TextureOffset="40,113" Size="Full,0" VKerning="5,-3" CTexStart="200,61" UCSize="99,27" HKerning="-1,1" BranchAlpha=".75" />
+control 0 5 0 0 <X ToolTipType="b" Disabled="1" Size="181,398" StateOffsetIncrement="119,154" />
+control 0 0 0 0 <X Anchor="R,C" Size="213,349" AnchorSide="I,O" HideBox="1" Offset="95,115" />
+layout
+tipbasics 0 1 2
+screen 1024 768
+script p(c[4]:SetToolTipType(nil)) p(c[4]:EnableToolTip()) p(c[4]:IsToolTipEnabled()) p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end))
+script p(c[4]:SetToolTipString("hello")) p(tt:SetToolTipType("d")) p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled())
+tiptarget 5
+tipforget 3
+mouse 0 65.0
+tipfollow
+control -1 1 0 0 <X Disabled="0" Hidden="0" BranchAlpha=".75" Anchor="C,C" Size="78,24" Offset="146,119" Sampler="Linear" />
+tipadd 6 -1 d
+tiptarget 5
+size 4 718.75 316.5
+mouse 0 1068.25
+tipfollow
+script p(c[4]:EnableToolTip(nil)) p(c[4]:IsToolTipEnabled()) t={} p(tt:GetTypeControlTable("a",5)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[4]:SetToolTipCallback(function() error("x") end))
+script p(c[5]:SetToolTipType()) p(c[5]:SetToolTipCallback(function() error("x") end)) p(tt:SetToolTipString(""))
+end
+control -1 6 0 0 <X ToolTipType="b" AlphaStart="1" Speed=".5" AlphaEnd=".5" Offset="192,91" Cycle="Bounce" Size="32,33" />
+control 0 7 0 0 <X ToolTipType="d" Size="0,41" Speed=".25" Anchor="C,T" Start="543,90" />
+control 1 3 0 0 <X Disabled="0" Offset="168,132" NoStateChange="0" CTexStart="161,27" VKerning="7,-1" LTexStart="147,48" Size="full,full" BranchAlpha="1" ULSize="81,15" CSize="91,24" HKerning="16,-9" LRTexStart="72,14" LCTexStart="278,14" />
+control 0 5 0 0 <X TextureOffset="108,131" Offset="2,70" Color="242,255,0,246" BranchAlpha="0" StateOffsetIncrement="145,24" Size="full,full" />
+layout
+tipbasics 0 1 2
+screen 800 600
+script p(c[3]:SetToolTipString("world"))
+tiptarget 3
+mouse 776.5 187.75
+tipfollow
+mouse 0 0
+tipfollow
+script t={} p(tt:GetTypeControlTable("a",5)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:SetToolTipString(nil)) p(c[3]:GetToolTipString())
+script p(c[3]:SetToolTipCallback(nil))
+script p(c[3]:SetToolTipType("d"))
+mouse 549.0 0
+tipfollow
+script p(tt:SetToolTipString()) p(c[3]:EnableToolTip(nil)) p(c[3]:IsToolTipEnabled()) p(c[3]:SetToolTipString("hello"))
+end
+control -1 6 0 0 <X Offset="160,188" Cycle="Loop" BranchAlpha=".75" Pause="1" Speed="1" Size="101,63" />
+control 0 7 0 0 <X Anchor="R,T" Size="0,34" Speed=".5" End="10,90" AnchorSide="O,O" BranchAlpha=".5" />
+control 1 3 0 0 <X RSize="108,50" RTexStart="94,191" Offset="22,137" StateOffsetIncrement="-58,74" Size="396,48" LRTexStart="131,41" UCTexStart="265,92" BranchAlpha="1" ULSize="70,32" AutoSize="0" LLTexStart="284,64" CTexStart="18,138" LCTexStart="283,174" URSize="100,41" HKerning="-3,7" LCSize="48,25" LTexStart="181,40" UCSize="40,24" URTexStart="223,61" />
+control 0 1 0 0 <X Size="70,Full" StretchMode="None" Offset="166,-2" Sampler="Linear" Anchor="C,C" Color="70,255,62,255" />
+layout
+tipbasics 0 1 2
+screen 800 600
+mouse 993.0 0
+tipfollow
+script p(c[3]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(c[3]:SetToolTipType(5))
+tiptarget 3
+tiptarget 3
+script p(c[3]:SetToolTipCallback(nil)) p(c[3]:SetToolTipType()) p(tt:SetToolTipString()) t={} p(tt:GetTypeControlTable(nil,t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end
+control -1 1 0 0 <X Sampler="Linear" AnchorSide="I,I" Offset="16,140" Size="29,45" StretchMode="Fill" BranchAlpha="0" />
+tipadd 4 -1 d
+script p(c[3]:SetToolTipType("b")) t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:GetToolTipString())
+mouse 0 147.5
+tipfollow
+control -1 1 0 0 <X Offset="102,77" Color="255,0,0" Size="70,Full" Sampler="Point" />
+tipadd 5 -1 a
+tiptarget 3
+script p(tt:SetToolTipType("a"))
+mouse 1102.25 838.25
+tipfollow
+control -1 0 0 0 <X Offset="-21,-20" BranchAlpha=".75" HideBox="0" Size="134,9" />
+tipadd 6 -1 b
+mouse 130.25 513.75
+tipfollow
+mouse 0 251.0
+tipfollow
+control -1 3 0 0 <X ToolTipType="b" Offset="1,160" UCSize="101,32" RSize="29,25" TextureOffset="74,137" StateOffsetIncrement="15,78" BranchAlpha="1" LSize="57,25" UCTexStart="282,163" ULSize="16,60" Size="18,396" LRSize="28,33" URTexStart="12,81" CSize="81,55" ULTexStart="245,72" LCSize="12,40" LCTexStart="175,150" Disabled="0" URSize="115,56" LLTexStart="285,179" LRTexStart="37,90" />
+tipadd 7 5 a
+tiptarget -1
+tiptarget 3
+mouse 0 0
+tipfollow
+tiptarget 3
+mouse 1444.25 564.0
+tipfollow
+tiptarget 3
+script p(c[3]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(c[3]:SetToolTipCallback(function(x) p("tip",x:GetID()) tt:SetToolTipString("made") end)) p(tt:SetToolTipString("")) p(c[3]:EnableToolTip(false)) p(c[3]:IsToolTipEnabled())
+script p(c[3]:SetToolTipType("c")) p(c[3]:EnableToolTip(true)) p(c[3]:IsToolTipEnabled())
+script p(c[3]:SetToolTipType(nil)) t={} p(tt:GetTypeControlTable("a",t)) for _,k in ipairs{"n0","n1","n2","n3","n4","n5"} do if t[k] then p(k,t[k]) end end p(c[3]:GetToolTipString()) p(c[3]:SetToolTipCallback(function(x) tt:SetToolTipType("b") end))
+mouse 666.25 0
+tipfollow
+control -1 3 0 0 <X StateOffsetIncrement="12,190" VKerning="18,15" CSize="49,21" UCSize="16,6" CTexStart="57,27" NoStateChange="1" LCSize="45,2" UCTexStart="215,29" HKerning="-2,9" RTexStart="222,170" ULTexStart="65,194" URTexStart="262,83" Offset="78,36" LCTexStart="299,144" TextureOffset="62,159" />
+tipadd 8 7 a
+script p(c[3]:SetToolTipCallback(function(...) p("tip",...) end)) p(tt:SetToolTipType("d")) p(tt:SetToolTipString("")) p(tt:SetToolTipString())
+end

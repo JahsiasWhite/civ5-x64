@@ -285,6 +285,7 @@ public:
     // Works out the parts of the texture. Call it after changing a size or the texture.
     void Update();
     // Shows a record in place of the texture.
+    void SetTexture(const Texture* value);
     void SetRecord(int number);
 
     // One of the six below

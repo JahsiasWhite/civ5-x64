@@ -131,7 +131,7 @@ bool Context::PassInput(unsigned int message, int wide, int extra, const Vec2& p
     const ScriptFunction script = inputScript;
     if (!CallScript(script, 1, (int)message, wide, extra))
         return false;
-    const bool taken = lua_isboolean(script->thread, -1) && lua_toboolean(script->thread, -1);
+    const bool taken = lua_toboolean(script->thread, -1) != 0;
     lua_pop(script->thread, 1);
     return taken;
 }
@@ -197,9 +197,10 @@ static int Build(lua_State* L, int arguments)
     if (!c || !lua_istable(L, 3))
         return 0;
     LuaNames names(L, 3);
-    Control* const target = arguments > 2 && !lua_isnil(L, 4) ? ToControl<Control>(L, 4) : nullptr;
-    c->BuildInstance(lua_tostring(L, 2), names, target, arguments > 3 ? To<int>(L, 5) : -1);
-    return 0;
+    Control* const target = arguments > 2 ? Argument<Control*>::Get(L, 4) : nullptr;
+    Control* const made = c->BuildInstance(lua_tostring(L, 2), names, target, arguments > 3 ? To<int>(L, 5) : -1);
+    PushObject(L, TypeOf<Control>::Get(), made);
+    return 1;
 }
 static int BuildInstance(lua_State* L) { return Build(L, 2); }
 static int BuildInstanceForControl(lua_State* L) { return Build(L, 3); }
@@ -287,8 +288,8 @@ static bool IsModal(Manager& m, Control* control)
 }
 static bool IsTopModal(Manager& m, Control* control) { return !m.GetModals().empty() && m.GetModals().back() == control; }
 static void PopAllInterrupts(Manager& m) { m.PopAllInterrupts(); }
-static void QueuePopup(Manager& m, Control* control, unsigned int priority) { m.QueuePopup(control, priority); }
-static void DequeuePopup(Manager& m, Control* control) { m.DequeuePopup(control); }
+static void QueuePopup(Manager& m, Context* control, unsigned int priority) { m.QueuePopup(control, priority); }
+static void DequeuePopup(Manager& m, Context* control) { m.DequeuePopup(control); }
 static void SetHideWorldAnchors(Manager& m, bool hide) { m.hideWorldAnchors = hide; }
 static int GetVisibleNamedContext(lua_State* L)
 {

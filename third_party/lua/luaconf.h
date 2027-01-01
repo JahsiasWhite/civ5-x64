@@ -575,10 +575,16 @@ union luai_Cast { double l_d; long l_l; };
 #endif
 
 
-/* this option always works, but may be slow */
+/* as the assembler above: to the nearest, halves to the even one, and INT_MIN for what doesn't fit */
 #else
-#define lua_number2int(i,d)	((i)=(int)(d))
-#define lua_number2integer(i,d)	((i)=(lua_Integer)(d))
+static __inline int luai_roundint (double d) {
+  if (!(d >= -2147483648.0 && d <= 2147483647.5)) return -2147483647 - 1;
+  if ((double)(int)d == d) return (int)d;
+  d = __builtin_rint(d);
+  return d < 2147483648.0 ? (int)d : -2147483647 - 1;
+}
+#define lua_number2int(i,d)	((i)=luai_roundint(d))
+#define lua_number2integer(i,d)	((i)=luai_roundint(d))
 
 #endif
 

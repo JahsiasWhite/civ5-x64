@@ -14,6 +14,9 @@ struct ModId {
 };
 typedef std::vector<ModId> ModList;
 
+// Without blanks at its ends, "." and ".."
+std::string CleanPath(const std::string& path);
+
 class ModsDatabase {
 public:
     // Makes the file if it is missing or another version's. No mod is active after this.

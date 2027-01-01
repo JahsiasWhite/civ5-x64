@@ -197,6 +197,11 @@ void* CheckCall(lua_State* L, int arguments, const ScriptType& type)
     return object;
 }
 
+void LogInvalidArgument(lua_State* L)
+{
+    LogError("%s could not be called: received an invalid argument.", static_cast<const Method*>(lua_touserdata(L, lua_upvalueindex(1)))->name);
+}
+
 // Without a check of their number, as the original has it for some
 template <class T> static T* Self(lua_State* L) { return ToControl<T>(L, 1); }
 
@@ -213,10 +218,10 @@ template <> ScriptFunction To<ScriptFunction>(lua_State* L, int index)
 }
 template <> unsigned int To<unsigned int>(lua_State* L, int index)
 {
-    const int value = (int)lua_tointeger(L, index);
+    const double value = lua_tonumber(L, index);
     if (value < 0)
         LogError("Bad argument: Negative number passed for uint");
-    return (unsigned int)value;
+    return value > -9e18 && value < 9e18 ? (unsigned int)(long long)value : 0;
 }
 
 static float Field(lua_State* L, int index, const char* name)
@@ -436,7 +441,6 @@ DECLARE_TYPE(ButtonBase)
 DECLARE_TYPE(Button)
 DECLARE_TYPE(GridButton)
 DECLARE_TYPE(TextButton)
-DECLARE_TYPE(CheckBox)
 DECLARE_TYPE(RadioButton)
 DECLARE_TYPE(Slider)
 DECLARE_TYPE(Image)
@@ -485,12 +489,58 @@ static const Method s_animationMethods[] = {
 };
 DEFINE_TYPE(Animation, s_animation, "AnimControl", s_base)
 
-// Of these only the methods that the menus call are here.
-static const Method s_none[] = {{nullptr, nullptr}};
-static const ScriptType s_alpha = {"AlphaAnim", &s_animation, s_none};
-const ScriptType& TypeOf<AlphaAnimation>::Get() { return s_alpha; }
-static const ScriptType s_scroll = {"ScrollAnim", &s_animation, s_none};
-const ScriptType& TypeOf<ScrollAnimation>::Get() { return s_scroll; }
+static const Texture* LoadTexture(const char* file) { return Manager::Get().LoadTexture(file ? file : ""); }
+static bool SetPictureTexture(Picture& picture, const char* file)
+{
+    const Texture* const texture = LoadTexture(file);
+    if (texture)
+        picture.SetTexture(texture);
+    return texture != nullptr;
+}
+static void SetPictureOffset(Picture& picture, Vec2 v) { picture.start = v; picture.Update(); }
+
+// Without a picture, the original stops in SetTexture.
+static bool SetAlphaTexture(AlphaAnimation& a, const char* file) { return a.picture && SetPictureTexture(*a.picture, file); }
+static void SetAlphaTextureOffset(AlphaAnimation& a, Vec2 v) { if (a.picture) SetPictureOffset(*a.picture, v); }
+static void SetAlphaTextureOffsetVal(AlphaAnimation& a, float x, float y) { SetAlphaTextureOffset(a, Vec2(x, y)); }
+static void SetAlphaSize(AlphaAnimation& a, Vec2 v) { a.SetSize(v); }
+static void SetAlphaSizeVal(AlphaAnimation& a, float x, float y) { a.SetSize(Vec2(x, y)); }
+static const Method s_alphaMethods[] = {
+    {"AlphaAnim::SetTexture", Bind<SetAlphaTexture>}, {"AlphaAnim::SetTextureOffset", Bind<SetAlphaTextureOffset>},
+    {"AlphaAnim::SetTextureOffsetVal", Bind<SetAlphaTextureOffsetVal>}, {"AlphaAnim::SetSize", Bind<SetAlphaSize>},
+    {"AlphaAnim::SetSizeVal", Bind<SetAlphaSizeVal>}, {nullptr, nullptr},
+};
+DEFINE_TYPE(AlphaAnimation, s_alpha, "AlphaAnim", s_animation)
+
+static bool SetScrollTexture(ScrollAnimation& a, const char* file) { return SetPictureTexture(a.picture, file); }
+static bool SetScrollMask(ScrollAnimation& a, const char* file)
+{
+    const Texture* const mask = LoadTexture(file);
+    if (!mask)
+        return false;
+    a.picture.mask = mask;
+    a.picture.Update();
+    return true;
+}
+static bool SetTextureAndMask(ScrollAnimation& a, const char* file, const char* maskFile)
+{
+    const Texture* const texture = LoadTexture(file);
+    const Texture* const mask = LoadTexture(maskFile);
+    if (!texture)
+        return false;
+    a.picture.SetTexture(texture);
+    if (mask)
+        a.picture.mask = mask;
+    return true;
+}
+static void SetScrollTextureOffset(ScrollAnimation& a, Vec2 v) { SetPictureOffset(a.picture, v); }
+static void SetScrollTextureOffsetVal(ScrollAnimation& a, float x, float y) { SetPictureOffset(a.picture, Vec2(x, y)); }
+static const Method s_scrollMethods[] = {
+    {"ScrollAnim::SetTexture", Bind<SetScrollTexture>}, {"ScrollAnim::SetMask", Bind<SetScrollMask>},
+    {"ScrollAnim::SetTextureAndMask", Bind<SetTextureAndMask>}, {"ScrollAnim::SetTextureOffset", Bind<SetScrollTextureOffset>},
+    {"ScrollAnim::SetTextureOffsetVal", Bind<SetScrollTextureOffsetVal>}, {nullptr, nullptr},
+};
+DEFINE_TYPE(ScrollAnimation, s_scroll, "ScrollAnim", s_animation)
 static void SetBeginVal(SlideAnimation& a, float x, float y) { a.slideStart = Vec2(x, y); }
 static void SetSlideEndVal(SlideAnimation& a, float x, float y) { a.slideEnd = Vec2(x, y); }
 static const Method s_slideMethods[] = {{"SlideAnim::SetBeginVal", Bind<SetBeginVal>}, {"SlideAnim::SetEndVal", Bind<SetSlideEndVal>}, {nullptr, nullptr}};
@@ -514,12 +564,11 @@ static void SetShadowPercent(TextureBar& b, float part) { b.SetShadowPercent(par
 static void SetPercents(TextureBar& b, float part, float shadow) { b.SetPercent(part); b.SetShadowPercent(shadow); }
 static bool SetBarTexture(TextureBar& b, const char* file)
 {
-    const Texture* const texture = Manager::Get().LoadTexture(file ? file : "");
+    const Texture* const texture = LoadTexture(file);
     if (!texture)
         return false;
-    b.picture.texture = b.shadow.texture = texture;
-    b.picture.Update();
-    b.shadow.Update();
+    b.picture.SetTexture(texture);
+    b.shadow.SetTexture(texture);
     b.SetPercent(b.percent);
     b.SetShadowPercent(b.shadowPercent);
     return true;
@@ -579,7 +628,7 @@ DEFINE_TYPE(BoxButton, s_boxButton, "ColorBoxButtonControl", s_buttonBase)
 
 template <class T> static void SetText(T& c, const char* text) { c.SetText(text); }
 template <class T> static const char* GetButtonText(T& b) { return b.label ? b.label->text.c_str() : nullptr; }
-template <class T> static Control* GetTextControl(T& b)
+template <class T> static Label* GetTextControl(T& b)
 {
     if (!b.label)
         b.SetText("");
@@ -619,8 +668,8 @@ static void SetCheck(CheckBox& b, bool checked) { b.SetCheck(checked); }
 static void SetCheckAndCall(CheckBox& b, bool checked) { b.SetCheckAndTell(checked); }
 static bool IsChecked(CheckBox& b) { return (b.flags & CHECK_BOX_CHECKED) != 0; }
 static void RegisterCheckHandler(CheckBox& b, ScriptFunction function) { if (function) b.checkScript = function; }
-static Control* GetCheckButton(CheckBox& b) { return &b.button; }
-static Control* GetTextButton(CheckBox& b) { return &b.text; }
+static Button* GetCheckButton(CheckBox& b) { return &b.button; }
+static TextButton* GetTextButton(CheckBox& b) { return &b.text; }
 static const Method s_checkBoxMethods[] = {
     {"CheckBoxControl::SetCheck", Bind<SetCheck>}, {"CheckBoxControl::SetAndCall", Bind<SetCheckAndCall>}, {"CheckBoxControl::IsChecked", Bind<IsChecked>},
     {"CheckBoxControl::RegisterCheckHandler", Bind<RegisterCheckHandler>}, {"CheckBoxControl::GetButton", Bind<GetCheckButton>},
@@ -657,7 +706,13 @@ static void SetImageTextureOffset(Image& i, Vec2 v) { i.picture.start = v; i.pic
 static void SetImageTextureOffsetVal(Image& i, float x, float y) { SetImageTextureOffset(i, Vec2(x, y)); }
 static bool SetImageTexture(Image& i, const char* file) { return i.SetTexture(file ? file : ""); }
 static bool SetTextureAndResize(Image& i, const char* file) { return i.SetTextureAndResize(file ? file : ""); }
-static void UnloadTexture(Image& i) { i.picture.texture = i.picture.mask = nullptr; }
+// 006c4e20. The port keeps the texture, which others may show.
+static void UnloadTexture(Image& i)
+{
+    if (i.picture.texture)
+        i.picture.SetTexture(Manager::Get().LoadMissingTexture());
+    i.picture.mask = nullptr;
+}
 static void NormalizeTexture(Image& i) { i.picture.Update(); }
 static void Resize(Image& i, float x, float y) { i.Resize(Vec2(x, y)); i.picture.Update(); }
 static const Method s_imageMethods[] = {
@@ -694,9 +749,9 @@ static int BuildEntry(lua_State* L)
 static void CalculateInternals(PullDown& p) { p.CalculateInternals(); }
 static void RegisterSelectionCallback(PullDown& p, ScriptFunction function) { if (function) p.selectionScript = function; }
 static void SetPullDownDisabled(PullDown& p, bool disabled) { p.SetDisabled(disabled); }
-static Control* GetGrid(PullDown& p) { return &p.grid; }
-static Control* GetScrollPanel(PullDown& p) { return &p.panel; }
-static Control* GetStack(PullDown& p) { return &p.stack; }
+static Grid* GetGrid(PullDown& p) { return &p.grid; }
+static ScrollPanel* GetScrollPanel(PullDown& p) { return &p.panel; }
+static Stack* GetStack(PullDown& p) { return &p.stack; }
 static int GetPullDownButton(lua_State* L)
 {
     const PullDown* const p = Self<PullDown>(L);
@@ -718,9 +773,9 @@ static void CalculateInternalSize(ScrollPanel& p) { p.CalculateInternalSize(); }
 static void HideScrollBar(ScrollPanel& p, bool hide) { SetFlag(p, PANEL_BAR_HIDDEN, hide); }
 static void SetScrollValue(ScrollPanel& p, float value) { p.SetScrollValue(value); }
 static float GetScrollValue(ScrollPanel& p) { return p.scrollValue; }
-static Control* GetScrollBar(ScrollPanel& p) { return p.scrollBar.get(); }
-static Control* GetUpButton(ScrollPanel& p) { return p.upButton.get(); }
-static Control* GetDownButton(ScrollPanel& p) { return p.downButton.get(); }
+static Slider* GetScrollBar(ScrollPanel& p) { return p.scrollBar.get(); }
+static Button* GetUpButton(ScrollPanel& p) { return p.upButton.get(); }
+static Button* GetDownButton(ScrollPanel& p) { return p.downButton.get(); }
 static float GetRatio(ScrollPanel& p) { return p.ratio; }
 static const Method s_scrollPanelMethods[] = {
     {"ScrollPanelControl::CalculateInternalSize", Bind<CalculateInternalSize>}, {"ScrollPanelControl::HideScrollBar", Bind<HideScrollBar>},
@@ -768,18 +823,21 @@ static void SetEditCallback(EditBox& box, ScriptFunction function)
         box.textScript = function;
 }
 static const char* GetEditText(EditBox& box) { return box.text.text.c_str(); }
+// True for any other flag too, by a mistake of the original (006a03f0)
+static bool HasFocus(EditBox& box) { return (box.flags & ~EDIT_FOCUSED) != 0; }
 static void TakeFocus(EditBox& box) { box.TakeFocus(); }
 static void ClearString(EditBox& box) { box.Clear(); }
 static const Method s_editBoxMethods[] = {
     {"EditBoxControl::SetText", Bind<SetEditText>}, {"EditBoxControl::LocalizeAndSetText", LocalizeAndSetText<EditBox>},
     {"EditBoxControl::RegisterCallback", Bind<SetEditCallback>}, {"EditBoxControl::TakeFocus", Bind<TakeFocus>},
-    {"EditBoxControl::HasFocus", Bind<Has<EDIT_FOCUSED>>}, {"EditBoxControl::ClearString", Bind<ClearString>},
+    {"EditBoxControl::HasFocus", Bind<HasFocus>}, {"EditBoxControl::ClearString", Bind<ClearString>},
     {"EditBoxControl::GetText", Bind<GetEditText>}, {"EditBoxControl::GetVoid1", Bind<GetVoid1<EditBox>>},
     {"EditBoxControl::GetVoid2", Bind<GetVoid2<EditBox>>}, {"EditBoxControl::SetVoid1", Bind<SetVoid1<EditBox>>},
     {"EditBoxControl::SetVoid2", Bind<SetVoid2<EditBox>>}, {"EditBoxControl::SetVoids", Bind<SetVoids<EditBox>>}, {nullptr, nullptr},
 };
 DEFINE_TYPE(EditBox, s_editBox, "EditBoxControl", s_buttonBase)
 
+static const Method s_none[] = {{nullptr, nullptr}};
 static const ScriptType s_worldAnchor = {"WorldAnchorControl", &s_base, s_none};
 const ScriptType& TypeOf<WorldAnchor>::Get() { return s_worldAnchor; }
 

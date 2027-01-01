@@ -62,7 +62,7 @@
 | `app` | Starts what the menus need, and runs them: the window's messages before the interface gets them, and a frame: `f_0049d0d0`, `f_0049c160`, the start of `f_00687920`, parts of `f_0049e690`, `f_00492b60` and `004d3cc0`. `0049f600` has no source and was read from the original. The window itself is in `platform/` |
 | `interface_scripts` | The interface's scripts: when they run, and what they do with their screen, `UIManager` and `TTManager`. Read from the original: `00675a80`, `00675d10`, `006773a0`, `006774f0`, `00677550`, `006786e0`, `00679870`, `00679e80`, `00679f30`, `00679ff0`, `0067a690`, `0067ac70`, `0067cd80`, `0067d840` |
 | `interface_lua` | What scripts do with controls. Read from the original: `00674bf0`, `00674d00`, `00674dc0`, `00678f00`, `00692a70`, `0069ff40`, `006afd30` and the functions they register |
-| `interface_events` | `Events`. Read from the original: `004958b0`, `006dcca0` and the functions of each event |
+| `interface_events` | `Events` (`f_006e07f0`, `f_006238a0`). Read from the original: `0049ca00`, `0049d900`, `0049c5c0`, `004958b0`, `006dcca0` and the functions of each event |
 | `interface_libs` | `Path`, `Network`, `Matchmaking`, `Steam`, `ContentManager`, the volumes and the interface's enums. Read from the original: `00771830`, `00764240`, `0076df00`, `007787f0`, `00779900`, `00779e00`, `00790db0` and the functions they register |
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, scroll panels, pull-downs, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006b24f0`, `f_006b48c0`, `f_006b39a0`, `f_006af960`, `f_006aed70`, `f_006adb60`, `f_006ad840`, `f_006ad8b0`, `f_006a0790`, …). Animations moving and starting again: `f_0068b500`, `f_0068bf80`, `f_00699cf0`, `f_006a0300`, and `0068bf30`, `00699d40`, `0068b680`, `0068b6f0`, `0068b750` in `f_0068b380`; `0068ce10` in `f_0068cb20`. Pull-down entries: `f_006afd30`. Radio groups: `f_006b0cd0`, `f_006b0c80`. Lines: `f_006aadb0`, `f_006aa8c0`, and `006ab580`, `006ab600`, `006ab750` in `f_006a82b0`. World anchors: `f_006c67d0`, `f_006c5c50`, `f_006c55c0`, `f_006c6780`, `f_005d6fc0`, and `006c5d70` in `f_006b24f0` |
 | `interface_fonts` | Fonts: `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`. The decomp's files declare the font as 32-bit memory |
@@ -73,7 +73,15 @@
 | `interface_tips` | The tip beside the mouse, and what scripts and `ToolTipType` make them from: `f_0067bba0`, `f_0067bf20`, `f_0067bf80`, `f_0067c000`, `f_0067c060`, `f_0067c1b0`, `f_0067c520`, `f_0067c5e0`, `f_0067c6b0`, `f_0067b2a0`, `f_0067b2d0`, `f_0067b2f0`, `f_006991f0`, `f_00699e70`, `f_00699950`, `f_0069a090`. The port keeps names where the original keeps their checksums |
 
 Known differences:
-- The menus' scripts were run on both builds, but what the libraries and controls do for them wasn't compared with the original's code.
+- What scripts do with controls, screens, `UIManager`, tips, `Events`, `OptionsManager`, `PreGame` and the small libraries was compared with the original's code. Not compared:
+  - Controls: text methods and `LocalizeAndSet…`, as text has no size yet.
+  - Screens: `LoadNewContext`, `Reload` and `DoDeferredLoad`.
+  - `PreGame`: `SetLoadFileName`, `GetFileHeader`, `ReadActiveSlotCountFromSaveGame`, `LoadPreGameSettings`, `Reset`, `RandomizeMapSeed`, `SetDLCAllowed`.
+  - `UI`: all but `CompareFileTime` and the functions that only give a setting.
+  - `Network`, `Matchmaking`, `Steam` and `ContentManager`: what needs a network game, Steam or installed packages.
+- Scripts find nil for these methods: `RegisterAnimCallback`, `SetTextureHandle`, `RegisterUpEndCallback`, `RegisterDownEndCallback`, `SetFontByName`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`, those of meters and world anchors,
+  `UIManager`'s for the strategic view's grid, fonts, printing and reloading, `OptionsManager.ResetTutorial`, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
+- `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
   starting or loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, mod downloads, and the advanced settings that are kept between starts (`004b94f0`).
 - Steam, the network and sound are absent: their functions answer as the original does without them. `IsAALevelSupported` says no.
@@ -111,7 +119,7 @@ Known differences:
   Sticky Keys and Mouse Keys stay on: the original turns them off in Windows while it is in front (`f_0046a480`).
 - Edit boxes take typing, read from the original, but a click or key can't move the cursor to a place in the text, as that needs its size. Clicks make no sound.
 - A tip that is only text is too small, as text has no size yet.
-- Scripts aren't told of the end of an animation or of a scroll panel's end (`f_0068e860`), and have no methods for fading and scrolling controls or world anchors.
+- Scripts aren't told of the end of an animation or of a scroll panel's end (`f_0068e860`).
 - A control that goes away is forgotten by the lists of what is under the mouse and of modals; in the original only buttons do that, and only for one list.
 - A pull-down, or an entry of one, without a button is logged; the original shows a message box, and crashes if the pull-down has none.
 - The interface follows a change of the window's size (`Manager::SetScreenSize`, the end of `00681580`). Only the browser's changes while the game runs.

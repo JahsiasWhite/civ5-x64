@@ -1,7 +1,9 @@
 // The Events that scripts answer and send, read from the original. Left out: those with arguments that the menus don't
 // use; scripts find nil for them.
 #include "interface_events.h"
+#include "Engine/Mods.h"
 #include <algorithm>
+#include <cstdio>
 #include <cstring>
 #include <vector>
 
@@ -10,51 +12,57 @@ int l_RemoveAll(lua_State* L);
 
 namespace {
 
-// Arguments: i number, b boolean, s text, n text of up to 63 characters, t of up to 255,
-// w of up to 259, f fraction, U SystemUpdateUI's,
+// Arguments: i number, b boolean, s text, n text of up to 63 characters, t of up to 256,
+// p a path, q a path that can be left out, f fraction, l MultiplayerJoinRoomFailed's list, U SystemUpdateUI's,
 // ! only the engine sends it, ~ a sound, which nothing plays yet
 struct Kind {
     const char* name;
     const char* arguments;
+    int queue; // emptied in this order: 0 at 0x2895500, 1 at 0x2895780, 2 at 0x2894a00, 3 at 0x1893980
 };
 const Kind s_kinds[] = {
-    {"AppInitComplete", ""}, {"DontRecordCommandStreams", ""}, {"RecordCommandStreams", ""}, {"WonderTogglePlacement", ""},
-    {"ToggleDisplayUnits", ""}, {"LandmarkLibrarySwap", ""}, {"UnitLibrarySwap", ""}, {"SequenceGameInitComplete", ""},
-    {"SerialEventTest", ""}, {"SerialEventTestAnimations", ""}, {"SerialEventStartGame", ""}, {"SerialEventCameraBack", ""},
-    {"SerialEventCameraStartMovingBack", ""}, {"SerialEventCameraStopMovingBack", ""}, {"SerialEventCameraForward", ""},
-    {"SerialEventCameraStartMovingForward", ""}, {"SerialEventCameraStopMovingForward", ""}, {"SerialEventCameraLeft", ""},
-    {"SerialEventCameraStartMovingLeft", ""}, {"SerialEventCameraStopMovingLeft", ""}, {"SerialEventCameraRight", ""},
-    {"SerialEventCameraStartMovingRight", ""}, {"SerialEventCameraStopMovingRight", ""}, {"CameraStartRotatingCW", ""},
-    {"CameraStopRotatingCW", ""}, {"CameraStartRotatingCCW", ""}, {"CameraStopRotatingCCW", ""}, {"CameraStartPitchingUp", ""},
-    {"CameraStopPitchingUp", ""}, {"CameraStartPitchingDown", ""}, {"CameraStopPitchingDown", ""}, {"SerialEventHexGridOn", ""},
-    {"SerialEventHexGridOff", ""}, {"ClearHexHighlights", ""}, {"SerialEventEnterCityScreen", ""},
-    {"SerialEventExitCityScreen", ""}, {"EventOpenOptionsScreen", ""}, {"UnitSelectionCleared", ""}, {"GoldenAgeStarted", ""},
-    {"GoldenAgeEnded", ""}, {"GameOptionsChanged", ""}, {"GraphicsOptionsChanged", ""}, {"SerialEventLeaderToggleDebugCam", ""},
-    {"ExitToMainMenu", ""}, {"ActivePlayerTurnStart", ""}, {"ActivePlayerTurnEnd", ""}, {"RemotePlayerTurnStart", ""},
-    {"RemotePlayerTurnEnd", ""}, {"AILeaderMessage", ""}, {"SerialEventCityScreenDirty", ""}, {"SerialEventCityInfoDirty", ""},
-    {"SerialEventCityHexHighlightDirty", ""}, {"EventPoliciesDirty", ""}, {"SerialEventInfoPaneDirty", ""},
-    {"SerialEventUnitInfoDirty", ""}, {"SerialEventGameDataDirty", ""}, {"SerialEventTurnTimerDirty", ""},
-    {"SerialEventResearchDirty", ""}, {"SerialEventEndTurnDirty", ""}, {"SerialEventScoreDirty", ""},
-    {"SerialEventEspionageScreenDirty", ""}, {"SerialEventLeagueScreenDirty", ""}, {"SerialEventGreatWorksScreenDirty", ""},
-    {"ClearDiplomacyTradeTable", ""}, {"RemoveAllArrowsEvent", ""}, {"AdvisorDisplayHide", ""},
-    {"MultiplayerConnectionComplete", ""}, {"MultiplayerConnectionFailed", ""}, {"MultiplayerJoinRoomAttempt", ""},
-    {"MultiplayerJoinRoomComplete", ""}, {"MultiplayerGameLobbyInvite", ""}, {"MultiplayerGameServerInvite", ""},
-    {"MultiplayerGameLaunched", ""}, {"MultiplayerProfileDisconnected", ""}, {"MultiplayerProfileFailed", ""},
-    {"MultiplayerGameListClear", ""}, {"MultiplayerGameListComplete", ""}, {"MultiplayerNetRegistered", ""},
-    {"MultiplayerGamePlayerUpdated", ""}, {"MultiplayerGameLastPlayer", ""}, {"PreGameDirty", ""},
-    {"MultiplayerPingTimesChanged", ""}, {"MultiplayerHotJoinStarted", ""}, {"MultiplayerHotJoinCompleted", ""},
-    {"LoadScreenClose", ""}, {"ParticleEffectReloadRequested", ""}, {"ParticleEffectStatsRequested", ""},
-    {"ClearUnitMoveHexRange", ""}, {"StartUnitMoveHexRange", ""}, {"EndUnitMoveHexRange", ""},
-    {"AudioAdvanceCurrentPlaylistTrack", ""}, {"AudioRewindCurrentPlaylistTrack", ""}, {"BeforeModsActivate", ""},
-    {"AfterModsActivate", ""}, {"BeforeModsDeactivate", ""}, {"AfterModsDeactivate", ""}, {"UserRequestClose", ""},
-    {"LeavingLeaderViewMode", ""},
-    {"SystemUpdateUI", "U"}, {"FrontEndPopup", "t"}, {"AIProcessingStartedForPlayer", "in"},
-    {"AIProcessingEndedForPlayer", "in"}, {"NewGameTurn", "i"}, {"ConnectedToNetworkHost", "i"},
-    {"MultiplayerGamePlayerDisconnected", "i"}, {"MultiplayerGameHostMigration", "i"}, {"MultiplayerGameAbandoned", "i"},
-    {"SerialEventDawnOfManHide", "i"}, {"SerialEventDawnOfManShow", "i"}, {"PlayerVersionMismatchEvent", "isb"},
-    {"PlayerChoseToLoadGame", "sb"}, {"MultiplayerJoinRoomFailed", "is"}, {"MultiplayerGameListUpdated", "iiii"},
-    {"SearchForPediaEntry", "w"}, {"GoToPediaHomePage", "i"}, {"AudioVolumeChanged", "if"},
-    {"GameMessageChat", "!"}, {"GameplaySetActivePlayer", "!"}, {"AudioPlay2DSound", "~"},
+    {"SequenceGameInitComplete", "", 0},
+    {"SerialEventTest", "", 1}, {"SerialEventTestAnimations", "", 1}, {"SerialEventStartGame", "", 1},
+    {"SerialEventCameraBack", "", 1}, {"SerialEventCameraStartMovingBack", "", 1}, {"SerialEventCameraStopMovingBack", "", 1},
+    {"SerialEventCameraForward", "", 1}, {"SerialEventCameraStartMovingForward", "", 1},
+    {"SerialEventCameraStopMovingForward", "", 1}, {"SerialEventCameraLeft", "", 1},
+    {"SerialEventCameraStartMovingLeft", "", 1}, {"SerialEventCameraStopMovingLeft", "", 1}, {"SerialEventCameraRight", "", 1},
+    {"SerialEventCameraStartMovingRight", "", 1}, {"SerialEventCameraStopMovingRight", "", 1}, {"CameraStartRotatingCW", "", 1},
+    {"CameraStopRotatingCW", "", 1}, {"CameraStartRotatingCCW", "", 1}, {"CameraStopRotatingCCW", "", 1},
+    {"CameraStartPitchingUp", "", 1}, {"CameraStopPitchingUp", "", 1}, {"CameraStartPitchingDown", "", 1},
+    {"CameraStopPitchingDown", "", 1}, {"UnitSelectionCleared", "", 1}, {"GoldenAgeStarted", "", 1}, {"GoldenAgeEnded", "", 1},
+    {"ActivePlayerTurnStart", "", 1}, {"ActivePlayerTurnEnd", "", 1}, {"RemotePlayerTurnStart", "", 1},
+    {"RemotePlayerTurnEnd", "", 1}, {"AILeaderMessage", "", 1}, {"SerialEventCityScreenDirty", "", 1},
+    {"SerialEventCityInfoDirty", "", 1}, {"SerialEventCityHexHighlightDirty", "", 1}, {"EventPoliciesDirty", "", 1},
+    {"SerialEventInfoPaneDirty", "", 1}, {"SerialEventUnitInfoDirty", "", 1}, {"SerialEventGameDataDirty", "", 1},
+    {"SerialEventTurnTimerDirty", "", 1}, {"SerialEventResearchDirty", "", 1}, {"SerialEventEndTurnDirty", "", 1},
+    {"SerialEventScoreDirty", "", 1}, {"SerialEventEspionageScreenDirty", "", 1}, {"SerialEventLeagueScreenDirty", "", 1},
+    {"SerialEventGreatWorksScreenDirty", "", 1}, {"ClearDiplomacyTradeTable", "", 1}, {"AdvisorDisplayHide", "", 1},
+    {"PreGameDirty", "", 1}, {"NewGameTurn", "i", 1}, {"SearchForPediaEntry", "p", 1}, {"GoToPediaHomePage", "i", 1},
+    {"GameplaySetActivePlayer", "!", 1},
+    {"AppInitComplete", "", 2}, {"DontRecordCommandStreams", "", 2}, {"RecordCommandStreams", "", 2},
+    {"WonderTogglePlacement", "", 2}, {"ToggleDisplayUnits", "", 2}, {"LandmarkLibrarySwap", "", 2}, {"UnitLibrarySwap", "", 2},
+    {"GameOptionsChanged", "", 2}, {"GraphicsOptionsChanged", "", 2}, {"AIProcessingStartedForPlayer", "in", 2},
+    {"AIProcessingEndedForPlayer", "in", 2},
+    {"SerialEventHexGridOn", "", 3}, {"SerialEventHexGridOff", "", 3}, {"ClearHexHighlights", "", 3},
+    {"SerialEventEnterCityScreen", "", 3}, {"SerialEventExitCityScreen", "", 3}, {"EventOpenOptionsScreen", "", 3},
+    {"SerialEventLeaderToggleDebugCam", "", 3}, {"ExitToMainMenu", "", 3}, {"RemoveAllArrowsEvent", "", 3},
+    {"MultiplayerConnectionComplete", "", 3}, {"MultiplayerConnectionFailed", "", 3}, {"MultiplayerJoinRoomAttempt", "", 3},
+    {"MultiplayerJoinRoomComplete", "", 3}, {"MultiplayerGameLobbyInvite", "", 3}, {"MultiplayerGameServerInvite", "", 3},
+    {"MultiplayerGameLaunched", "", 3}, {"MultiplayerProfileDisconnected", "", 3}, {"MultiplayerProfileFailed", "", 3},
+    {"MultiplayerGameListClear", "", 3}, {"MultiplayerGameListComplete", "", 3}, {"MultiplayerNetRegistered", "", 3},
+    {"MultiplayerGamePlayerUpdated", "", 3}, {"MultiplayerGameLastPlayer", "", 3}, {"MultiplayerPingTimesChanged", "", 3},
+    {"MultiplayerHotJoinStarted", "", 3}, {"MultiplayerHotJoinCompleted", "", 3}, {"LoadScreenClose", "", 3},
+    {"ParticleEffectReloadRequested", "", 3}, {"ParticleEffectStatsRequested", "", 3}, {"ClearUnitMoveHexRange", "", 3},
+    {"StartUnitMoveHexRange", "", 3}, {"EndUnitMoveHexRange", "", 3}, {"AudioAdvanceCurrentPlaylistTrack", "", 3},
+    {"AudioRewindCurrentPlaylistTrack", "", 3}, {"BeforeModsActivate", "", 3}, {"AfterModsActivate", "", 3},
+    {"BeforeModsDeactivate", "", 3}, {"AfterModsDeactivate", "", 3}, {"UserRequestClose", "", 3},
+    {"LeavingLeaderViewMode", "", 3}, {"SystemUpdateUI", "U", 3}, {"FrontEndPopup", "t", 3}, {"ConnectedToNetworkHost", "i", 3},
+    {"MultiplayerGamePlayerDisconnected", "i", 3}, {"MultiplayerGameHostMigration", "i", 3},
+    {"MultiplayerGameAbandoned", "i", 3}, {"SerialEventDawnOfManHide", "i", 3}, {"SerialEventDawnOfManShow", "i", 3},
+    {"PlayerVersionMismatchEvent", "isb", 3}, {"PlayerChoseToLoadGame", "qb", 3}, {"MultiplayerJoinRoomFailed", "il", 3},
+    {"MultiplayerGameListUpdated", "iiii", 3}, {"AudioVolumeChanged", "if", 3}, {"GameMessageChat", "!", 3},
+    {"AudioPlay2DSound", "~", 3},
 };
 
 struct Value {
@@ -77,7 +85,7 @@ struct Sent {
 };
 
 std::vector<Listener*> s_listeners; // in the order they were added
-std::vector<Sent> s_sent;
+std::vector<Sent> s_sent[4]; // by queue
 std::vector<std::pair<std::string, std::function<void()>>> s_handlers;
 
 std::string Text(lua_State* L, int index, size_t most)
@@ -86,17 +94,26 @@ std::string Text(lua_State* L, int index, size_t most)
     return std::string(text ? text : "").substr(0, most);
 }
 
-// 006dcca0. What follows the text goes to a number or a text, by its place.
+int ToInt(lua_Number number) { return number > -9.2e18 && number < 9.2e18 ? (int)(long long)number : 0; }
+
+// 006dcca0. After the text come up to two numbers and two texts, in any order.
 std::vector<Value> ReadSystemUpdate(lua_State* L)
 {
     std::vector<Value> values = {{'i', (int)lua_tointeger(L, 1), ""}, {'s', 0, std::string(luaL_optstring(L, 2, "")).substr(0, 255)},
         {'i', 0, ""}, {'i', 0, ""}, {'s', 0, ""}, {'s', 0, ""}};
-    for (int i = 3; i <= lua_gettop(L) && i < 5; ++i) {
-        switch (lua_type(L, i)) {
-        case LUA_TBOOLEAN: values[i - 1].number = lua_toboolean(L, i); break;
-        case LUA_TNUMBER: values[i - 1].number = (int)lua_tonumber(L, i); break;
-        case LUA_TSTRING: values[i + 1].text = Text(L, i, 255); break;
-        default: luaL_argerror(L, i, "Argument must be [boolean, number, or string]."); break;
+    int numbers = 0, texts = 0;
+    for (int i = 3; i <= lua_gettop(L); ++i) {
+        const int type = lua_type(L, i);
+        if (type == LUA_TBOOLEAN || type == LUA_TNUMBER) {
+            if (numbers < 2)
+                values[2 + numbers].number = type == LUA_TBOOLEAN ? lua_toboolean(L, i) : ToInt(lua_tonumber(L, i));
+            ++numbers;
+        } else if (type == LUA_TSTRING) {
+            if (texts < 2)
+                values[4 + texts].text = Text(L, i, 255);
+            ++texts;
+        } else {
+            luaL_argerror(L, i, "Argument must be [boolean, number, or string].");
         }
     }
     return values;
@@ -113,15 +130,73 @@ std::vector<Value> Read(lua_State* L, const Kind& kind)
         switch (kind.arguments[i - 1]) {
         case 'i': values.push_back({'i', (int)lua_tointeger(L, i), ""}); break;
         case 'b': values.push_back({'b', lua_toboolean(L, i), ""}); break;
-        case 's': values.push_back({'s', 0, Text(L, i, std::string::npos)}); break;
+        case 's': values.push_back({lua_tostring(L, i) ? 's' : '0', 0, Text(L, i, std::string::npos)}); break;
         case 'f': values.push_back({'f', 0, "", (float)lua_tonumber(L, i)}); break;
-        case 'w': values.push_back({'s', 0, Text(L, i, 259)}); break;
+        case 'q':
+            if (lua_gettop(L) < i) {
+                values.push_back({'s', 0, Engine::CleanPath("")});
+                break;
+            }
+            // fall through
+        case 'p':
+            luaL_checkstring(L, i);
+            values.push_back({'s', 0, Engine::CleanPath(Text(L, i, 259))});
+            break;
         case 'n': values.push_back({'s', 0, Text(L, i, 63)}); break;
-        case 't': values.push_back({'s', 0, Text(L, i, 255)}); break;
+        case 't': values.push_back({'s', 0, Text(L, i, 256)}); break;
+        case 'l': values.push_back({'l', values[0].number, Text(L, i, 511)}); break;
         default: break;
         }
     }
     return values;
+}
+
+// 006212b0, 00621370, 00621420: one part of a GUID, added as it is written in upper case
+bool ReadHex(const std::string& text, size_t& at, int digits, std::string& guid)
+{
+    at = std::min(text.find_first_not_of("{- ", at), text.size());
+    unsigned int value = 0;
+    if (at == text.size())
+        return false;
+    for (int i = 0; i < digits && at < text.size(); ++i, ++at) {
+        const char c = text[at];
+        if (c >= '0' && c <= '9')
+            value = (value << 4) + c - '0';
+        else if ((c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))
+            value = (value << 4) + (c | 0x20) - 'a' + 10;
+        else
+            return false;
+    }
+    char part[9];
+    snprintf(part, sizeof(part), "%0*X", digits, value);
+    guid += part;
+    return true;
+}
+
+// 006e07f0: the names of the packages that are missing, or the message
+void PushJoinError(lua_State* L, int error, const std::string& text)
+{
+    std::vector<std::string> names;
+    if (error != 1)
+        names.push_back(text);
+    for (size_t at = 0; error == 1;) {
+        static const int parts[] = {8, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2};
+        std::string guid;
+        bool whole = true;
+        for (int digits : parts)
+            whole = whole && ReadHex(text, at, digits, guid);
+        if (!whole)
+            break;
+        at = std::min(text.find_first_not_of('}', at), text.size());
+        guid = "TXT_KEY_" + guid + "_NAME";
+        if (std::find(names.begin(), names.end(), guid) == names.end())
+            names.push_back(guid);
+    }
+    lua_createtable(L, (int)names.size(), 0);
+    for (size_t i = 0; i < names.size(); ++i) {
+        lua_pushstring(L, names[i].c_str());
+        lua_rawseti(L, -2, (int)i + 1);
+    }
 }
 
 // 006ff340 and the others like it
@@ -139,6 +214,10 @@ int CallDispatch(lua_State* L)
             lua_pushnumber(L, value.fraction);
         else if (value.type == 'b')
             lua_pushboolean(L, value.number);
+        else if (value.type == '0')
+            lua_pushnil(L);
+        else if (value.type == 'l')
+            PushJoinError(L, value.number, value.text);
         else
             lua_pushstring(L, value.text.c_str());
     }
@@ -166,7 +245,7 @@ const Kind& GetKind(lua_State* L) { return *static_cast<const Kind*>(lua_touserd
 int Call(lua_State* L)
 {
     const std::vector<Value> values = Read(L, GetKind(L));
-    s_sent.push_back({&GetKind(L), values});
+    s_sent[GetKind(L).queue].push_back({&GetKind(L), values});
     return 0;
 }
 
@@ -334,21 +413,24 @@ void SendEvent(const char* name)
 {
     for (const Kind& kind : s_kinds) {
         if (std::strcmp(kind.name, name) == 0)
-            s_sent.push_back({&kind, {}});
+            s_sent[kind.queue].push_back({&kind, {}});
     }
 }
 
-// 004958b0. What is sent meanwhile waits for the next frame.
+// In 0049f600: 0049ca00, 0049d900, 0049c5c0, 004958b0. What is sent meanwhile to a queue already emptied waits for the next frame.
 void DispatchEvents_004958b0()
 {
-    std::vector<Sent> sent;
-    sent.swap(s_sent);
-    for (const Sent& event : sent)
-        Deliver(event);
+    for (std::vector<Sent>& queue : s_sent) {
+        std::vector<Sent> sent;
+        sent.swap(queue);
+        for (const Sent& event : sent)
+            Deliver(event);
+    }
 }
 
 void ForgetEvents()
 {
-    s_sent.clear();
+    for (std::vector<Sent>& queue : s_sent)
+        queue.clear();
     s_handlers.clear();
 }

@@ -120,8 +120,9 @@ static int SetPassword(lua_State* L)
 static int HasPassword(lua_State* L) { return Push(L, !PreGame()->civilizationPassword(static_cast<PlayerTypes>(luaL_checkinteger(L, 1))).empty()); }
 static int TestPassword(lua_State* L)
 {
-    const CvString known = PreGame()->civilizationPassword(static_cast<PlayerTypes>(luaL_checkinteger(L, 1)));
-    return Push(L, known.empty() || known == CvString(luaL_checkstring(L, 2)));
+    const PlayerTypes player = static_cast<PlayerTypes>(luaL_checkinteger(L, 1));
+    const CvString password(luaL_checkstring(L, 2));
+    return Push(L, PreGame()->civilizationPassword(player).empty() || password == PreGame()->civilizationPassword(player));
 }
 GET_TEXT(GetLoadFileName, loadFileName)
 

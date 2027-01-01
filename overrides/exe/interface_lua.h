@@ -37,6 +37,7 @@ template <class T> struct TypeOf;
 template <> struct TypeOf<Control> { static const ScriptType& Get(); };
 template <> struct TypeOf<Label> { static const ScriptType& Get(); };
 template <> struct TypeOf<Grid> { static const ScriptType& Get(); };
+template <> struct TypeOf<CheckBox> { static const ScriptType& Get(); };
 template <> struct TypeOf<Context> { static const ScriptType& Get(); };
 template <> struct TypeOf<Manager> { static const ScriptType& Get(); };
 template <> struct TypeOf<ToolTips> { static const ScriptType& Get(); };
@@ -63,6 +64,11 @@ inline void Push(lua_State* L, float value) { lua_pushnumber(L, value); }
 inline void Push(lua_State* L, const char* value) { lua_pushstring(L, value); }
 inline void Push(lua_State* L, Control* value) { PushControl(L, value); }
 void Push(lua_State* L, Vec2 value); // as a table
+// A part of a control. Without one, an object without a pointer.
+template <class T, class = std::enable_if_t<std::is_base_of<Control, T>::value && !std::is_same<Control, T>::value>> void Push(lua_State* L, T* value)
+{
+    PushObject(L, TypeOf<T>::Get(), static_cast<Control*>(value));
+}
 
 template <class T> T To(lua_State* L, int index);
 template <> bool To<bool>(lua_State* L, int index);
@@ -73,6 +79,10 @@ template <> const char* To<const char*>(lua_State* L, int index);
 template <> Vec2 To<Vec2>(lua_State* L, int index); // from a table
 template <> Color To<Color>(lua_State* L, int index);
 template <> ScriptFunction To<ScriptFunction>(lua_State* L, int index);
+// Whether the method is called with it
+template <class T> bool IsValid(lua_State*, int) { return true; }
+template <> inline bool IsValid<unsigned int>(lua_State* L, int index) { return !(lua_tonumber(L, index) < 0); }
+template <> inline bool IsValid<ScriptFunction>(lua_State* L, int index) { return lua_isfunction(L, index); }
 
 template <class T> struct Argument {
     static T Get(lua_State* L, int index) { return To<T>(L, index); }
@@ -82,6 +92,9 @@ template <> struct Argument<Control*> {
 };
 template <> struct Argument<Label*> {
     static Label* Get(lua_State* L, int index) { return ToControl<Label>(L, index); }
+};
+template <> struct Argument<Context*> {
+    static Context* Get(lua_State* L, int index) { return ToControl<Context>(L, index); }
 };
 template <> struct Argument<Grid*> {
     static Grid* Get(lua_State* L, int index) { return ToControl<Grid>(L, index); }
@@ -102,6 +115,7 @@ template <class... A> bool CallScript(const ScriptFunction& function, int result
 
 // The object of a method, or null after logging what is wrong with the call
 void* CheckCall(lua_State* L, int arguments, const ScriptType& type);
+void LogInvalidArgument(lua_State* L);
 
 template <class T> T* Receive(lua_State* L, int arguments)
 {
@@ -121,6 +135,10 @@ template <class R, class T, class... A> struct Binder<R (*)(T&, A...)> {
             return 0;
         std::tuple<A...> arguments{Argument<A>::Get(L, (int)I + 2)...};
         (void)arguments;
+        if (!(IsValid<A>(L, (int)I + 2) && ...)) {
+            LogInvalidArgument(L);
+            return 0;
+        }
         if constexpr (std::is_void<R>::value) {
             F(*object, std::get<I>(arguments)...);
             return 0;

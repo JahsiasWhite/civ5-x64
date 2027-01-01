@@ -314,19 +314,22 @@ bool Manager::FindColorSet(const std::string& name, ColorSet* set) const
     return true;
 }
 
+static const char s_missingTexture[] = "Assets/UI/MissingTexture.dds";
+const Texture* Manager::LoadMissingTexture() { return LoadTexture(s_missingTexture); }
+
 // 00685de0: only the size, from the file's header. Textures split into an index and its tiles, which the interface has
 // none of, aren't handled.
 const Texture* Manager::LoadTexture(const char* file)
 {
+    if (!*file)
+        return nullptr;
     const auto known = m_textures.find(file);
     if (known != m_textures.end())
         return &known->second;
     std::string data;
     if (!ReadGameFile(file, data) || data.size() < 128 || data.compare(0, 4, "DDS ") != 0) {
         Log(std::string("Unable to load texture [") + file + "]");
-        // The original shows this one instead.
-        static const char missing[] = "Assets/UI/MissingTexture.dds";
-        return std::strcmp(file, missing) == 0 ? nullptr : LoadTexture(missing);
+        return std::strcmp(file, s_missingTexture) == 0 ? nullptr : LoadMissingTexture();
     }
     int size[2]; // height, width
     std::memcpy(size, data.data() + 12, sizeof(size));
@@ -387,6 +390,13 @@ bool Context::LoadFile()
         path = file + "_small.xml";
     if (!m_document.Load(path.c_str()))
         return false;
+    ReadDocument();
+    return true;
+}
+
+// The rest of 006799f0
+void Context::ReadDocument()
+{
     Node node;
     m_document.FindRoot(&node);
     if (name.empty()) {
@@ -396,7 +406,7 @@ bool Context::LoadFile()
     }
     ReadAttributes(node);
     if (!node.FirstChild(&node, nullptr, 0))
-        return true;
+        return;
     std::string text;
     do {
         const std::string kind = node.GetName();
@@ -412,7 +422,6 @@ bool Context::LoadFile()
             AddChild(control);
         }
     } while (node.NextSibling(&node, nullptr, 0));
-    return true;
 }
 
 // 00679100

@@ -4,6 +4,9 @@
 namespace Engine {
 namespace UI {
 
+// The tip that is only text. An empty name isn't it.
+static const std::string s_plain(1, '\0');
+
 // f_0067bba0
 void ToolTips::Reset()
 {
@@ -12,7 +15,7 @@ void ToolTips::Reset()
     m_grid = nullptr;
     m_target = m_shown = nullptr;
     m_tips.clear();
-    m_current.clear();
+    m_current = s_plain;
     m_ready = m_visible = false;
 }
 
@@ -24,7 +27,7 @@ void ToolTips::RegisterBasicControls(Control* root, Control* store, Label* text,
     m_text = text;
     m_grid = grid;
     m_ready = true;
-    m_tips[std::string()] = grid;
+    m_tips[s_plain] = grid;
 }
 
 // f_0067c1b0
@@ -34,7 +37,7 @@ void ToolTips::AddType(const Node& node, Context* owner)
         return;
     std::string name;
     Node child;
-    if (!node.GetAttribute(&name, "Name") || name.empty() || !node.FirstChild(&child, nullptr, 0))
+    if (!node.GetAttribute(&name, "Name") || !node.FirstChild(&child, nullptr, 0))
         return;
     RemoveType(name);
     if (Control* const tip = Manager::Get().MakeControl(child, owner))
@@ -89,7 +92,7 @@ void ToolTips::SetToolTipString(const char* text)
 {
     if (!m_ready)
         return;
-    Select(std::string());
+    Select(s_plain);
     m_text->SetText(text);
     m_grid->UpdateGrid();
 }
@@ -189,6 +192,7 @@ void Control::SetTip(const char* text)
 void Control::SetTipType(const char* type)
 {
     tipType = type ? type : "";
+    hasTipType = type != nullptr;
     flags = type ? flags | FLAG_HAS_TIP : flags & ~FLAG_HAS_TIP;
     Manager::Get().tips->RefreshIfShown(this);
 }
@@ -206,7 +210,7 @@ void Control::ShowTip()
     if (!(flags & FLAG_HAS_TIP))
         return;
     ToolTips& tips = *Manager::Get().tips;
-    if (!tipType.empty())
+    if (hasTipType)
         tips.SetToolTipType(tipType);
     else if (hasTipText)
         tips.SetToolTipString(tip.c_str());

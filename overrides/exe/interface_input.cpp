@@ -484,7 +484,7 @@ void CheckBox::SetCheckAndTell(bool checked)
     SetCheck(checked);
     if (checkHandler)
         checkHandler(checked, void1, void2);
-    CallScript(checkScript, 0, checked, void1, void2, (Control*)this);
+    CallScript(checkScript, 0, checked, void1, void2, this);
 }
 
 // f_006b01c0. One that is checked stays so.

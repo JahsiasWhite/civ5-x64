@@ -1,0 +1,1210 @@
+record 4 128 71
+record 100 4 74
+record 1000 128 77
+record 1000 900 87
+record 1000 4 28
+record 2048 128 10
+record 1000 900 2
+record 2048 128 61
+record 100 900 54
+record 1000 4 0
+record 1000 512 98
+record 2048 48 265
+record 1000 512 71
+record 2048 512 74
+record 64 48 77
+record 256 48 87
+record 100 48 28
+record 64 512 10
+record 2048 512 2
+record 1000 900 61
+record 100 48 54
+record 100 512 0
+record 4 512 98
+record 2048 900 265
+texture 100 16 23 23 0
+texture 1024 256 20 20 0
+texture 256 16 18 19 16
+texture 256 256 8 8 0
+texture 1024 256 1 14 4
+texture 1024 1024 14 4 4
+texture 16 16 16 16 0
+texture 100 256 3 3 0
+texture 1024 256 8 22 16
+texture 333 1024 4 17 8
+texture 100 1024 21 22 4
+texture 100 77 7 1 8
+view 0.00104166667 0 0 0 0 -0.00185185185 0 0 0 0 1 0 -1 1 0 1 -0.25 -1 -1.75 -0.046875 -1.25 -1.25 2 -0.21875 1.75 0.5 -0.25 0.625 -0.25 1.5 1 8 0.7109375 -0.609375 0.0703125 -0.96875 -0.03125 -0.1875 -1.25 -0.25 1.25 0.6875 2 -1 1 0.03125 1.75 -2 1.25 -0.59375 0.25 1 -2 9 -0.75 -0.2890625 -0.8984375 -0.1015625 0.625 0.84375
+missing 3
+control -1 2 27.75 4.25 <X ID="n0" Offset="29,64" Anchor="C,C" Padding="-23,188" StackGrowth="Top" Size="0,5" />
+look 0 5 11 0.1875 0.5625 0.5 0.0
+flags 0 800
+control -1 4 11.75 13.5 <X ID="n1" Size="39,46" LLSize="78,49" URSize="89,6" UCTexStart="49,146" TextureOffset="184,7" URTexStart="168,89" Offset="54,150" StateOffsetIncrement="47,92" LSize="116,15" RSize="24,50" LRSize="90,8" LTexStart="254,195" CSize="6,45" ULTexStart="49,67" />
+flags 1 400
+control 1 15 29.75 43.5 <X ID="n2" Offset="171,55" Size="103,32" BranchAlpha="1" HighlightColor="255,0,255,255" MaxLength="32" Anchor="R,C" />
+flags 2 400
+control 0 16 67.25 23.0 <X ID="n3" Offset="-21,4" NoStateChange="1" ULSize="111,42" URTexStart="209,8" HKerning="17,15" Color="255,219,95,0" Vertical="1" LSize="20,39" AutoSize="0" Size="0,34" UCTexStart="239,194" CSize="42,25" LRTexStart="180,156" LCSize="19,55" TextureOffset="-3,116" WheelSteps="1" RSize="15,28"><Shuttle LCSize="70,25" LCTexStart="298,134" Size="Full,0" VKerning="-7,-5" URSize="86,48" LLTexStart="59,56" URTexStart="46,4" CTexStart="150,175" ULSize="25,6" Offset="13,-23" LRTexStart="167,135" AutoSize="0" StateOffsetIncrement="-54,196" UCSize="45,33" ULTexStart="58,148" LRSize="20,28" NoStateChange="1" Anchor="C,T" /></X>
+look 3 10 11 0.5625 0.25 0.3125 0.8125
+flags 3 8000
+control -1 3 169.5 48.75 <X ID="n4" HKerning="8,-6" VKerning="-2,10" Size="11,47" LLSize="49,19" AnchorSide="I,I" LRSize="77,14" RTexStart="123,170" LRTexStart="3,55" CSize="11,55" LTexStart="206,129" Offset="157,42" AutoSize="0" Anchor="L,T" LSize="60,40" LCTexStart="150,172" ULSize="50,47" />
+look 4 11 -1 0.5625 0.4375 0.875 0.875
+flags 4 c000
+control 1 15 99.75 46.75 <X ID="n5" HighlightColor="63,101,162" MaxLength="32" BranchAlpha=".5" Size="59,65" />
+look 5 2 4 0.0625 0.0625 0.375 0.0625
+flags 5 8000
+control 5 18 63.0 3.25 <X ID="n6" ScrollThreshold="0" BranchAlpha="0" Anchor="L,T" Size="311,55" SpaceForScroll="0" AutoSizePopUp="0"><ButtonData><GridButton UCTexStart="191,167" BranchAlpha="1" VKerning="16,9" ULSize="45,47" CTexStart="300,103" RSize="116,4" StateOffsetIncrement="73,-24" Offset="143,5" TextureOffset="147,144" LLTexStart="79,77" LTexStart="276,1" URTexStart="185,69" LCSize="101,3" CSize="41,16" AutoSize="0" ULTexStart="137,55" Size="70,Full" HKerning="16,16" /></ButtonData><ScrollPanelData AutoScrollBar="1" HideScrollBar="0" Hidden="1" Size="57,322"><DownButton Color="109,255,255,255" Size="391,396" NoStateChange="0" AnchorSide="I,O" BranchAlpha="0" Offset="-44,7"/><ScrollBar BranchAlpha="1" RTexStart="258,125" Vertical="1" CSize="10,13" UCSize="101,38" LTexStart="92,31" StateOffsetIncrement="-18,18" LLSize="106,47" URTexStart="239,185" ULTexStart="32,155" VKerning="16,16" LCSize="82,22" LSize="60,38" UCTexStart="185,34" Offset="21,26" Size="full,full" WheelSteps="1" AutoSize="0" HKerning="-4,5" Length="287" ULSize="115,35" Hidden="0" CTexStart="161,86" Anchor="R,B" Color="200,255,0"><Shuttle AutoSize="0" LCTexStart="279,181" LCSize="26,40" CTexStart="242,170" UCSize="101,22" BranchAlpha="0" RTexStart="117,132" ULTexStart="83,108" StateOffsetIncrement="199,-2" LLSize="85,6" Offset="29,48" HKerning="13,17" UCTexStart="154,49" LRTexStart="19,86" RSize="39,0"/></ScrollBar></ScrollPanelData><StackData WrapWidth="100" Size="0,127" Offset="165,-11" /></X>
+look 6 3 2 0.6875 0.625 0.0625 0.8125
+flags 6 4000
+layoutof 0
+layoutof 1
+layoutof 4
+script c[1]:RegisterCallback(5,function(...) p("called1",...) c[0]:SetAlpha(.5) end) c[3]:RegisterCallback(5,function(...) p("called3",...) c[0]:SetAlpha(.5) end) c[3]:RegisterSliderCallback(function(...) p("called3",...) c[0]:SetAlpha(.5) end) c[6]:RegisterSelectionCallback(function(...) p("called6",...) error("bad") end) c[6]:GetButton():RegisterCallback(0,function(...) p("called6",...) error("bad") end)
+script p(c[6]:GetStack()) p(c[4]:GetOffsetVal()) p(c[0]:GetSizeY()) p(c[4]:DoAutoSize()) c[2]:SetVoid1(10)
+frame
+drop 5
+drop 6
+script c[6]:SortChildren(function(a,b) return a:GetSizeX()<b:GetSizeX() end) c[1]:ReleaseChild(c[5])
+layoutof 4
+script c[1]:SetVoid2(239) c[0]:SetWrapWidth(295) p(c[2]:GetVoid1())
+script p(ui:PopModal(c[1])) p(ui:PopModal(c[0]))
+frame
+script p(ui:PopModal(c[0])) p(ui:PushModal(c[1],"x"))
+update 1 1.875
+script p(ui:QueuePopup(c[1],7.5)) p(ui:GetControl()) p(ui:PushModal(c[1],false)) p(ui:PopModal(c[0]))
+layoutof 1
+script p(c[1]:IsTrackingRightMouseButton())
+layoutof 4
+script p(c[1]:GetVoid1()) c[1]:SetVoid1(77)
+layoutof 4
+end
+control -1 3 61.0 36.0 <X ID="n0" Size="25,241" URSize="81,28" TextureOffset="1,2" HKerning="16,-6" LRSize="103,20" UCSize="119,53" UCTexStart="289,101" AutoSize="0" LRTexStart="28,185" RSize="80,28" CSize="119,28" LLTexStart="83,19" LSize="27,30" StateOffsetIncrement="-32,64" RTexStart="30,86" ULTexStart="133,46" ULSize="60,35" CTexStart="293,197" />
+flags 0 4000
+control 0 18 81.5 33.5 <X ID="n1" AutoSizePopUp="0" Size="full,full" AnchorSide="I,O" Offset="-17,184"><ButtonData><BoxButton BranchAlpha=".5" AnchorSide="I,O" HideBox="1" Color="255,255,155,11" Offset="56,93" Disabled="0" Size="55,35" /></ButtonData><GridData Offset="-57,21" LTexStart="123,17" VKerning="0,3" Hidden="1" StateOffsetIncrement="125,190" LCSize="73,54" BranchAlpha=".5" LLTexStart="116,107" LRSize="10,23" HKerning="-2,12" LRTexStart="157,148" CSize="11,42" URTexStart="263,150" AutoSize="0" Size="0,33" /><ScrollPanelData Vertical="1" BranchAlpha=".5" FullClip="0" Offset="136,95"><UpButton Offset="77,92" Size="54,46" BranchAlpha=".5" TextureOffset="-6,154" NoStateChange="0"/><DownButton Color="4,255,255,255" Size="full,full" BranchAlpha="1"/><ScrollBar UCTexStart="134,37" TextureOffset="137,-44" NoStateChange="0" Gutter="3" CTexStart="165,64" LLTexStart="234,178" LLSize="92,4" URTexStart="21,116" LRTexStart="45,98" AutoSize="1" Offset="75,-1" RTexStart="15,24" WheelSteps="0" CSize="117,59" RSize="11,45" VKerning="16,7" BranchAlpha=".5" Value=".5" LSize="114,32" Color="0,0,0,255" LCTexStart="38,151" HKerning="4,-6" ULSize="45,7"><Shuttle LLSize="70,35" LRTexStart="161,54" Offset="84,33" LRSize="24,20" ULSize="54,33" TextureOffset="103,199" HKerning="-5,1" BranchAlpha="0" LLTexStart="257,171" LTexStart="226,87" VKerning="-5,9" RSize="79,10" LCTexStart="155,192" CSize="24,7" URTexStart="297,80"/></ScrollBar></ScrollPanelData><StackData Offset="98,190" Anchor="C,C" WrapGrowth="Top" Size="0,10" Disabled="1" /></X>
+control -1 8 112.0 40.75 <X ID="n2" Size="0,39" Speed="1" />
+look 2 10 10 0.25 0.5625 0.6875 0.625
+control 0 0 101.75 47.5 <X ID="n3" Offset="117,138" BranchAlpha=".5" Size="205,356" Color="0,255,126" />
+look 3 10 0 0.8125 0.875 1.0 0.5625
+flags 3 800
+control 3 14 81.75 59.5 <X ID="n4" Offset="-29,-17" ButtonSize="240,6" Size="full,full" CheckSize="20,83" BranchAlpha=".75" Disabled="1" />
+flags 4 8000
+control 0 4 23.25 14.75 <X ID="n5" UCTexStart="288,159" Offset="4,148" HKerning="10,17" ULSize="66,45" Anchor="L,C" AutoSize="0" StateOffsetIncrement="101,151" VKerning="3,4" ULTexStart="53,98" LRTexStart="178,117" URSize="116,33" NoStateChange="0" LCSize="95,10" UCSize="98,11" AnchorSide="I,O" Size="Full,Full" LLTexStart="287,50" TextureOffset="8,174" LSize="45,45" Disabled="0" LTexStart="76,7" />
+look 5 4 2 0.625 0.75 0.5 0.3125
+control 4 8 170.75 36.75 <X ID="n6" Offset="75,148" BranchAlpha=".5" Pause="1" />
+control 5 3 188.75 37.0 <X ID="n7" CTexStart="142,141" Anchor="R,T" UCTexStart="233,40" LLSize="67,54" LTexStart="241,181" Offset="-54,155" LCTexStart="244,12" LSize="62,53" RTexStart="212,135" AutoSize="0" NoStateChange="0" VKerning="-1,8" ULTexStart="44,168" Size="full,full" LRSize="39,52" ULSize="113,26" />
+flags 7 c000
+layoutof 0
+layoutof 2
+script c[1]:RegisterSelectionCallback(function(...) p("called1",...)  end) c[1]:GetButton():RegisterCallback(0,function(...) p("called1",...)  end) c[4]:RegisterCallback(0,function(...) p("called4",...)  end) c[4]:RegisterCheckHandler(function(...) p("called4",...)  end) c[5]:RegisterCallback(2,function(...) p("called5",...) return true end)
+script p(c[6]:Reverse())
+update 0 0.375
+script p(ui:PopModal(c[0])) p(ui:PopAllInterrupts()) p(ui:PopAllInterrupts()) p(ui:GetAlt(3)) p(ui:QueuePopup(nil,2.5))
+clipped 0 0 0 1 0.5 0 -30.75 40.5 574.0 682.25
+script p(ui:GetControl()) p(ui:PushModal(c[0],"12"))
+layoutof 2
+script p(ui:DequeuePopup(c[0]))
+layoutof 2
+script p(ui:GetNamedContextCount("zz")) p(ui:PushModal(c[0]))
+update 0 1.625
+script p(ui:DequeuePopup(c[0]))
+layoutof 0
+script p(ui:GetNamedContextByIndex(5,2.5)) p(ui:GetNamedContextByIndex("zz",9999)) p(ui:PopAllInterrupts()) p(ui:GetMouseDelta()) p(ui:GetScreenSizeVal())
+update 2 1.625
+end
+control -1 0 14.25 53.0 <X ID="n0" HideBox="0" Anchor="L,T" Color="237,0,255,82" Offset="194,24" Size="174,9" />
+look 0 -1 3 0.5625 0.0 0.5 0.5
+flags 0 c000
+control 0 5 84.25 21.5 <X ID="n1" Color="56,255,0,255" NoStateChange="1" BranchAlpha="1" Offset="-39,71" />
+look 1 10 6 0.4375 0.625 0.125 0.875
+flags 1 400
+control 0 16 157.25 59.0 <X ID="n2" VKerning="0,-9" Value="0" URTexStart="141,59" HKerning="20,-7" Size="0,24" Length="50" Offset="167,130" UCSize="29,15" RSize="22,8" LRTexStart="175,19" UCTexStart="263,21" Anchor="L,C" BranchAlpha=".75" LLSize="82,5" RTexStart="6,122" ULTexStart="194,36" Vertical="1" LTexStart="21,110" LLTexStart="191,155"><Shuttle UCSize="65,7" LLSize="96,33" LCTexStart="40,123" HKerning="20,-6" LRSize="3,29" Size="19,25" UCTexStart="96,40" Hidden="0" Offset="63,167" AutoSize="0" ULTexStart="111,105" /></X>
+look 2 1 3 0.875 0.5625 0.5 1.0
+control 1 4 83.25 46.25 <X ID="n3" HKerning="12,3" LCTexStart="149,7" LLSize="35,54" StateOffsetIncrement="67,31" LLTexStart="287,162" URSize="38,45" LSize="60,29" NoStateChange="0" CTexStart="121,145" RTexStart="57,170" Offset="147,-33" LCSize="73,46" Color="24,255,255,255" />
+look 3 4 3 0.3125 0.125 0.8125 0.5625
+flags 3 4000
+control 1 20 167.25 36.25 <X ID="n4" NoClip="1" Size="Full,50" Start="333.5,412" Color="0,162,0" Offset="52,169" End="0,90" />
+layoutof 0
+script p(ui:DequeuePopup(nil)) p(ui:PushModal(c[0],"x")) p(ui:GetNamedContextCount(""))
+frame
+script p(c[2]:BranchResetAnimation()) p(c[1]:SetVoid2(152)) c[4]:SetSizeVal(217.25,-1.25) c[1]:SetVoids(195,256) p(c[3]:IsTrackingRightMouseButton())
+frame
+script p(c[1]:IsTrackingLeftMouseButton()) c[3]:SetSizeX(390.75) p(c[3]:GetConsumeMouseButton()) c[0]:SetColorChannel(0,c[0])
+clipped 0 0 0 1 0.375 0 -34.5 -14.5 873.75 178.25
+script p(ui:PushModal(c[0],true)) p(ui:PopModal(c[0]))
+click 2 0 0
+script p(ui:QueuePopup(c[0],7.5)) p(ui:GetMouseDelta()) p(ui:QueuePopup(c[0],1)) p(ui:GetShift())
+clipped 0 0 0 1 0.375 0 19.75 -49.5 689.5 429.5
+end
+control -1 18 198.5 2.0 <X ID="n0" ScrollThreshold="110" AutoSizePopUp="1" Offset="71,-43" SpaceForScroll="0" BranchAlpha=".75" Size="50,38"><ButtonData><GridButton CTexStart="91,54" StateOffsetIncrement="42,144" LTexStart="53,95" HKerning="2,19" LCSize="34,31" RTexStart="85,79" LLSize="114,8" LCTexStart="113,78" Size="70,Full" VKerning="-2,9" URSize="21,21" LRTexStart="292,83" BranchAlpha=".75" Offset="187,-39" LSize="62,60" /></ButtonData><GridData Size="173,359" Offset="135,1" UCSize="78,44" TextureOffset="23,137" RTexStart="282,108" LCTexStart="131,43" CSize="35,50" LLSize="83,6" RSize="30,45" VKerning="20,11" CTexStart="223,133" LRSize="119,29" NoStateChange="0" LCSize="102,14" LSize="1,26" LRTexStart="251,152" /><ScrollPanelData HideScrollBar="0" FullClip="0" Vertical="0" Size="9,9" Offset="-51,-34" BranchAlpha="1"></ScrollPanelData><StackData Anchor="R,C" Offset="170,131" Padding="-31,194" WrapGrowth="Left" Size="218,38" /></X>
+look 0 5 11 0.25 0.5 0.0625 1.0
+flags 0 dc00
+control -1 17 34.0 42.0 <X ID="n1" Vertical="0" Anchor="C,C" FullClip="0" AutoScrollBar="1" HideScrollBar="0" Hidden="0" Offset="-32,-45"><DownButton NoStateChange="0" StateOffsetIncrement="200,114" TextureOffset="200,44" Size="Full,50" /><ScrollBar ULSize="111,20" TextureOffset="-26,172" Anchor="C,C" RTexStart="258,154" Length="483" LCSize="17,9" Vertical="0" CTexStart="234,116" Color="255,135,189" LCTexStart="235,120" LLSize="42,26" UCSize="119,28" NoStateChange="1" StateOffsetIncrement="49,26" BranchAlpha=".5" HKerning="7,11" WheelSteps="1" RSize="109,42" Offset="-42,135" LLTexStart="243,108"><Shuttle StateOffsetIncrement="101,74" URSize="111,41" VKerning="-4,8" TextureOffset="-33,5" RSize="43,38" LCTexStart="179,10" Anchor="L,T" RTexStart="181,127" ULSize="39,4" Offset="63,134" LTexStart="278,28" LRTexStart="200,190" HKerning="-5,13" LCSize="116,5" UCSize="5,11" Size="Full,Full" ULTexStart="230,47" /></ScrollBar></X>
+look 1 4 3 0.4375 0.8125 0.0 0.3125
+flags 1 1c00
+control -1 19 163.5 6.75 <X ID="n2" Stopped="1" FunctionPower=".5" Speed="0" Columns="8" Texture="a.dds" Pause="1" EndPause="1" Cycle="OneBounce" Function="Sine" Offset="-1,61" StepSize="16,33" />
+look 2 0 10 0.6875 0.8125 0.4375 0.1875
+flags 2 8000
+control -1 6 17.75 17.0 <X ID="n3" Texture="t9" AlphaEnd=".5" Offset="-3,21" Cycle="Once" Size="full,full" />
+layoutof 0
+layoutof 1
+layoutof 2
+layoutof 3
+script p(c[3]:Play())
+update 3 1.875
+script p(c[0]:GetStack())
+update 0 0.875
+script p(ui:IsTopModal(c[2])) p(ui:DequeuePopup(c[1])) p(ui:GetVisibleNamedContext(5))
+draw 1 0 0 1 0.75 0
+script p(ui:QueuePopup(c[3],10000)) p(ui:GetVisibleNamedContext("n0")) p(ui:IsModal(c[0])) p(ui:PushModal(c[1],false))
+script c[1]:SetNoClip(true,1) p(c[2]:GetConsumeMouseOver())
+qdraw 3 0 0 1 0.875 0
+script p(ui:SetHideWorldAnchors(true)) p(ui:GetVisibleNamedContext("n0")) p(ui:GetNamedContextCount("")) p(ui:DequeuePopup(c[0])) p(ui:SetHideWorldAnchors(false))
+script p(ui:IsTopModal(c[3])) p(ui:GetMouseDelta()) p(ui:PushModal(c[0])) p(ui:IsTopModal(c[0]))
+layoutof 2
+script p(c[1]:GetAlpha()) c[2]:SetPauseTime(.5) c[1]:SetScrollValue(1) c[3]:SetHide(true) p(c[0]:IsToolTipEnabled())
+draw 3 0 0 1 0.75 0
+script p(c[0]:GetGrid())
+layoutof 3
+script p(ui:PushModal(c[2])) p(ui:QueuePopup(c[2],9999)) p(ui:GetScreenSizeVal()) p(ui:GetNamedContextByIndex("n0",2))
+frame
+end
+control -1 17 6.5 14.5 <X ID="n0" Anchor="L,B" HideScrollBar="0" AutoScrollBar="1" BranchAlpha=".75" Offset="-21,64"><UpButton Offset="3,148" BranchAlpha=".5" Size="30,9" StateOffsetIncrement="43,72" NoStateChange="0" /><DownButton Size="Full,0" BranchAlpha="1" NoClip="0" Offset="117,129" /><ScrollBar RSize="0,27" LRSize="96,53" StateOffsetIncrement="170,145" LCSize="12,16" URTexStart="229,87" Length="897" Value="1" UCSize="59,48" Offset="-52,36" BranchAlpha=".5" RTexStart="247,147" LSize="64,12" LRTexStart="9,65" TextureOffset="122,138" Vertical="0" WheelSteps="1" Color="255,0,0,196" URSize="78,24" CTexStart="81,105"><Shuttle CTexStart="23,135" AutoSize="0" RSize="117,10" StateOffsetIncrement="145,62" HKerning="6,3" LSize="42,43" LRSize="116,21" URSize="27,49" LLTexStart="46,121" VKerning="1,0" Size="4,285" BranchAlpha=".5" NoStateChange="0" TextureOffset="155,-49" LTexStart="181,130" LCTexStart="20,23" LRTexStart="134,73" Offset="-25,-9" /></ScrollBar></X>
+control -1 17 186.75 30.0 <X ID="n1" Offset="90,-16" FullClip="0" Vertical="1" HideScrollBar="0" Disabled="0" Size="Full,50"><UpButton NoStateChange="0" Color="135,255,255,255" Size="Full,Full" TextureOffset="-3,168" BranchAlpha="0" /><DownButton NoStateChange="1" Color="255,50,255" TextureOffset="-26,-26" BranchAlpha=".75" NoClip="0" Size="49,21" Offset="191,191" /><ScrollBar UCSize="103,25" NoStateChange="0" LLTexStart="263,45" AutoSize="1" LSize="18,0" LRTexStart="299,74" Vertical="0" LCSize="104,17" LLSize="30,45" HKerning="4,2" Offset="40,3" Size="258,341" UCTexStart="134,145" StateOffsetIncrement="190,58" TextureOffset="17,75" RSize="110,41" BranchAlpha="0" WheelSteps="1" RTexStart="80,150" /></X>
+look 1 2 5 0.1875 0.125 0.9375 0.875
+control 0 15 53.25 38.75 <X ID="n2" CursorColor="0,195,171" BranchAlpha="0" Offset="18,95" MaxLength="32" />
+control 2 3 26.25 13.5 <X ID="n3" LCTexStart="299,77" BranchAlpha=".5" LSize="56,28" UCTexStart="134,114" Anchor="L,B" Size="Full,0" URSize="117,8" HKerning="7,9" RSize="114,24" LLTexStart="259,199" LLSize="83,11" URTexStart="85,140" CTexStart="35,151" LTexStart="215,156" TextureOffset="97,198" AutoSize="0" Offset="90,-14" RTexStart="97,35" ULSize="54,14" UCSize="23,47" />
+look 3 1 3 0.9375 0.625 0.8125 0.6875
+flags 3 dc00
+control 2 15 34.75 26.25 <X ID="n4" Size="45,20" MaxLength="32" BranchAlpha="1" CursorColor="5,0,74" />
+look 4 1 7 0.5625 0.3125 0.6875 0.9375
+control 2 9 163.75 46.75 <X ID="n5" Offset="166,76" Void1="0" Hidden="1" BranchAlpha="0" />
+look 5 4 7 0.1875 0.1875 0.4375 0.125
+control 2 2 121.75 58.75 <X ID="n6" Anchor="R,B" Offset="112,65" Size="2,149" Padding="-58,157" />
+look 6 2 10 0.4375 0.25 0.3125 0.75
+flags 6 c000
+control 4 3 67.5 21.25 <X ID="n7" TextureOffset="-53,64" ULTexStart="139,149" LLSize="82,18" LCTexStart="96,27" RTexStart="188,22" BranchAlpha="0" LCSize="91,36" LLTexStart="19,65" LTexStart="159,192" URSize="66,35" Size="12,366" CSize="58,38" UCSize="45,30" LRSize="40,19" NoStateChange="0" NoClip="0" />
+look 7 8 6 0.4375 0.0625 0.375 0.8125
+flags 7 4000
+layoutof 0
+layoutof 1
+script c[5]:RegisterCallback(0,function(...) p("called5",...)  end)
+script c[6]:SetWrapWidth(103) p(c[4]:RegisterCallback(function(...) p("called90",...)  end)) c[1]:SetScrollValue(0) c[5]:SetVoid1(149) c[7]:SetSizeVal(-11,336.5)
+update 1 0.375
+script p(ui:IsTopModal(c[1]))
+update 1 1.875
+script c[5]:SetSizeY({})
+update 0 0.875
+script p(ui:SetHideWorldAnchors(true))
+update 0 1.5
+drop 2
+drop 3
+drop 4
+drop 5
+drop 6
+drop 7
+script c[0]:DestroyAllChildren()
+frame
+script p(ui:SetHideWorldAnchors(true)) p(ui:QueuePopup(c[0],7.5)) p(ui:PushModal(c[1],false))
+draw 0 0 0 1 0.0 0
+script p(ui:SetHideWorldAnchors(true)) p(ui:DequeuePopup(c[1])) p(ui:GetShift()) p(ui:PopModal(c[1]))
+layoutof 0
+script p(c[0]:GetScrollValue()) p(c[0]:CalculateInternalSize()) p(c[0]:GetScrollBar()) p(c[0]:GetDownButton())
+layoutof 1
+script p(c[1]:GetScrollBar()) p(c[1]:GetDownButton()) p(c[0]:GetScrollValue()) c[0]:SetAnchor("L,C") p(c[0]:CalculateInternalSize())
+end
+control -1 3 174.25 39.0 <X ID="n0" TextureOffset="7,180" VKerning="4,8" UCSize="109,34" URTexStart="111,30" NoStateChange="1" UCTexStart="67,0" LRTexStart="140,92" ULTexStart="130,96" Size="42,53" CSize="56,0" Offset="-55,127" LLTexStart="294,105" StateOffsetIncrement="138,197" AutoSize="0" RTexStart="180,79" LSize="117,8" ULSize="67,53" Anchor="R,B" />
+look 0 9 3 0.8125 0.625 0.375 1.0
+control 0 3 168.0 51.5 <X ID="n1" LRSize="106,38" RTexStart="245,197" CSize="63,30" LLTexStart="70,40" VKerning="16,-4" LRTexStart="26,54" Size="83,26" LTexStart="86,167" Offset="3,191" LLSize="116,58" LCTexStart="174,45" NoStateChange="0" StateOffsetIncrement="185,180" ULTexStart="147,107" Anchor="L,B" LSize="7,17" URSize="29,0" />
+look 1 9 2 0.25 0.6875 0.4375 0.375
+flags 1 800
+control -1 4 133.75 36.0 <X ID="n2" RSize="116,24" LRSize="116,42" StateOffsetIncrement="190,31" UCTexStart="226,13" URSize="47,3" CTexStart="190,40" CSize="9,43" NoStateChange="1" ULSize="24,44" LTexStart="240,31" Offset="99,1" RTexStart="136,159" LLTexStart="97,134" LCSize="5,56" URTexStart="8,67" Color="255,255,24,242" VKerning="5,12" TextureOffset="3,163" />
+flags 2 400
+control -1 16 166.25 20.5 <X ID="n3" LCTexStart="46,178" BranchAlpha="0" Value="2" VKerning="-3,9" Size="161,201" LRTexStart="117,172" Offset="34,160" LLTexStart="235,149" LTexStart="80,127" CSize="62,54" URTexStart="199,23" Length="300" StateOffsetIncrement="188,119" LRSize="51,25" LSize="119,19" Gutter="5" TextureOffset="150,2" UCTexStart="124,9" CTexStart="32,186" AutoSize="0" RSize="101,24"><Shuttle LCSize="7,5" ULTexStart="170,53" RTexStart="51,126" ULSize="19,1" StateOffsetIncrement="189,43" LLTexStart="295,133" TextureOffset="-13,88" URTexStart="39,5" Size="55,51" UCTexStart="294,62" AutoSize="0" LTexStart="239,122" LLSize="108,8" Anchor="C,T" CTexStart="79,54" NoStateChange="0" UCSize="87,16" HKerning="-4,9" LRTexStart="138,22" LCTexStart="80,159" /></X>
+look 3 7 -1 0.1875 0.0625 0.75 0.375
+flags 3 800
+control 2 17 80.0 44.0 <X ID="n4" BranchAlpha="1" Size="0,53" Anchor="L,C"><UpButton Offset="25,17" NoStateChange="0" Size="Full,0" TextureOffset="180,-51" Color="0,94,206" BranchAlpha="0" /><ScrollBar LCTexStart="265,76" Value=".37" StateOffsetIncrement="91,60" LLTexStart="244,97" LLSize="65,15" LCSize="26,18" AutoSize="0" CSize="100,25" Offset="168,49" ULSize="41,3" URSize="36,24" CTexStart="213,74" NoStateChange="1" Size="22,191" Gutter="2" RSize="58,49" Vertical="1" LRTexStart="228,17" RTexStart="61,12" HKerning="14,14" UCTexStart="198,142" LRSize="68,49" Length="300" LTexStart="166,180"><Shuttle AutoSize="0" LRSize="103,25" RTexStart="113,42" LCSize="34,49" ULTexStart="89,170" LLTexStart="30,35" URSize="23,5" NoClip="1" StateOffsetIncrement="156,-32" LCTexStart="278,151" LRTexStart="215,192" CSize="61,27" LLSize="3,52" ULSize="38,56" UCTexStart="130,70" LTexStart="159,125" UCSize="11,46" LSize="91,33" CTexStart="67,43" /></ScrollBar></X>
+look 4 3 0 0.0625 0.25 0.3125 0.5625
+control 1 20 82.0 36.75 <X ID="n5" Start="10,90" End="10,-25" Size="268,390" Offset="-29,17" Color="0,8,125,180" BranchAlpha=".5" Width="0" />
+look 5 8 8 0.8125 0.1875 0.5625 0.25
+control 2 5 66.0 11.75 <X ID="n6" StateOffsetIncrement="91,147" Hidden="0" TextureOffset="36,192" Offset="186,171" />
+look 6 1 -1 0.25 0.3125 0.6875 0.1875
+layoutof 0
+layoutof 2
+layoutof 3
+script c[2]:RegisterCallback(0,function(...) p("called2",...) error("bad") end) c[3]:RegisterCallback(2,function(...) p("called3",...)  end) c[3]:RegisterSliderCallback(function(...) p("called3",...)  end) c[6]:RegisterCallback(6,function(...) p("called6",...) error("bad") end)
+script c[6]:SetVoid1(220)
+click 6 0 6
+script p(ui:PushModal(c[0])) p(ui:GetControl()) p(ui:QueuePopup(c[3],7.5))
+update 3 1.75
+script p(ui:GetControl()) p(ui:DequeuePopup(c[0])) p(ui:DequeuePopup(c[0])) p(ui:GetMousePos())
+frame
+script c[4]:SetScrollValue(0)
+layoutof 3
+script c[3]:SetNoClip(true) p(c[1]:DoAutoSize())
+frame
+script p(ui:SetHideWorldAnchors(false))
+update 3 2.0
+script p(c[4]:GetScrollValue()) c[4]:SetToolTipCallback(function(...) p("called61",...) error("bad") end) p(c[3]:GetAlpha())
+update 0 0.625
+script p(ui:PushModal(c[0],false)) p(ui:DequeuePopup(nil)) p(ui:IsModal(c[2])) p(ui:DequeuePopup(c[3])) p(ui:GetMousePos())
+layoutof 2
+script p(c[3]:GetSizeY())
+update 3 0.0
+script p(ui:GetShift()) p(ui:GetNamedContextCount(5)) p(ui:IsModal(c[2])) p(ui:PushModal(c[0],true))
+update 2 0.875
+end
+control -1 17 148.0 34.0 <X ID="n0" Offset="14,155" AutoScrollBar="0" Vertical="1" Anchor="C,B" Size="83,56" HideScrollBar="1"><UpButton Color="0,255,195" Offset="143,42" BranchAlpha="0" StateOffsetIncrement="-45,188" NoStateChange="0" TextureOffset="27,155" /><DownButton NoStateChange="0" TextureOffset="57,149" BranchAlpha=".5" StateOffsetIncrement="-60,60" Size="29,35" /><ScrollBar UCSize="14,40" URTexStart="251,49" LCSize="27,15" Gutter="21" LTexStart="20,173" LRSize="64,57" StateOffsetIncrement="63,73" WheelSteps="1" NoStateChange="1" UCTexStart="293,159" CSize="31,55" RSize="101,5" ULTexStart="228,32" LLSize="65,15" HKerning="-3,11" Size="Full,0" LSize="78,24" RTexStart="215,168" LLTexStart="119,192" Offset="68,73" Vertical="0" LRTexStart="193,197" TextureOffset="120,159" Length="50"><Shuttle UCTexStart="103,13" LSize="8,57" LCTexStart="156,123" TextureOffset="139,-50" Size="40,364" CSize="56,41" ULSize="63,49" NoStateChange="1" LRSize="24,50" Offset="120,6" URSize="10,25" UCSize="51,5" LRTexStart="293,146" VKerning="1,-8" /></ScrollBar></X>
+look 0 4 11 0.1875 0.0625 0.6875 0.3125
+control 0 1 41.25 44.25 <X ID="n1" Offset="-39,84" StretchMode="Fill" Anchor="R,C" />
+look 1 6 6 0.25 0.0625 0.3125 0.0
+flags 1 800
+control 0 16 196.75 38.25 <X ID="n2" Size="0,94" LRTexStart="268,84" ULSize="25,31" LCTexStart="211,104" HKerning="-4,17" URSize="7,19" CTexStart="90,128" CSize="114,58" Offset="9,175" Length="300" LLTexStart="107,141" ULTexStart="145,103" RSize="23,44" LCSize="11,58" Gutter="-7" LLSize="82,24" Vertical="1" TextureOffset="136,-4" RTexStart="112,157"><Shuttle UCSize="51,30" URTexStart="39,168" LSize="10,15" LLSize="66,35" LCTexStart="58,77" Offset="181,-9" StateOffsetIncrement="37,74" CSize="77,48" LLTexStart="34,104" Size="59,34" RTexStart="207,141" LTexStart="191,27" VKerning="14,-9" TextureOffset="-34,86" /></X>
+look 2 10 11 0.1875 0.8125 0.8125 0.4375
+control 0 15 138.0 11.0 <X ID="n3" BranchAlpha="1" Size="full,full" Offset="-13,64" HighlightColor="110,83,255,0" />
+look 3 10 9 0.4375 0.5625 1.0 1.0
+flags 3 dc00
+control -1 3 158.25 5.25 <X ID="n4" CSize="9,6" LCTexStart="226,28" LTexStart="262,127" LCSize="32,20" TextureOffset="75,-4" LLSize="110,47" UCTexStart="237,26" LRTexStart="298,171" RTexStart="141,191" LSize="27,45" Offset="140,53" URSize="70,29" ULSize="76,34" CTexStart="224,15" VKerning="2,3" ULTexStart="58,72" />
+flags 4 800
+control 4 1 174.25 34.0 <X ID="n5" Offset="11,-34" Hidden="0" Sampler="Linear" Color="200,255,162,149" />
+look 5 6 1 0.125 0.6875 0.8125 0.625
+flags 5 dc00
+control 0 16 35.75 56.25 <X ID="n6" UCSize="33,34" ULSize="106,39" LCSize="74,19" LLSize="81,6" HKerning="13,0" Gutter="-4" Color="214,255,255" RSize="86,27" LRTexStart="30,171" WheelSteps="1" Disabled="1" VKerning="3,-9" Value=".37" LLTexStart="265,181" Offset="6,185" URTexStart="180,156" Length="50" TextureOffset="63,14" RTexStart="138,161" BranchAlpha=".5"><Shuttle AutoSize="0" LSize="26,49" CSize="76,42" HKerning="10,-8" TextureOffset="72,22" Size="0,9" RSize="68,44" URTexStart="199,80" ULTexStart="202,168" LRSize="69,38" NoStateChange="0" LLSize="61,29" URSize="95,2" VKerning="17,-8" ULSize="60,27" Hidden="1" CTexStart="110,50" LCSize="61,53" LLTexStart="299,23" LCTexStart="27,191" RTexStart="153,5" LTexStart="233,179" LRTexStart="218,198" /></X>
+flags 6 400
+layoutof 0
+layoutof 4
+script c[2]:RegisterCallback(5,function(...) p("called2",...)  end) c[2]:RegisterSliderCallback(function(...) p("called2",...)  end) c[6]:RegisterCallback(0,function(...) p("called6",...) error("bad") end) c[6]:RegisterSliderCallback(function(...) p("called6",...) error("bad") end)
+script p(c[0]:GetID()) p(c[0]:GetUpButton()) c[1]:SetTextureOffset({x=3.5,y=-31.75}) p(c[1]:IsHidden(1))
+slide 6 0 0.5
+script p(ui:GetShift()) p(ui:GetShift()) p(ui:QueuePopup(c[0],5)) p(ui:GetMouseDelta())
+slide 6 0 0.375
+script p(ui:DequeuePopup(c[4]))
+frame
+script p(ui:PushModal(c[0],true))
+script p(c[5]:ReprocessAnchoring()) p(c[2]:GetValue()) p(c[6]:ReprocessAnchoring())
+qdraw 0 0 0 1 0.5 0
+script c[5]:SetSizeVal(336,251.5) p(c[3]:GetSizeVal()) c[5]:SetTextureSizeVal(322.5,338.5) p(c[4]:SetTextureOffset({x=124.75,y=-58.25}))
+script c[4]:SetTextureOffsetVal(392.25,378)
+script p(ui:GetAlt()) p(ui:PopModal(c[4])) p(ui:GetMousePos())
+update 0 0.375
+script p(c[5]:GetConsumeMouseOver())
+click 6 0 1
+script p(ui:SetHideWorldAnchors(false)) p(ui:PopModal(c[4])) p(ui:GetMouseDelta()) p(ui:PushModal(c[4],false))
+layoutof 4
+end
+control -1 2 96.5 2.0 <X ID="n0" WrapWidth="300" BranchAlpha="1" WrapGrowth="Bottom" Offset="153,-7" Padding="186,-45" StackGrowth="Up" Size="168,300" />
+look 0 4 1 0.3125 0.5625 0.125 1.0
+flags 0 400
+control 0 3 10.0 38.5 <X ID="n1" NoStateChange="1" Disabled="1" RSize="75,22" CSize="110,40" LLSize="13,34" LTexStart="138,40" TextureOffset="-22,198" ULSize="107,22" LLTexStart="264,32" LCTexStart="229,103" LRTexStart="155,175" LCSize="24,50" UCTexStart="75,34" VKerning="14,-9" Size="0,298" Offset="-40,129" URSize="91,55" LRSize="91,23" />
+flags 1 c000
+control 0 8 112.0 31.25 <X ID="n2" Offset="22,117" Size="7,55" Disabled="1" Speed="0" />
+look 2 7 2 0.8125 0.6875 0.4375 0.9375
+control 1 1 84.75 46.5 <X ID="n3" Anchor="R,B" Sampler="Point" Color="113,30,204,255" Offset="-7,54" />
+look 3 4 5 0.5 0.3125 0.3125 0.375
+control 0 18 15.5 58.75 <X ID="n4" BranchAlpha=".75" Anchor="R,B" Size="314,88"><ButtonData><TextButton Size="14,40" Offset="-23,78" BranchAlpha="1" /></ButtonData><GridData ULSize="119,23" UCTexStart="171,174" URTexStart="197,171" LSize="15,0" BranchAlpha="0" CTexStart="291,3" LCTexStart="150,11" Anchor="C,T" Size="81,36" UCSize="71,47" Offset="177,129" RSize="64,26" StateOffsetIncrement="170,-19" ULTexStart="215,0" LCSize="16,40" HKerning="1,-7" CSize="97,1" TextureOffset="108,128" /><ScrollPanelData Size="Full,Full" HideScrollBar="0" BranchAlpha=".5" Disabled="1" Vertical="0"><UpButton Size="82,274" StateOffsetIncrement="59,54" Anchor="L,T"/><DownButton TextureOffset="128,-33" NoStateChange="0" Size="3,211" Color="255,0,0,0" BranchAlpha="1" Offset="-14,10" NoClip="0" Anchor="C,B" StateOffsetIncrement="149,200"/><ScrollBar URTexStart="133,99" LSize="83,28" ULTexStart="228,130" LCTexStart="223,110" ULSize="64,25" LCSize="45,4" CTexStart="0,158" WheelSteps="0" TextureOffset="29,62" Value="1" RSize="112,33" BranchAlpha="1" NoStateChange="0" UCSize="77,55" LLSize="18,43" HKerning="9,9" LTexStart="43,72" Gutter="0" LRTexStart="297,124" Size="23,285" Length="725" UCTexStart="245,102"/></ScrollPanelData><StackData Size="8,310" WrapWidth="300" Disabled="1" Anchor="C,C" Offset="129,-4" /></X>
+look 4 6 -1 0.75 0.0625 0.0 0.375
+layoutof 0
+script c[4]:RegisterSelectionCallback(function(...) p("called4",...)  end) c[4]:GetButton():RegisterCallback(0,function(...) p("called4",...)  end)
+script p(ui:GetMouseDelta()) p(ui:DequeuePopup(c[0]))
+update 0 0.375
+script p(c[4]:GetStack()) p(c[0]:GetAlpha()) p(c[3]:NormalizeTexture()) c[2]:SetTextureOffset({x=41.25,y=6.5})
+update 0 0.125
+script p(c[2]:BranchResetAnimation()) p(c[4]:CalculateInternals()) c[3]:SetTextureSizeVal(230,104.5)
+layoutof 0
+script p(ui:GetNamedContextCount("n0")) p(ui:PushModal(c[0])) p(ui:GetControl()) p(ui:IsModal(c[0])) p(ui:QueuePopup(c[0],0))
+update 0 0.0
+script p(ui:GetMouseDelta()) p(ui:DequeuePopup(c[0])) p(ui:QueuePopup(c[0],2)) p(ui:DequeuePopup(c[0])) p(ui:GetVisibleNamedContext(""))
+script p(ui:IsTopModal(c[0])) p(ui:PushModal(c[0])) p(ui:SetHideWorldAnchors(true)) p(ui:PopModal(c[0]))
+update 0 2.0
+end
+control -1 17 38.0 46.5 <X ID="n0" Vertical="1" Offset="195,70" HideScrollBar="0"><UpButton Size="48,23" Anchor="C,T" TextureOffset="167,-40" Color="0,0,0,147" /><DownButton NoStateChange="0" Offset="191,78" Anchor="C,B" StateOffsetIncrement="183,18" Color="135,114,255,255" /><ScrollBar TextureOffset="36,88" CSize="76,53" UCTexStart="151,94" WheelSteps="1" Vertical="1" AutoSize="0" Offset="-20,166" Color="255,255,67,255" RTexStart="284,31" NoStateChange="1" StateOffsetIncrement="98,36" LCSize="6,38" HKerning="8,-1" LLSize="109,16" Size="42,59" UCSize="113,37" BranchAlpha="0" CTexStart="18,97" Length="318" Anchor="R,B" Gutter="-4" LCTexStart="216,187"><Shuttle RSize="90,28" UCTexStart="154,117" TextureOffset="6,158" RTexStart="15,49" Offset="127,111" StateOffsetIncrement="21,105" LRTexStart="44,84" LLTexStart="297,55" Size="0,244" LTexStart="166,129" URTexStart="247,113" URSize="15,26" HKerning="-9,13" CSize="87,31" LRSize="63,19" /></ScrollBar></X>
+flags 0 1c00
+control 0 1 132.5 28.75 <X ID="n1" Offset="144,102" Size="33,341" Sampler="Point" StretchMode="None" />
+control 0 9 20.5 6.5 <X ID="n2" Offset="-39,-50" Size="0,34" />
+look 2 3 2 0.0 0.625 0.3125 0.9375
+control 1 8 134.0 5.75 <X ID="n3" Pause="1" Offset="67,182" Size="0,42" />
+look 3 2 3 0.3125 0.4375 0.3125 0.5625
+flags 3 dc00
+control 1 7 94.0 37.5 <X ID="n4" End="0,77.25" Size="114,9" Speed="1" Offset="95,-2" />
+look 4 4 2 0.5625 0.625 0.375 1.0
+control 2 16 88.25 53.75 <X ID="n5" HKerning="17,-7" LCTexStart="172,63" Size="329,369" Gutter="24" CSize="3,48" LLTexStart="236,56" Length="50" WheelSteps="0" Value="1" URTexStart="13,195" URSize="29,52" LRSize="66,23" LTexStart="139,3" LSize="80,24" BranchAlpha=".5" LCSize="89,25" LRTexStart="278,73" UCSize="106,40" Hidden="0" RTexStart="10,70" ULTexStart="194,157"><Shuttle Size="Full,0" Anchor="R,T" LLTexStart="31,173" URTexStart="126,62" LRSize="47,25" ULTexStart="95,80" StateOffsetIncrement="15,-13" LSize="17,57" UCTexStart="245,167" Offset="43,123" VKerning="-2,-1" LCSize="33,43" AutoSize="1" CTexStart="93,41" TextureOffset="189,77" HKerning="6,-6" CSize="80,19" UCSize="35,49" LCTexStart="239,25" URSize="41,44" /></X>
+look 5 9 5 0.3125 0.625 0.125 0.25
+flags 5 1c00
+control 1 13 178.75 4.0 <X ID="n6" HideBox="1" BranchAlpha="1" Offset="-17,55" Size="Full,Full" />
+look 6 0 11 0.0 0.125 0.375 0.0625
+flags 6 400
+layoutof 0
+script c[2]:RegisterCallback(0,function(...) p("called2",...)  end) c[5]:RegisterCallback(5,function(...) p("called5",...) c[0]:SetAlpha(.5) end) c[5]:RegisterSliderCallback(function(...) p("called5",...) c[0]:SetAlpha(.5) end) c[6]:RegisterCallback(2,function(...) p("called6",...) error("bad") end)
+script c[6]:SetVoid1(115) c[3]:SetTextureAndMask("none.dds","t10") p(c[4]:GetConsumeMouseButton()) p(c[3]:HasMouseOver())
+update 0 1.625
+script p(ui:IsTopModal(c[0])) p(ui:QueuePopup(c[0],0)) p(ui:GetMousePos())
+click 5 0 4
+script p(c[2]:IsTrackingMiddleMouseButton()) p(c[4]:IsStopped()) p(c[3]:HasMouseOver()) p(c[3]:IsReversing()) p(c[0]:GetScrollBar())
+update 0 2.0
+script p(ui:PopModal(c[0]))
+layoutof 0
+script p(c[4]:SetNoClip(true)) c[4]:SetToBeginning() c[3]:SetMask("t7") p(c[5]:GetOffsetVal())
+update 0 1.75
+script p(ui:GetShift()) p(ui:IsModal(c[0])) p(ui:IsTopModal(nil,3)) p(ui:PushModal(c[0]))
+script p(ui:GetVisibleNamedContext(5)) p(ui:PushModal(c[0],true)) p(ui:GetVisibleNamedContext(5))
+layoutof 0
+script c[2]:SetVoids(295,{x=3,y="4"}) p(c[6]:GetVoid2()) c[0]:SetSizeVal(-43.25,220.5) p(c[4]:GetConsumeMouseWheel())
+update 0 2.0
+script p(ui:GetNamedContextCount(5))
+update 0 1.375
+end
+control -1 3 182.75 0.5 <X ID="n0" Anchor="C,B" LSize="3,48" CTexStart="225,161" LTexStart="260,54" URTexStart="143,148" LRSize="0,53" VKerning="9,-1" ULTexStart="6,129" LCTexStart="57,60" StateOffsetIncrement="151,-36" URSize="65,4" LRTexStart="116,11" UCTexStart="194,176" LLTexStart="248,16" AutoSize="0" RSize="6,55" TextureOffset="-4,60" LLSize="114,32" RTexStart="218,128" Size="25,66" ULSize="6,47" Offset="106,-5" LCSize="114,55" Disabled="0" />
+look 0 5 11 0.75 0.0625 0.375 0.0625
+control 0 4 89.0 32.5 <X ID="n1" LLSize="54,57" LLTexStart="235,76" TextureOffset="-12,1" URSize="75,4" RSize="61,23" Size="Full,Full" LCTexStart="262,120" LCSize="95,40" CSize="109,59" ULTexStart="198,143" VKerning="7,2" Color="255,0,255" Offset="-2,-4" UCTexStart="32,99" />
+look 1 9 0 0.625 0.0625 0.1875 0.4375
+flags 1 c000
+control 0 4 63.0 10.5 <X ID="n2" URTexStart="159,174" AutoSize="0" ULSize="66,21" LLSize="115,34" AnchorSide="I,I" LCTexStart="111,68" CTexStart="40,160" Anchor="R,B" URSize="15,0" LSize="48,44" LRSize="65,13" CSize="99,50" RTexStart="252,138" Offset="17,132" ULTexStart="54,152" VKerning="18,7" LRTexStart="52,191" StateOffsetIncrement="12,76" LCSize="80,7" Size="34,5" />
+look 2 4 3 0.1875 0.375 0.875 0.3125
+flags 2 800
+control 2 3 16.5 5.5 <X ID="n3" VKerning="0,-2" NoStateChange="0" TextureOffset="24,14" LCTexStart="25,1" RTexStart="172,52" CSize="14,33" UCTexStart="120,185" LRSize="11,60" StateOffsetIncrement="22,-54" BranchAlpha=".75" ULTexStart="30,65" LTexStart="150,100" RSize="95,49" HKerning="-5,10" LRTexStart="224,16" Size="2,112" LLTexStart="259,161" UCSize="107,46" URSize="97,59" />
+look 3 4 1 0.125 0.5 0.0625 0.9375
+layoutof 0
+script p(ui:GetMouseDelta()) p(ui:QueuePopup(c[0],2)) p(ui:GetControl())
+script p(ui:GetNamedContextByIndex("n0",7.5)) p(ui:GetMousePos()) p(ui:DequeuePopup(c[0])) p(ui:QueuePopup(c[0],2.5))
+layoutof 0
+script p(c[3]:GetConsumeMouseButton()) p(c[3]:DoAutoSize())
+update 0 1.0
+script p(ui:GetMouseDelta()) p(ui:IsTopModal(c[0])) p(ui:QueuePopup(c[0],-1)) p(ui:QueuePopup(c[0],9999))
+update 0 1.0
+drop 1
+script p(c[1]:GetSizeY()) c[0]:ReleaseChild(c[1])
+layoutof 0
+script p(c[2]:RegisterCallback(5,function(...) p("called88",...)  end)) p(c[2]:GetAlpha(1)) p(c[0]:DoAutoSize()) p(c[3]:GetSizeY())
+update 0 0.25
+script c[3]:SetSizeVal(190.25,41) p(c[2]:GetVoid1()) c[3]:SetOffsetX(291)
+update 0 0.5
+script p(ui:IsTopModal(nil)) p(ui:DequeuePopup(c[0])) p(ui:GetControl()) p(ui:IsModal(c[0])) p(ui:QueuePopup(c[0],-1))
+update 0 0.125
+script p(ui:GetControl()) p(ui:DequeuePopup(c[0])) p(ui:PopAllInterrupts(3)) p(ui:GetScreenSizeVal()) p(ui:QueuePopup(c[0],2))
+update 0 1.75
+script p(ui:GetVisibleNamedContext("n0")) p(ui:QueuePopup(c[0],-1)) p(ui:GetVisibleNamedContext(5)) p(ui:GetAlt())
+layoutof 0
+end
+control -1 3 11.25 57.75 <X ID="n0" Offset="172,-17" LTexStart="10,89" VKerning="3,8" RTexStart="96,144" Disabled="0" URTexStart="17,190" TextureOffset="-24,10" LLTexStart="169,25" HKerning="5,9" LRTexStart="73,185" AutoSize="0" StateOffsetIncrement="103,-29" BranchAlpha="1" NoStateChange="0" CTexStart="122,163" ULTexStart="233,106" LCSize="78,38" />
+flags 0 c000
+control 0 4 48.75 3.0 <X ID="n1" RTexStart="51,137" AutoSize="0" StateOffsetIncrement="163,187" LSize="15,23" URSize="101,45" LRSize="5,9" CSize="110,50" HKerning="9,3" ULTexStart="153,122" LTexStart="261,56" LCTexStart="74,122" LLSize="88,22" Size="70,Full" Anchor="C,T" CTexStart="141,193" RSize="62,49" />
+control 0 1 121.0 26.5 <X ID="n2" Size="0,340" StretchMode="UniformToFill" NoClip="1" BranchAlpha=".75" />
+look 2 11 9 0.9375 0.3125 0.5 0.375
+flags 2 8000
+control 2 10 156.0 20.5 <X ID="n3" CheckSize="0,44" Offset="-10,100" TextOffset="-39,-35" TextAnchor="R,B" Size="0,22" CheckOffset="45,44" BranchAlpha="1" Anchor="R,T" />
+control 2 11 127.25 17.0 <X ID="n4" Offset="144,172" Direction="Up" />
+look 4 8 0 0.4375 1.0 0.3125 0.3125
+flags 4 8000
+layoutof 0
+script c[0]:SetTextureOffsetVal(279.5,28.75)
+frame
+script p(ui:PopModal(c[0])) p(ui:PushModal(c[0]))
+draw 0 0 0 1 0.125 0
+script p(ui:PushModal(c[0],false)) p(ui:GetShift()) p(ui:GetShift()) p(ui:PopModal(c[0]))
+update 0 1.625
+script p(ui:GetAlt()) p(ui:PushModal(c[0],false)) p(ui:QueuePopup(c[0],7.5)) p(ui:IsTopModal(nil)) p(ui:GetMouseDelta())
+frame
+end
+control -1 17 70.75 40.25 <X ID="n0" HideScrollBar="0" BranchAlpha=".5" Vertical="1" FullClip="1" Offset="0,62" Size="full,full"><UpButton TextureOffset="90,145" BranchAlpha=".75" Size="0,28" Offset="2,23" NoClip="1" /><ScrollBar Size="35,40" LSize="19,6" HKerning="16,11" Value="-1" Gutter="-5" URSize="18,9" Anchor="R,C" LCTexStart="284,104" UCTexStart="76,193" ULTexStart="45,1" UCSize="58,45" VKerning="2,-2" LCSize="110,37" StateOffsetIncrement="192,88" LLSize="20,13" Offset="90,52" CSize="72,37" LLTexStart="292,131" NoStateChange="1" LTexStart="264,126" Color="255,91,255,102" LRSize="20,20" Vertical="0" WheelSteps="0" RSize="3,32" CTexStart="90,152" URTexStart="161,82"><Shuttle CSize="82,35" StateOffsetIncrement="167,159" UCSize="32,31" RSize="96,45" LCSize="28,22" LRSize="97,29" LCTexStart="168,176" LRTexStart="79,120" TextureOffset="-37,189" AutoSize="1" Size="0,3" VKerning="-2,11" LLTexStart="204,2" HKerning="4,-2" LSize="65,16" Offset="1,169" RTexStart="249,32" LTexStart="97,116" ULTexStart="73,85" Anchor="R,T" /></ScrollBar></X>
+control 0 0 139.25 20.25 <X ID="n1" Disabled="1" HideBox="1" Offset="-51,51" Size="0,100" Hidden="1" BranchAlpha=".75" />
+look 1 8 0 0.3125 0.125 0.9375 0.0625
+flags 1 800
+control 1 12 173.0 46.5 <X ID="n2" Anchor="R,B" Direction="Left" ShadowColor="73,255,221,255" TextureOffset="-3,-11" Offset="91,25" Size="0,12" />
+look 2 5 0 0.6875 1.0 0.9375 0.0
+control -1 18 44.75 25.0 <X ID="n3" BranchAlpha=".75" Anchor="C,B" AutoSizePopUp="0" SpaceForScroll="1" Offset="23,150"><ButtonData><TextButton Void1="1" Offset="-33,-15" Size="0,38" /></ButtonData><GridData HKerning="12,18" LRTexStart="138,45" TextureOffset="12,120" RSize="86,19" Anchor="R,B" LSize="53,19" LCSize="50,37" LTexStart="252,89" URSize="48,8" UCTexStart="45,52" Offset="138,-33" BranchAlpha="1" LCTexStart="26,144" CTexStart="215,158" LRSize="112,45" UCSize="43,4" Size="0,203" /><ScrollPanelData Vertical="0" Size="Full,Full" Offset="20,55" AutoScrollBar="0" Anchor="C,B"><DownButton TextureOffset="95,168" NoStateChange="1" Hidden="0" BranchAlpha="0" Offset="196,-11" Size="54,97"/><ScrollBar UCSize="72,19" LTexStart="203,17" BranchAlpha=".5" UCTexStart="59,35" Color="255,0,255,64" CTexStart="15,183" Offset="-24,140" NoStateChange="0" ULTexStart="124,22" LSize="49,41" CSize="97,55" WheelSteps="1" Length="367" Size="0,20" Gutter="29" LCSize="76,16" TextureOffset="149,54" RSize="1,25" LRTexStart="91,109" NoClip="0" LLSize="44,51"><Shuttle LSize="10,23" LRTexStart="116,4" LCSize="29,46" AutoSize="0" VKerning="-1,8" RTexStart="226,99" Offset="182,5" LTexStart="208,169" CSize="96,6" LRSize="53,20" Size="33,48" LCTexStart="213,186" Anchor="C,B" UCTexStart="254,65" TextureOffset="137,87" NoStateChange="0" URSize="74,16"/></ScrollBar></ScrollPanelData><StackData BranchAlpha=".75" WrapWidth="300" Padding="123,29" Offset="-3,11" WrapGrowth="Bottom" Size="0,280" /></X>
+look 3 3 -1 0.75 0.6875 0.1875 0.9375
+control 0 2 108.0 25.0 <X ID="n4" WrapWidth="100" BranchAlpha=".75" Offset="124,-51" Size="0,44" StackGrowth="Left" NoClip="0" />
+look 4 2 8 0.3125 0.875 0.125 0.8125
+control -1 11 5.75 48.0 <X ID="n5" BGColor="255,0,0" AnchorSide="I,I" Direction="Right" FGColor="142,255,183,172" />
+look 5 4 2 0.9375 0.375 0.375 0.375
+control 5 12 53.25 28.5 <X ID="n6" ShadowColor="255,0,0" Offset="133,25" Anchor="L,T" HasShadow="0" Direction="Down" NoClip="0" />
+flags 6 c000
+control 2 15 78.5 22.0 <X ID="n7" MaxLength="32" Size="70,Full" CursorColor="72,255,0,247" />
+look 7 5 9 1.0 0.5625 0.9375 0.4375
+layoutof 0
+layoutof 3
+layoutof 5
+script c[3]:RegisterSelectionCallback(function(...) p("called3",...)  end) c[3]:GetButton():RegisterCallback(0,function(...) p("called3",...)  end)
+script p(ui:GetVisibleNamedContext("n0")) p(ui:DequeuePopup(c[3])) p(ui:IsTopModal(c[3])) p(ui:GetMousePos()) p(ui:GetAlt())
+frame
+script p(ui:IsTopModal(c[3],3)) p(ui:QueuePopup(c[5],1))
+update 3 0.0
+script p(c[3]:CalculateVisibilityBox()) c[1]:SetColor({x=0.125,y=0.125,z=0.4375,w=0.875}) c[2]:SetShadowPercent(0.3125) p(c[7]:GetVoid1()) p(c[4]:HasMouseOver())
+layoutof 0
+script p(ui:IsTopModal(c[3]))
+frame
+script c[1]:SetColorChannel(0,1) c[7]:SetNoClip(false) c[5]:SetBGColor({x=0.0625,y=0.125,z=0.875,w=0.625})
+layoutof 3
+script p(ui:GetNamedContextByIndex("",7.5))
+update 0 1.375
+script c[4]:SetSizeVal(399,48.25) p(c[1]:GetNumChildren()) p(c[0]:GetUpButton()) p(c[1]:IsModal()) c[7]:SetVoid2(299)
+layoutof 3
+script p(ui:DequeuePopup(c[3]))
+layoutof 3
+script p(ui:DequeuePopup(c[3]))
+update 0 0.375
+end
+control -1 17 123.75 20.75 <X ID="n0" BranchAlpha=".75" Size="5,43" FullClip="0"><UpButton BranchAlpha=".75" Offset="-54,152" Color="255,21,43,48" TextureOffset="56,80" Size="264,24" /><DownButton Anchor="C,B" Color="0,0,255,255" Offset="-57,123" StateOffsetIncrement="127,195" Size="241,297" /></X>
+look 0 9 1 0.4375 0.0 1.0 0.0625
+flags 0 8000
+control 0 10 62.0 50.25 <X ID="n1" Offset="112,-3" TextOffset="-10,-10" TextAnchorSide="I,I" TextAnchor="L,C" Anchor="R,T" BranchAlpha=".75" Size="0,41" CheckOffset="168,43" CheckSize="41,238" />
+look 1 0 0 0.5625 0.9375 0.6875 0.875
+control 1 1 134.75 46.5 <X ID="n2" Anchor="R,T" Size="20,48" Offset="195,63" StretchMode="Uniform" Color="84,0,0,227" />
+look 2 8 3 0.8125 0.375 0.3125 0.375
+flags 2 c000
+control 0 8 73.75 34.75 <X ID="n3" Size="287,174" BranchAlpha=".5" />
+flags 3 dc00
+control 2 17 153.25 16.75 <X ID="n4" BranchAlpha="0" HideScrollBar="0" AutoScrollBar="1" Vertical="1" Size="0,42" FullClip="1"><UpButton NoStateChange="0" Offset="69,-8" StateOffsetIncrement="130,-26" BranchAlpha="1" Size="full,full" /><DownButton Anchor="R,T" Disabled="1" Size="370,277" NoStateChange="1" /><ScrollBar LCSize="23,39" NoStateChange="0" LRSize="65,54" Color="0,255,255" LRTexStart="18,30" WheelSteps="1" LLSize="90,56" LSize="33,60" HKerning="4,11" RTexStart="212,124" URTexStart="154,132" Length="50" ULSize="47,10" LCTexStart="22,199" URSize="97,10" ULTexStart="148,161" NoClip="0"><Shuttle Size="0,18" BranchAlpha="1" UCTexStart="277,116" StateOffsetIncrement="52,11" NoStateChange="0" CSize="42,38" RTexStart="37,44" LLTexStart="253,2" CTexStart="46,185" LLSize="88,22" Disabled="0" URTexStart="194,12" LRTexStart="136,41" LTexStart="261,200" UCSize="30,17" ULTexStart="200,107" LRSize="46,4" Offset="-55,111" RSize="44,55" HKerning="3,20" LSize="71,12" ULSize="36,44" /></ScrollBar></X>
+look 4 11 8 0.875 0.75 0.4375 0.1875
+flags 4 1c00
+control 2 2 71.5 56.5 <X ID="n5" WrapWidth="0" WrapGrowth="Up" />
+look 5 10 -1 0.375 0.5 1.0 1.0
+flags 5 4000
+layoutof 0
+script p(ui:PopAllInterrupts()) p(ui:PopAllInterrupts())
+update 0 1.125
+script p(ui:GetMousePos()) p(ui:GetMouseDelta()) p(ui:GetMouseDelta()) p(ui:IsTopModal(c[0]))
+update 0 0.75
+script p(ui:DequeuePopup(c[0])) p(ui:IsTopModal(c[0])) p(ui:GetAlt()) p(ui:GetMousePos())
+script p(ui:IsTopModal(c[0],3)) p(ui:PopModal(c[0]))
+update 0 1.375
+script p(c[4]:GetScrollBar()) c[0]:SetAlpha(.5) p(c[5]:CalculateSize()) p(c[4]:CalculateVisibilityBox()) p(c[1]:GetConsumeMouseWheel())
+layoutof 0
+script p(c[3]:EnableToolTip(true)) p(c[3]:Reverse()) p(c[4]:GetNumChildren())
+layoutof 0
+script p(c[4]:GetDownButton()) c[0]:SetOffsetY(387.25)
+update 0 0.25
+end
+control -1 17 44.75 1.0 <X ID="n0" BranchAlpha=".5" Vertical="0" HideScrollBar="1" FullClip="1" Size="216,305"><UpButton Hidden="0" Offset="-47,20" Anchor="L,C" Color="229,255,194" StateOffsetIncrement="110,63" BranchAlpha="1" TextureOffset="112,18" /><DownButton Size="41,54" Offset="-26,65" BranchAlpha=".75" NoStateChange="1" /><ScrollBar Color="0,220,255" LCTexStart="222,91" LRSize="68,4" RTexStart="74,129" VKerning="18,2" Offset="-46,175" Size="4,264" Vertical="1" UCTexStart="64,110" BranchAlpha=".75" LTexStart="8,37" CTexStart="130,180" URTexStart="264,154" NoStateChange="0" UCSize="33,38" Gutter="22" TextureOffset="48,20" Anchor="R,C" Value=".5" LCSize="60,56"><Shuttle BranchAlpha=".5" CTexStart="239,127" URSize="108,46" LCSize="21,14" RSize="14,6" Size="0,371" LLTexStart="46,101" URTexStart="259,118" Offset="-26,147" AutoSize="0" VKerning="13,-5" LRSize="80,28" LSize="32,55" RTexStart="294,79" NoStateChange="1" UCSize="25,35" LCTexStart="267,131" AnchorSide="I,I" ULTexStart="81,59" /></ScrollBar></X>
+look 0 0 11 0.0 0.0625 0.25 0.1875
+control 0 2 32.25 48.0 <X ID="n1" Size="0,31" WrapGrowth="Right" WrapWidth="300" StackGrowth="Left" Padding="27,98" />
+look 1 10 6 0.625 0.1875 0.5 0.0
+flags 1 4000
+control 0 14 139.25 59.5 <X ID="n2" ButtonSize="0,255" TextOffset="67,0" Anchor="L,B" Offset="129,171" NoClip="0" Size="132,36" CheckTextureOffset="127,200" TextAnchorSide="I,I" />
+flags 2 1c00
+control 2 0 38.25 23.75 <X ID="n3" Anchor="R,B" Size="275,8" Color="147,0,211" />
+look 3 3 11 0.0625 0.625 0.1875 0.75
+flags 3 dc00
+control 0 18 30.5 41.0 <X ID="n4" BranchAlpha=".5" Size="48,21" SpaceForScroll="1" Offset="-57,33" ScrollThreshold="0"><ButtonData><Button TextureOffset="153,98" BranchAlpha="1" Size="192,289" Color="241,0,210" StateOffsetIncrement="184,135" /></ButtonData><GridData LCSize="82,27" VKerning="19,-1" UCTexStart="52,91" NoStateChange="1" RSize="74,9" CSize="82,40" BranchAlpha=".5" AutoSize="0" ULSize="94,9" StateOffsetIncrement="-58,91" LTexStart="103,109" Offset="117,144" URTexStart="222,183" ULTexStart="91,180" LRSize="27,18" /><ScrollPanelData Anchor="L,C" BranchAlpha="0" Vertical="1" Offset="153,132" Size="0,24" FullClip="1"><UpButton NoStateChange="0" Size="0,18" StateOffsetIncrement="182,140" Color="0,255,127,147" BranchAlpha=".75"/><DownButton Size="81,250" NoClip="1" Color="255,255,0,37" Offset="125,173" TextureOffset="-35,72"/><ScrollBar LTexStart="156,164" LLSize="37,21" URSize="115,10" Anchor="R,C" ULTexStart="283,50" TextureOffset="68,142" ULSize="64,40" UCTexStart="60,7" BranchAlpha="1" HKerning="10,16" URTexStart="255,35" Offset="-52,165" LLTexStart="18,62" Gutter="-1" RTexStart="206,167" RSize="102,16" Value="-1" AutoSize="0" LCSize="20,20" LRSize="4,36" StateOffsetIncrement="-31,142" LCTexStart="120,114" Size="117,126" CTexStart="103,94" Color="0,94,255,122" UCSize="21,19"><Shuttle Offset="-36,182" BranchAlpha="0" CSize="52,13" Disabled="1" TextureOffset="99,-46" StateOffsetIncrement="139,32" UCSize="47,38" LRTexStart="157,134" Size="Full,50" LRSize="67,11" Anchor="L,B" LSize="70,11" HKerning="18,-6" LTexStart="214,87" UCTexStart="258,105" CTexStart="81,178" LCTexStart="162,200" URSize="51,0" ULSize="90,43" RTexStart="77,156" URTexStart="125,67" NoStateChange="1"/></ScrollBar></ScrollPanelData><StackData Size="13,125" StackGrowth="Left" Padding="-40,38" WrapGrowth="Left" Offset="48,113" /></X>
+look 4 -1 5 0.4375 0.8125 0.375 1.0
+layoutof 0
+script p(ui:QueuePopup(c[0],9999)) p(ui:GetNamedContextByIndex("",5)) p(ui:GetVisibleNamedContext("")) p(ui:PushModal(c[0]))
+choose 4 6 3
+script p(ui:IsTopModal(c[0])) p(ui:GetAlt()) p(ui:QueuePopup(c[0],2.5)) p(ui:PopModal(c[0])) p(ui:PopModal(c[0]))
+choose 4 6 1
+script p(ui:DequeuePopup(c[0]))
+update 0 0.625
+script p(ui:PushModal(c[0],true)) p(ui:SetHideWorldAnchors(false))
+clipped 0 0 0 1 0.5 0 -24.75 -39.25 385.0 249.25
+script p(c[1]:CalculateSize())
+update 0 0.0
+script p(ui:PushModal(c[0],true))
+click 2 0 0
+script p(c[0]:GetConsumeMouseWheel()) p(c[2]:RegisterCheckHandler(function(...) p("called43",...) error("bad") end)) p(c[4]:GetGrid())
+update 0 0.25
+script p(ui:GetControl()) p(ui:GetMouseDelta()) p(ui:PopAllInterrupts()) p(ui:QueuePopup(c[0],7.5)) p(ui:IsModal(c[0]))
+update 0 0.625
+end
+control -1 3 100.0 57.5 <X ID="n0" VKerning="6,-1" Offset="186,192" LRSize="4,10" ULTexStart="222,73" StateOffsetIncrement="94,17" UCTexStart="43,192" RTexStart="207,74" Anchor="R,C" AutoSize="0" TextureOffset="14,184" RSize="82,14" NoStateChange="1" URTexStart="103,32" ULSize="117,12" LRTexStart="224,131" LLSize="86,4" UCSize="66,18" />
+look 0 6 0 0.75 0.5625 0.3125 0.1875
+control -1 7 168.25 34.0 <X ID="n1" Offset="80,198" Anchor="C,T" Hidden="1" Speed=".25" />
+look 1 0 2 0.8125 0.5 0.5625 0.75
+flags 1 400
+control 0 17 162.5 0.0 <X ID="n2" Offset="30,157" BranchAlpha="0" Size="28,375" Vertical="0" FullClip="0"><UpButton Size="70,Full" StateOffsetIncrement="84,22" AnchorSide="I,I" Offset="65,172" NoStateChange="0" Color="0,244,255,255" BranchAlpha=".75" /></X>
+look 2 10 11 0.625 0.8125 0.1875 0.5
+control -1 3 2.0 43.5 <X ID="n3" HKerning="6,19" Size="Full,50" CSize="43,18" LCSize="65,19" RSize="87,7" LTexStart="111,60" UCSize="32,28" TextureOffset="38,-32" LLSize="100,30" Offset="-1,-47" CTexStart="133,61" LCTexStart="64,49" LRSize="65,32" URTexStart="94,57" LLTexStart="186,191" AutoSize="1" LRTexStart="45,54" StateOffsetIncrement="123,107" />
+look 3 -1 10 0.8125 0.25 0.5 0.875
+control 1 8 10.25 36.0 <X ID="n4" Size="315,14" NoClip="0" Offset="149,147" Anchor="L,B" BranchAlpha=".5" />
+look 4 3 8 0.9375 0.0625 0.0 0.625
+flags 4 8000
+control 2 8 12.0 18.75 <X ID="n5" BranchAlpha=".5" Offset="125,101" Size="Full,0" Anchor="L,C" />
+look 5 11 2 0.8125 0.25 0.4375 0.5
+flags 5 1c00
+control -1 14 18.75 7.25 <X ID="n6" ButtonSize="38,20" IsChecked="0" Offset="10,161" Size="70,Full" TextOffset="195,180" />
+look 6 9 -1 0.1875 0.75 0.4375 0.5
+flags 6 c000
+control 4 6 164.75 2.0 <X ID="n7" Texture="t1" Offset="105,153" Cycle="Once" AlphaStart=".25" AlphaEnd="1" Size="0,67" Disabled="0" />
+look 7 0 6 0.875 0.3125 0.9375 0.3125
+flags 7 8000
+layoutof 0
+layoutof 1
+layoutof 3
+layoutof 6
+script c[6]:RegisterCallback(5,function(...) p("called6",...)  end) c[6]:RegisterCheckHandler(function(...) p("called6",...)  end)
+script p(c[5]:IncrementPause(1.875))
+layoutof 1
+script p(c[3]:GetOffsetX()) p(c[5]:GetOffsetVal()) p(c[0]:BranchResetAnimation()) p(c[3]:DoAutoSize()) p(c[3]:IsModal())
+script p(ui:GetScreenSizeVal())
+update 1 0.25
+end
+control -1 17 159.0 55.25 <X ID="n0" AutoScrollBar="0" BranchAlpha="0" Disabled="0" Size="24,33" Offset="178,88"><UpButton Disabled="1" Offset="3,46" NoStateChange="1" Size="29,211" /><DownButton Offset="70,-15" NoStateChange="0" TextureOffset="142,47" Anchor="L,C" /><ScrollBar UCSize="112,58" TextureOffset="165,-19" Value=".37" CTexStart="51,192" LRSize="8,57" Length="686" Offset="197,34" RTexStart="264,53" HKerning="-7,20" LTexStart="46,41" URTexStart="56,49" LCTexStart="286,169" BranchAlpha="1" UCTexStart="87,79" AutoSize="0" LSize="56,2" CSize="5,22" LCSize="108,39" /></X>
+control 0 10 71.0 24.25 <X ID="n1" CheckOffset="60,144" ButtonSize="313,388" NoClip="1" TextAnchorSide="I,I" Size="full,full" CheckTextureOffset="-23,-32" Anchor="R,B" />
+look 1 11 11 0.1875 0.9375 0.25 0.25
+flags 1 400
+control 0 15 147.75 3.75 <X ID="n2" AnchorSide="O,I" MaxLength="32" Size="0,258" Anchor="L,T" HighlightColor="0,28,255,255" Offset="136,140" />
+look 2 5 2 1.0 0.75 0.5 0.9375
+flags 2 c000
+layoutof 0
+script c[1]:RegisterCallback(0,function(...) p("called1",...)  end) c[1]:RegisterCheckHandler(function(...) p("called1",...)  end)
+script p(ui:QueuePopup(c[0],9999)) p(ui:DequeuePopup(c[0])) p(ui:GetNamedContextCount(5))
+frame
+script c[1]:SetCheck(false)
+layoutof 0
+script p(ui:GetAlt()) p(ui:QueuePopup(c[0],-1)) p(ui:GetNamedContextByIndex("n0",10000)) p(ui:PopAllInterrupts())
+update 0 1.375
+script p(c[0]:GetOffsetVal()) p(c[0]:GetSizeVal()) c[1]:SortChildren(function(a,b) return a:GetOffsetY()>b:GetOffsetY() end) p(c[2]:GetVoid1())
+script p(c[1]:IsTrackingRightMouseButton()) p(c[1]:GetTextButton()) p(c[0]:GetRatio())
+layoutof 0
+script p(ui:PopModal(c[0])) p(ui:PopModal(c[0])) p(ui:IsModal(c[0]))
+clipped 0 0 0 1 0.125 0 0.75 30.0 605.0 302.25
+end
+control -1 18 135.5 16.75 <X ID="n0" Size="0,34" Anchor="L,B" ScrollThreshold="400" SpaceForScroll="1"><ButtonData><GridButton Offset="184,111" CSize="43,14" HKerning="15,0" LCSize="49,5" CTexStart="248,69" RTexStart="258,198" TextureOffset="95,103" RSize="52,35" Anchor="C,C" LLSize="66,14" LRSize="93,9" LSize="41,0" AutoSize="1" URTexStart="247,186" LCTexStart="80,159" UCTexStart="147,52" /></ButtonData><GridData LSize="112,30" LRSize="21,6" LCSize="16,53" LTexStart="271,85" Offset="198,97" NoClip="0" LLTexStart="153,101" AutoSize="0" HKerning="8,11" UCTexStart="256,1" LRTexStart="4,123" ULTexStart="185,24" Size="0,28" Disabled="1" LCTexStart="294,197" /><ScrollPanelData FullClip="1" Offset="22,17" HideScrollBar="0" Size="Full,0"><DownButton Color="0,0,0,126" NoStateChange="0" Anchor="C,B" TextureOffset="177,122" Offset="17,92" BranchAlpha="1" Disabled="1" StateOffsetIncrement="-25,30"/><ScrollBar Anchor="L,B" WheelSteps="1" LRSize="37,11" URTexStart="216,64" NoStateChange="1" UCSize="30,11" UCTexStart="89,118" URSize="74,53" Size="70,Full" Color="157,0,255" HKerning="-6,15" Vertical="0" Value="2" Length="427" VKerning="-8,3" LCSize="69,31" LLTexStart="165,91" StateOffsetIncrement="81,180" RTexStart="195,198" LLSize="11,1" LSize="106,31"><Shuttle AutoSize="0" LSize="12,16" Anchor="L,B" LTexStart="174,162" ULSize="82,19" BranchAlpha=".75" StateOffsetIncrement="5,91" RTexStart="163,109" AnchorSide="I,I" CTexStart="86,0" LLTexStart="259,58" RSize="110,12" LLSize="63,24" Size="225,49" HKerning="12,4" CSize="75,11" TextureOffset="-8,-8"/></ScrollBar></ScrollPanelData><StackData Anchor="R,C" Offset="179,79" Size="295,59" BranchAlpha=".5" WrapWidth="100" /></X>
+look 0 5 6 0.6875 0.1875 0.5625 0.3125
+control -1 10 169.75 27.5 <X ID="n1" Offset="41,15" CheckSize="368,338" CheckTextureOffset="-36,-23" IsChecked="1" TextAnchor="L,B" Size="0,42" Anchor="L,T" />
+look 1 11 2 0.25 0.9375 0.3125 0.9375
+control 1 15 24.0 36.0 <X ID="n2" Anchor="R,T" Size="0,29" Offset="90,157" HighlightColor="28,0,0,182" />
+control -1 2 124.75 21.75 <X ID="n3" Offset="49,188" Padding="159,48" WrapGrowth="Left" WrapWidth="300" BranchAlpha="1" />
+look 3 7 6 0.5625 0.0 0.375 0.0
+control 3 14 59.25 12.0 <X ID="n4" IsChecked="0" CheckSize="0,27" TextOffset="160,14" ButtonSize="239,20" Size="393,329" Offset="-18,-55" Anchor="R,C" TextAnchorSide="I,O" />
+look 4 0 0 0.75 0.3125 0.0 0.1875
+control 2 8 186.25 15.25 <X ID="n5" Size="0,54" Speed="0" Offset="-4,145" Pause=".5" />
+look 5 8 8 0.875 0.3125 0.8125 0.25
+control -1 20 83.75 47.75 <X ID="n6" Color="153,0,0,205" BranchAlpha=".5" AnchorSide="I,O" Start="-40,77.25" Offset="-44,179" Size="0,326" Anchor="R,T" End="200,10" />
+look 6 1 7 0.3125 0.625 0.0 0.3125
+flags 6 1c00
+layoutof 0
+layoutof 1
+layoutof 3
+layoutof 6
+script c[5]:SetConsumeMouseWheel(false) c[5]:SetToEnd() p(c[1]:RegisterCallback(1,function(...) p("called96",...)  end))
+update 0 1.25
+script p(c[0]:GetID()) p(c[3]:CalculateSize())
+layoutof 6
+script p(c[1]:GetOffsetY()) c[6]:SetColorVal(0.625,1,1,1) p(c[0]:GetSizeX()) c[4]:SetConsumeMouseOver(true)
+update 1 1.375
+end
+control -1 3 179.75 6.0 <X ID="n0" CTexStart="220,91" LRTexStart="72,105" VKerning="9,2" UCSize="36,49" Anchor="C,T" Offset="157,-28" CSize="46,23" NoStateChange="0" LTexStart="163,178" Size="Full,Full" UCTexStart="27,131" LSize="111,58" AutoSize="1" ULTexStart="242,62" ULSize="107,32" URSize="88,53" RTexStart="112,70" StateOffsetIncrement="192,-6" />
+look 0 4 10 0.9375 0.4375 0.1875 0.625
+control 0 16 145.25 39.75 <X ID="n1" StateOffsetIncrement="37,75" ULSize="67,52" URTexStart="75,132" Size="70,Full" LSize="109,16" Value="1" LLSize="41,13" LRSize="49,58" AutoSize="0" BranchAlpha="1" LCTexStart="111,99" ULTexStart="20,25" TextureOffset="-55,-30" VKerning="15,7" UCSize="10,35" RSize="46,3" CTexStart="37,143" />
+flags 1 c000
+control 1 1 82.5 59.5 <X ID="n2" Color="255,118,255" StretchMode="None" Size="0,45" Hidden="1" Sampler="Linear" />
+look 2 5 2 0.9375 0.3125 0.8125 0.0
+control 0 13 54.5 27.25 <X ID="n3" Offset="9,31" Size="191,38" Anchor="R,B" Color="255,0,255" />
+look 3 10 2 0.0625 0.5625 0.875 0.9375
+control 3 7 153.5 20.0 <X ID="n4" BranchAlpha="1" Size="189,337" NoClip="0" />
+look 4 7 3 0.9375 0.8125 0.1875 0.0625
+control 4 8 161.0 14.75 <X ID="n5" Size="0,275" Offset="61,28" BranchAlpha="0" Pause=".25" Anchor="C,C" />
+look 5 9 7 0.75 0.125 0.0 0.3125
+flags 5 dc00
+control 1 5 175.0 15.5 <X ID="n6" StateOffsetIncrement="68,-17" Size="Full,0" NoStateChange="0" BranchAlpha="1" Offset="44,-56" />
+look 6 0 7 0.75 0.75 0.625 0.25
+flags 6 4000
+control 0 5 124.25 37.0 <X ID="n7" BranchAlpha="1" StateOffsetIncrement="147,-57" Size="Full,50" NoClip="0" NoStateChange="1" Offset="78,167" TextureOffset="-19,172" />
+look 7 5 9 0.875 0.3125 0.5625 0.875
+layoutof 0
+script p(ui:PushModal(c[0],nil)) p(ui:GetMousePos()) p(ui:IsTopModal(c[0]))
+qdraw 0 0 0 1 0.5 0
+script p(ui:DequeuePopup(c[0])) p(ui:PushModal(c[0])) p(ui:QueuePopup(c[0],10000)) p(ui:GetNamedContextByIndex(5,-1)) p(ui:PopModal(c[0]))
+layoutof 0
+script p(ui:GetMouseDelta())
+click 3 0 2
+script p(ui:PushModal(c[0],false)) p(ui:GetShift()) p(ui:GetControl()) p(ui:PopAllInterrupts()) p(ui:GetAlt())
+update 0 0.875
+script p(ui:PushModal(c[0],true)) p(ui:GetAlt()) p(ui:GetMousePos()) p(ui:GetScreenSizeVal())
+qdraw 0 0 0 1 0.875 0
+script p(ui:PushModal(c[0])) p(ui:SetHideWorldAnchors(false)) p(ui:IsModal(c[0]))
+update 0 2.0
+end
+control -1 18 46.0 41.25 <X ID="n0" Size="0,341" SpaceForScroll="0" ScrollThreshold="110" BranchAlpha="1"><ButtonData><TextButton NoClip="0" Size="231,16" AnchorSide="O,I" Disabled="0" Offset="28,-9" Void1="0" /></ButtonData></X>
+look 0 0 10 0.1875 0.8125 0.9375 0.8125
+flags 0 8000
+control -1 7 5.0 56.25 <X ID="n1" BranchAlpha="0" Start="333.5,10" Speed="1" Offset="18,79" End="10,101" />
+look 1 0 11 0.125 0.0625 0.1875 0.0625
+flags 1 c000
+control -1 15 64.0 16.5 <X ID="n2" HighlightColor="0,255,0" CursorColor="216,0,38,21" MaxLength="32" NoClip="0" Size="251,344" />
+layoutof 0
+layoutof 1
+layoutof 2
+script p(ui:QueuePopup(c[0],2.5)) p(ui:PushModal(c[0])) p(ui:IsModal(c[0])) p(ui:GetMouseDelta())
+frame
+script p(ui:QueuePopup(c[1],300)) p(ui:GetMouseDelta()) p(ui:GetControl()) p(ui:GetScreenSizeVal())
+update 0 0.125
+script p(c[2]:HasFocus()) p(c[0]:RegisterSelectionCallback(function(...) p("called6",...)  end))
+update 2 1.25
+end
+control -1 2 71.25 5.25 <X ID="n0" Padding="165,124" StackGrowth="Bottom" Offset="-29,164" BranchAlpha=".5" />
+look 0 9 7 0.375 0.5 0.5 0.125
+control 0 12 71.0 55.75 <X ID="n1" BranchAlpha=".75" Size="50,254" TextureOffset="1,-11" Offset="158,162" Anchor="C,C" ShadowColor="0,255,109" Direction="Right" HasShadow="0" />
+look 1 10 -1 0.8125 0.875 0.4375 0.3125
+flags 1 dc00
+control 0 20 2.75 24.0 <X ID="n2" Hidden="1" End="333.5,90" Size="0,376" Width="1" Start="0,90" Offset="106,39" Color="255,255,0,107" BranchAlpha=".5" />
+look 2 -1 11 0.5 0.25 0.875 1.0
+flags 2 8000
+control 1 5 142.0 40.75 <X ID="n3" Size="0,324" Anchor="L,T" Hidden="0" StateOffsetIncrement="127,169" Offset="-8,97" NoStateChange="1" BranchAlpha=".75" />
+look 3 3 9 0.6875 0.375 0.3125 0.75
+flags 3 c000
+control 3 10 160.0 34.0 <X ID="n4" ButtonSize="62,336" Size="6,395" Offset="117,-3" TextOffset="94,3" BranchAlpha="0" TextAnchor="C,T" TextAnchorSide="O,I" CheckSize="54,33" />
+look 4 2 5 0.3125 1.0 0.125 0.1875
+layoutof 0
+script c[3]:RegisterCallback(5,function(...) p("called3",...) error("bad") end) c[4]:RegisterCallback(2,function(...) p("called4",...)  end) c[4]:RegisterCheckHandler(function(...) p("called4",...)  end)
+script p(ui:IsModal(c[0])) p(ui:DequeuePopup(c[0])) p(ui:PopAllInterrupts()) p(ui:GetShift()) p(ui:GetControl())
+layoutof 0
+script p(ui:QueuePopup(c[0],10000)) p(ui:IsModal(c[0])) p(ui:GetVisibleNamedContext("n0")) p(ui:GetVisibleNamedContext(5))
+click 3 0 1
+script p(ui:GetMousePos()) p(ui:IsTopModal(c[0])) p(ui:QueuePopup(c[0],0)) p(ui:DequeuePopup(c[0])) p(ui:GetScreenSizeVal())
+layoutof 0
+script c[0]:SetOffset({x=200,y=59.5}) p(c[4]:GetSize()) c[4]:SetConsumeMouseWheel(true)
+frame
+script p(ui:QueuePopup(c[0],7.5)) p(ui:PopAllInterrupts()) p(ui:GetNamedContextCount(5))
+script p(ui:IsModal(c[0])) p(ui:QueuePopup(c[0],300))
+end
+control -1 17 182.75 19.75 <X ID="n0" Disabled="0" Size="0,352" Offset="78,55" Vertical="0" Anchor="R,T" FullClip="1" AnchorSide="O,I"><UpButton NoStateChange="1" Hidden="0" Size="392,11" Disabled="1" Offset="103,-32" Color="0,0,255,255" BranchAlpha="1" /><DownButton NoStateChange="0" BranchAlpha="1" Size="70,Full" /><ScrollBar URTexStart="196,135" LTexStart="188,127" HKerning="16,-3" CTexStart="97,151" TextureOffset="110,9" RTexStart="247,25" Value="1" AutoSize="1" Vertical="0" UCSize="42,38" Gutter="21" Size="0,5" Color="255,255,161,235" Length="50" StateOffsetIncrement="162,75" WheelSteps="0" LLSize="119,3" UCTexStart="249,55" LLTexStart="45,32"><Shuttle NoStateChange="0" HKerning="-6,-7" AutoSize="1" URTexStart="269,134" LLSize="119,33" ULSize="50,33" UCTexStart="4,19" URSize="5,57" Size="Full,0" CTexStart="285,165" VKerning="17,3" ULTexStart="2,171" BranchAlpha="0" CSize="94,37" Offset="172,93" LRTexStart="189,122" /></ScrollBar></X>
+look 0 8 -1 0.875 0.9375 0.6875 0.3125
+control 0 5 194.25 3.25 <X ID="n1" Color="0,98,255,255" Offset="86,146" />
+look 1 3 -1 0.9375 0.625 0.5625 0.5625
+flags 1 8000
+control 0 3 188.0 7.25 <X ID="n2" URSize="46,49" HKerning="17,7" UCSize="56,53" RTexStart="254,30" Size="13,43" BranchAlpha=".75" NoStateChange="1" RSize="64,24" StateOffsetIncrement="80,9" LRTexStart="240,107" UCTexStart="99,82" LTexStart="141,199" LSize="105,54" VKerning="6,-6" ULTexStart="270,43" LCTexStart="210,85" URTexStart="121,42" ULSize="11,55" />
+look 2 6 8 0.375 0.25 0.0 0.1875
+flags 2 1c00
+layoutof 0
+script c[2]:SetTextureOffset(-2) p(c[2]:DoAutoSize()) c[2]:SetTextureOffsetVal(158.75,211) p(c[1]:RegisterCallback(4,function(...) p("called53",...) error("bad") end)) p(c[0]:GetOffsetVal())
+update 0 0.875
+script c[1]:SetConsumeMouseOver(false) p(c[1]:GetConsumeMouseButton()) c[0]:SetHide(true)
+layoutof 0
+script p(c[1]:RegisterCallback(3,function(...) p("called13",...) error("bad") end)) p(c[0]:GetDownButton()) p(c[1]:SetTextureOffset({x=143.25,y=350})) p(c[0]:GetUpButton())
+qdraw 0 0 0 1 0.25 0
+script p(ui:QueuePopup(c[0],5)) p(ui:QueuePopup(c[0],10000)) p(ui:PopModal(c[0])) p(ui:GetAlt())
+update 0 1.625
+script p(ui:QueuePopup(c[0],300)) p(ui:GetControl())
+update 0 0.5
+end
+control -1 2 124.5 1.5 <X ID="n0" Size="183,33" WrapGrowth="Bottom" StackGrowth="Up" Padding="131,113" WrapWidth="300" />
+control 0 3 193.0 52.5 <X ID="n1" VKerning="-2,-5" LCSize="59,28" UCTexStart="103,120" URTexStart="97,56" LCTexStart="111,114" RTexStart="58,107" LRTexStart="179,5" UCSize="34,42" Hidden="1" ULSize="119,26" TextureOffset="154,158" LRSize="56,30" RSize="97,46" Size="Full,0" AutoSize="0" LLSize="57,7" />
+look 1 -1 -1 0.75 0.0625 0.0 0.5625
+layoutof 0
+script p(c[1]:SetTextureOffset({x=291,y=27.75})) c[1]:SetAlpha(1.125) p(c[0]:CalculateSize()) p(c[0]:IsToolTipEnabled(1))
+frame
+script p(ui:PushModal(c[0])) p(ui:DequeuePopup(c[0])) p(ui:DequeuePopup(c[0])) p(ui:PopModal(c[0])) p(ui:GetMouseDelta())
+update 0 1.5
+script p(ui:GetAlt()) p(ui:DequeuePopup(c[0])) p(ui:GetNamedContextCount("zz"))
+draw 0 0 0 1 0.25 0
+script c[0]:SetWrapWidth(193) c[0]:SetOffset({x=6.5,y=-38.25}) p(c[1]:GetConsumeMouseButton()) p(c[0]:CalculateSize())
+frame
+script p(ui:DequeuePopup(c[0])) p(ui:GetControl())
+update 0 0.875
+script p(c[1]:DoAutoSize())
+clipped 0 0 0 1 0.0 0 49.25 -37.0 140.0 339.25
+script p(ui:GetShift()) p(ui:GetMousePos()) p(ui:DequeuePopup(c[0]))
+update 0 0.5
+script p(ui:PopModal(c[0])) p(ui:QueuePopup(c[0],1))
+script c[1]:SetConsumeMouseWheel(false) p(c[1]:DoAutoSize()) c[0]:SetWrapWidth(35)
+end
+control -1 0 115.75 43.25 <X ID="n0" Size="60,50" HideBox="1" Disabled="0" Color="76,0,150" Offset="186,138" />
+look 0 4 5 0.1875 0.9375 0.5625 0.0
+control 0 13 116.75 27.25 <X ID="n1" Offset="-26,-7" Color="0,0,147,255" Size="Full,Full" BranchAlpha="0" />
+look 1 0 7 0.6875 0.6875 0.125 0.375
+control 0 4 34.25 41.75 <X ID="n2" LRSize="66,20" BranchAlpha="1" LSize="62,0" RTexStart="10,44" LLTexStart="46,133" CTexStart="181,143" Color="255,231,48" URTexStart="294,154" ULTexStart="145,149" AutoSize="0" LCSize="84,47" StateOffsetIncrement="-56,-27" Size="30,182" HKerning="6,1" LLSize="59,51" UCSize="85,37" Offset="-2,167" URSize="72,49" />
+look 2 10 4 0.375 0.5625 0.1875 0.875
+control 1 19 50.25 20.75 <X ID="n3" FunctionPower="2" MaskTexture="a.dds" Texture="a.dds" Pause="0" BranchAlpha=".5" Stopped="1" Speed="0" Size="0,26" Offset="161,73" Cycle="Bounce" Columns="8" />
+look 3 -1 11 0.3125 0.875 0.4375 0.9375
+flags 3 1c00
+control 2 16 2.0 53.25 <X ID="n4" CSize="14,18" Offset="58,51" LLSize="106,8" ULTexStart="52,123" Gutter="11" LSize="15,56" URTexStart="23,66" Color="255,0,0,209" LTexStart="216,30" Value="0" URSize="59,26" UCSize="119,49" Size="Full,0" RTexStart="247,151" LLTexStart="4,74" Vertical="1"><Shuttle RTexStart="176,145" ULTexStart="206,75" ULSize="8,39" AutoSize="0" TextureOffset="39,128" VKerning="18,-5" NoStateChange="1" URTexStart="69,194" LTexStart="299,152" LCSize="61,52" LRTexStart="281,105" CTexStart="54,62" StateOffsetIncrement="-11,168" UCSize="82,30" CSize="99,7" NoClip="0" Size="70,Full" /></X>
+look 4 4 8 0.125 0.5625 0.8125 0.375
+flags 4 4000
+control 4 16 160.5 28.75 <X ID="n5" Value="-1" RSize="14,47" AutoSize="1" ULTexStart="11,106" LLSize="70,7" LCSize="15,51" Vertical="0" CSize="43,0" StateOffsetIncrement="-4,101" Color="0,255,0" Size="279,21" RTexStart="169,158" LSize="99,56" LRSize="82,34" ULSize="107,18" LCTexStart="49,10" LTexStart="272,124" UCTexStart="205,49"><Shuttle CSize="112,15" LLTexStart="10,26" Offset="-46,27" RSize="105,12" TextureOffset="199,35" HKerning="-7,-9" ULTexStart="159,125" AnchorSide="O,I" LCSize="64,60" VKerning="5,1" Size="56,54" LRSize="18,44" UCTexStart="138,15" BranchAlpha=".75" NoStateChange="0" LCTexStart="76,17" StateOffsetIncrement="65,127" CTexStart="86,16" /></X>
+look 5 6 0 0.125 0.875 0.4375 0.8125
+flags 5 4000
+layoutof 0
+script c[1]:RegisterCallback(0,function(...) p("called1",...) error("bad") end) c[2]:RegisterCallback(0,function(...) p("called2",...) return true end) c[4]:RegisterCallback(0,function(...) p("called4",...)  end) c[4]:RegisterSliderCallback(function(...) p("called4",...)  end) c[5]:RegisterCallback(0,function(...) p("called5",...) return true end) c[5]:RegisterSliderCallback(function(...) p("called5",...) return true end)
+script p(ui:QueuePopup(c[0],300,3)) p(ui:PopModal(c[0]))
+frame
+script p(c[0]:SetColorChannel(1,1)) c[0]:SetColorChannel(0,.5) p(c[5]:RegisterCallback(3,function(...) p("called68",...) error("bad") end))
+update 0 1.625
+script c[3]:SetAlpha(.5)
+frame
+script p(c[2]:HasMouseOver()) c[5]:SetOffsetVal(131.5,353.5)
+update 0 1.375
+script p(c[3]:ChangeParent(c[0])) p(c[4]:GetConsumeMouseButton()) p(c[4]:RegisterSliderCallback(function(...) p("called2",...)  end))
+draw 0 0 0 1 0.375 0
+script p(ui:GetShift()) p(ui:GetNamedContextByIndex("zz",300)) p(ui:GetAlt(3)) p(ui:PopAllInterrupts()) p(ui:GetShift())
+update 0 2.0
+script p(ui:PushModal(c[0])) p(ui:GetShift()) p(ui:GetShift()) p(ui:QueuePopup(c[0],2.5)) p(ui:GetControl())
+frame
+script c[4]:SetVoid1(291) c[5]:SetConsumeMouseOver(false)
+qdraw 0 0 0 1 0.5 0
+script c[3]:SetFrame(7.5) p(c[1]:IsHidden()) p(c[3]:GetProgress()) c[3]:SetFrame(164) c[4]:SetAlpha(.5)
+update 0 0.75
+script p(ui:DequeuePopup(c[0])) p(ui:GetShift())
+frame
+end
+control -1 18 169.75 10.25 <X ID="n0" AutoSizePopUp="0" Size="0,16" ScrollThreshold="110"><ButtonData><TextButton Void1="1" Hidden="1" Size="93,398" Offset="163,147" /></ButtonData><GridData LSize="33,35" Offset="49,83" AutoSize="1" URTexStart="206,181" HKerning="13,16" RTexStart="38,122" UCTexStart="122,124" CSize="38,10" LCSize="74,12" NoStateChange="1" CTexStart="270,105" StateOffsetIncrement="179,-45" LRTexStart="85,106" Size="35,316" ULTexStart="170,140" LCTexStart="65,16" /><StackData StackGrowth="Right" WrapWidth="100" Anchor="R,C" BranchAlpha="1" WrapGrowth="Bottom" Offset="74,-28" Size="Full,0" /></X>
+look 0 11 6 0.75 0.125 0.5625 0.5
+flags 0 dc00
+control -1 9 85.75 30.25 <X ID="n1"  />
+look 1 6 5 0.25 0.75 0.125 0.375
+control -1 5 188.75 54.5 <X ID="n2" TextureOffset="-8,178" Offset="175,148" Size="58,40" Color="89,0,0" BranchAlpha="1" StateOffsetIncrement="107,-60" NoStateChange="0" />
+look 2 4 -1 0.9375 0.25 0.875 0.625
+control -1 10 169.5 3.75 <X ID="n3" TextAnchorSide="O,O" TextOffset="-15,184" IsChecked="1" ButtonSize="202,306" Anchor="C,C" CheckOffset="43,40" BranchAlpha="0" CheckTextureOffset="40,29" CheckSize="0,30" />
+flags 3 c000
+control 2 10 154.0 15.0 <X ID="n4" CheckTextureOffset="182,108" TextAnchor="L,C" Size="0,60" Offset="51,48" BranchAlpha=".75" CheckSize="40,45" />
+control -1 1 86.0 2.25 <X ID="n5" BranchAlpha=".75" Size="full,full" Offset="-29,17" />
+look 5 7 11 0.0 0.5 0.9375 0.0
+control 5 15 64.0 58.5 <X ID="n6" Offset="30,-7" HighlightColor="0,0,0" CursorColor="0,23,237,255" Size="353,370" BranchAlpha="1" MaxLength="32" Anchor="C,T" />
+look 6 1 1 0.5625 1.0 0.25 0.0
+flags 6 c000
+layoutof 0
+layoutof 1
+layoutof 2
+layoutof 3
+layoutof 5
+script p(ui:DequeuePopup(c[0])) p(ui:IsTopModal(c[0])) p(ui:GetMousePos()) p(ui:PopAllInterrupts())
+layoutof 2
+script p(c[1]:IsTrackingMiddleMouseButton()) p(c[4]:SetSizeY(217.75)) c[3]:SetSizeVal(244.5,358.25) p(c[3]:IsChecked())
+choose 0 6 6
+script p(ui:GetNamedContextCount("")) p(ui:GetAlt())
+clipped 2 0 0 1 0.625 0 48.25 41.5 237.5 487.25
+script p(c[6]:GetConsumeMouseButton())
+qdraw 2 0 0 1 0.75 0
+script p(c[1]:IsTrackingLeftMouseButton()) p(c[4]:GetTextButton())
+layoutof 1
+end
+control -1 2 4.25 17.75 <X ID="n0" WrapGrowth="Top" BranchAlpha="1" Size="70,Full" StackGrowth="Left" />
+look 0 5 1 0.0625 0.9375 0.8125 0.75
+control 0 5 18.5 35.0 <X ID="n1" Size="Full,0" StateOffsetIncrement="-11,60" BranchAlpha=".5" Color="198,0,255,28" NoStateChange="1" />
+look 1 7 9 0.5 0.375 0.6875 0.875
+control 0 17 113.25 49.5 <X ID="n2" Anchor="R,B" AnchorSide="O,I" FullClip="1" Size="304,46" AutoScrollBar="1" Vertical="0" BranchAlpha=".75"><UpButton StateOffsetIncrement="-58,46" NoStateChange="0" Offset="-10,-4" Size="0,15" BranchAlpha="0" TextureOffset="131,105" Anchor="R,B" /><DownButton Size="104,47" Anchor="R,C" TextureOffset="108,99" NoStateChange="1" Offset="191,174" StateOffsetIncrement="190,17" /><ScrollBar Color="209,0,147" ULTexStart="297,97" URTexStart="300,178" Disabled="1" Size="8,60" LCTexStart="294,157" Gutter="15" VKerning="8,0" WheelSteps="0" AutoSize="0" LTexStart="98,122" Vertical="1" RTexStart="245,68" NoStateChange="0" Value="-1" LRTexStart="190,141" ULSize="111,3"><Shuttle LTexStart="238,56" NoStateChange="1" Hidden="1" LCTexStart="46,189" LRTexStart="264,165" LSize="105,33" BranchAlpha=".5" RSize="78,13" URTexStart="17,179" ULSize="6,44" Size="38,10" LLTexStart="199,51" URSize="117,37" CSize="58,11" RTexStart="242,51" StateOffsetIncrement="-45,133" LRSize="60,18" Offset="3,112" /></ScrollBar></X>
+look 2 10 10 0.125 0.875 0.0 0.125
+control 1 7 163.0 2.0 <X ID="n3" Start="-40,-25" Speed="0" NoClip="1" Size="0,207" />
+look 3 3 2 0.9375 0.75 0.75 0.6875
+flags 3 8000
+control 3 11 117.25 34.5 <X ID="n4" Size="39,1" BranchAlpha=".75" Offset="180,43" FGColor="0,0,255,255" Direction="Up" />
+look 4 10 11 0.3125 0.0 0.5625 0.4375
+flags 4 8000
+control 1 18 137.25 4.75 <X ID="n5" AutoSizePopUp="1" Size="Full,0" ScrollThreshold="400" BranchAlpha="0" Offset="14,102"><ButtonData><BoxButton Color="255,255,0" Size="70,Full" HideBox="1" Offset="80,128" Anchor="L,B" /></ButtonData><GridData LRTexStart="113,6" StateOffsetIncrement="119,19" URSize="30,42" BranchAlpha="1" UCSize="89,17" LLSize="116,18" RTexStart="192,79" TextureOffset="81,-16" LSize="100,43" Offset="114,47" RSize="10,30" LRSize="81,34" LLTexStart="162,89" ULSize="48,27" UCTexStart="181,61" LCTexStart="258,78" HKerning="20,-6" CTexStart="284,193" Size="Full,Full" /><ScrollPanelData Anchor="C,T" Disabled="0" Vertical="0" Offset="45,197" AutoScrollBar="1"><UpButton Offset="160,45" BranchAlpha="1" TextureOffset="97,183" StateOffsetIncrement="2,-17"/><DownButton Anchor="C,T" Disabled="0" Color="239,187,255,0" Size="40,0" NoStateChange="1"/></ScrollPanelData><StackData Padding="6,51" Hidden="0" Size="Full,0" StackGrowth="Up" Anchor="L,T" /></X>
+look 5 7 6 0.0 0.5625 0.1875 1.0
+flags 5 400
+control -1 16 82.0 54.0 <X ID="n6" CTexStart="76,184" Disabled="0" StateOffsetIncrement="73,157" Color="103,205,255" ULSize="46,1" Length="603" LLTexStart="129,164" Gutter="-6" Size="104,61" RTexStart="2,22" LSize="42,47" Value="2" LTexStart="112,66" RSize="27,14" URTexStart="80,83" UCSize="78,50" CSize="95,49" WheelSteps="0"><Shuttle LRSize="93,18" LCSize="81,54" NoStateChange="1" CTexStart="155,137" UCTexStart="264,170" URTexStart="244,145" Offset="161,17" Size="Full,50" StateOffsetIncrement="57,107" HKerning="9,20" LLTexStart="227,150" LRTexStart="100,92" ULSize="4,19" LTexStart="249,192" AutoSize="0" URSize="118,1" /></X>
+control 6 13 138.25 47.5 <X ID="n7" Hidden="0" Size="8,58" />
+look 7 -1 1 0.625 1.0 0.6875 1.0
+layoutof 0
+layoutof 6
+script c[1]:RegisterCallback(0,function(...) p("called1",...)  end) c[5]:RegisterSelectionCallback(function(...) p("called5",...)  end) c[5]:GetButton():RegisterCallback(0,function(...) p("called5",...)  end) c[6]:RegisterCallback(0,function(...) p("called6",...) error("bad") end) c[6]:RegisterSliderCallback(function(...) p("called6",...) error("bad") end) c[7]:RegisterCallback(0,function(...) p("called7",...)  end)
+script p(ui:IsTopModal(c[6])) p(ui:QueuePopup(nil,9999)) p(ui:GetVisibleNamedContext("n0"))
+clipped 6 0 0 1 0.375 0 47.25 11.0 422.75 247.75
+script c[3]:Stop() p(c[6]:SetDisabled(false)) p(c[5]:GetButton())
+layoutof 0
+script p(c[1]:GetVoid2()) c[5]:SetDisabled(false) p(c[2]:GetUpButton())
+draw 0 0 0 1 0.375 0
+end
+control -1 18 3.0 43.25 <X ID="n0" AutoSizePopUp="0" ScrollThreshold="0" Offset="129,175" BranchAlpha="1" Size="150,39"><ButtonData><BoxButton Size="0,1" HideBox="1" /></ButtonData><GridData Hidden="0" LCSize="73,14" Offset="84,-50" LTexStart="182,197" UCSize="69,55" LRSize="101,25" RSize="44,21" StateOffsetIncrement="-51,35" AutoSize="1" NoStateChange="0" LLSize="90,4" BranchAlpha=".5" Size="0,26" UCTexStart="88,61" /><StackData Padding="1,150" Anchor="R,B" BranchAlpha=".75" Size="46,244" WrapGrowth="Bottom" Offset="126,-12" /></X>
+look 0 11 -1 0.25 0.3125 0.625 0.6875
+control -1 6 183.0 37.25 <X ID="n1" Texture="t11" Offset="54,109" Anchor="C,T" AlphaStart=".25" Pause=".25" Cycle="OneBounce" Size="106,57" />
+control -1 0 71.75 24.25 <X ID="n2" Size="Full,50" Color="3,255,0" Offset="171,46" HideBox="0" />
+look 2 8 6 0.6875 0.6875 0.125 0.875
+flags 2 800
+control -1 14 131.0 2.25 <X ID="n3" ButtonSize="0,56" IsChecked="1" Size="Full,50" RadioGroup="two" Disabled="0" Anchor="L,T" />
+control -1 15 169.25 45.25 <X ID="n4" Offset="48,-33" Size="Full,0" HighlightColor="255,255,255,0" />
+control 4 18 91.0 37.75 <X ID="n5" ScrollThreshold="400" AutoSizePopUp="1" Offset="139,70" SpaceForScroll="1" Size="Full,50"><ButtonData><GridButton LTexStart="134,192" URTexStart="6,58" VKerning="4,4" LLSize="48,24" LSize="1,44" Offset="142,72" LRSize="26,20" CTexStart="119,8" TextureOffset="24,72" UCSize="92,19" CSize="62,52" LLTexStart="293,34" LRTexStart="11,73" HKerning="-9,13" Anchor="C,T" RSize="37,56" StateOffsetIncrement="31,96" RTexStart="52,172" Size="0,4" URSize="90,29" NoStateChange="1" LCSize="0,24" /></ButtonData><GridData TextureOffset="42,171" StateOffsetIncrement="177,57" LTexStart="244,89" NoStateChange="1" ULSize="54,24" AutoSize="1" Anchor="C,B" ULTexStart="73,44" URSize="40,0" UCSize="94,34" BranchAlpha="1" LLSize="46,24" URTexStart="85,110" VKerning="7,-4" HKerning="3,16" RTexStart="128,25" RSize="23,14" /><ScrollPanelData Anchor="C,C" FullClip="0" HideScrollBar="0" Vertical="0" Size="0,4"><UpButton Anchor="C,B" Color="0,255,128" Offset="-48,179" TextureOffset="55,41" Size="70,Full" NoStateChange="1"/><DownButton Offset="7,-30" BranchAlpha=".5" NoStateChange="0" Color="0,56,55" StateOffsetIncrement="54,102"/><ScrollBar NoStateChange="0" BranchAlpha="0" URSize="35,19" LTexStart="36,98" Gutter="1" Vertical="0" AutoSize="1" HKerning="10,-9" UCSize="43,52" CTexStart="114,81" ULSize="1,12" Size="0,281" UCTexStart="141,12" Offset="-11,2" CSize="25,8" LRSize="35,14" LLSize="79,35" ULTexStart="82,88" LSize="51,10" WheelSteps="0" Length="21" LRTexStart="163,133" RTexStart="205,71" VKerning="3,16" LCSize="21,21"/></ScrollPanelData><StackData Size="0,291" WrapGrowth="Up" StackGrowth="Top" Padding="190,45" WrapWidth="0" /></X>
+look 5 10 -1 0.25 0.8125 0.3125 0.4375
+flags 5 dc00
+control -1 10 73.5 48.5 <X ID="n6" TextOffset="167,163" CheckOffset="64,133" Size="56,2" Offset="157,77" Anchor="R,B" TextAnchor="R,B" ButtonSize="13,321" BranchAlpha=".75" />
+look 6 9 3 0.9375 0.25 0.5625 0.9375
+layoutof 0
+layoutof 1
+layoutof 2
+layoutof 3
+layoutof 4
+layoutof 6
+script p(c[3]:RegisterCallback(4,function(...) p("called92",...)  end)) c[5]:SetDisabled(false) p(c[5]:GetButton())
+choose 0 8 2
+script p(ui:DequeuePopup(c[0])) p(ui:GetNamedContextByIndex("",5)) p(ui:GetNamedContextByIndex("zz",2))
+qdraw 3 0 0 1 0.5 0
+script p(ui:GetScreenSizeVal()) p(ui:IsTopModal(c[0],3))
+qdraw 1 0 0 1 1.0 0
+script c[0]:SetOffset({x=-13.5,y=165.75})
+qdraw 4 0 0 1 0.25 0
+script p(c[5]:GetSizeVal()) p(c[6]:RegisterCallback(4,function(...) p("called1",...)  end))
+draw 2 0 0 1 0.625 0
+script p(ui:GetNamedContextByIndex("n0",2)) p(ui:DequeuePopup(c[4])) p(ui:PushModal(c[0])) p(ui:GetMousePos()) p(ui:GetNamedContextByIndex("",-1))
+check 3 0
+end
+control -1 0 30.5 26.5 <X ID="n0" Color="0,60,255" AnchorSide="I,I" HideBox="1" />
+look 0 7 8 0.5625 0.75 0.75 0.75
+flags 0 400
+control 0 15 142.75 25.0 <X ID="n1" Size="full,full" Offset="86,84" BranchAlpha="0" MaxLength="32" />
+control 1 5 107.5 37.75 <X ID="n2" Size="187,126" NoStateChange="0" StateOffsetIncrement="-31,199" BranchAlpha=".75" Offset="74,87" />
+look 2 0 0 0.5 0.9375 1.0 0.875
+flags 2 4000
+layoutof 0
+script c[2]:RegisterCallback(0,function(...) p("called2",...)  end)
+script p(c[1]:GetVoid1()) c[0]:SetColorVal(1,0,1,0) c[0]:SetColorVal(1,0,0,.5)
+qdraw 0 0 0 1 0.0 0
+script p(ui:GetControl()) p(ui:SetHideWorldAnchors(true)) p(ui:DequeuePopup(c[0])) p(ui:GetMousePos())
+script p(c[2]:SetTextureOffset("12")) c[1]:SetVoid2(117) c[0]:SetColorVal(0.6875,0.625,0,.5) p(c[0]:GetConsumeMouseOver())
+draw 0 0 0 1 0.875 0
+script p(c[2]:IsTrackingRightMouseButton(1)) c[2]:SetSize({x=212.5,y=44.25}) c[0]:SetColor({x=0.875,y=1,z=0.6875,w=0}) c[0]:SetColorChannel(1,0)
+click 2 0 3
+script c[2]:SetSize({x=246.75,y=315}) c[1]:SetVoid2(1)
+click 2 0 5
+script p(c[0]:GetAlpha()) p(c[2]:GetConsumeMouseOver()) c[1]:SetVoid2(23) p(c[1]:GetVoid1())
+layoutof 0
+script p(ui:GetShift()) p(ui:GetMouseDelta()) p(ui:GetControl()) p(ui:SetHideWorldAnchors(true))
+update 0 0.5
+script p(ui:PushModal(c[0],false)) p(ui:GetVisibleNamedContext("")) p(ui:QueuePopup(c[0],2))
+update 0 1.75
+script p(ui:QueuePopup(c[0],1))
+update 0 0.875
+end
+control -1 3 187.25 47.0 <X ID="n0" UCTexStart="141,185" URSize="103,47" Hidden="0" StateOffsetIncrement="-24,-11" URTexStart="100,111" LTexStart="281,44" Size="0,37" RTexStart="15,157" ULTexStart="65,103" LLSize="95,44" BranchAlpha="0" AutoSize="0" UCSize="0,48" CSize="59,39" RSize="80,7" TextureOffset="62,19" Offset="160,0" LRTexStart="30,64" LSize="18,36" />
+look 0 0 -1 0.875 0.0625 0.875 0.9375
+control -1 5 151.0 48.25 <X ID="n1" AnchorSide="O,I" Offset="22,106" BranchAlpha=".75" Size="Full,0" />
+look 1 8 1 0.6875 0.8125 0.875 0.1875
+control 0 6 30.25 36.5 <X ID="n2" Texture="t11" Anchor="R,B" Size="23,84" Offset="114,95" Speed="1" />
+flags 2 1c00
+control 2 5 67.5 11.5 <X ID="n3" NoStateChange="0" BranchAlpha=".5" Size="0,276" Disabled="1" Hidden="0" Anchor="L,C" Offset="171,67" TextureOffset="-24,125" />
+look 3 4 3 0.9375 0.5625 0.75 0.8125
+flags 3 800
+control 0 0 8.0 20.5 <X ID="n4" Offset="-50,21" Size="61,158" Color="240,96,255,255" />
+look 4 9 2 0.5625 0.125 0.75 0.9375
+control 4 12 45.5 7.75 <X ID="n5" HasShadow="0" Offset="-12,38" ShadowColor="0,119,255,5" Direction="Up" Size="70,Full" AnchorSide="I,I" BranchAlpha="0" />
+flags 5 c000
+control 5 2 162.75 14.25 <X ID="n6" Padding="37,18" AnchorSide="I,O" Offset="-17,183" StackGrowth="Down" BranchAlpha="0" WrapGrowth="Top" Size="0,5" Anchor="R,C" />
+layoutof 0
+layoutof 1
+script c[1]:RegisterCallback(2,function(...) p("called1",...)  end) c[3]:RegisterCallback(0,function(...) p("called3",...) return true end)
+script p(ui:PushModal(c[0]))
+update 1 1.875
+script p(ui:PopAllInterrupts()) p(ui:PushModal(c[1])) p(ui:PopAllInterrupts()) p(ui:GetNamedContextCount(5)) p(ui:PopModal(c[0]))
+update 1 1.375
+script c[3]:SetConsumeMouseOver(false)
+layoutof 1
+script p(ui:PushModal(c[1])) p(ui:GetControl()) p(ui:PopModal(c[1])) p(ui:PushModal(c[0],false))
+layoutof 0
+script c[2]:SetSizeVal(372.75,"x") p(c[0]:SetSizeVal(296.5,255.75))
+layoutof 0
+script p(c[6]:CalculateSize()) p(c[3]:EnableToolTip(false))
+frame
+script p(ui:GetShift()) p(ui:GetNamedContextByIndex("zz",7.5))
+qdraw 1 0 0 1 0.75 0
+script p(ui:GetAlt()) p(ui:PopAllInterrupts()) p(ui:GetShift()) p(ui:GetMousePos())
+frame
+script p(ui:SetHideWorldAnchors(false)) p(ui:PopAllInterrupts()) p(ui:QueuePopup(c[0],-1))
+update 0 1.25
+script c[5]:SetPercents(.5,0) c[4]:SetColorVal(.5,1,0.125,0.25) c[1]:SetTexture("t2") c[5]:SetShadowColor({x=0.3125,y=0.125,z=0.9375,w=0.3125})
+end
+control -1 18 168.75 45.75 <X ID="n0" BranchAlpha=".75" Size="Full,50" Offset="172,163" ScrollThreshold="110" AutoSizePopUp="0"><ButtonData><BoxButton HideBox="1" Size="144,3" Offset="35,-56" Color="34,0,255" /></ButtonData><GridData BranchAlpha=".5" LRSize="25,8" RTexStart="20,173" AutoSize="0" LLSize="13,9" HKerning="13,7" UCSize="84,34" URTexStart="112,24" LCSize="30,58" CSize="55,13" CTexStart="199,28" Size="33,60" TextureOffset="88,146" UCTexStart="226,154" LSize="64,40" VKerning="14,12" RSize="32,36" ULSize="79,32" Offset="179,-12" AnchorSide="O,I" ULTexStart="258,196" /><ScrollPanelData AutoScrollBar="1" FullClip="1" Size="0,60" Vertical="1" Disabled="0" BranchAlpha=".5"><UpButton NoStateChange="1" TextureOffset="119,-10" Offset="22,159" StateOffsetIncrement="192,-35" NoClip="1"/><DownButton Size="60,56" BranchAlpha="1" StateOffsetIncrement="151,166" NoStateChange="1"/><ScrollBar LSize="64,7" WheelSteps="0" TextureOffset="104,32" UCSize="32,18" ULTexStart="137,13" LLSize="32,5" Value=".5" NoStateChange="1" LRTexStart="289,20" VKerning="-7,1" URSize="73,18" RSize="23,50" Gutter="24" UCTexStart="95,120" StateOffsetIncrement="79,81" CSize="69,59" LTexStart="163,2" Size="0,12" RTexStart="171,168" Offset="27,166"/></ScrollPanelData><StackData Anchor="R,T" StackGrowth="Down" Size="42,176" Offset="86,182" BranchAlpha=".75" Padding="157,197" WrapWidth="0" /></X>
+flags 0 8000
+control -1 5 112.5 47.25 <X ID="n1" BranchAlpha=".5" Offset="-39,183" Anchor="R,T" />
+look 1 9 8 1.0 0.3125 0.5625 0.5
+control -1 17 54.5 56.0 <X ID="n2" FullClip="1" AutoScrollBar="1" Vertical="1" Size="0,318" BranchAlpha="1" Offset="200,28" NoClip="1" Anchor="L,C"><UpButton Size="70,Full" Offset="117,119" BranchAlpha="1" NoStateChange="1" StateOffsetIncrement="9,69" TextureOffset="-7,189" /><DownButton Size="full,full" TextureOffset="200,-9" BranchAlpha=".75" Anchor="R,T" Hidden="1" NoStateChange="0" /><ScrollBar WheelSteps="0" URTexStart="263,107" LRTexStart="84,120" LSize="8,47" Hidden="0" LTexStart="192,37" Size="24,46" RSize="31,24" CSize="61,20" LRSize="24,4" Length="171" NoStateChange="1" URSize="69,22" RTexStart="170,197" StateOffsetIncrement="41,-5" Disabled="0" LCTexStart="170,85" LLTexStart="243,78" Offset="-29,19" VKerning="13,-9"><Shuttle Size="31,29" UCSize="22,17" Anchor="C,C" Offset="90,44" ULTexStart="270,36" LCSize="119,34" RSize="83,9" StateOffsetIncrement="100,22" CTexStart="193,40" URTexStart="143,193" ULSize="87,19" VKerning="-2,17" /></ScrollBar></X>
+look 2 11 3 0.875 0.0625 0.4375 0.5625
+flags 2 c000
+layoutof 0
+layoutof 1
+layoutof 2
+script c[0]:RegisterSelectionCallback(function(...) p("called0",...)  end) c[0]:GetButton():RegisterCallback(0,function(...) p("called0",...)  end) c[1]:RegisterCallback(2,function(...) p("called1",...) return true end)
+script p(ui:QueuePopup(c[0],10000))
+update 0 1.75
+script p(ui:PushModal(c[0],false)) p(ui:IsTopModal(c[0]))
+layoutof 2
+script p(ui:DequeuePopup(c[1])) p(ui:DequeuePopup(c[1])) p(ui:PushModal(c[0]))
+layoutof 1
+script p(c[0]:GetScrollPanel()) p(c[2]:GetAlpha()) p(c[2]:GetNumChildren()) p(c[1]:GetID()) p(c[0]:BranchResetAnimation())
+draw 2 0 0 1 0.25 0
+script p(c[2]:HideScrollBar("x")) p(c[1]:EnableToolTip(true)) p(c[2]:HideScrollBar(true))
+choose 0 3 6
+script p(ui:GetMousePos())
+layoutof 1
+script c[2]:SetScrollValue(-0.125) c[1]:SetOffsetVal(308.25,89.25) p(c[1]:EnableToolTip(false,1))
+layoutof 2
+script p(c[2]:GetRatio()) p(c[2]:CalculateInternalSize()) p(c[2]:GetConsumeMouseWheel()) c[0]:SetSizeVal(nil,157) p(c[0]:GetGrid())
+update 2 1.375
+script p(ui:QueuePopup(c[1],2)) p(ui:DequeuePopup(c[2])) p(ui:QueuePopup(c[2],-1,3))
+layoutof 2
+script p(c[2]:GetScrollValue()) p(c[0]:GetSizeVal()) p(c[0]:GetStack()) p(c[0]:SetSize({x=28.25,y=193.75}))
+update 2 1.625
+end
+control -1 0 113.0 12.0 <X ID="n0" Size="216,44" HideBox="1" />
+control 0 10 29.0 13.0 <X ID="n1" TextAnchorSide="I,I" Size="0,43" Offset="126,111" CheckTextureOffset="82,73" TextAnchor="C,T" />
+flags 1 800
+control -1 20 109.75 59.0 <X ID="n2" Width="1" Offset="139,-36" BranchAlpha=".75" Color="0,0,0,255" Start="333.5,204" End="0,-164" />
+control 2 7 102.0 32.5 <X ID="n3" Start="-40,77.25" Anchor="C,T" Size="57,24" NoClip="0" End="-40,638" />
+flags 3 c000
+control 0 4 118.0 55.75 <X ID="n4" NoStateChange="1" BranchAlpha=".5" Offset="-54,35" Size="0,144" LTexStart="114,99" LCSize="114,53" LLSize="119,41" LRSize="4,11" UCSize="104,17" URSize="1,30" AutoSize="0" ULSize="46,17" TextureOffset="94,150" HKerning="12,8" LSize="2,60" StateOffsetIncrement="35,59" UCTexStart="189,87" Hidden="0" URTexStart="281,8" />
+look 4 5 4 0.875 0.625 0.625 0.75
+control 0 2 14.75 11.25 <X ID="n5" Padding="44,-28" Offset="24,-48" AnchorSide="I,I" Size="0,0" />
+look 5 0 11 0.9375 0.875 0.0 0.6875
+control 1 2 16.75 58.25 <X ID="n6" WrapGrowth="Right" Offset="142,136" Padding="81,166" BranchAlpha=".5" Size="150,149" WrapWidth="0" StackGrowth="Bottom" />
+look 6 2 -1 0.6875 0.25 0.5625 0.0625
+control 5 6 21.5 49.0 <X ID="n7" Texture="t8" BranchAlpha=".5" Size="157,21" Anchor="L,C" Hidden="0" AlphaEnd="1" Offset="153,151" Pause="1" Speed="1" AlphaStart="1" />
+layoutof 0
+layoutof 2
+script c[1]:RegisterCallback(0,function(...) p("called1",...) return true end) c[1]:RegisterCheckHandler(function(...) p("called1",...) return true end) c[4]:RegisterCallback(2,function(...) p("called4",...) return true end)
+script p(ui:GetNamedContextByIndex("n0",300))
+frame
+script p(ui:PopModal(c[0])) p(ui:PopModal(c[2])) p(ui:PopAllInterrupts()) p(ui:GetShift())
+qdraw 0 0 0 1 0.125 0
+script p(ui:PushModal(c[2],c[0])) p(ui:GetShift()) p(ui:GetNamedContextCount("n0")) p(ui:GetMouseDelta()) p(ui:GetControl(3))
+update 2 0.0
+script p(c[0]:GetOffsetY()) c[0]:SetColor({x=0.125,y=0.375,z=0.5625,w=0.75})
+click 4 0 0
+script p(ui:PushModal(c[0])) p(ui:PushModal(c[0],true))
+clipped 2 0 0 1 0.75 0 -46.25 -42.25 217.0 565.75
+script p(ui:PushModal(c[2])) p(ui:PopModal(c[0])) p(ui:GetControl()) p(ui:PushModal(c[2],true))
+update 0 2.0
+script p(ui:QueuePopup(c[0],300))
+click 4 0 1
+script c[2]:SetColorVal(0,0,.5,1.625)
+update 2 1.875
+script p(ui:GetControl())
+update 0 1.5
+script p(ui:GetScreenSizeVal()) p(ui:PopModal(c[0])) p(ui:QueuePopup(c[0],1)) p(ui:GetShift()) p(ui:GetNamedContextByIndex("n0",0))
+update 0 0.5
+end
+control -1 3 59.75 21.0 <X ID="n0" UCTexStart="246,27" URSize="41,37" Offset="119,156" NoStateChange="1" CSize="10,53" LCSize="71,60" LRTexStart="255,40" Size="70,Full" URTexStart="205,28" BranchAlpha=".5" UCSize="3,33" LLSize="109,33" RTexStart="121,160" CTexStart="32,65" LSize="89,58" LLTexStart="40,187" LRSize="91,36" />
+look 0 9 7 0.25 0.8125 0.25 0.125
+control 0 9 100.25 53.0 <X ID="n1" Anchor="R,B" Size="Full,50" />
+look 1 6 9 0.5 0.125 0.0625 0.9375
+flags 1 c000
+control 1 13 4.0 45.5 <X ID="n2" Color="255,0,255" Offset="-45,124" NoClip="1" BranchAlpha=".75" Size="Full,0" />
+look 2 1 -1 0.5625 0.0625 0.6875 0.625
+control 0 6 129.25 25.5 <X ID="n3" Texture="t5" Pause="1" AlphaEnd="0" Size="full,full" AnchorSide="I,I" AlphaStart="1" Cycle="Loop" Speed="0" Offset="-57,107" BranchAlpha=".5" />
+look 3 -1 1 0.625 0.6875 1.0 0.375
+flags 3 400
+control 1 2 31.0 8.0 <X ID="n4" WrapGrowth="Down" Padding="131,188" Offset="155,35" Size="0,239" Anchor="R,B" NoClip="0" />
+control 4 13 141.25 3.25 <X ID="n5" Color="147,255,255,255" Anchor="L,T" Offset="176,39" Size="154,355" />
+look 5 9 7 0.0 1.0 0.25 0.875
+control 5 6 140.25 26.25 <X ID="n6" Texture="t3" Offset="51,22" AlphaEnd=".5" Size="52,47" />
+look 6 5 1 0.0625 0.75 0.8125 0.875
+flags 6 400
+layoutof 0
+script p(ui:GetShift()) p(ui:GetMouseDelta())
+layoutof 0
+script p(ui:DequeuePopup(c[0]))
+qdraw 0 0 0 1 0.5 0
+script p(c[3]:GetProgress())
+frame
+script p(ui:GetNamedContextByIndex("",1)) p(ui:QueuePopup(c[0],2)) p(ui:GetMousePos()) p(ui:GetNamedContextCount("n0")) p(ui:GetMousePos())
+frame
+script p(ui:GetControl()) p(ui:PopAllInterrupts())
+update 0 1.5
+end
+control -1 2 126.5 10.0 <X ID="n0" Size="22,48" WrapGrowth="Down" Offset="1,121" BranchAlpha=".75" StackGrowth="Left" />
+look 0 11 -1 0.125 0.1875 0.9375 0.625
+control 0 0 112.5 40.5 <X ID="n1" Size="70,Full" HideBox="1" />
+look 1 8 10 0.125 0.6875 0.875 0.75
+control 1 2 181.25 30.25 <X ID="n2" WrapGrowth="Up" Offset="148,79" BranchAlpha="1" StackGrowth="Top" Size="Full,Full" Anchor="C,B" />
+look 2 1 8 0.125 0.75 0.5 0.125
+layoutof 0
+script p()
+script c[0]:SetOffset({x=-3.25,y=329.75})
+update 0 0.0
+script p(ui:PopModal(c[0])) p(ui:GetScreenSizeVal()) p(ui:PopModal(c[0])) p(ui:GetAlt()) p(ui:GetVisibleNamedContext("zz"))
+frame
+script p(ui:GetAlt()) p(ui:GetScreenSizeVal()) p(ui:QueuePopup(c[0],-1))
+update 0 1.5
+end
+control -1 0 32.75 39.75 <X ID="n0" Offset="-38,-47" Size="0,37" BranchAlpha="1" />
+look 0 3 -1 0.75 0.3125 0.125 0.3125
+flags 0 c000
+control 0 12 43.25 39.5 <X ID="n1" BranchAlpha=".75" Size="0,178" ShadowColor="0,239,171,0" Direction="Down" TextureOffset="75,-14" />
+look 1 10 3 0.6875 1.0 0.5625 0.8125
+flags 1 1c00
+control 0 3 197.5 13.25 <X ID="n2" CTexStart="89,177" UCSize="118,30" HKerning="-6,6" LRSize="120,41" ULSize="116,14" LTexStart="278,168" ULTexStart="3,85" NoStateChange="1" Size="Full,Full" AutoSize="0" LCSize="37,30" RTexStart="30,158" UCTexStart="161,95" Offset="18,122" />
+flags 2 8000
+control 0 7 159.5 40.25 <X ID="n3" Offset="-7,157" Size="0,5" Start="10,77.25" Speed="1" />
+control -1 10 70.0 28.0 <X ID="n4" Offset="184,10" TextAnchor="C,T" Size="Full,0" CheckOffset="20,99" Hidden="0" IsChecked="0" Anchor="R,T" ButtonSize="7,136" CheckTextureOffset="170,131" />
+look 4 7 5 0.75 0.3125 0.0625 0.875
+flags 4 c000
+control 1 2 126.75 54.75 <X ID="n5" Size="full,full" WrapWidth="0" StackGrowth="Up" BranchAlpha=".75" />
+flags 5 800
+layoutof 0
+layoutof 4
+script p(ui:IsModal(c[0])) p(ui:DequeuePopup(c[4])) p(ui:DequeuePopup(c[0])) p(ui:IsModal(c[4]))
+draw 4 0 0 1 0.875 0
+script c[2]:SetModal(true)
+draw 4 0 0 1 0.875 0
+script p(ui:PopModal(c[4]))
+layoutof 0
+script p(ui:IsTopModal(c[4])) p(ui:QueuePopup(c[4],9999)) p(ui:PushModal(c[4],false))
+layoutof 4
+script p(ui:GetShift()) p(ui:DequeuePopup(c[4]))
+update 0 1.625
+script p(ui:GetScreenSizeVal()) p(ui:PushModal(c[4],true)) p(ui:PushModal(c[4],true)) p(ui:QueuePopup(c[4],9999)) p(ui:PushModal(c[0]))
+script p(c[5]:GetSize()) c[0]:SetHide(true) p(c[3]:GetSizeX()) c[5]:SetOffsetX(216) p(c[3]:IsReversing())
+draw 0 0 0 1 0.875 0
+script p(c[0]:GetNumChildren()) c[5]:SetWrapWidth(113) c[0]:SetColor({x=0.8125,y=0.125,z=0.25,w=0.1875}) p(c[3]:IsReversing()) c[0]:SetColorVal(1.75,1.25,0.25,1)
+update 0 1.0
+script p(c[5]:SetOffsetVal(c[5],7.5)) c[0]:SetColorVal(1,0,1.625,-0.25) c[3]:SetPauseTime(-0.125) p(c[0]:CalculateVisibilityBox())
+qdraw 4 0 0 1 0.0 0
+end
+control -1 17 167.25 3.0 <X ID="n0" FullClip="1" Vertical="0" Disabled="1" Offset="102,132" BranchAlpha="1"><DownButton Anchor="L,T" TextureOffset="150,185" Size="Full,0" Offset="120,-7" NoStateChange="1" /><ScrollBar CTexStart="66,116" LSize="97,21" Color="0,171,255,0" VKerning="0,2" RSize="69,44" StateOffsetIncrement="196,103" Offset="-30,-50" LCTexStart="10,15" LLTexStart="203,19" URTexStart="198,51" Length="300" UCSize="120,1" WheelSteps="1" Size="30,108" LRSize="52,28" LCSize="10,14" Value="1" Vertical="0" Gutter="-7" CSize="66,0" Anchor="R,B" LRTexStart="38,143"><Shuttle LRTexStart="60,160" LLSize="87,53" AutoSize="0" UCSize="96,6" VKerning="11,7" LSize="94,25" Size="70,Full" StateOffsetIncrement="-44,125" URSize="20,37" Anchor="R,C" Offset="125,37" ULSize="75,47" RTexStart="156,117" UCTexStart="222,200" HKerning="0,13" LCSize="15,46" /></ScrollBar></X>
+control 0 3 38.75 57.25 <X ID="n1" NoStateChange="1" RSize="105,10" UCTexStart="239,176" LTexStart="72,66" Size="260,41" Hidden="1" ULTexStart="257,19" RTexStart="16,12" LCSize="96,22" Offset="30,81" UCSize="23,43" CSize="36,12" LLTexStart="45,153" />
+look 1 3 2 0.0625 0.5 0.625 0.4375
+flags 1 4000
+control -1 5 138.5 13.5 <X ID="n2" Offset="74,-12" Color="255,0,77" Size="0,338" BranchAlpha="1" />
+look 2 6 9 1.0 0.5 0.5 0.375
+flags 2 4000
+control 2 12 36.0 36.5 <X ID="n3" Size="122,270" Anchor="L,T" BranchAlpha=".75" TextureOffset="169,84" Direction="Down" HasShadow="0" />
+look 3 3 9 0.6875 0.5625 0.9375 1.0
+layoutof 0
+layoutof 2
+script c[1]:SetOffsetVal(-2,86.5)
+update 2 1.125
+script p(ui:GetNamedContextCount("")) p(ui:IsModal(c[0])) p(ui:SetHideWorldAnchors(false))
+layoutof 0
+script c[3]:SetSizeX(210.5) c[3]:SetShadowPercent(1) c[3]:SetPercents(0.1875,0.0625) c[3]:SetShadowPercent(0) p(c[3]:GetSize())
+layoutof 2
+script c[1]:SetOffsetVal(print,69.25) p(c[3]:GetOffsetVal()) c[3]:SetTexture("t1")
+layoutof 2
+script p(c[2]:GetVoid1())
+update 0 0.5
+end
+control -1 17 174.5 34.75 <X ID="n0" AutoScrollBar="0" BranchAlpha="0" Vertical="1" HideScrollBar="0" Offset="8,126"><UpButton TextureOffset="-45,-34" Color="255,23,0,0" NoStateChange="1" Size="289,15" Anchor="R,C" Offset="59,78" /><DownButton Offset="-47,166" StateOffsetIncrement="-32,112" AnchorSide="O,I" TextureOffset="147,17" /><ScrollBar StateOffsetIncrement="30,-40" LTexStart="219,184" Vertical="1" ULSize="31,35" Offset="169,85" ULTexStart="144,85" LCTexStart="253,48" Color="203,255,255,255" Length="233" Size="70,Full" VKerning="11,10" Disabled="1" URTexStart="250,37" AutoSize="0" HKerning="-2,8" UCSize="43,41" CTexStart="242,184"><Shuttle RSize="77,55" ULTexStart="124,98" NoClip="1" NoStateChange="0" UCSize="108,48" LCSize="30,15" RTexStart="290,35" ULSize="64,46" CSize="31,0" Offset="86,-3" LSize="40,60" BranchAlpha="0" UCTexStart="126,68" /></ScrollBar></X>
+look 0 9 -1 0.5 0.375 0.25 0.125
+control 0 18 140.25 16.75 <X ID="n1" AutoSizePopUp="0" AnchorSide="I,I" BranchAlpha=".5" Size="0,53"><ButtonData><Button Offset="-59,101" StateOffsetIncrement="187,162" Disabled="1" TextureOffset="160,193" Size="87,375" NoStateChange="1" /></ButtonData><ScrollPanelData FullClip="0" BranchAlpha="1" Size="100,7" Offset="128,-20" AnchorSide="O,I" AutoScrollBar="0"><UpButton Size="Full,0" TextureOffset="23,70" Offset="138,12" NoStateChange="1"/><DownButton AnchorSide="I,O" Offset="60,14" StateOffsetIncrement="-53,58" Color="255,255,0,0" Size="0,239"/><ScrollBar Offset="1,-13" RSize="84,23" LSize="75,52" Length="300" AnchorSide="I,O" UCTexStart="45,98" Gutter="-9" LLSize="29,50" LTexStart="258,42" TextureOffset="153,63" StateOffsetIncrement="139,154" NoStateChange="0" WheelSteps="1" Size="0,38" Anchor="C,C" ULSize="39,55"><Shuttle LCSize="63,35" RSize="71,26" NoStateChange="0" Offset="-27,67" RTexStart="32,10" UCSize="9,45" StateOffsetIncrement="187,11" URTexStart="217,88" TextureOffset="81,-45" ULSize="57,31" LLSize="65,19" LCTexStart="140,194" LTexStart="264,98" CTexStart="226,179" LLTexStart="96,25" BranchAlpha="1" LRTexStart="93,93" URSize="97,25" Size="Full,50"/></ScrollBar></ScrollPanelData><StackData Anchor="C,C" Hidden="1" Offset="165,3" Padding="113,125" Size="0,29" /></X>
+look 1 1 2 0.375 0.9375 0.0 0.5
+flags 1 1c00
+layoutof 0
+script c[1]:RegisterSelectionCallback(function(...) p("called1",...)  end) c[1]:GetButton():RegisterCallback(0,function(...) p("called1",...)  end)
+script c[0]:SetScrollValue(0)
+choose 1 6 4
+script p(ui:PushModal(c[0])) p(ui:GetNamedContextCount(5))
+layoutof 0
+script p(c[1]:GetButton()) p(c[1]:GetScrollPanel())
+choose 1 4 8
+script p(ui:PopAllInterrupts()) p(ui:GetControl()) p(ui:GetMousePos())
+clipped 0 0 0 1 0.125 0 10.75 -28.0 840.25 204.0
+script p(ui:DequeuePopup(c[0])) p(ui:GetControl()) p(ui:GetAlt())
+update 0 1.5
+script p(ui:PopModal(c[0])) p(ui:GetShift()) p(ui:IsTopModal(c[0]))
+update 0 1.875
+script p(ui:PopModal(c[0])) p(ui:QueuePopup(c[0],2.5)) p(ui:GetMousePos(3)) p(ui:PopAllInterrupts()) p(ui:DequeuePopup(c[0],3))
+layoutof 0
+script p(ui:QueuePopup(c[0],5)) p(ui:PopAllInterrupts()) p(ui:GetScreenSizeVal()) p(ui:GetMousePos()) p(ui:GetNamedContextCount("zz"))
+update 0 2.0
+script p(c[0]:HideScrollBar()) p(c[1]:IsDisabled())
+layoutof 0
+script p(ui:GetNamedContextCount("n0")) p(ui:GetScreenSizeVal(3))
+choose 1 6 5
+end
+control -1 3 50.75 37.75 <X ID="n0" UCSize="67,50" ULSize="104,26" LSize="30,3" LLTexStart="141,74" NoClip="1" NoStateChange="0" CSize="44,28" StateOffsetIncrement="15,15" VKerning="-6,5" URTexStart="297,97" AutoSize="0" LCTexStart="263,7" CTexStart="275,23" Offset="21,117" Disabled="1" LRTexStart="212,16" URSize="68,9" LRSize="26,25" RSize="17,56" />
+look 0 5 1 0.75 0.1875 0.3125 0.125
+flags 0 1c00
+control -1 20 92.0 30.0 <X ID="n1" End="-40,-124" Offset="-9,94" Color="230,0,36" Start="200,0" Width="0" />
+look 1 6 2 0.3125 0.9375 0.375 0.125
+flags 1 1c00
+control 1 16 105.5 35.0 <X ID="n2" CSize="24,42" ULSize="18,40" CTexStart="91,83" RSize="68,43" Size="95,396" RTexStart="246,111" LTexStart="58,178" LSize="42,22" WheelSteps="1" URTexStart="252,144" Value="2" AutoSize="0" VKerning="13,2" Offset="-6,106" HKerning="-1,12" UCSize="95,41" LLSize="22,26" UCTexStart="178,90" LLTexStart="185,171" LCSize="107,42" URSize="111,34" Vertical="0" BranchAlpha="1"><Shuttle LRTexStart="231,73" UCTexStart="255,186" LCSize="71,14" StateOffsetIncrement="38,36" AutoSize="0" HKerning="20,-9" RSize="8,34" BranchAlpha="1" Offset="89,11" RTexStart="269,181" TextureOffset="76,60" VKerning="12,12" /></X>
+look 2 6 4 0.75 0.8125 0.5625 0.0625
+layoutof 0
+layoutof 1
+script c[2]:SetAndCall(0.75) c[2]:SetVoid2(44) p(c[0]:HasMouseOver())
+update 1 0.25
+script p(c[1]:ReprocessAnchoring()) c[1]:SetColorVal(1,false,.5,0) p(c[2]:ClearCallback(4)) p(c[2]:GetVoid2()) p(c[2]:GetSizeVal())
+qdraw 0 0 0 1 0.5 0
+script p(ui:PushModal(c[1])) p(ui:GetMouseDelta()) p(ui:PopModal(c[0])) p(ui:PopModal(c[1]))
+layoutof 0
+script c[1]:SetWidth(-31.75,1)
+script p(ui:GetNamedContextByIndex("n0",5))
+layoutof 0
+script c[1]:SetWidth(101)
+update 1 1.25
+script p(ui:IsModal(c[1]))
+update 1 1.625
+script c[1]:SetHide(false) p(c[2]:GetVoid2()) c[0]:SetAnchor("C,C") p(c[0]:GetOffsetX()) p(c[0]:DoAutoSize())
+script p(ui:QueuePopup(c[1],9999)) p(ui:GetMousePos()) p(ui:GetAlt())
+end
+control -1 3 160.5 5.75 <X ID="n0" RTexStart="82,114" LRSize="61,8" Size="full,full" LLSize="105,39" CSize="4,12" NoStateChange="0" CTexStart="159,58" TextureOffset="74,-8" BranchAlpha="1" LCSize="33,30" URSize="53,17" NoClip="1" Offset="-40,-8" StateOffsetIncrement="153,59" />
+control 0 1 118.5 42.5 <X ID="n1" BranchAlpha=".5" Offset="167,186" Sampler="Linear" Size="286,121" />
+look 1 4 6 0.625 1.0 1.0 0.3125
+control 0 9 69.75 23.5 <X ID="n2" Offset="143,13" Size="66,69" Anchor="R,B" Disabled="1" Void1="0" />
+look 2 2 2 0.5625 0.5 0.75 0.5625
+control 2 3 39.25 43.5 <X ID="n3" URSize="42,41" RSize="116,2" LCSize="70,30" CTexStart="203,101" ULSize="116,23" LSize="19,44" CSize="16,0" LLSize="17,54" LCTexStart="256,145" UCTexStart="203,187" URTexStart="99,43" VKerning="11,13" BranchAlpha=".75" UCSize="112,14" StateOffsetIncrement="7,49" Anchor="R,C" AutoSize="1" ULTexStart="117,35" TextureOffset="-57,-24" LTexStart="201,109" Size="283,254" />
+layoutof 0
+script p(c[2]:RegisterCallback(2,function(...) p("called25",...)  end)) c[3]:SortChildren(function(a,b) return a:GetOffsetY()>b:GetOffsetY() end) c[1]:SetTexture("t3") p(c[2]:GetSizeVal())
+update 0 0.75
+script p(ui:DequeuePopup(c[0])) p(ui:GetMouseDelta()) p(ui:DequeuePopup(c[0])) p(ui:PopAllInterrupts()) p(ui:PushModal(c[0],true))
+update 0 0.75
+script p(c[3]:SetTextureOffset({x=282.25,y=74.25})) c[3]:SetSizeVal(317.25,65.5) c[0]:SetTextureOffsetVal(254,-59.25) c[3]:SetTextureOffset({x=387,y=372.75})
+frame
+script p(ui:DequeuePopup(c[0])) p(ui:GetAlt()) p(ui:GetMousePos()) p(ui:QueuePopup(c[0],300))
+update 0 1.875
+script p(ui:GetNamedContextCount("zz")) p(ui:QueuePopup(c[0],2.5)) p(ui:PushModal(c[0]))
+layoutof 0
+script p(c[3]:IsToolTipEnabled())
+script p(ui:QueuePopup(c[0],2.5)) p(ui:GetVisibleNamedContext(5)) p(ui:GetScreenSizeVal())
+update 0 1.75
+end
+control -1 3 196.5 47.25 <X ID="n0" LLSize="102,30" Size="86,80" StateOffsetIncrement="116,197" URSize="1,34" UCTexStart="293,46" LRTexStart="182,121" VKerning="-3,-3" TextureOffset="33,32" Anchor="R,C" LSize="31,32" RSize="50,52" ULTexStart="178,12" LLTexStart="179,156" NoStateChange="1" LCTexStart="50,5" LTexStart="29,109" RTexStart="240,51" UCSize="13,1" HKerning="12,7" URTexStart="208,80" LRSize="120,18" />
+look 0 11 -1 0.0 0.375 0.6875 0.5
+control 0 5 38.25 23.0 <X ID="n1" AnchorSide="I,I" NoStateChange="1" Size="26,340" Offset="132,77" Color="0,0,17" Disabled="1" />
+look 1 11 5 0.5 0.3125 1.0 0.4375
+layoutof 0
+script p(ui:GetControl()) p(ui:DequeuePopup(c[0])) p(ui:IsTopModal(c[0]))
+layoutof 0
+script c[1]:SetOffsetX(148) p(c[0]:GetConsumeMouseButton()) c[1]:SetTexture("none.dds") p(c[1]:ClearCallback(2,1))
+update 0 1.25
+script p(ui:GetVisibleNamedContext(5)) p(ui:SetHideWorldAnchors(true))
+update 0 0.625
+script p(c[0]:DoAutoSize()) p(c[1]:IsModal())
+click 1 0 2
+script c[0]:SetSizeVal(-58.75,395.25) c[0]:SetSizeVal(303,3)
+update 0 0.25
+script p(ui:DequeuePopup(c[0])) p(ui:QueuePopup(c[0],2.5)) p(ui:GetControl()) p(ui:GetControl()) p(ui:GetShift())
+update 0 0.75
+script p(c[1]:GetOffsetVal()) c[0]:SetTextureOffset({x=162.25,y=62.75}) c[1]:SetVoid2(-3)
+update 0 0.0
+script p(ui:GetNamedContextByIndex("n0",1))
+frame
+script p(c[1]:SetSize({x=150.25,y=-18})) p(c[1]:GetConsumeMouseButton()) c[0]:SetOffsetY(268.75) c[1]:SetOffsetY(295.5) p(c[1]:GetSizeVal())
+clipped 0 0 0 1 0.75 0 -3.5 -7.5 898.0 690.5
+script p(ui:GetMouseDelta(3)) p(ui:GetShift()) p(ui:GetScreenSizeVal())
+layoutof 0
+end
+control -1 3 16.0 16.75 <X ID="n0" Anchor="R,C" UCSize="119,59" AutoSize="1" LTexStart="201,137" UCTexStart="249,196" BranchAlpha=".5" CSize="53,7" HKerning="4,-5" RTexStart="209,43" LRSize="52,21" URSize="23,9" LLSize="86,46" Size="Full,50" StateOffsetIncrement="62,76" CTexStart="92,83" LCSize="114,45" ULSize="37,21" Offset="12,41" />
+flags 0 4000
+control 0 10 179.75 5.75 <X ID="n1" Size="30,148" CheckOffset="-45,78" IsChecked="1" TextAnchor="R,C" CheckSize="46,260" TextOffset="93,38" ButtonSize="0,18" />
+look 1 0 10 0.5 0.8125 0.125 0.6875
+control 1 13 176.5 10.75 <X ID="n2" BranchAlpha=".5" Color="255,0,39" Size="0,55" />
+look 2 0 8 0.0625 0.3125 0.875 0.8125
+flags 2 dc00
+control 0 18 183.75 45.0 <X ID="n3" Offset="141,86" BranchAlpha=".75" SpaceForScroll="1" Disabled="0" Size="0,274"><ButtonData><BoxButton Size="70,Full" Color="0,106,0,255" HideBox="0" /></ButtonData><GridData ULSize="50,39" AutoSize="0" CSize="49,29" RTexStart="242,185" Size="0,0" NoClip="0" ULTexStart="39,177" Anchor="L,C" NoStateChange="1" VKerning="7,16" LLTexStart="13,200" Offset="169,47" LTexStart="55,152" UCSize="92,46" LRTexStart="217,67" LRSize="33,48" HKerning="14,2" TextureOffset="54,62" UCTexStart="161,181" LLSize="3,26" LCSize="45,9" CTexStart="104,41" /><ScrollPanelData Offset="87,180" Vertical="0" BranchAlpha=".75" AutoScrollBar="1" Size="Full,50"><UpButton NoStateChange="0" Size="99,30" Disabled="1" TextureOffset="-35,79" Color="255,236,255,255" BranchAlpha=".5" Offset="17,191"/><DownButton Size="128,25" StateOffsetIncrement="17,-19" Offset="110,45" Color="0,255,255,0"/><ScrollBar LTexStart="85,108" LCSize="99,45" WheelSteps="1" LCTexStart="36,7" Offset="-39,78" Color="42,255,90,0" NoStateChange="0" ULSize="4,19" RTexStart="107,67" Anchor="L,C" Value=".37" LLSize="120,29" LRSize="57,56" StateOffsetIncrement="172,-38" LRTexStart="242,62" CTexStart="164,27" ULTexStart="169,83" Vertical="1" UCSize="24,58"><Shuttle RTexStart="29,35" LLTexStart="124,104" UCSize="58,54" LSize="46,58" LCSize="27,32" CTexStart="116,137" RSize="51,24" Size="Full,Full" LRTexStart="64,45" URTexStart="36,152" Anchor="C,C" ULTexStart="50,173" LCTexStart="5,63" NoStateChange="1" AutoSize="0" Offset="40,65" ULSize="97,7" VKerning="-4,20" URSize="19,59"/></ScrollBar></ScrollPanelData><StackData Hidden="0" StackGrowth="Left" Size="0,13" WrapGrowth="Right" WrapWidth="300" Offset="99,55" /></X>
+look 3 6 10 0.3125 0.375 0.125 0.4375
+control 0 1 90.75 28.25 <X ID="n4" StretchMode="Fill" Size="40,39" Anchor="R,B" Color="157,255,179" BranchAlpha="1" />
+look 4 7 3 0.875 0.3125 0.5 0.75
+flags 4 400
+layoutof 0
+script c[1]:RegisterCallback(0,function(...) p("called1",...)  end) c[1]:RegisterCheckHandler(function(...) p("called1",...)  end) c[2]:RegisterCallback(6,function(...) p("called2",...)  end) c[3]:RegisterSelectionCallback(function(...) p("called3",...)  end) c[3]:GetButton():RegisterCallback(0,function(...) p("called3",...)  end)
+script p(ui:QueuePopup(c[0],300)) p(ui:DequeuePopup(c[0]))
+update 0 1.5
+script p(ui:GetScreenSizeVal()) p(ui:PopModal(c[0])) p(ui:QueuePopup(c[0],1)) p(ui:PopModal(c[0])) p(ui:GetScreenSizeVal())
+frame
+script p(ui:QueuePopup(c[0],10000))
+draw 0 0 0 1 0.5 0
+script p(c[2]:IsTrackingRightMouseButton()) p(c[1]:GetVoid1()) p(c[1]:GetButton()) p(c[0]:SortChildren(function(a,b) return a:GetOffsetY()>b:GetOffsetY() end))
+update 0 1.375
+script p(ui:DequeuePopup(c[0])) p(ui:GetNamedContextCount(5))
+layoutof 0
+end
+control -1 3 132.25 35.0 <X ID="n0" NoStateChange="1" HKerning="5,-4" LCSize="47,28" URSize="44,8" LLTexStart="181,100" StateOffsetIncrement="-36,7" LSize="37,17" ULTexStart="8,23" LTexStart="167,200" Offset="25,1" TextureOffset="144,193" Size="279,67" AutoSize="0" LLSize="109,33" CSize="120,51" />
+flags 0 800
+control 0 10 50.25 0.5 <X ID="n1" ButtonSize="0,20" CheckSize="0,204" Offset="-10,177" Size="28,44" IsChecked="0" Anchor="L,C" CheckOffset="125,-46" CheckTextureOffset="114,153" TextOffset="67,94" />
+look 1 1 11 1.0 0.6875 0.625 0.0
+control 1 17 93.0 36.25 <X ID="n2" Size="23,25" BranchAlpha=".5" Vertical="0"><UpButton Offset="108,154" NoClip="0" Color="255,255,225,118" TextureOffset="51,126" StateOffsetIncrement="34,148" Size="356,59" NoStateChange="0" /></X>
+look 2 1 -1 0.0625 0.875 0.9375 0.0625
+flags 2 c000
+control 0 20 90.5 44.5 <X ID="n3" Size="10,23" Color="41,0,0,255" Width="0" Disabled="1" End="10,259" Start="333.5,0" Offset="74,187" Anchor="L,C" />
+look 3 0 10 0.6875 0.1875 0.25 0.8125
+layoutof 0
+script c[1]:RegisterCallback(0,function(...) p("called1",...)  end) c[1]:RegisterCheckHandler(function(...) p("called1",...)  end)
+script p(ui:PushModal(c[0],false)) p(ui:PopModal(c[0])) p(ui:GetControl()) p(ui:DequeuePopup(c[0]))
+layoutof 0
+script p(c[3]:IsModal()) p(c[0]:GetSizeY()) c[0]:SetTextureOffset({x=278.75,y=-52.75}) p(c[2]:GetScrollValue())
+layoutof 0
+script p(ui:GetMouseDelta()) p(ui:GetNamedContextCount("n0")) p(ui:IsTopModal(c[0])) p(ui:GetScreenSizeVal()) p(ui:GetMouseDelta())
+update 0 2.0
+script p(c[2]:HideScrollBar(false)) p(c[2]:GetScrollValue()) p(c[2]:GetScrollValue()) c[3]:DestroyAllChildren()
+frame
+script p(ui:GetAlt()) p(ui:GetMouseDelta())
+draw 0 0 0 1 0.75 0
+script c[0]:SetTextureOffsetVal(309.25,29) p(c[2]:GetScrollValue()) p(c[2]:HideScrollBar(false))
+update 0 0.875
+end

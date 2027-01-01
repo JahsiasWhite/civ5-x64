@@ -2,7 +2,11 @@
 // with the original's answers.
 // Floats are printed as their bits.
 // usage: control_drawing <script> [expected output]
+#include "Database/Connection.h"
 #include "Engine/Interface.h"
+#include "Engine/LuaHost.h"
+#include "../overrides/exe/interface_events.h"
+#include "../overrides/exe/interface_lua.h"
 #include "XmlDoc_1000afe0.h"
 #include "XmlParser_1000b080.h"
 #include <algorithm>
@@ -81,7 +85,7 @@ static const Texture* ReadTexture()
 static int NumberOf(const Texture* texture)
 {
     for (size_t i = 0; i < s_textures.size(); ++i) {
-        if (&s_textures[i] == texture)
+        if (texture && s_textures[i].file == texture->file)
             return (int)i;
     }
     return -1;
@@ -342,6 +346,8 @@ static void PrintNames(const char* title, const std::vector<Control*>& list)
     for (const Control* control : list) {
         std::string found = control ? " unknown" : " none";
         for (size_t i = 0; control && i < s_controls.size(); ++i) {
+            if (!s_controls[i])
+                continue;
             const auto check = [&](const Control* other, const std::string& part) {
                 if (other == control)
                     found = " " + std::to_string(i) + part;
@@ -360,6 +366,150 @@ static void PrintNames(const char* title, const std::vector<Control*>& list)
         }
         Print("%s", found.c_str());
     }
+}
+
+// Lua's messages, without the stack
+static void PrintMessage(const char* title, std::string text)
+{
+    text.resize(std::min(text.size(), text.find("stack traceback")));
+    std::replace(text.begin(), text.end(), '\n', ' ');
+    s_out += title + text + "\n";
+}
+
+// p(...) in a script
+static int PrintValues(lua_State* L)
+{
+    const int count = lua_gettop(L);
+    for (int i = 1; i <= count; ++i) {
+        if (i > 1)
+            Print(" ");
+        switch (lua_type(L, i)) {
+        case LUA_TNIL: Print("nil"); break;
+        case LUA_TBOOLEAN: Print(lua_toboolean(L, i) ? "true" : "false"); break;
+        case LUA_TSTRING: Print("'%s'", lua_tostring(L, i)); break;
+        case LUA_TNUMBER: {
+            const float number = (float)lua_tonumber(L, i);
+            Print("n");
+            PrintFloats(&number, 1);
+            break;
+        }
+        case LUA_TTABLE: {
+            lua_getfield(L, i, "CData");
+            if (lua_islightuserdata(L, -1)) {
+                void* const object = lua_touserdata(L, -1);
+                lua_getmetatable(L, i);
+                lua_getfield(L, -1, "CTypeName");
+                const std::string type = lua_tostring(L, -1);
+                Print("%s", type.c_str());
+                if (type == "UIManager" || type == "ToolTipManager")
+                    Print(type == "UIManager" ? " manager" : " tips");
+                else
+                    PrintNames("", {static_cast<Control*>(object)});
+            } else {
+                Print("{");
+                for (const char* const name : {"x", "y", "z", "w"}) {
+                    lua_getfield(L, i, name);
+                    const float number = (float)lua_tonumber(L, -1);
+                    if (lua_isnumber(L, -1)) {
+                        Print(" %s", name);
+                        PrintFloats(&number, 1);
+                    }
+                }
+                Print("}");
+            }
+            lua_settop(L, count);
+            break;
+        }
+        default: Print("%s", luaL_typename(L, i)); break;
+        }
+    }
+    Print("\n");
+    return 0;
+}
+
+// A screen read from text, without a file, its script and its layout
+class TextScreen : public Context {
+public:
+    explicit TextScreen(lua_State* L) { m_thread = L; }
+    ~TextScreen() { m_thread = nullptr; }
+    void Layout() override { Control::Layout(); }
+    void Read(const std::string& text)
+    {
+        lua_newtable(m_thread);
+        lua_setglobal(m_thread, "Controls");
+        m_document.Parse(text);
+        ReadDocument();
+        flags |= FLAG_LOADED;
+    }
+};
+
+static std::vector<int> s_dropped; // the next script deletes them
+static void PrintInput(const Manager& manager);
+
+// A line of Lua, with the controls in c, the interface in ui and the tips in tt
+static void RunScript(Manager& manager)
+{
+    char text[8000] = "";
+    if (!std::fgets(text, sizeof(text), s_file))
+        std::printf("No script\n");
+    lua_State* const L = manager.scripts->GetState();
+    lua_pushcfunction(L, PrintValues);
+    lua_setglobal(L, "p");
+    lua_newtable(L);
+    for (size_t i = 0; i < s_controls.size(); ++i) {
+        PushControl(L, s_controls[i]);
+        lua_rawseti(L, -2, (int)i);
+    }
+    lua_setglobal(L, "c");
+    PushObject(L, TypeOf<Manager>::Get(), &manager);
+    lua_setglobal(L, "ui");
+    PushObject(L, TypeOf<ToolTips>::Get(), manager.tips.get());
+    lua_setglobal(L, "tt");
+    if (luaL_loadbuffer(L, text + 1, std::strlen(text + 1), "s") || lua_pcall(L, 0, 0, 0))
+        PrintMessage("error ", lua_tostring(L, -1));
+    lua_settop(L, 0);
+    for (const int i : s_dropped)
+        s_controls[i] = nullptr;
+    s_dropped.clear();
+    Print("script\n");
+    for (size_t i = 0; i < s_controls.size(); ++i) {
+        const Control* const control = s_controls[i];
+        if (!control)
+            continue;
+        Print("place %d", (int)i);
+        PrintFloats(&control->position, 2);
+        PrintFloats(&control->offset, 2);
+        PrintFloats(&control->size, 2);
+        PrintFloats(&control->bounds, 4);
+        PrintNames(" under", {control->parent});
+        Print("\n");
+    }
+    PrintInput(manager);
+}
+
+// Gives the scripts Events.
+static void StartEvents(lua_State* L)
+{
+    lua_newtable(L);
+    lua_pushthread(L);
+    lua_pushvalue(L, LUA_GLOBALSINDEX);
+    lua_settable(L, -3);
+    lua_setglobal(L, "Threads");
+    lua_pushcfunction(L, PrintValues);
+    lua_setglobal(L, "p");
+    GiveEvents_007582c0(L, L);
+}
+
+// A line of Lua without controls
+static void RunLine(lua_State* L)
+{
+    char text[8000] = "";
+    if (!std::fgets(text, sizeof(text), s_file))
+        std::printf("No script\n");
+    if (luaL_loadbuffer(L, text + 1, std::strlen(text + 1), "s") || lua_pcall(L, 0, 0, 0))
+        PrintMessage("error ", lua_tostring(L, -1));
+    lua_settop(L, 0);
+    Print("run\n");
 }
 
 static void PrintPart(const Control* part)
@@ -451,6 +601,8 @@ static void PrintInput(const Manager& manager)
 {
     for (size_t i = 0; i < s_controls.size(); ++i) {
         Control* const control = s_controls[i];
+        if (!control)
+            continue;
         Print("control %d %x", (int)i, control->flags);
         if (auto* const button = dynamic_cast<ButtonBase*>(control))
             Print(" state %d", button->state);
@@ -632,6 +784,9 @@ int main(int argc, char** argv)
         PrintFloats(&to, 2);
         Print("\n");
     };
+    Database::Connection database;
+    Engine::LuaHost scripts(database, [](const char* text) { PrintMessage("log ", text); });
+    manager.scripts = &scripts;
     DrawBatch batch;
     DrawQueue queue;
     batch.owner = 77;
@@ -669,7 +824,23 @@ int main(int argc, char** argv)
             texture.tiles = ReadInt();
             texture.index = ReadInt();
             texture.tileSize = ReadFloat();
+            texture.file = "t" + std::to_string(s_textures.size());
             s_textures.push_back(texture);
+            manager.AddTexture(texture);
+        } else if (what == "context") {
+            const int parent = ReadInt();
+            char text[8000] = "";
+            if (!std::fgets(text, sizeof(text), s_file))
+                std::printf("No screen\n");
+            TextScreen* const screen = new TextScreen(scripts.GetState());
+            screen->Read(text + 1);
+            controls.push_back(screen);
+            if (parent >= 0)
+                controls[parent]->AddChild(screen);
+        } else if (what == "missing") { // what stands for textures that can't be read
+            Texture texture = s_textures.at(ReadInt());
+            texture.file = "Assets/UI/MissingTexture.dds";
+            manager.AddTexture(texture);
         } else if (what == "view") {
             for (int i = 0; i < 16; ++i)
                 batch.viewProjection[i / 4][i % 4] = ReadFloat();
@@ -751,12 +922,28 @@ int main(int argc, char** argv)
             manager.tips->SetTarget(nullptr);
             manager.Update(0);
             PrintInput(manager);
+        } else if (what == "script") {
+            RunScript(manager);
+        } else if (what == "libs") {
+            StartEvents(scripts.GetState());
+        } else if (what == "run") {
+            RunLine(scripts.GetState());
+        } else if (what == "sendall") {
+            DispatchEvents_004958b0();
+            Print("sent\n");
+        } else if (what == "drop") {
+            s_dropped.push_back(ReadInt());
         } else if (RunTips(manager, what)) {
         } else if (what == "end") {
             manager.tips->Reset();
             s_tipText.SetText("");
-            if (s_screens.empty())
-                delete controls[0];
+            std::vector<Control*> roots;
+            for (Control* const control : controls) {
+                if (control && !control->parent && s_screens.empty())
+                    roots.push_back(control);
+            }
+            for (Control* const root : roots)
+                delete root;
             for (Context* const screen : s_screens)
                 delete screen;
             s_screens.clear();

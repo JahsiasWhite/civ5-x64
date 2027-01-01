@@ -272,6 +272,10 @@ add_test(NAME window_messages COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/window_messages.txt" "${PROJECT_SOURCE_DIR}/tests/window_messages_expected.txt")
 add_test(NAME interface_frame COMMAND control_drawing
   "${PROJECT_SOURCE_DIR}/tests/interface_frame.txt" "${PROJECT_SOURCE_DIR}/tests/interface_frame_expected.txt")
+foreach(part controls screens tips events)
+  add_test(NAME script_${part} COMMAND control_drawing
+    "${PROJECT_SOURCE_DIR}/tests/script_${part}.txt" "${PROJECT_SOURCE_DIR}/tests/script_${part}_expected.txt")
+endforeach()
 else()
   message(STATUS "Civ V not found: skipping the engine and the tests that need the game. Set CIV5_GAME_DIR to build them.")
 endif()

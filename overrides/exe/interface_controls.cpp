@@ -204,6 +204,7 @@ void Control::Load(const Node& node, Context* owner)
         SetTip(Localization::Lookup(text.c_str()).toUTF8());
     if (node.GetAttribute(&text, "ToolTipType")) {
         tipType = text;
+        hasTipType = true;
         flags |= FLAG_HAS_TIP;
     }
 
@@ -648,8 +649,7 @@ bool Image::SetTexture(const char* file)
     const Texture* const texture = Manager::Get().LoadTexture(file);
     if (!texture)
         return false;
-    picture.texture = texture;
-    picture.Update();
+    picture.SetTexture(texture);
     return true;
 }
 
@@ -658,7 +658,7 @@ bool Image::SetTextureAndResize(const char* file)
 {
     if (!SetTexture(file))
         return false;
-    Control::SetSize(Vec2((float)picture.texture->width, (float)picture.texture->height));
+    SetSize(Vec2((float)picture.texture->width, (float)picture.texture->height));
     picture.textureSize = size;
     picture.Update();
     return true;
@@ -1161,8 +1161,7 @@ bool Button::SetTexture(const char* file)
     if (!texture)
         return false;
     flags &= ~BUTTON_NO_TEXTURE;
-    picture.texture = texture;
-    picture.Update();
+    picture.SetTexture(texture);
     SetState(state);
     return true;
 }

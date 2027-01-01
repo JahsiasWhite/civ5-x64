@@ -89,10 +89,10 @@ static const OptionInfo s_graphics[] = {
     {"Get", "WindowResolutionX", KIND_INT, "UserSettings", "WindowResX", 0, 0},
     {"Get", "WindowResolutionY", KIND_INT, "UserSettings", "WindowResY", 0, 0},
 };
-enum { GRAPHICS_COUNT = sizeof(s_graphics) / sizeof(s_graphics[0]), FIRST_RESOLUTION = GRAPHICS_COUNT - 5, AA = FIRST_RESOLUTION, FULLSCREEN, RESOLUTION, WINDOW_X, WINDOW_Y };
+enum { GRAPHICS_COUNT = sizeof(s_graphics) / sizeof(s_graphics[0]), FIRST_RESOLUTION = GRAPHICS_COUNT - 5, AA = FIRST_RESOLUTION, FULLSCREEN, RESOLUTION, WINDOW_X, WINDOW_Y, GPU_DECODE = 1, MINIMIZE_GRAY_TILES = 12, FADE_SHADOWS = 13 };
 
 struct Value {
-    float number = 0; // enough for every option
+    double number = 0; // enough for every option
     std::string text;
     bool operator!=(const Value& other) const { return number != other.number || text != other.text; }
 };
@@ -101,7 +101,9 @@ struct Option {
     Value now, cached;
 };
 static Option s_options[OPTION_COUNT], s_graphicsOptions[GRAPHICS_COUNT];
-static std::string s_password; // it isn't read from the file
+static std::string s_password, s_cachedPassword; // not read from the file
+
+static double s_graphicsInUse[GRAPHICS_COUNT]; // most only change when the game starts
 
 static Option& Find(const char* name)
 {
@@ -147,7 +149,9 @@ static void Read(Option& option, const OptionInfo& info, UserConfig& config)
     if (info.kind == KIND_TEXT) {
         config.GetString(info.section, info.key, &option.now.text, "", "");
     } else if (info.kind == KIND_FLOAT) {
-        config.GetFloat(info.section, info.key, &option.now.number, "", (float)info.fallback);
+        float value;
+        config.GetFloat(info.section, info.key, &value, "", (float)info.fallback);
+        option.now.number = value;
     } else if (info.kind == KIND_BOOL) {
         bool on;
         config.GetBool(info.section, info.key, &on, "", info.fallback != 0);
@@ -155,7 +159,7 @@ static void Read(Option& option, const OptionInfo& info, UserConfig& config)
     } else {
         int value;
         config.GetInt(info.section, info.key, &value, "", info.fallback);
-        option.now.number = (float)value;
+        option.now.number = value;
     }
     option.cached = option.now;
 }
@@ -170,8 +174,10 @@ void ReadOptions(UserConfig& user, UserConfig& graphics)
     for (const int i : {WINDOW_X, WINDOW_Y}) {
         Option& size = s_graphicsOptions[i];
         if (size.now.number == 0)
-            size.now.number = size.cached.number = (float)(i == WINDOW_X ? screen.desktopWidth : screen.desktopHeight);
+            size.now.number = size.cached.number = (i == WINDOW_X ? screen.desktopWidth : screen.desktopHeight);
     }
+    for (int i = 0; i < GRAPHICS_COUNT; ++i)
+        s_graphicsInUse[i] = s_graphicsOptions[i].now.number;
     user.GetString("UserSettings", "AudioLanguage", &Engine::GetScreenState().spokenLanguage, "", "en_US");
     PickSmallInterface();
     ApplyOptions();
@@ -189,14 +195,18 @@ static int Get(lua_State* L)
     }
     return 1;
 }
+static unsigned int ToUnsigned(double number)
+{
+    return number > -9.2e18 && number < 9.2e18 ? (unsigned int)(long long)number : 0;
+}
 static int Set(lua_State* L)
 {
     Option& option = *static_cast<Option*>(lua_touserdata(L, lua_upvalueindex(1)));
     switch (option.info->kind) {
     case KIND_BOOL: option.cached.number = lua_toboolean(L, 1) != 0; break;
-    case KIND_INT: option.cached.number = (float)lua_tointeger(L, 1); break;
+    case KIND_INT: option.cached.number = lua_tointeger(L, 1); break;
     case KIND_TEXT: option.cached.text = lua_tostring(L, 1) ? lua_tostring(L, 1) : ""; break;
-    case KIND_NUMBER: option.cached.number = (float)(int)lua_tonumber(L, 1); break;
+    case KIND_NUMBER: option.cached.number = ToUnsigned(lua_tonumber(L, 1)); break;
     default: option.cached.number = (float)lua_tonumber(L, 1); break;
     }
     return 0;
@@ -204,12 +214,12 @@ static int Set(lua_State* L)
 
 static int GetPassword(lua_State* L)
 {
-    lua_pushstring(L, s_password.empty() ? "" : "*****");
+    lua_pushstring(L, s_cachedPassword.empty() ? "" : "*****");
     return 1;
 }
 static int SetPassword(lua_State* L)
 {
-    s_password = lua_tostring(L, 1) ? lua_tostring(L, 1) : "";
+    s_cachedPassword = lua_tostring(L, 1) ? lua_tostring(L, 1) : "";
     return 0;
 }
 
@@ -217,6 +227,7 @@ static int CommitGameOptions(lua_State*)
 {
     for (Option& option : s_options)
         option.now = option.cached;
+    s_password = s_cachedPassword;
     PickSmallInterface();
     ApplyOptions();
     return 0;
@@ -225,6 +236,7 @@ static int SyncGameOptionsCache(lua_State*)
 {
     for (Option& option : s_options)
         option.cached = option.now;
+    s_cachedPassword = s_password;
     return 0;
 }
 
@@ -241,13 +253,27 @@ static int HasChanged(lua_State* L, int first, int end)
     lua_pushboolean(L, changed);
     return 1;
 }
-static int CommitGraphicsOptions(lua_State*) { Copy(0, FIRST_RESOLUTION, true); return 0; }
+static int CommitGraphicsOptions(lua_State*)
+{
+    Copy(0, FIRST_RESOLUTION, true);
+    for (const int i : {GPU_DECODE, MINIMIZE_GRAY_TILES, FADE_SHADOWS})
+        s_graphicsInUse[i] = s_graphicsOptions[i].now.number;
+    return 0;
+}
 static int SyncGraphicsOptionsCache(lua_State*) { Copy(0, FIRST_RESOLUTION, false); return 0; }
-static int HasUserChangedGraphicsOptions(lua_State* L) { return HasChanged(L, 0, FIRST_RESOLUTION); }
+static int HasUserChangedGraphicsOptions(lua_State* L)
+{
+    bool changed = false;
+    for (int i = 0; i < FIRST_RESOLUTION; ++i)
+        changed |= s_graphicsOptions[i].cached.number != s_graphicsInUse[i];
+    lua_pushboolean(L, changed);
+    return 1;
+}
 // The window doesn't change yet.
 static int CommitResolutionOptions(lua_State*)
 {
     Copy(FIRST_RESOLUTION, GRAPHICS_COUNT, true);
+    s_graphicsOptions[AA].now.number = s_graphicsOptions[AA].cached.number = 1; // 004b3ec0, without a graphics card
     PickSmallInterface();
     return 0;
 }
@@ -257,8 +283,11 @@ static int HasUserChangedResolution(lua_State* L) { return HasChanged(L, FIRST_R
 // 004b41e0
 static int ResetDefaultGraphicsOptions(lua_State*)
 {
-    for (int i = 0; i <= AA; ++i)
-        s_graphicsOptions[i].cached.number = (float)s_graphics[i].reset;
+    for (int i = 0; i <= AA; ++i) {
+        if (i != GPU_DECODE)
+            s_graphicsOptions[i].cached.number = s_graphics[i].reset;
+    }
+    s_graphicsInUse[GPU_DECODE] = 0;
     return 0;
 }
 static int ResetDefaultGameOptions(lua_State* L)
@@ -270,10 +299,10 @@ static int ResetDefaultGameOptions(lua_State* L)
             kept |= strcmp(option.info->name, name) == 0;
         if (kept)
             continue;
-        option.cached.number = (float)option.info->reset;
+        option.cached.number = option.info->reset;
         option.cached.text.clear();
     }
-    s_password.clear();
+    s_cachedPassword.clear();
     return ResetDefaultGraphicsOptions(L);
 }
 
@@ -285,8 +314,8 @@ static int GetWindowResolution(lua_State* L)
 }
 static int SetWindowResolution(lua_State* L)
 {
-    s_graphicsOptions[WINDOW_X].cached.number = (float)lua_tointeger(L, 1);
-    s_graphicsOptions[WINDOW_Y].cached.number = (float)lua_tointeger(L, 2);
+    s_graphicsOptions[WINDOW_X].cached.number = lua_tointeger(L, 1);
+    s_graphicsOptions[WINDOW_Y].cached.number = lua_tointeger(L, 2);
     return 0;
 }
 static int GetMaxResolution(lua_State* L)

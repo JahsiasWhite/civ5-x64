@@ -1,0 +1,1789 @@
+run
+'p(Events.PlayerChoseToLoadGame.Call("a"))'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameAbandoned.Add(f3)==f3)'
+true
+run
+'p(Events.SerialEventDawnOfManShow.Add(f3)==f3)'
+true
+run
+'p(Events.MultiplayerJoinRoomFailed.Call(1,"{00000001-0002-0003-0405-060708090A0B}}}{1}",1e10,f1,1e10))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Count())'
+n 0
+run
+'p(Events.MultiplayerGameListUpdated.Call(1e10,3.5,("x"):rep(63)))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Call("12",("abc"):rep(100),2,"12",1e10,1e10))'
+
+run
+'p(Events.FrontEndPopup.CallImmediate(("ab"):rep(40),7))'
+
+run
+'f1' n cf000000 n 40800000 n 0 n 0
+'f1' n 41400000
+sent
+'p(Events.GoToPediaHomePage.Call(("ab"):rep(40),nil,-1,1e10,nil,"12"))'
+
+run
+'p(Events.GameplaySetActivePlayer.CallImmediate(2.5,("x"):rep(63),{},1,false))'
+error s:1: Don't call this
+run
+'p(Events.NewGameTurn.Add(f1)==f1)'
+true
+run
+sent
+'p(Events.AIProcessingStartedForPlayer.Remove(f2))'
+
+run
+'p(Events.SearchForPediaEntry.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameHostMigration.Remove(f2))'
+
+run
+'p(Events.NewGameTurn.CallImmediate(nil,"12",-0.5))'
+'f1' n 0
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f4)==f4)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer(0,("y"):rep(64),7,"a",true))'
+
+run
+'p(Events.FrontEndPopup.Remove(f5))'
+
+run
+sent
+'p(Events.FrontEndPopup.Add(f4)==f4)'
+true
+run
+'p(Events.GameplaySetActivePlayer.Call(false,true,3.5,true,3.5))'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameHostMigration.Add(f1)==f1)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent.CallImmediate(0,5,f1))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f5)==f5)'
+true
+run
+'p(Events.FrontEndPopup.Add(f1)==f1)'
+true
+run
+'p(Events.SerialEventDawnOfManShow.CallImmediate(3.5,-0.5,"12",{}))'
+'f3' n 40800000
+
+run
+'p(Events.SerialEventDawnOfManShow.Call(1,"a",2.5,1,-0.5))'
+
+run
+'p(Events.MultiplayerGameHostMigration.Call(nil,1e10,f1,("abc"):rep(100),-0.5,"a"))'
+
+run
+'p(Events.SearchForPediaEntry.Add(f4)==f4)'
+true
+run
+'p(Events.PlayerChoseToLoadGame.Call(5,("y"):rep(64)))'
+
+run
+'p(Events.GameMessageChat.Count())'
+n 0
+run
+'p(Events.SerialEventDawnOfManHide.CallImmediate("TXT_KEY_X",("y"):rep(64),{},("abc"):rep(100),false,2.5))'
+
+run
+'p(Events.NewGameTurn())'
+
+run
+'p(Events.MultiplayerGameAbandoned.Add(f5)==f5)'
+true
+run
+'f1' n 0
+'f3' n 3f800000
+'f1' n 0
+sent
+'p(Events.PlayerChoseToLoadGame.Remove(f2))'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Call(nil,0,false,-1))'
+
+run
+'p(Events.MultiplayerGameHostMigration.Dispatch(3.5,("y"):rep(64),("y"):rep(64),2))'
+'f1' n 40600000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' n 40000000
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f5)==f5)'
+true
+run
+'p(Events.NewGameTurn.Add(f1)==f1)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent(("x"):rep(63),"a"))'
+
+run
+'p(Events.GameplaySetActivePlayer.Call(0))'
+error s:1: Don't call this
+run
+'p(Events.PlayerChoseToLoadGame("./q"))'
+
+run
+'p(Events.SerialEventDawnOfManHide.Add(f5)==f5)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameHostMigration.Add(f4)==f4)'
+true
+run
+'p(Events.AIProcessingEndedForPlayer.Add(f5)==f5)'
+true
+run
+'f1' n 0
+'f4' n 0
+log Runtime Error: s:1: oops
+sent
+'p(Events.AIProcessingEndedForPlayer(7,""))'
+
+run
+'p(Events.MultiplayerGameHostMigration.Call(2,"12","12"))'
+
+run
+'p(Events.PlayerChoseToLoadGame.CallImmediate(5,7,-0.5,true,"TXT_KEY_X",true))'
+
+run
+'f5' n 40e00000 ''
+'f1' n 40000000
+'f4' n 40000000
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.NewGameTurn.Remove(f5))'
+
+run
+'p(Events.AIProcessingEndedForPlayer.CallImmediate("",2.5,nil,3.5))'
+'f5' n 0 '2.5'
+
+run
+'p(Events.MultiplayerGameAbandoned.Add(f2)==f2)'
+true
+run
+'p(Events.FrontEndPopup.CallImmediate(2.5))'
+'f4' '2.5'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.SystemUpdateUI.Call(("y"):rep(64),false,2,1e10,("x"):rep(63)))'
+error s:1: bad argument #2 to 'Call' (string expected, got boolean)
+run
+'p(Events.PlayerVersionMismatchEvent.Add(f2)==f2)'
+true
+run
+'p(Events.AIProcessingEndedForPlayer.Add(f5)==f5)'
+true
+run
+'p(Events.PlayerChoseToLoadGame.Call("C:\\x\\..\\y.txt",1,("abc"):rep(100),0,("x"):rep(63),""))'
+
+run
+'p(Events.SearchForPediaEntry.Count())'
+n 40000000
+run
+'p(Events.AIProcessingEndedForPlayer.Remove(f3))'
+
+run
+'p(Events.MultiplayerGameListUpdated.CallImmediate(("y"):rep(64),2))'
+'f1' n 0 n 40000000 n 0 n 0
+'f5' n 0 n 40000000 n 0 n 0
+
+run
+'p(Events.ConnectedToNetworkHost.Remove(f1))'
+
+run
+'p(Events.GameplaySetActivePlayer(("x"):rep(63),1e10,{}))'
+error Don't call this
+run
+'p(Events.AIProcessingStartedForPlayer.Add(f3)==f3)'
+true
+run
+'p(Events.SerialEventDawnOfManHide.Add(f5)==f5)'
+true
+run
+'f1' n 40a00000
+'f1' n 40a00000
+'f1' n 40a00000
+'f1' n 40a00000
+'f1' n 40a00000
+'f1' n 40a00000
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.ConnectedToNetworkHost.Remove(f1))'
+
+run
+'p(Events.FrontEndPopup.CallImmediate(("z"):rep(255)))'
+'f4' 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.SearchForPediaEntry.Add(f3)==f3)'
+true
+run
+sent
+'p(Events.PlayerChoseToLoadGame.Call())'
+
+run
+'p(Events.NewGameTurn.Add(f1)==f1)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent.Call({},"a"))'
+
+run
+'p(Events.MultiplayerGameHostMigration.Add(f2)==f2)'
+true
+run
+'p(Events.SearchForPediaEntry.Add(f5)==f5)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer(true,"TXT_KEY_X"))'
+
+run
+'p(Events.GameplaySetActivePlayer.CallImmediate(("abc"):rep(100),3.5,("ab"):rep(40)))'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerGameAbandoned.Add(f1)==f1)'
+true
+run
+'f2' n 0 'TXT_KEY_X'
+'f3' n 0 'TXT_KEY_X'
+'f2' n 0 'a' false
+sent
+'p(Events.ConnectedToNetworkHost.CallImmediate(true,true,3.5,("abc"):rep(100)))'
+
+run
+'p(Events.SearchForPediaEntry.Add(f4)==f4)'
+true
+run
+sent
+'p(Events.MultiplayerJoinRoomFailed.Count())'
+n 0
+run
+sent
+'p(Events.MultiplayerGamePlayerDisconnected())'
+
+run
+'p(Events.MultiplayerGameHostMigration.Add(f1)==f1)'
+true
+run
+'p(Events.ConnectedToNetworkHost.Add(f4)==f4)'
+true
+run
+'p(Events.SearchForPediaEntry.Count())'
+n 40a00000
+run
+'p(Events.SerialEventDawnOfManShow(("abc"):rep(100),true,1e10,("abc"):rep(100),nil,f1))'
+
+run
+'p(Events.MultiplayerJoinRoomFailed(1,"{1}12"))'
+
+run
+'p(Events.SystemUpdateUI.Call("TXT_KEY_X",2.5,2,("y"):rep(64),0))'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.CallImmediate("TXT_KEY_X",2,("abc"):rep(100),"a","12",("ab"):rep(40)))'
+'f1' n 0
+'f4' n 0
+log Runtime Error: s:1: oops
+
+run
+'p(Events.NewGameTurn.CallImmediate(7,f1))'
+'f1' n 40e00000
+'f1' n 40e00000
+'f1' n 40e00000
+
+run
+'p(Events.MultiplayerGameHostMigration(("x"):rep(63),2.5,-0.5))'
+
+run
+'p(Events.AudioVolumeChanged.RemoveAll())'
+
+run
+'p(Events.FrontEndPopup.CallImmediate("a",0,false,true,0,2.5))'
+'f4' 'a'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.MultiplayerGameListUpdated.CallImmediate(7))'
+'f1' n 40e00000 n 0 n 0 n 0
+'f5' n 40e00000 n 0 n 0 n 0
+
+run
+'p(Events.ConnectedToNetworkHost.Add(f3)==f3)'
+true
+run
+'p(Events.SerialEventDawnOfManShow.Call({}))'
+
+run
+'p(Events.GameMessageChat.Remove(f5))'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.RemoveAll())'
+
+run
+'p(Events.NewGameTurn())'
+
+run
+'p(Events.ConnectedToNetworkHost.Add(f5)==f5)'
+true
+run
+'p(Events.AudioVolumeChanged.Call(2,1,("ab"):rep(40)))'
+
+run
+'p(Events.AIProcessingStartedForPlayer.Add(f1)==f1)'
+true
+run
+'f1' n 40a00000
+'f1' n 40a00000
+'f1' n 40a00000
+'f1' n 0
+'f1' n 0
+'f1' n 0
+'f3' n 0
+'f1' n 0
+'f4' n 0
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f3' n 0
+sent
+'p(Events.SearchForPediaEntry.Add(f1)==f1)'
+true
+run
+'p(Events.PlayerChoseToLoadGame.CallImmediate("a",2,3.5,("y"):rep(64),"a",("abc"):rep(100)))'
+
+run
+'p(Events.PlayerChoseToLoadGame(" a/b ",1,2,("ab"):rep(40),{},2.5))'
+
+run
+'p(Events.FrontEndPopup("a",1))'
+
+run
+'p(Events.FrontEndPopup(5,1e10,1,("x"):rep(63)))'
+
+run
+'f4' 'a'
+log Runtime Error: s:1: oops
+'f4' '5'
+log Runtime Error: s:1: oops
+sent
+'p(Events.FrontEndPopup.CallImmediate(("z"):rep(255),2,nil,false,7,("abc"):rep(80)))'
+'f4' 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.FrontEndPopup.CallImmediate(("abc"):rep(80),2,{},3.5,7,"a"))'
+'f4' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.GameplaySetActivePlayer.Add(f2)==f2)'
+true
+run
+sent
+'p(Events.PlayerChoseToLoadGame.Add(f1)==f1)'
+true
+run
+'p(Events.SearchForPediaEntry.Count())'
+n 40c00000
+run
+'p(Events.GameMessageChat.CallImmediate("TXT_KEY_X"))'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerGameAbandoned.Count())'
+n 40800000
+run
+'p(Events.NewGameTurn.Remove(f1))'
+
+run
+'p(Events.SerialEventDawnOfManHide.CallImmediate())'
+'f5' n 0
+'f5' n 0
+
+run
+'f1' n 40a00000
+'f1' n 40a00000
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.PlayerVersionMismatchEvent.Add(f1)==f1)'
+true
+run
+'p(Events.AudioVolumeChanged.Count())'
+n 0
+run
+'p(Events.GoToPediaHomePage.CallImmediate(-0.5,false,3.5))'
+
+run
+'p(Events.MultiplayerJoinRoomFailed.Add(f5)==f5)'
+true
+run
+'p(Events.GoToPediaHomePage(false,false,false))'
+
+run
+'p(Events.GameMessageChat.Call("TXT_KEY_X","TXT_KEY_X",f1,-1,("y"):rep(64),7))'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerGameHostMigration(("abc"):rep(100),"12",false,7,("y"):rep(64),("ab"):rep(40)))'
+
+run
+'p(Events.PlayerVersionMismatchEvent.Add(f1)==f1)'
+true
+run
+'p(Events.ConnectedToNetworkHost.CallImmediate("12",{},"",false,"TXT_KEY_X"))'
+'f4' n 41400000
+log Runtime Error: s:1: oops
+
+run
+'p(Events.PlayerVersionMismatchEvent.Add(f4)==f4)'
+true
+run
+'p(Events.MultiplayerGameHostMigration.CallImmediate(("ab"):rep(40),-0.5,f1,2))'
+'f1' n 0
+'f4' n 0
+log Runtime Error: s:1: oops
+
+run
+'p(Events.NewGameTurn.Add(f1)==f1)'
+true
+run
+'f1' n 0
+'f4' n 0
+log Runtime Error: s:1: oops
+sent
+'p(Events.PlayerVersionMismatchEvent.CallImmediate(-1,2.5,"",1e10))'
+'f2' n bf800000 '2.5' true
+'f1' n bf800000 '2.5' true
+'f1' n bf800000 '2.5' true
+'f4' n bf800000 '2.5' true
+log Runtime Error: s:1: oops
+
+run
+'p(Events.GameMessageChat.Add(f4)==f4)'
+true
+run
+'p(Events.MultiplayerGameListUpdated.Remove(f1))'
+
+run
+'p(Events.AIProcessingStartedForPlayer.CallImmediate(-1,("y"):rep(64)))'
+'f2' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f3' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f1' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+
+run
+'p(Events.SerialEventDawnOfManHide.Add(f1)==f1)'
+true
+run
+'p(Events.NewGameTurn.Remove(f1))'
+
+run
+'p(Events.NewGameTurn(1,""))'
+
+run
+'p(Events.SerialEventDawnOfManHide.Call(2,1,false,1e10))'
+
+run
+'f1' n 3f800000
+'f5' n 40000000
+'f5' n 40000000
+'f1' n 40000000
+sent
+'p(Events.AIProcessingEndedForPlayer.Call(-0.5,"12"))'
+
+run
+'p(Events.GoToPediaHomePage.Call("12"))'
+
+run
+'p(Events.ConnectedToNetworkHost(1e10))'
+
+run
+'p(Events.FrontEndPopup.Count())'
+n 40000000
+run
+'p(Events.SerialEventDawnOfManShow("12",{},f1,2.5))'
+
+run
+'p(Events.PlayerVersionMismatchEvent.CallImmediate(("abc"):rep(100),"",2))'
+'f2' n 0 '' true
+'f1' n 0 '' true
+'f1' n 0 '' true
+'f4' n 0 '' true
+log Runtime Error: s:1: oops
+
+run
+'p(Events.MultiplayerGameAbandoned.RemoveAll())'
+
+run
+'p(Events.SearchForPediaEntry.Add(f4)==f4)'
+true
+run
+'f1' n 40a00000
+'f1' n 40a00000
+'f5' n 0 '12'
+'f5' n 0 '12'
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' n cf000000
+log Runtime Error: s:1: oops
+'f3' n 41400000
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.MultiplayerGameAbandoned.Add(f2)==f2)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent.Call(nil,("y"):rep(64),"a"))'
+
+run
+'p(Events.SerialEventDawnOfManShow.Add(f3)==f3)'
+true
+run
+'f1' n 40a00000
+'f1' n 40a00000
+'f2' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f1' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f1' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f4' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+log Runtime Error: s:1: oops
+sent
+'p(Events.AIProcessingStartedForPlayer.CallImmediate(-1,""))'
+'f2' n bf800000 ''
+'f3' n bf800000 ''
+'f1' n bf800000 ''
+
+run
+'p(Events.MultiplayerGameHostMigration.Add(f3)==f3)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent.Add(f5)==f5)'
+true
+run
+sent
+'p(Events.AIProcessingStartedForPlayer.Add(f5)==f5)'
+true
+run
+sent
+'p(Events.GoToPediaHomePage.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerJoinRoomFailed.CallImmediate(1,"{00000001-0002-0003-0405-060708090A0B}}}8871E748-29A4-4910-8C57-8C99E32D01678871E748-29A4-4910-8C57-8C99E32D0167{5B8F4A3E-1A2B-3C4D-5E6F-0123456789AG}12",7,-0.5,-0.5,3.5))'
+'f5' n 3f800000 '{TXT_KEY_00000001000200030405060708090A0B_NAME|TXT_KEY_8871E74829A449108C578C99E32D0167_NAME}'
+
+run
+'p(Events.FrontEndPopup.CallImmediate(("x"):rep(63),("abc"):rep(80),1))'
+'f4' 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.AIProcessingStartedForPlayer.CallImmediate(("abc"):rep(100),("abc"):rep(100)))'
+'f2' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f3' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f1' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f5' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+
+run
+'p(Events.GameplaySetActivePlayer.CallImmediate(1e10,nil))'
+error s:1: Don't call this
+run
+'f1' n 40a00000
+'f1' n 40a00000
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.GameMessageChat.CallImmediate(("abc"):rep(100),7,"TXT_KEY_X",("y"):rep(64),("y"):rep(64)))'
+error s:1: Don't call this
+run
+'p(Events.NewGameTurn.Add(f2)==f2)'
+true
+run
+'p(Events.SearchForPediaEntry.Add(f3)==f3)'
+true
+run
+'p(Events.GameplaySetActivePlayer("12"))'
+error Don't call this
+run
+'p(Events.AIProcessingEndedForPlayer.Call(0,("z"):rep(259),-1,""))'
+
+run
+'p(Events.GoToPediaHomePage.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerJoinRoomFailed.Add(f5)==f5)'
+true
+run
+'p(Events.AIProcessingEndedForPlayer.Dispatch(("x"):rep(63),("y"):rep(64)))'
+'f5' 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f5' 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+
+run
+'p(Events.PlayerChoseToLoadGame.Add(f3)==f3)'
+true
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f5' n 0 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+'f5' n 0 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.GameplaySetActivePlayer.CallImmediate("12",("abc"):rep(100)))'
+error s:1: Don't call this
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+sent
+'p(Events.FrontEndPopup(("z"):rep(255),3.5,"TXT_KEY_X"))'
+
+run
+'p(Events.AIProcessingEndedForPlayer.Call(3.5,"TXT_KEY_X",f1))'
+
+run
+'p(Events.FrontEndPopup.RemoveAll())'
+
+run
+'p(Events.GameMessageChat.CallImmediate())'
+error s:1: Don't call this
+run
+'p(Events.FrontEndPopup.CallImmediate("TXT_KEY_X","TXT_KEY_X",f1,-0.5))'
+
+run
+'p(Events.AIProcessingStartedForPlayer.CallImmediate({},("y"):rep(64)))'
+'f2' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f3' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f1' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f5' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f1)==f1)'
+true
+run
+'p(Events.FrontEndPopup.Add(f5)==f5)'
+true
+run
+'p(Events.MultiplayerJoinRoomFailed.Add(f5)==f5)'
+true
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f5' n 40800000 'TXT_KEY_X'
+'f5' n 40800000 'TXT_KEY_X'
+'f5' 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+sent
+'p(Events.MultiplayerGameHostMigration.RemoveAll())'
+
+run
+'p(Events.MultiplayerGameHostMigration.Call(("x"):rep(63),("x"):rep(63),"a",-1))'
+
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+sent
+'p(Events.MultiplayerGameHostMigration.Dispatch())'
+
+run
+'p(Events.ConnectedToNetworkHost(true,true,("y"):rep(64),("abc"):rep(100),1,1e10))'
+
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+'f4' n 0
+log Runtime Error: s:1: oops
+sent
+'p(Events.GameMessageChat.CallImmediate(3.5,("ab"):rep(40),1,("abc"):rep(100),"12"))'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f2)==f2)'
+true
+run
+'p(Events.NewGameTurn.Add(f2)==f2)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent.CallImmediate(("x"):rep(63),("y"):rep(64),7,-1,-1))'
+'f2' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f1' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f1' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f4' n 0 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+log Runtime Error: s:1: oops
+
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+sent
+'p(Events.SystemUpdateUI.Call(("ab"):rep(40),""))'
+
+run
+'p(Events.AIProcessingEndedForPlayer.Add(f1)==f1)'
+true
+run
+'p(Events.GameplaySetActivePlayer.CallImmediate("","TXT_KEY_X",true,"","a"))'
+error s:1: Don't call this
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+sent
+'p(Events.GameMessageChat.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameAbandoned.CallImmediate(-0.5))'
+'f2' n 0
+
+run
+'p(Events.GameMessageChat("TXT_KEY_X",-0.5,7))'
+error Don't call this
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+'f5' 'z'
+sent
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f2)==f2)'
+true
+run
+'p(Events.GameplaySetActivePlayer.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameHostMigration.CallImmediate(("abc"):rep(100),1,("ab"):rep(40),("abc"):rep(100)))'
+
+run
+'p(Events.AudioVolumeChanged.Count())'
+n 0
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Remove(f1))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f3)==f3)'
+true
+run
+'p(Events.AIProcessingEndedForPlayer.CallImmediate(f1,("x"):rep(63),2,true))'
+'f5' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+'f5' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+'f1' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+run
+'p(Events.NewGameTurn.CallImmediate(2.5,("y"):rep(64),-1,7,true,"a"))'
+'f1' n 40000000
+'f2' n 40000000
+'f2' n 40000000
+
+run
+'p(Events.ConnectedToNetworkHost.Call("",("abc"):rep(100)))'
+
+run
+'p(Events.PlayerChoseToLoadGame.Add(f1)==f1)'
+true
+run
+'p(Events.GameplaySetActivePlayer.Dispatch(3.5,"TXT_KEY_X"))'
+'f2' n 40600000 'TXT_KEY_X'
+'f1' n 40600000 'TXT_KEY_X'
+
+run
+'p(Events.GameplaySetActivePlayer.Dispatch())'
+'f2'
+'f1'
+
+run
+'f1' n 40a00000
+'f2' n 40a00000
+'f2' n 40a00000
+'f5' 'z'
+'f4' n 0
+log Runtime Error: s:1: oops
+sent
+'p(Events.PlayerChoseToLoadGame.CallImmediate(" a/b ",-1))'
+'f1' 'a/b' true
+'f3' 'a/b' true
+'f1' 'a/b' true
+
+run
+'p(Events.PlayerVersionMismatchEvent.CallImmediate("a",("x"):rep(63),"12",1,nil,("abc"):rep(100)))'
+'f2' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' true
+'f1' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' true
+'f1' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' true
+'f4' n 0 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' true
+log Runtime Error: s:1: oops
+
+run
+'p(Events.AudioVolumeChanged.RemoveAll())'
+
+run
+'p(Events.NewGameTurn.Add(f4)==f4)'
+true
+run
+'p(Events.GoToPediaHomePage.Add(f1)==f1)'
+true
+run
+sent
+'p(Events.MultiplayerGameHostMigration.Call())'
+
+run
+'p(Events.SystemUpdateUI("",nil))'
+
+run
+'p(Events.SearchForPediaEntry.Dispatch("..\\z"))'
+'f2' '..\z'
+'f4' '..\z'
+error s:1: oops
+run
+'p(Events.PlayerVersionMismatchEvent(f1,5))'
+
+run
+'p(Events.SerialEventDawnOfManHide.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Call(3.5))'
+
+run
+'f2' n 0 '5' false
+'f1' n 0 '5' false
+'f1' n 0 '5' false
+'f4' n 0 '5' false
+log Runtime Error: s:1: oops
+'f2' n 40800000
+'f2' n 40800000
+sent
+'p(Events.SerialEventDawnOfManHide.CallImmediate(true,2,f1,("y"):rep(64),("abc"):rep(100),"a"))'
+'f5' n 0
+'f5' n 0
+'f1' n 0
+'f2' n 0
+
+run
+'p(Events.ConnectedToNetworkHost.Add(f5)==f5)'
+true
+run
+'p(Events.AudioVolumeChanged.Call(("x"):rep(63),"12",true,{},{},2.5))'
+
+run
+'p(Events.GameplaySetActivePlayer.Count())'
+n 40000000
+run
+'p(Events.ConnectedToNetworkHost.Dispatch(nil,-0.5,false,7))'
+'f4' nil n bf000000 false n 40e00000
+error s:1: oops
+run
+'p(Events.SearchForPediaEntry.Remove(f2))'
+
+run
+'p(Events.SerialEventDawnOfManShow.Add(f2)==f2)'
+true
+run
+sent
+'p(Events.MultiplayerJoinRoomFailed.Call(2," 12 ",1,false,"a"))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Call(2.5,1))'
+
+run
+'p(Events.NewGameTurn.Add(f3)==f3)'
+true
+run
+'f5' n 40000000 '{ 12 }'
+'f5' n 40000000 '{ 12 }'
+'f5' n 40000000 '{ 12 }'
+'f5' n 40000000 n 3f800000 n 0 n 0
+'f1' n 40000000 n 3f800000 n 0 n 0
+'f3' n 40000000 n 3f800000 n 0 n 0
+sent
+'p(Events.AIProcessingEndedForPlayer.Call(1,("z"):rep(259)))'
+
+run
+'p(Events.GameplaySetActivePlayer.Add(f5)==f5)'
+true
+run
+'p(Events.SerialEventDawnOfManHide(2))'
+
+run
+'p(Events.MultiplayerGameAbandoned.Count())'
+n 3f800000
+run
+'f5' n 3f800000 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+'f5' n 3f800000 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+'f1' n 3f800000 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+'f5' n 40000000
+'f5' n 40000000
+'f1' n 40000000
+'f2' n 40000000
+sent
+'p(Events.PlayerChoseToLoadGame.CallImmediate())'
+'f1' '\' false
+'f3' '\' false
+'f1' '\' false
+
+run
+'p(Events.GameMessageChat.Call())'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerJoinRoomFailed.Dispatch(1,"{00000001-0002-0003-0405-060708090A0B}}}{1}zz{00000001-0002-0003-0405-060708090A0B}}} "))'
+'f5' n 3f800000 '{00000001-0002-0003-0405-060708090A0B}}}{1}zz{00000001-0002-0003-0405-060708090A0B}}} '
+'f5' n 3f800000 '{00000001-0002-0003-0405-060708090A0B}}}{1}zz{00000001-0002-0003-0405-060708090A0B}}} '
+'f5' n 3f800000 '{00000001-0002-0003-0405-060708090A0B}}}{1}zz{00000001-0002-0003-0405-060708090A0B}}} '
+
+run
+sent
+'p(Events.NewGameTurn.CallImmediate(-1,{}))'
+'f1' n bf800000
+'f2' n bf800000
+'f2' n bf800000
+'f4' n bf800000
+log Runtime Error: s:1: oops
+
+run
+'p(Events.GameMessageChat.Add(f4)==f4)'
+true
+run
+'p(Events.AudioVolumeChanged(0,"12",{},("y"):rep(64),2.5))'
+
+run
+'p(Events.GameMessageChat.Add(f4)==f4)'
+true
+run
+'p(Events.MultiplayerGameAbandoned.Call(("abc"):rep(100),"a",true))'
+
+run
+'p(Events.PlayerVersionMismatchEvent.Remove(f3))'
+
+run
+'p(Events.PlayerVersionMismatchEvent.Add(f4)==f4)'
+true
+run
+'p(Events.GoToPediaHomePage.Add(f1)==f1)'
+true
+run
+'p(Events.SearchForPediaEntry.Add(f1)==f1)'
+true
+run
+'p(Events.ConnectedToNetworkHost.Add(f3)==f3)'
+true
+run
+'f2' n 0
+sent
+'p(Events.SerialEventDawnOfManShow(-0.5,{},f1,f1,-0.5))'
+
+run
+'f3' n 0
+'f3' n 0
+'f2' n 0
+sent
+'p(Events.FrontEndPopup.CallImmediate(("x"):rep(63)))'
+'f5' 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+run
+'p(Events.GameplaySetActivePlayer.Call())'
+error s:1: Don't call this
+run
+'p(Events.ConnectedToNetworkHost.CallImmediate(2.5,2.5))'
+'f4' n 40000000
+log Runtime Error: s:1: oops
+
+run
+'p(Events.AudioVolumeChanged.Remove(f2))'
+
+run
+'p(Events.SearchForPediaEntry.CallImmediate("C:\\x\\..\\y.txt",("ab"):rep(40),"a"))'
+'f4' 'C:\y.txt'
+log Runtime Error: s:1: oops
+
+run
+'p(Events.SearchForPediaEntry.Add(f3)==f3)'
+true
+run
+'p(Events.FrontEndPopup.Add(f1)==f1)'
+true
+run
+sent
+'p(Events.NewGameTurn.RemoveAll())'
+
+run
+'p(Events.MultiplayerJoinRoomFailed.CallImmediate(1,"zz{00000001-0002-0003-0405-060708090A0B}}}zz",-1))'
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+
+run
+'p(Events.MultiplayerGameHostMigration.Add(f1)==f1)'
+true
+run
+'p(Events.SystemUpdateUI.Add(f1)==f1)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer.CallImmediate(2,("abc"):rep(100),true))'
+'f2' n 40000000 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f3' n 40000000 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f1' n 40000000 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f5' n 40000000 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+
+run
+'p(Events.AudioVolumeChanged.Call(("y"):rep(64),("x"):rep(63),"12",("x"):rep(63),1))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Call(("ab"):rep(40),1e10,0,("ab"):rep(40)))'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Call(7,-1,("ab"):rep(40),nil,2.5,0))'
+
+run
+'p(Events.FrontEndPopup.Count())'
+n 40000000
+run
+'p(Events.NewGameTurn.Dispatch(("y"):rep(64),-1,("ab"):rep(40),2.5))'
+
+run
+'f5' n 0 n cf000000 n 0 n 0
+'f1' n 0 n cf000000 n 0 n 0
+'f3' n 0 n cf000000 n 0 n 0
+'f2' n 40e00000
+'f2' n 40e00000
+sent
+'p(Events.PlayerVersionMismatchEvent.Call("TXT_KEY_X",5))'
+
+run
+'p(Events.GoToPediaHomePage(-1,("y"):rep(64),("ab"):rep(40),("abc"):rep(100),{},-0.5))'
+
+run
+'f1' n bf800000
+'f1' n bf800000
+'f1' n bf800000
+'f1' n bf800000
+'f2' n 0 '5' false
+'f1' n 0 '5' false
+'f1' n 0 '5' false
+'f4' n 0 '5' false
+log Runtime Error: s:1: oops
+sent
+'p(Events.NewGameTurn.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGamePlayerDisconnected.CallImmediate(("x"):rep(63),2.5,"12",("x"):rep(63),("abc"):rep(100)))'
+'f2' n 0
+'f2' n 0
+
+run
+'p(Events.PlayerChoseToLoadGame.Add(f1)==f1)'
+true
+run
+'p(Events.GameMessageChat.Remove(f1))'
+
+run
+'p(Events.FrontEndPopup.CallImmediate("TXT_KEY_X"))'
+'f5' 'TXT_KEY_X'
+'f1' 'TXT_KEY_X'
+
+run
+sent
+'p(Events.SearchForPediaEntry.Dispatch("a",false,"12",("x"):rep(63),"a",2))'
+'f4' 'a' false '12' 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' 'a' n 40000000
+error s:1: oops
+run
+'p(Events.AIProcessingEndedForPlayer.CallImmediate(f1,2.5))'
+'f5' n 0 '2.5'
+'f5' n 0 '2.5'
+'f1' n 0 '2.5'
+
+run
+'p(Events.AIProcessingEndedForPlayer.Add(f3)==f3)'
+true
+run
+'p(Events.MultiplayerGameListUpdated.CallImmediate(2,true,-1))'
+'f5' n 40000000 n 0 n bf800000 n 0
+'f1' n 40000000 n 0 n bf800000 n 0
+'f3' n 40000000 n 0 n bf800000 n 0
+
+run
+'p(Events.MultiplayerGameHostMigration.Count())'
+n 3f800000
+run
+'p(Events.AIProcessingEndedForPlayer.Add(f2)==f2)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer.CallImmediate(false,"a"))'
+'f2' n 0 'a'
+'f3' n 0 'a'
+'f1' n 0 'a'
+'f5' n 0 'a'
+
+run
+'p(Events.GameMessageChat.Call(2.5,"a","a","12"))'
+error s:1: Don't call this
+run
+sent
+'p(Events.GoToPediaHomePage.Call())'
+
+run
+'p(Events.ConnectedToNetworkHost.Add(f3)==f3)'
+true
+run
+'p(Events.AIProcessingEndedForPlayer.CallImmediate(7,2.5))'
+'f5' n 40e00000 '2.5'
+'f5' n 40e00000 '2.5'
+'f1' n 40e00000 '2.5'
+'f3' n 40e00000 '2.5'
+'f2' n 40e00000 '2.5'
+
+run
+'p(Events.ConnectedToNetworkHost.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameListUpdated.Add(f1)==f1)'
+true
+run
+'p(Events.GameplaySetActivePlayer.Count())'
+n 40400000
+run
+'f1' n 0
+'f1' n 0
+'f1' n 0
+'f1' n 0
+sent
+'p(Events.SystemUpdateUI.Call(f1,true,2,1e10))'
+error s:1: bad argument #2 to 'Call' (string expected, got boolean)
+run
+sent
+'p(Events.SerialEventDawnOfManShow.Remove(f2))'
+
+run
+'p(Events.PlayerVersionMismatchEvent.CallImmediate(-1,("y"):rep(64),-1))'
+'f2' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f1' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f1' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+'f4' n bf800000 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy' true
+log Runtime Error: s:1: oops
+
+run
+'p(Events.SystemUpdateUI("a",-0.5,false,("x"):rep(63),3.5,1e10))'
+
+run
+'p(Events.MultiplayerJoinRoomFailed.CallImmediate(1,"12 {00000001-0002-0003-0405-060708090A0B}}}"))'
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f5)==f5)'
+true
+run
+'p(Events.GoToPediaHomePage.Call(2.5,2,1e10,true,1e10,"TXT_KEY_X"))'
+
+run
+'p(Events.PlayerChoseToLoadGame.Add(f1)==f1)'
+true
+run
+'p(Events.GameMessageChat.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameAbandoned.Call())'
+
+run
+'p(Events.NewGameTurn.RemoveAll())'
+
+run
+'f1' n 40000000
+'f1' n 40000000
+'f1' n 40000000
+'f1' n 40000000
+'f1' n 0 '-0.5' n 0 n 40400000 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' ''
+'f2' n 0
+sent
+'p(Events.SerialEventDawnOfManShow.Call("","","12",f1,7))'
+
+run
+'p(Events.MultiplayerGameHostMigration.Dispatch(("abc"):rep(100),("ab"):rep(40)))'
+'f1' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abababababababababababababababababababababababababababababababababababababababab'
+
+run
+'p(Events.AudioVolumeChanged.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameListUpdated(7,f1,("ab"):rep(40)))'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected(true,2.5,true,1))'
+
+run
+'f3' n 0
+'f3' n 0
+'f5' n 40e00000 n 0 n 0 n 0
+'f1' n 40e00000 n 0 n 0 n 0
+'f3' n 40e00000 n 0 n 0 n 0
+'f1' n 40e00000 n 0 n 0 n 0
+'f5' n 40e00000 n 0 n 0 n 0
+'f2' n 0
+'f2' n 0
+sent
+'p(Events.MultiplayerGameListUpdated.Add(f1)==f1)'
+true
+run
+'p(Events.AudioVolumeChanged.Count())'
+n 3f800000
+run
+sent
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f1)==f1)'
+true
+run
+sent
+'p(Events.MultiplayerGameListUpdated.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameHostMigration.RemoveAll())'
+
+run
+'p(Events.PlayerChoseToLoadGame.Remove(f1))'
+
+run
+'p(Events.GameMessageChat(7))'
+error Don't call this
+run
+'p(Events.PlayerChoseToLoadGame.Count())'
+n 40000000
+run
+sent
+'p(Events.AudioVolumeChanged.CallImmediate())'
+'f1' n 0 n 0
+
+run
+'p(Events.GoToPediaHomePage.Add(f1)==f1)'
+true
+run
+'p(Events.AudioVolumeChanged.CallImmediate(("ab"):rep(40),true,f1,7,false,2.5))'
+'f1' n 0 n 0
+
+run
+'p(Events.AIProcessingEndedForPlayer.Count())'
+n 40a00000
+run
+'p(Events.NewGameTurn.RemoveAll())'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f5)==f5)'
+true
+run
+'p(Events.SerialEventDawnOfManShow.CallImmediate("a","12",nil,f1,0,2))'
+'f3' n 0
+'f3' n 0
+
+run
+'p(Events.SystemUpdateUI.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f5)==f5)'
+true
+run
+'p(Events.SearchForPediaEntry("..\\z",-1,("abc"):rep(100)))'
+
+run
+'p(Events.AudioVolumeChanged.Remove(f2))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Dispatch(("abc"):rep(100),("abc"):rep(100),true,("ab"):rep(40)))'
+'f5' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f1' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f3' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f1' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f5' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f1' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f1' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+'f5' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true 'abababababababababababababababababababababababababababababababababababababababab'
+
+run
+'p(Events.SerialEventDawnOfManShow.Add(f3)==f3)'
+true
+run
+'p(Events.AudioVolumeChanged.Add(f1)==f1)'
+true
+run
+'f4' 'z'
+log Runtime Error: s:1: oops
+sent
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameAbandoned.CallImmediate(("y"):rep(64)))'
+'f2' n 0
+
+run
+sent
+'p(Events.GameplaySetActivePlayer.CallImmediate())'
+error s:1: Don't call this
+run
+sent
+'p(Events.AudioVolumeChanged.Call("TXT_KEY_X",0,1e10,-1,2,-1))'
+
+run
+'p(Events.GameMessageChat.Add(f3)==f3)'
+true
+run
+'p(Events.GameplaySetActivePlayer.CallImmediate(true))'
+error s:1: Don't call this
+run
+'p(Events.MultiplayerGameListUpdated(2,"a"))'
+
+run
+'p(Events.NewGameTurn.CallImmediate(("ab"):rep(40),true,nil,("ab"):rep(40),"TXT_KEY_X",true))'
+
+run
+'f1' n 0 n 0
+'f1' n 0 n 0
+'f5' n 40000000 n 0 n 0 n 0
+'f1' n 40000000 n 0 n 0 n 0
+'f3' n 40000000 n 0 n 0 n 0
+'f1' n 40000000 n 0 n 0 n 0
+'f5' n 40000000 n 0 n 0 n 0
+'f1' n 40000000 n 0 n 0 n 0
+'f1' n 40000000 n 0 n 0 n 0
+'f5' n 40000000 n 0 n 0 n 0
+sent
+'p(Events.GoToPediaHomePage.Call())'
+
+run
+'f1' n 0
+'f1' n 0
+'f1' n 0
+'f1' n 0
+'f1' n 0
+sent
+'p(Events.MultiplayerJoinRoomFailed.Add(f5)==f5)'
+true
+run
+'p(Events.GameplaySetActivePlayer.Call(2.5,7,2.5,("ab"):rep(40),0,0))'
+error s:1: Don't call this
+run
+'p(Events.SerialEventDawnOfManShow.Add(f5)==f5)'
+true
+run
+'p(Events.SerialEventDawnOfManShow.Count())'
+n 40800000
+run
+'p(Events.MultiplayerGamePlayerDisconnected(0,0))'
+
+run
+'p(Events.GameplaySetActivePlayer.CallImmediate())'
+error s:1: Don't call this
+run
+'f2' n 0
+'f2' n 0
+'f1' n 0
+'f5' n 0
+'f1' n 0
+sent
+'p(Events.AudioVolumeChanged.Add(f2)==f2)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer.Add(f2)==f2)'
+true
+run
+sent
+'p(Events.SerialEventDawnOfManHide(-0.5,{}))'
+
+run
+'p(Events.MultiplayerGameHostMigration.CallImmediate(1e10))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f4)==f4)'
+true
+run
+'p(Events.NewGameTurn.CallImmediate(("y"):rep(64),("ab"):rep(40),7,"TXT_KEY_X",{}))'
+
+run
+'p(Events.MultiplayerJoinRoomFailed.Call(2,"{5B8F4A3E-1a2b-3C4D-5E6F-0123456789AB}{00000001-0002-0003-0405-060708090A0B}}}{1}5B8F4A3E1A2B3C4D5E6F0123456789AB{1}",-0.5,2.5,("y"):rep(64),("x"):rep(63)))'
+
+run
+'p(Events.GameplaySetActivePlayer.Count())'
+n 40400000
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f2)==f2)'
+true
+run
+'p(Events.ConnectedToNetworkHost.Add(f4)==f4)'
+true
+run
+'p(Events.AudioVolumeChanged.Count())'
+n 40400000
+run
+'p(Events.MultiplayerGameListUpdated.Add(f3)==f3)'
+true
+run
+'f5' n 0
+'f5' n 0
+'f1' n 0
+'f2' n 0
+'f5' n 40000000 '{{5B8F4A3E-1a2b-3C4D-5E6F-0123456789AB}{00000001-0002-0003-0405-060708090A0B}}}{1}5B8F4A3E1A2B3C4D5E6F0123456789AB{1}}'
+'f5' n 40000000 '{{5B8F4A3E-1a2b-3C4D-5E6F-0123456789AB}{00000001-0002-0003-0405-060708090A0B}}}{1}5B8F4A3E1A2B3C4D5E6F0123456789AB{1}}'
+'f5' n 40000000 '{{5B8F4A3E-1a2b-3C4D-5E6F-0123456789AB}{00000001-0002-0003-0405-060708090A0B}}}{1}5B8F4A3E1A2B3C4D5E6F0123456789AB{1}}'
+'f5' n 40000000 '{{5B8F4A3E-1a2b-3C4D-5E6F-0123456789AB}{00000001-0002-0003-0405-060708090A0B}}}{1}5B8F4A3E1A2B3C4D5E6F0123456789AB{1}}'
+sent
+'p(Events.SerialEventDawnOfManShow.Count())'
+n 40800000
+run
+'p(Events.SystemUpdateUI.Add(f1)==f1)'
+true
+run
+sent
+'p(Events.SearchForPediaEntry.Add(f1)==f1)'
+true
+run
+'p(Events.ConnectedToNetworkHost.CallImmediate("12","TXT_KEY_X",("ab"):rep(40),-0.5,("abc"):rep(100),""))'
+'f4' n 41400000
+log Runtime Error: s:1: oops
+
+run
+'p(Events.AIProcessingEndedForPlayer.Add(f2)==f2)'
+true
+run
+'p(Events.SerialEventDawnOfManHide.CallImmediate(-1,-0.5))'
+'f5' n bf800000
+'f5' n bf800000
+'f1' n bf800000
+'f2' n bf800000
+
+run
+'p(Events.AIProcessingEndedForPlayer.Remove(f1))'
+
+run
+'p(Events.ConnectedToNetworkHost.CallImmediate())'
+'f4' n 0
+log Runtime Error: s:1: oops
+
+run
+'p(Events.MultiplayerGameAbandoned.Count())'
+n 3f800000
+run
+'p(Events.MultiplayerGameAbandoned.Call(true))'
+
+run
+'p(Events.MultiplayerGameListUpdated.Add(f1)==f1)'
+true
+run
+'p(Events.GoToPediaHomePage(1))'
+
+run
+'p(Events.AudioVolumeChanged.Add(f4)==f4)'
+true
+run
+'p(Events.SystemUpdateUI.CallImmediate(2.5,false,f1,3.5,("abc"):rep(100)))'
+error s:1: bad argument #2 to 'CallImmediate' (string expected, got boolean)
+run
+'f1' n 3f800000
+'f1' n 3f800000
+'f1' n 3f800000
+'f1' n 3f800000
+'f1' n 3f800000
+'f2' n 0
+sent
+'p(Events.FrontEndPopup.CallImmediate(("y"):rep(64),"12",("x"):rep(63),"a"))'
+'f5' 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+'f1' 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+
+run
+'p(Events.MultiplayerGamePlayerDisconnected.Add(f3)==f3)'
+true
+run
+'p(Events.SerialEventDawnOfManHide.CallImmediate(2))'
+'f5' n 40000000
+'f5' n 40000000
+'f1' n 40000000
+'f2' n 40000000
+
+run
+'p(Events.FrontEndPopup.Add(f2)==f2)'
+true
+run
+'p(Events.PlayerVersionMismatchEvent.CallImmediate("",("abc"):rep(100),-1,("x"):rep(63),0))'
+'f2' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true
+'f1' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true
+'f1' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true
+'f4' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc' true
+log Runtime Error: s:1: oops
+
+run
+sent
+'p(Events.SerialEventDawnOfManShow.Call(2.5,{},3.5,true,1e10))'
+
+run
+'p(Events.SystemUpdateUI.Add(f1)==f1)'
+true
+run
+'p(Events.GameplaySetActivePlayer.Count())'
+n 40400000
+run
+'p(Events.MultiplayerGameListUpdated.CallImmediate(("ab"):rep(40),"12",nil))'
+'f5' n 0 n 41400000 n 0 n 0
+'f1' n 0 n 41400000 n 0 n 0
+'f3' n 0 n 41400000 n 0 n 0
+'f1' n 0 n 41400000 n 0 n 0
+'f5' n 0 n 41400000 n 0 n 0
+'f1' n 0 n 41400000 n 0 n 0
+'f1' n 0 n 41400000 n 0 n 0
+'f5' n 0 n 41400000 n 0 n 0
+'f4' n 0 n 41400000 n 0 n 0
+log Runtime Error: s:1: oops
+
+run
+'p(Events.AudioVolumeChanged.Count())'
+n 40800000
+run
+'f3' n 40000000
+'f3' n 40000000
+'f3' n 40000000
+'f5' n 40000000
+sent
+'p(Events.MultiplayerGameAbandoned.Add(f4)==f4)'
+true
+run
+'p(Events.ConnectedToNetworkHost.CallImmediate("TXT_KEY_X"))'
+'f4' n 0
+log Runtime Error: s:1: oops
+
+run
+'p(Events.AIProcessingStartedForPlayer(("abc"):rep(100),"12"))'
+
+run
+'p(Events.PlayerVersionMismatchEvent.Count())'
+n 40c00000
+run
+'f2' n 0 '12'
+'f3' n 0 '12'
+'f1' n 0 '12'
+'f5' n 0 '12'
+'f2' n 0 '12'
+sent
+'p(Events.AIProcessingEndedForPlayer({},""))'
+
+run
+'p(Events.AudioVolumeChanged.Add(f4)==f4)'
+true
+run
+'p(Events.PlayerChoseToLoadGame.Add(f3)==f3)'
+true
+run
+'p(Events.ConnectedToNetworkHost.Add(f1)==f1)'
+true
+run
+'p(Events.SerialEventDawnOfManHide.Remove(f2))'
+
+run
+'p(Events.NewGameTurn.Add(f2)==f2)'
+true
+run
+'p(Events.SearchForPediaEntry.Call(5,"",("x"):rep(63),-0.5,{},"a"))'
+
+run
+'f4' '5'
+log Runtime Error: s:1: oops
+'f5' n 0 ''
+'f5' n 0 ''
+'f3' n 0 ''
+'f2' n 0 ''
+'f2' n 0 ''
+sent
+'p(Events.SerialEventDawnOfManShow.CallImmediate(f1,"12",("y"):rep(64),7))'
+'f3' n 0
+'f3' n 0
+'f3' n 0
+'f5' n 0
+
+run
+'p(Events.SerialEventDawnOfManHide.Remove(f1))'
+
+run
+'p(Events.SystemUpdateUI.Add(f2)==f2)'
+true
+run
+'p(Events.SerialEventDawnOfManShow.CallImmediate(("abc"):rep(100),1,3.5,-1,nil))'
+'f3' n 0
+'f3' n 0
+'f3' n 0
+'f5' n 0
+
+run
+'p(Events.AIProcessingEndedForPlayer(0,("abc"):rep(100)))'
+
+run
+'f5' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f5' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f3' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f2' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+'f2' n 0 'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'
+sent
+'p(Events.AudioVolumeChanged.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameAbandoned.Count())'
+n 40000000
+run
+sent
+'p(Events.PlayerChoseToLoadGame.Add(f2)==f2)'
+true
+run
+'p(Events.PlayerChoseToLoadGame.Add(f2)==f2)'
+true
+run
+'p(Events.MultiplayerGameListUpdated.Remove(f5))'
+
+run
+'p(Events.NewGameTurn.Add(f5)==f5)'
+true
+run
+'p(Events.AIProcessingStartedForPlayer.RemoveAll())'
+
+run
+'p(Events.PlayerVersionMismatchEvent.Add(f5)==f5)'
+true
+run
+sent
+'p(Events.GameMessageChat.Call(0,-0.5,-1,("ab"):rep(40),"a",-1))'
+error s:1: Don't call this
+run
+'p(Events.SerialEventDawnOfManHide.Add(f5)==f5)'
+true
+run
+'p(Events.AIProcessingEndedForPlayer.Remove(f2))'
+
+run
+'p(Events.MultiplayerJoinRoomFailed.Call(1,"128871E748-29A4-4910-8C57-8C99E32D0167{1}5B8F4A3E1A2B3C4D5E6F0123456789AB",2,"",("x"):rep(63)))'
+
+run
+'p(Events.SerialEventDawnOfManHide.Add(f1)==f1)'
+true
+run
+'p(Events.MultiplayerGameAbandoned(("x"):rep(63)))'
+
+run
+'p(Events.SearchForPediaEntry("a\\.\\b",true,"",-1))'
+
+run
+'p(Events.SystemUpdateUI.Add(f3)==f3)'
+true
+run
+'p(Events.SystemUpdateUI("a",("ab"):rep(40),"TXT_KEY_X",7,"",-0.5))'
+
+run
+'f4' 'a\b'
+log Runtime Error: s:1: oops
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+'f5' n 3f800000 '{}'
+'f2' n 0
+'f4' n 0
+log Runtime Error: s:1: oops
+'f1' n 0 'abababababababababababababababababababababababababababababababababababababababab' n 40e00000 n 0 'TXT_KEY_X' ''
+'f2' n 0 'abababababababababababababababababababababababababababababababababababababababab' n 40e00000 n 0 'TXT_KEY_X' ''
+'f1' n 0 'abababababababababababababababababababababababababababababababababababababababab' n 40e00000 n 0 'TXT_KEY_X' ''
+'f1' n 0 'abababababababababababababababababababababababababababababababababababababababab' n 40e00000 n 0 'TXT_KEY_X' ''
+'f2' n 0 'abababababababababababababababababababababababababababababababababababababababab' n 40e00000 n 0 'TXT_KEY_X' ''
+'f3' n 0 'abababababababababababababababababababababababababababababababababababababababab' n 40e00000 n 0 'TXT_KEY_X' ''
+sent

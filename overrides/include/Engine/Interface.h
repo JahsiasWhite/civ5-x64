@@ -153,7 +153,7 @@ public:
     Vec2 offset;
     float branchAlpha = 1;
     std::string tip, tipType;
-    bool hasTipText = false; // it can be empty
+    bool hasTipText = false, hasTipType = false; // they can be empty
     std::function<void(Control&)> tipHandler;
     ScriptFunction tipScript;
     std::vector<Control*> children;
@@ -368,7 +368,7 @@ public:
     Picture picture, shadow;
     void SetPercent(float part); // from 0 to 1
     void SetShadowPercent(float part);
-    float percent = 1, shadowPercent = 1;
+    float percent = 0, shadowPercent = 0;
     Vec2 pictureOffset, shadowOffset; // how full the bar is moves these
     Vec2 textureOffset;
     Color shadowColor{1, 1, 1, 0.5f};
@@ -662,10 +662,11 @@ public:
     // Of its script
     ScriptFunction updateScript, shutdownScript, startScript, inputScript, hideScript;
 
-private:
+protected:
     void Shut();
     void RunScript();
     bool LoadFile();
+    void ReadDocument();
     void ReadAttributes(const Node& root);
     XmlDocument_004fed30 m_document;
     bool m_hasStyles = false;
@@ -711,7 +712,7 @@ private:
     Grid* m_grid = nullptr;
     Control *m_target = nullptr, *m_shown = nullptr;
     std::map<std::string, Control*> m_tips; // the grid has no name
-    std::string m_current;
+    std::string m_current = std::string(1, 0);
     bool m_ready = false, m_visible = false;
 };
 
@@ -819,7 +820,11 @@ public:
     // "Name", "Name,alpha" or "r,g,b[,a]"
     void ReadColor(const std::string& text, Color* color) const;
     bool FindColorSet(const std::string& name, ColorSet* set) const;
+    // Null without a name. For a file that can't be read, the one that stands for missing ones.
     const Texture* LoadTexture(const char* file);
+    const Texture* LoadMissingTexture();
+    // One that is already read
+    void AddTexture(const Texture& texture) { m_textures[texture.file] = texture; }
     // Shows a screen. It is drawn before the others, and gets input before them.
     void AddScreen(Context* screen);
     void Log(const std::string& text) const;

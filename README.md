@@ -14,7 +14,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Database | 🟡 355 of 356 functions matched | 🟡 Queries and XML loading work; builds the same databases as the game | 🟡 Same as x64 |
 | Localization | 🟡 347 of 383 functions matched | 🟡 Gives the same text as the original DLL in all ten languages; dates are untested | 🟡 Same as x64, without dates |
 | Gameplay DLL | Source released by Firaxis | 🟡 Reads all the rules; starts a new game with a map, civilizations, city states and first units; plays turns; reads and saves map files; saves and loads single player games | 🟡 Same as x64 |
-| Lua | Stock 5.1.5 | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions, and the menus' scripts; what needs a running game, multiplayer or Steam is missing | 🟡 Same as x64 |
+| Lua | 5.1.5 with small changes | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions, and the menus' scripts; what needs a running game, multiplayer or Steam is missing | 🟡 Same as x64 |
 | Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, start the gameplay DLL, start a new game, run its turns, save and load it, its Lua, files, `.fpk` archives, expansions and DLC, logs and `config.ini`, and to switch mods; opens the menus' screens and reads the fonts, without drawing | 🟡 Same as x64 |
 | Renderer | Part of the engine | 🟡 Interface controls are prepared for drawing, without text; nothing is on screen | 🟡 Same as x64 |
 | Window and input | Part of the engine | 🟡 Clicks open the menus' screens, and search and number boxes take typing; only in a window | 🟡 Same as x64 |
@@ -70,7 +70,7 @@ It reads the installed game through the local server, which only this computer c
 | `overrides/` | Port versions of decomp files that don't work as they are ([list](overrides/README.md)) |
 | `compat/` | Stand-ins for Visual C++ 2008 and Windows headers |
 | `platform/` | Code for one target only: `win64/`, `web/` |
-| `third_party/` | SQLite, Lua with 32-bit integers as in the game, zlib 1.2.3 for saved games, and the parts of ICU 4.4 the game's text code uses |
+| `third_party/` | SQLite, Lua changed to work as the game's (32-bit integers, rounding, script names in errors), zlib 1.2.3 for saved games, and the parts of ICU 4.4 the game's text code uses |
 | `tools/` | Copies the SDK source into `build/` and fixes it for modern compilers; builds the databases |
 | `tests/` | Tests, run by `ctest` |
 
