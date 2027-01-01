@@ -69,65 +69,12 @@ bool Renderer::MakeSurface(HWND window, int width, int height, int samples)
         && Check(m_device->CreateRenderTargetView(surface.Get(), nullptr, &m_target), "draw in the window");
 }
 
-// f_008218d0
-#define FLOATS3 DXGI_FORMAT_R32G32B32_FLOAT
-#define FLOATS2 DXGI_FORMAT_R32G32_FLOAT
-static const D3D11_INPUT_ELEMENT_DESC s_pictureVertex[] = {
-    {"POSITION", 0, FLOATS3, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
-    {"TEXCOORD", 0, FLOATS2, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0},
-    {"TEXCOORD", 1, FLOATS2, 0, 20, D3D11_INPUT_PER_VERTEX_DATA, 0},
-    {"COLOR", 0, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 28, D3D11_INPUT_PER_VERTEX_DATA, 0},
-};
-static const D3D11_INPUT_ELEMENT_DESC s_gridVertex[] = {
-    {"POSITION", 0, FLOATS3, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
-    {"TEXCOORD", 0, FLOATS2, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0},
-    {"COLOR", 0, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 20, D3D11_INPUT_PER_VERTEX_DATA, 0},
-    {"BLENDINDICES", 0, DXGI_FORMAT_R8G8B8A8_UINT, 0, 24, D3D11_INPUT_PER_VERTEX_DATA, 0},
-};
-
-// Where the shaders are in the original: f_007e6640. For hardware of level 10.0, 10.1 and 11.
-struct ShaderPair {
-    unsigned int vertex[3], pixel[3];
-};
-static const ShaderPair s_pictureShaders[] = {
-    {{0x664aee0, 0x664ab90, 0x664a840}, {0x664d588, 0x664d080, 0x664cb60}},
-    {{0x664aee0, 0x664ab90, 0x664a840}, {0x664dca8, 0x664db98, 0x664da88}},
-    {{0x664aee0, 0x664ab90, 0x664a840}, {0x664efd0, 0x664e6d8, 0x664ddb0}},
-    {{0x664b9c8, 0x664b5f8, 0x664b228}, {0x66503a0, 0x664fe40, 0x664f8c8}},
-    {{0x664aee0, 0x664ab90, 0x664a840}, {0x6651518, 0x6650f18, 0x6650900}},
-    {{0x664aee0, 0x664ab90, 0x664a840}, {0x6651f58, 0x6651d38, 0x6651b18}},
-    {{0x664aee0, 0x664ab90, 0x664a840}, {0x6653598, 0x6652ba0, 0x6652178}},
-    {{0x664b9c8, 0x664b5f8, 0x664b228}, {0x6654c60, 0x6654600, 0x6653f88}},
-    {{0x664c6c8, 0x664c230, 0x664bd98}, {0x664d588, 0x664d080, 0x664cb60}},
-};
-static const ShaderPair s_gridShaders[] = {
-    {{0x662e6e0, 0x662e358, 0x662dfd0}, {0x662fce8, 0x662faf0, 0x662f8e8}},
-    {{0x662e6e0, 0x662e358, 0x662dfd0}, {0x66304e8, 0x66301e8, 0x662fed8}},
-    {{0x662f418, 0x662ef40, 0x662ea68}, {0x662fce8, 0x662faf0, 0x662f8e8}},
-};
-static const ShaderPair s_lineShaders[] = {
-    {{0x668bb50, 0x668b8c0, 0x668b630}, {0x668c0d8, 0x668bf58, 0x668bdd8}},
-    {{0x668bb50, 0x668b8c0, 0x668b630}, {0x668c760, 0x668c4d8, 0x668c250}},
-};
-// f_007e4ff0, f_007e4a90, f_007e5b50
-static const struct {
-    int number;
-    const ShaderPair* pairs;
-    size_t count;
-    const D3D11_INPUT_ELEMENT_DESC* vertex;
-    unsigned int constants, camera;
-} s_programs[] = {
-    {PICTURE_PROGRAM, s_pictureShaders, ARRAYSIZE(s_pictureShaders), s_pictureVertex, sizeof(PictureConstants), sizeof(CameraConstants)},
-    {GRID_PROGRAM, s_gridShaders, ARRAYSIZE(s_gridShaders), s_gridVertex, sizeof(GridConstants), sizeof(CameraConstants)},
-    {LINE_PROGRAM, s_lineShaders, ARRAYSIZE(s_lineShaders), s_pictureVertex, sizeof(LineConstants), sizeof(InterfaceFrame::lines)},
-};
-
 // Null if no shader is there, as in another version of the game.
 static const unsigned char* FindShader(HMODULE original, unsigned int address, unsigned int* size)
 {
     const unsigned char* const image = reinterpret_cast<const unsigned char*>((ULONG_PTR)original & ~(ULONG_PTR)3);
     const IMAGE_NT_HEADERS32* const headers = reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + reinterpret_cast<const IMAGE_DOS_HEADER*>(image)->e_lfanew);
-    const unsigned int at = address - 0x400000, end = headers->OptionalHeader.SizeOfImage;
+    const unsigned int at = address - SHADER_BASE, end = headers->OptionalHeader.SizeOfImage;
     if (at + 32 > end || std::memcmp(image + at, "DXBC", 4) != 0)
         return nullptr;
     std::memcpy(size, image + at + 24, sizeof(*size));
@@ -142,7 +89,12 @@ bool Renderer::MakePrograms(HMODULE original)
     }
     const D3D_FEATURE_LEVEL level = m_device->GetFeatureLevel();
     const int set = level >= D3D_FEATURE_LEVEL_11_0 ? 2 : level >= D3D_FEATURE_LEVEL_10_1 ? 1 : 0;
-    for (const auto& source : s_programs) {
+    for (const InterfaceProgram& source : g_interfacePrograms) {
+        D3D11_INPUT_ELEMENT_DESC vertexParts[VERTEX_PARTS];
+        for (int i = 0; i < VERTEX_PARTS; ++i) {
+            const VertexPart& part = source.vertex[i];
+            vertexParts[i] = {part.name, part.index, (DXGI_FORMAT)part.format, 0, part.offset, D3D11_INPUT_PER_VERTEX_DATA, 0};
+        }
         Program& program = m_programs[source.number];
         for (size_t i = 0; i < source.count; ++i) {
             unsigned int vertexSize, pixelSize;
@@ -157,7 +109,7 @@ bool Renderer::MakePrograms(HMODULE original)
             Com<ID3D11InputLayout> layout;
             if (!Check(m_device->CreateVertexShader(vertex, vertexSize, nullptr, &vertexShader), "use the game's shaders")
                 || !Check(m_device->CreatePixelShader(pixel, pixelSize, nullptr, &pixelShader), "use the game's shaders")
-                || !Check(m_device->CreateInputLayout(source.vertex, 4, vertex, vertexSize, &layout), "use the game's shaders"))
+                || !Check(m_device->CreateInputLayout(vertexParts, VERTEX_PARTS, vertex, vertexSize, &layout), "use the game's shaders"))
                 return false;
             program.vertexShaders.push_back(vertexShader);
             program.pixelShaders.push_back(pixelShader);
@@ -192,17 +144,12 @@ bool Renderer::MakeStates()
         || !Check(m_device->CreateDepthStencilState(&depth, &m_depth), "draw without depth"))
         return false;
 
-    // f_008247c0
-    static const struct { int filter, address; unsigned int steps; int compare; } samplers[SAMPLERS] = {
-        {0x15, 1, 0, 1}, {0x14, 1, 0, 1}, {0x15, 1, 0, 1}, {0x15, 3, 0, 1}, {0x14, 3, 0, 1}, {0x15, 3, 0, 1}, {0x15, 1, 8, 1},
-        {0x15, 1, 8, 1}, {0x15, 3, 8, 1}, {0x0, 1, 0, 1}, {0x0, 3, 0, 1}, {0x0, 3, 0, 1}, {0x95, 3, 0, 4},
-    };
     for (int i = 0; i < SAMPLERS; ++i) {
         D3D11_SAMPLER_DESC sampler = {};
-        sampler.Filter = (D3D11_FILTER)samplers[i].filter;
-        sampler.AddressU = sampler.AddressV = sampler.AddressW = (D3D11_TEXTURE_ADDRESS_MODE)samplers[i].address;
-        sampler.MaxAnisotropy = samplers[i].steps;
-        sampler.ComparisonFunc = (D3D11_COMPARISON_FUNC)samplers[i].compare;
+        sampler.Filter = (D3D11_FILTER)g_samplers[i].filter;
+        sampler.AddressU = sampler.AddressV = sampler.AddressW = (D3D11_TEXTURE_ADDRESS_MODE)g_samplers[i].address;
+        sampler.MaxAnisotropy = g_samplers[i].steps;
+        sampler.ComparisonFunc = (D3D11_COMPARISON_FUNC)g_samplers[i].compare;
         sampler.MaxLOD = FLT_MAX;
         if (!Check(m_device->CreateSamplerState(&sampler, &m_samplers[i]), "read textures"))
             return false;
@@ -232,38 +179,13 @@ void Renderer::Fill(ID3D11Buffer* buffer, const void* data, size_t size)
     m_context->Unmap(buffer, 0);
 }
 
-// f_0067d270, f_006a5300
 bool Renderer::MakeShapes()
 {
-    struct GridVertex {
-        Vec3 place;
-        Vec2 texture;
-        unsigned int color;
-        unsigned char part, second, first, unused;
-    };
-    static_assert(sizeof(GridVertex) == 0x1c, "The shader's layout");
-    LineVertex square[4];
-    GridVertex grid[GridConstants::PARTS * 4];
-    unsigned int squareIndices[] = {2, 1, 0, 3, 1, 2}, gridIndices[GridConstants::PARTS * 6];
-    for (int i = 0; i < 4; ++i) {
-        const float x = i % 2 ? 0.0f : 1.0f, y = i < 2 ? 1.0f : 0.0f;
-        square[i].place = {x, y, 0};
-        square[i].texture = Vec2(x, y);
-        square[i].unused14[0] = x;
-        square[i].unused14[1] = y;
-    }
-    for (int part = 0; part < GridConstants::PARTS; ++part) {
-        for (int i = 0; i < 4; ++i) {
-            const unsigned char second = part > 4;
-            grid[part * 4 + i] = {square[i].place, square[i].texture, 0xffffffff, (unsigned char)part, second, (unsigned char)!second, 0};
-        }
-        for (int i = 0; i < 6; ++i)
-            gridIndices[part * 6 + i] = part * 4 + squareIndices[i];
-    }
-    return MakeBuffer(square, sizeof(square), D3D11_BIND_VERTEX_BUFFER, &m_vertices[SQUARE])
-        && MakeBuffer(squareIndices, sizeof(squareIndices), D3D11_BIND_INDEX_BUFFER, &m_indices[SQUARE])
-        && MakeBuffer(grid, sizeof(grid), D3D11_BIND_VERTEX_BUFFER, &m_vertices[GRID_SQUARES])
-        && MakeBuffer(gridIndices, sizeof(gridIndices), D3D11_BIND_INDEX_BUFFER, &m_indices[GRID_SQUARES])
+    const InterfaceShapes shapes;
+    return MakeBuffer(shapes.square, sizeof(shapes.square), D3D11_BIND_VERTEX_BUFFER, &m_vertices[SQUARE])
+        && MakeBuffer(shapes.squareIndices, sizeof(shapes.squareIndices), D3D11_BIND_INDEX_BUFFER, &m_indices[SQUARE])
+        && MakeBuffer(shapes.grid, sizeof(shapes.grid), D3D11_BIND_VERTEX_BUFFER, &m_vertices[GRID_SQUARES])
+        && MakeBuffer(shapes.gridIndices, sizeof(shapes.gridIndices), D3D11_BIND_INDEX_BUFFER, &m_indices[GRID_SQUARES])
         && MakeUpdatedBuffer(4 * sizeof(LineVertex), D3D11_BIND_VERTEX_BUFFER, &m_lineVertices);
 }
 
@@ -310,7 +232,7 @@ void Renderer::DrawEntry(const DrawQueue& queue, const DrawQueue::Entry& entry)
         vertices = m_lineVertices.Get();
         Fill(vertices, record.line, 4 * sizeof(LineVertex));
     }
-    const UINT size = record.vertices == GRID_SQUARES ? 0x1c : sizeof(LineVertex), start = 0;
+    const UINT size = record.vertices == GRID_SQUARES ? sizeof(GridVertex) : sizeof(LineVertex), start = 0;
     m_context->IASetVertexBuffers(0, 1, &vertices, &size, &start);
     m_context->IASetIndexBuffer(m_indices[record.indices].Get(), DXGI_FORMAT_R32_UINT, 0);
     m_context->DrawIndexed(record.count * 3, 0, 0);

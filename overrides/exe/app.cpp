@@ -184,6 +184,7 @@ void App::ChangeState(State next)
         m_game->SetHidden(true);
         CloseScreen(m_loading);
         m_interface->PopAllInterrupts();
+        CloseScreen(m_leader); // f_004bb170
         CloseScreen(m_game);
         m_gameCore.leaveGame();
     }
@@ -215,6 +216,10 @@ void App::UpdateState(float seconds)
         m_game->SetFile("Assets/UI/InGame/InGame");
         m_interface->AddScreen(m_game);
         m_game->SetHidden(true);
+        m_leader = new UI::Context; // f_004bb200; its script shows it when a leader talks
+        m_leader->SetFile("Assets/UI/InGame/LeaderHead/LeaderHeadRoot");
+        m_interface->AddScreen(m_leader);
+        m_leader->SetHidden(true);
         m_gameCore.enterGame();
     } else if (m_gameCore.finishLoading()) {
         m_next = STATE_GAME;

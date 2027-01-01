@@ -129,7 +129,7 @@ The gameplay DLL's libraries (`fireworks`, `flua`, `util`, `world_builder_map`) 
 ## 7. Not compared with the original
 
 - `00681580` (its end) and `00674f90`
-- The picture on screen
+- The picture on screen. The web's was compared with x64's by hand in eight screens of the menus, not in a game
 - A new game and its turns with the same seeds
 - The screens of a running game, and `UI` and `Network` there
 - The port's saves and replays, opened in the original

@@ -1,6 +1,6 @@
 // Draws the interface with DirectX 11 and the game's own shaders.
 #pragma once
-#include "Engine/Drawing.h"
+#include "Engine/InterfaceShaders.h"
 #include "Engine/Textures.h"
 #include <d3d11.h>
 #include <wrl/client.h>
@@ -23,7 +23,7 @@ public:
     bool ReadPixels(std::vector<unsigned char>* pixels);
 
 private:
-    enum { SHAPES = 3, SAMPLERS = 13 };
+    enum { SHAPES = 3 };
     struct Program {
         std::vector<Com<ID3D11VertexShader>> vertexShaders;
         std::vector<Com<ID3D11PixelShader>> pixelShaders;
@@ -53,7 +53,7 @@ private:
     Com<ID3D11BlendState> m_blend;
     Com<ID3D11RasterizerState> m_raster;
     Com<ID3D11DepthStencilState> m_depth;
-    Com<ID3D11SamplerState> m_samplers[SAMPLERS];
+    Com<ID3D11SamplerState> m_samplers[Engine::UI::SAMPLERS];
     Com<ID3D11Buffer> m_vertices[SHAPES], m_indices[SHAPES], m_lineVertices;
     std::map<unsigned int, Com<ID3D11ShaderResourceView>> m_textures;
 };

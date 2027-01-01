@@ -59,7 +59,7 @@ private:
     std::unique_ptr<Mods> m_mods;
     std::unique_ptr<LuaHost> m_lua;
     std::unique_ptr<UI::Manager> m_interface;
-    UI::Context *m_front = nullptr, *m_loading = nullptr, *m_game = nullptr;
+    UI::Context *m_front = nullptr, *m_loading = nullptr, *m_game = nullptr, *m_leader = nullptr;
     State m_state = STATE_MENU, m_next = STATE_MENU;
     int m_step = 0; // of loading
     std::string m_screen;

@@ -116,7 +116,7 @@ if(TARGET civ5_engine)
 
   # The game's window: a program on x64, and what game.html runs in the browser
   if(WASI)
-    add_executable(civ5 platform/web/main.cpp)
+    add_executable(civ5 platform/web/main.cpp platform/web/renderer.cpp)
     set_target_properties(civ5 PROPERTIES SUFFIX .wasm)
     target_link_options(civ5 PRIVATE -mexec-model=reactor)
   else()
@@ -154,6 +154,10 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   add_test(NAME window COMMAND window "${CIV5_GAME_DIR}" "${window_databases}")
   set_tests_properties(window PROPERTIES FIXTURES_REQUIRED window_databases)
   add_test(NAME fonts COMMAND fonts "${CIV5_GAME_DIR}")
+  if(WASI)
+    add_test(NAME shaders COMMAND node "${PROJECT_SOURCE_DIR}/tests/shaders.mjs" "${CIV5_GAME_DIR}/CivilizationV_DX11.exe"
+      "${PROJECT_SOURCE_DIR}/overrides/exe/interface_shaders.cpp")
+  endif()
   add_test(NAME map_files COMMAND map_files "${PROJECT_BINARY_DIR}/saved.Civ5Map"
     "${CIV5_GAME_DIR}/Assets" "${CIV5_GAME_DIR}/Tutorials")
   # The expected output is the original DLL's.

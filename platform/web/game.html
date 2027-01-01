@@ -19,15 +19,26 @@
   const worker = new Worker('game_worker.js', { type: 'module' });
   const capture = listen(canvas, (message) => worker.postMessage(message));
   const setCursor = createCursor(canvas);
+  const line = document.getElementById('line');
+  let isLoading = true;
+  // What the player has to know once the game runs; empty takes it away
+  const tell = (text) => {
+    isLoading = false;
+    line.hidden = !text;
+    line.textContent = text;
+  };
+  const surface = canvas.transferControlToOffscreen();
+  worker.postMessage({ canvas: surface }, [surface]);
   worker.onmessage = ({ data }) => {
     if ('capture' in data) capture(data.capture);
     else if ('cursor' in data) setCursor(data.cursor);
+    else if ('notice' in data) tell(data.notice);
     else {
-      document.getElementById('line').textContent = data.line;
+      if (isLoading) line.textContent = data.line;
       console.log(data.line);
     }
   };
-  worker.onerror = (event) => (document.getElementById('line').textContent = event.message || 'The game stopped.');
+  worker.onerror = (event) => tell(event.message || 'The game stopped.');
   new ResizeObserver(() => worker.postMessage({ size: [canvas.clientWidth, canvas.clientHeight], screen: [screen.width, screen.height] })).observe(canvas);
   canvas.focus();
 </script>

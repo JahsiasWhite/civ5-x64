@@ -2,7 +2,7 @@
 
 Native x64 and browser builds of Civilization V, made from the source in
 [civ5-decomp](https://github.com/JahsiasWhite/civ5-decomp). Early days: the database, text and
-Lua code run, and the engine starts a new game, plays its turns, and saves and loads it: the other civilizations found cities, fight and trade. The menus run in a window, and a game started from them can be played with its own screens. On x64 these are drawn, still without text or the map.
+Lua code run, and the engine starts a new game, plays its turns, and saves and loads it: the other civilizations found cities, fight and trade. The menus run in a window, and a game started from them can be played with its own screens. These are drawn, still without text or the map.
 
 You need your own copy of the game. No game files are, or will be, in this repo.
 
@@ -16,7 +16,7 @@ You need your own copy of the game. No game files are, or will be, in this repo.
 | Gameplay DLL | Source released by Firaxis | 🟡 Reads all the rules; starts a new game with a map, civilizations, city states and first units; plays turns; reads and saves map files; saves and loads single player games | 🟡 Same as x64 |
 | Lua | 5.1.5 with small changes | 🟡 Runs map scripts with the rules, the texts and the gameplay DLL's own functions, and the scripts of the menus and of a running game; what needs the map's drawing, multiplayer or Steam is missing | 🟡 Same as x64 |
 | Engine | 🟡 About 15,500 of 18,800 functions have source | 🟡 Only its steps to build the databases, start the gameplay DLL, start a new game, run its turns, save and load it, its Lua, files, `.fpk` archives, expansions and DLC, logs and `config.ini`, and to switch mods; opens the screens of the menus and of a game, and reads the fonts | 🟡 Same as x64 |
-| Renderer | Part of the engine | 🟡 DirectX 11 draws the screens with the game's own shaders and textures, without text or the map | 🟡 Screens are prepared for drawing; nothing is on screen |
+| Renderer | Part of the engine | 🟡 DirectX 11 draws the screens with the game's own shaders and textures, without text or the map | 🟡 Same as x64, with WebGPU |
 | Window and input | Part of the engine | 🟡 Clicks open the screens, start a game and end its turns, and search and number boxes take typing; only in a window | 🟡 Same as x64 |
 | Audio, networking | Part of the engine | ⬜ Not started | ⬜ Not started |
 

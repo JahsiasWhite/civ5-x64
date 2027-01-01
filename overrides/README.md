@@ -69,6 +69,7 @@
 | `interface_controls` | What the XML of each control says, and where it goes: boxes, images, labels, stacks, grids, buttons, check boxes, bars, sliders, scroll panels, pull-downs, edit boxes and animations (`f_0069f8a0`, `f_00699b10`, `f_006a59c0`, `f_006a7f20`, `f_006b8680`, `f_00695c80`, `f_006b8e30`, `f_006b4fe0`, `f_00695150`, `f_006b24f0`, `f_006b48c0`, `f_006b39a0`, `f_006af960`, `f_006aed70`, `f_006adb60`, `f_006ad840`, `f_006ad8b0`, `f_006a0790`, …). Animations moving and starting again: `f_0068b500`, `f_0068bf80`, `f_00699cf0`, `f_006a0300`, and `0068bf30`, `00699d40`, `0068b680`, `0068b6f0`, `0068b750` in `f_0068b380`; `0068ce10` in `f_0068cb20`. Pull-down entries: `f_006afd30`. Radio groups: `f_006b0cd0`, `f_006b0c80`. Lines: `f_006aadb0`, `f_006aa8c0`, and `006ab580`, `006ab600`, `006ab750` in `f_006a82b0`. World anchors: `f_006c67d0`, `f_006c5c50`, `f_006c55c0`, `f_006c6780`, `f_005d6fc0`, and `006c5d70` in `f_006b24f0` |
 | `interface_fonts` | Fonts: `f_0067cb50`, `f_005617f0`, `f_00560d60`, `f_005610d0`, `f_005614e0`, `f_00560c00`, `f_00560c90`, `f_005608f0`, `f_00560650`, `f_005607d0` (with `00560860`). The decomp's files declare the font as 32-bit memory |
 | `interface_drawing` | Drawing pictures, grids and lines into batches and queues: `f_006c3690` to `f_006c4a70`, and what they and the grids call (`f_00688820`, `f_00688850`, `f_00688ce0`, `f_006888e0`, `f_00688ab0`, `f_00688e80`, `f_00689260`, `f_00688990`, `f_00688b80`, `f_00688f10`, `f_00689340`, `f_00832e00`, `f_0082ca50`, `f_0082bca0`, `f_00829330`, `f_008293c0`, `f_0082a900`). The decomp's files declare everything as 32-bit memory. `00689010` was read from the original |
+| `interface_shaders` | Where the interface's shaders are in the original, its samplers and its shapes, for both renderers (`f_007e6640`, `f_007e4ff0`, `f_007e4a90`, `f_007e5b50`, `f_008218d0`, `f_008247c0`, `f_0067d270`, `f_006a5300`) |
 | `interface_control_drawing` | Drawing the controls and what is in them: the outlines of `UIManager:SetDrawControlBounds` (`f_0067d4b0`), `f_0069ac40`, `f_0069ad50`, `f_0069b100`, `f_0069b1b0`, `f_00697e90`, `f_006a9520`, `f_006925b0`, `f_006b79d0`, `f_006a1620`, `f_006a6910`, `f_006a6ed0`, `f_006a50e0`, `f_006b53f0`, `f_006b2780`, `f_006ae180`, `f_006ae370`, `f_006ae530`, `f_006ae720`, `f_006aa900`, `f_006aaab0`, `006aaa20` and `006aabf0` in `f_006a82b0`, `f_0068cc10`, `f_0068cd40`, `0068cca0` and `0068cf60` in `f_0068b380`, `f_006c4f10`, … `006a8190`, `0069ae00`, `0069afb0`, `006b2d40` and `006b30c0` have no source and were read from the original |
 | `interface_frame` | A frame of the interface, in order, and the shaders' numbers for the cameras: `f_00682d80`, `f_006a56c0`, `f_0067c9f0`. The decomp's files write into 32-bit memory |
 | `texture_files` | Texture files: `0082f580` and its table at `0082e750`, read from the original, and `f_0082eb40` |
@@ -100,7 +101,7 @@ Known differences:
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - Package names are always the English ones.
-- `Manager::Draw` goes through everything that is shown, with the same results as the original's code, and x64 draws it. On the web nothing draws it yet.
+- `Manager::Draw` goes through everything that is shown, with the same results as the original's code, and both builds draw it. Eight screens of the menus gave the same pixels on the web as on x64.
   It leaves out the mouse's 3D picture (`f_00682ba0`), a screen that only a running game has, the icons for yields, and the exception for an `Advisors` screen. What points to the right and up can differ in the last bits, as Microsoft's library rounds differently.
 - Text (`006bf2a0`) isn't drawn, only what is in it: this has no source.
 - Nothing sets the cameras for what is drawn in the world yet.
@@ -197,7 +198,7 @@ Known differences:
 - About 30 of the DLL's calls to the engine and 30 to the interface aren't ported, and stop the program.
 - Messages to the graphics go nowhere; the tests list them. Those to the interface do the same in a program without it.
 - `WhosWinningPopup.lua` takes two of the game's own random numbers each time it opens. Without the interface it isn't shown, so from then on a game differs from the original's.
-- A talking leader's screen opens, without the leader. The game waits, as the original's does, until the leader is left.
+- A talking leader's screen opens (`f_004bb200`), without the leader. The game waits, as the original's does, until the leader is left.
 - A game's options are the defaults of `UserSettings.ini`. Only the menus read the player's file.
 - The save and load menus aren't ported. Loading a network game, or a saved setup without a game, stops the program.
 - Saves with mods are untested, and need the mod's own gameplay DLL if they were made with one.

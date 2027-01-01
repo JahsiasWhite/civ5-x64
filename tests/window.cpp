@@ -196,6 +196,16 @@ static const char* const s_player = R"(
     function GetTurn() return Game.GetGameTurn() end
     function IsBusy() return UI.IsDiploOrPopupWaiting() and 1 or 0 end
     function GetBlocking() return Players[Game.GetActivePlayer()]:GetEndTurnBlockingType() end
+    function CallLeader()
+        for id = 1, GameDefines.MAX_MAJOR_CIVS - 1 do
+            if Players[id]:IsAlive() then
+                Teams[Game.GetActiveTeam()]:Meet(Players[id]:GetTeam(), false)
+                Players[id]:DoBeginDiploWithHuman()
+                return 1
+            end
+        end
+        return 0
+    end
     function CountCities() return Players[Game.GetActivePlayer()]:GetNumCities() end
     function Play()
         local player = Players[Game.GetActivePlayer()]
@@ -212,6 +222,9 @@ static const char* const s_player = R"(
                     break
                 end
             end
+        end
+        if player:GetEndTurnBlockingType() == EndTurnBlockingTypes.ENDTURN_BLOCKING_FOUND_PANTHEON then
+            Network.SendFoundPantheon(Game.GetActivePlayer(), Game.GetAvailablePantheonBeliefs()[1])
         end
         local unit = player:GetFirstReadyUnit()
         if unit then
@@ -412,7 +425,7 @@ int main(int argc, char** argv)
         const int wanted = game == 0 ? 4 : 1;
         int turn = first;
         for (int i = 0; i < 1000 && turn >= first && turn < first + wanted; ++i) {
-            if (ask("IsBusy") == 1)
+            if (ask("IsBusy") == 1 || !getName().empty())
                 press(0x1b); // closes a popup, or leaves a leader
             else if (ask("Play") == 1 && !clickIn(app.GetGameScreen(), "WorldView/ActionInfoPanel/EndTurnButton"))
                 return Fail("find the End Turn button");
@@ -424,6 +437,16 @@ int main(int argc, char** argv)
                 + std::to_string(ask("GetBlocking")) + ", busy " + std::to_string(ask("IsBusy")) + ", with the screen " + getName());
         if (ask("CountCities") < 1)
             return Fail("found a city");
+        // Meeting a leader can open their screen too, so they may have to be left twice.
+        if (ask("CallLeader") != 1)
+            return Fail("call a leader");
+        step();
+        if (getName() != "LeaderHeadRoot" && getName() != "DiscussionDialog")
+            return Fail("show a leader: the screen is " + getName());
+        for (int i = 0; i < 10 && !getName().empty(); ++i)
+            press(0x1b);
+        if (!getName().empty())
+            return Fail("leave a leader: the screen is " + getName());
         app.GetInterface()->scripts->DestroyThread(player);
         for (int i = 0; i < 10 && getName() != "GameMenu"; ++i)
             press(0x1b);
