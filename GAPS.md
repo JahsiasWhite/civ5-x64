@@ -39,7 +39,13 @@ Nothing.
 
 ## 4. Already in `decomp/`, not ported
 
-`f_006ba040`, `f_006bb640`, `f_006ba3f0`, `f_006c00c0`, `f_006c0a70`, `f_006c0e10`, `f_006c1280`, `f_006c17b0`, `f_006bd200` (text; they need section 2), `f_00682ba0` (the mouse's 3D picture; it needs the map), `f_006c5c90` (world anchors on a hex), `f_0068e860` (scripts told of an animation's end), `f_00686250` (the mouse's pictures), `f_004a1050` (running only once), `f_004b94f0` (advanced settings that are kept), `f_00678680` (reading a screen again when its files change; a setting turns it on), `f_0069a7c0` (sorting more than 32 controls: equal ones can end up in another order), `f_007715d0` and the separators in `f_0067d840` (`Path`; the menus don't use them).
+| Function | For | Waits for |
+|---|---|---|
+| `f_006ba040`, `f_006bb640`, `f_006ba3f0`, `f_006c00c0`, `f_006c0a70`, `f_006c0e10`, `f_006c1280`, `f_006c17b0`, `f_006bd200` | Text | Section 2 |
+| `f_00682ba0` | The mouse's 3D picture | The map |
+| `f_006c5c90` | World anchors on a hex | The map's view and heights (`005105a0`, no source, and `f_0050d490`) |
+| `f_00494fd0`, `f_004b84f0` | Keeping the last game's settings. Reading them is ported | Starting a game from the menus (`f_004d3a90`) |
+| `f_00685a30` | The mouse's picture on a 3D screen (NVIDIA's) | Not planned |
 
 ## 5. Already in `decomp/`, but the port was read from the original
 
@@ -52,7 +58,7 @@ Not guesses either, but only the original's code can confirm them. Sizes in byte
 | File | Functions |
 |---|---|
 | `Interface.h` | `006bcc60` (336) |
-| `app.cpp` | `0049f600` |
+| `app.cpp` | `0049f600`, `004d3cc0` (its start) |
 | `app_start.cpp` | `00476ca0` (696) |
 | `engine_catalog.cpp` | `00462e20` (231), `00462f10` (171), `00464400` (194), `004644d0` (80), `0046e1b0` (194), `0046e490` (420), `0046ec90` (700), `0046f100` (266), `0046f3c0` (422), `0047fbb0` (105), `0047fc20` (861), `0047ff80` (496), `00480170` (428), `00480680` (173), `00480730` (177), `004807f0` (176), `00480940` (112), `004825d0` (288), `004828d0` (198), `004829a0` (832), `00482e30` (218), `00491a20` (127), `00491aa0` (92), `00494360` (429) |
 | `engine_config.cpp` | `0046b580` (179), `0046c060` (236), `0046c150` (716), `004831e0` (456), `00483fc0` (340), `00484120` (360) |
@@ -69,13 +75,14 @@ Not guesses either, but only the original's code can confirm them. Sizes in byte
 | `game_starter.cpp` | `004adde0` (2,007) |
 | `game_view.cpp` | `004d2f80` (1,718) |
 | `game_view.h` | `004d2a60` (96) |
-| `interface.cpp` | `00681580` (1,247) |
+| `interface.cpp` | `00681580` (1,247), `00795040`, `00795120` (`FileWatch`) |
 | `interface_control_drawing.cpp` | `006b2d40` (894), `006b30c0` (894), `006a8190` |
 | `interface_controls.cpp` | `00674f90` (85), `0068c2b0` (97), `00690740` (75), `0069a120` (117), `0069f5a0` (250), `006a5ff0` (203), `006a60c0` (2,113), `006a76d0` (1,788), `006a8f90` (476), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `006a92f0` |
 | `interface_drawing.cpp` | `00689010` (586) |
 | `interface_events.cpp` | `006ff340` (97), `00731590` (64), `00732f50` (128) |
 | `interface_fonts.cpp` | `0082f580` (2,087) |
 | `interface_input.cpp` | `0067f980` (481), `00683860` (454), `00683bc0` (329), `00686ab0` (1,747), `00695240` (1,001), `006a2940` (876), `006a2cb0` (1,382), `006b6270` (495) |
+| `interface_sort.h` | `0069a840` (96), `0069d4e0` (280), `0069d600` (188), `0069d6c0` (140), `0069e550` (521), `0069e760` (90), `0069e7c0` (115), `0069f350`, `0069f480`, `0069f6a0`, `0069f860`. Run next to the original's code: 20,003 lists, no difference |
 | `interface_tips.cpp` | `0067c630` (113) |
 | `lua_host.cpp` (partly; map scripts' threads don't get it in a game) | `007781b0` (1,596) |
 | `lua_database.cpp` | `006e3d00` (265), `006e3e10` (39) |

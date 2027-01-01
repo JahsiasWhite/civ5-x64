@@ -2,7 +2,9 @@
 #include "Engine/App.h"
 #include "Engine/Packages.h"
 #include "Database/BinaryIO.h"
+#include "Database/Results.h"
 #include "sqlite3.h"
+#include <algorithm>
 #include <windows.h>
 #include <unistd.h>
 
@@ -23,6 +25,21 @@ static void LogError(const char* text, int level)
 {
     if (level >= 2)
         s_log(text);
+}
+
+// Part of f_00496590
+static std::vector<std::string> ReadCursors(const Database::Connection& rules)
+{
+    std::vector<std::string> files = {"Assets/UI/Cursors/Pointer.ani", "Assets/UI/Cursors/Dinosaur.ani"};
+    Database::Results row(0);
+    if (rules.Execute(row, "SELECT CursorPath from Cursors", -1)) {
+        for (size_t i = 0; i < UI::Manager::CURSORS && row.Step(); ++i) {
+            files.resize(std::max(files.size(), i + 1));
+            const char* const file = row.GetText(0);
+            files[i] = file ? file : "";
+        }
+    }
+    return files;
 }
 
 // Parts of f_0049e690, f_00492b60 and 004d3cc0. The rules are the saved ones with all packages, where the original makes them again.
@@ -81,6 +98,12 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
     m_interface.reset(new UI::Manager(width, height, m_rules.get(), log));
     m_interface->scripts = m_lua.get();
     m_interface->textureHandler = textureHandler;
+    m_interface->watchesFiles = state.debugPanel;
+    m_cursors = ReadCursors(*m_rules);
+    m_interface->cursorHandler = [this](int type) {
+        if (cursorHandler)
+            cursorHandler(type < (int)m_cursors.size() ? m_cursors[type] : "");
+    };
     m_interface->smallInterface = smallInterface;
     m_interface->autoSmallInterface = autoSmallInterface;
     m_interface->SetScreenSize(width, height);
@@ -91,12 +114,14 @@ bool App::Open(const std::string& game, const std::string& databases, int width,
     m_front = new UI::Context;
     m_front->SetFile("Assets/UI/FrontEnd/FrontEnd");
     m_interface->AddScreen(m_front);
+    m_interface->SetCursor(0);
     state.legalShown = true;
     return m_front->LookUpControl("MainMenu") != nullptr;
 }
 
 App::~App()
 {
+    cursorHandler = nullptr; // what it uses may be gone
     m_interface.reset();
     ForgetEvents();
     m_lua.reset();

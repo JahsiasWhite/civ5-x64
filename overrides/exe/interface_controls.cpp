@@ -1,5 +1,6 @@
 // The interface's controls: what their XML says, and where they go. Read from the original.
 #include "Engine/Interface.h"
+#include "interface_lua.h"
 #include "interface_text.h"
 #include "Localization/StringDictionary.h"
 #include <algorithm>
@@ -1736,9 +1737,13 @@ void ScrollPanel::CalculateInternalSize()
     SetScrollValue(scrollValue);
 }
 
-// 006b39a0, without the script's functions for reaching an end
+// f_006b39a0
 void ScrollPanel::SetScrollValue(float wanted)
 {
+    if (wanted > 1)
+        CallScript(downEndScript, 0, (Control*)this);
+    else if (0 > wanted)
+        CallScript(upEndScript, 0, (Control*)this);
     scrollValue = 0 > wanted ? 0 : wanted > 1 ? 1 : wanted;
     const float place = (float)std::floor(((double)scrollEnd - scrollStart) * scrollValue + scrollStart);
     (flags & PANEL_VERTICAL ? scroll.y : scroll.x) = place;
@@ -2017,6 +2022,7 @@ void Animation::Update(float seconds)
                     }
                     break;
                 }
+                CallScript(endScript, 0, (Control*)this, progress); // f_0068e860
             }
         }
     }

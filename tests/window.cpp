@@ -2,6 +2,9 @@
 // each screen is drawn.
 // usage: window <game folder> <databases folder> [<folder for pictures of the screens>]
 #include "Engine/App.h"
+#include "Database/Connection.h"
+#include "Database/Results.h"
+#include "sqlite3.h"
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -88,6 +91,61 @@ static bool CheckFileLists(const std::string& user)
     return right;
 }
 
+// The player's files, as a game that was started leaves them
+static bool WriteSettings(const std::string& folder)
+{
+    for (const std::string& name : {folder, folder + "cache"})
+        CreateDirectoryW(std::wstring(name.begin(), name.end()).c_str(), nullptr);
+    std::ofstream(folder + "config.ini") << "[UserSettings]\nLastSpeed = 1\nLastDifficulty = 2\nLastMapSize = 3\n";
+    const std::string file = folder + "cache/Civ5UserHistoryDatabase.db";
+    std::remove(file.c_str());
+    Database::Connection history(file.c_str(), 6);
+    return history.ExecuteMultiple(
+        "CREATE TABLE AdvancedSettings(NumCityStates, MapType, MapSize, GameSpeed, StartEra, MaxTurns);"
+        "CREATE TABLE AdvancedSettings_Civilizations(PlayerId, TeamId, CivilizationType, LeaderName, CivilizationDescription,"
+        " CivilizationShortDescription, CivilizationAdjective, Difficulty);"
+        "CREATE TABLE AdvancedSettings_DisabledVictoryTypes(VictoryType);"
+        "CREATE TABLE AdvancedSettings_GameOptions(Name, Value);"
+        "CREATE TABLE AdvancedSettings_MapOptions(Name, Value);"
+        "INSERT INTO AdvancedSettings VALUES(7, NULL, NULL, 'GAMESPEED_QUICK', 'ERA_MEDIEVAL', 123);"
+        "INSERT INTO AdvancedSettings_Civilizations VALUES(0, 0, 'CIVILIZATION_ROME', 'Somebody', NULL, NULL, NULL, 'HANDICAP_KING');"
+        "INSERT INTO AdvancedSettings_Civilizations VALUES(1, 0, NULL, NULL, NULL, NULL, NULL, 'HANDICAP_AI_DEFAULT');"
+        "INSERT INTO AdvancedSettings_DisabledVictoryTypes VALUES('VICTORY_SPACE_RACE');"
+        "INSERT INTO AdvancedSettings_GameOptions VALUES('GAMEOPTION_RAGING_BARBARIANS', 1);", -1);
+}
+int OpenPreGame_00774d50(lua_State* L);
+static bool CheckSettings(Database::Connection& rules)
+{
+    const auto find = [&](const char* table, const char* type) {
+        Database::Results row(0);
+        return rules.SelectAt(row, table, "Type", type) && row.Step() ? row.GetInt("ID") : -2;
+    };
+    lua_State* const L = luaL_newstate();
+    luaL_openlibs(L);
+    OpenPreGame_00774d50(L);
+    lua_setglobal(L, "PreGame");
+    lua_pushinteger(L, find("GameSpeeds", "GAMESPEED_QUICK"));
+    lua_setglobal(L, "quick");
+    lua_pushinteger(L, find("Eras", "ERA_MEDIEVAL"));
+    lua_setglobal(L, "medieval");
+    lua_pushinteger(L, find("HandicapInfos", "HANDICAP_KING"));
+    lua_setglobal(L, "king");
+    lua_pushinteger(L, find("Civilizations", "CIVILIZATION_ROME"));
+    lua_setglobal(L, "rome");
+    lua_pushinteger(L, find("Victories", "VICTORY_SPACE_RACE"));
+    lua_setglobal(L, "space");
+    const bool right = luaL_dostring(L, "assert(PreGame.GetNumMinorCivs() == 7 and PreGame.GetGameSpeed() == quick and PreGame.GetEra() == medieval)"
+        "assert(PreGame.GetMaxTurns() == 123 and PreGame.IsRandomMapScript() and PreGame.IsRandomWorldSize() and PreGame.GetWorldSize() == 3)"
+        "assert(PreGame.GetCivilization(0) == rome and PreGame.GetLeaderName(0) == 'Somebody' and PreGame.GetHandicap(0) == king)"
+        "assert(PreGame.GetTeam(1) == 0 and PreGame.GetCivilization(1) == -1)"
+        "for i = 0, 4 do assert(PreGame.IsVictory(i) == (i ~= space)) end "
+        "assert(PreGame.GetGameOption('GAMEOPTION_RAGING_BARBARIANS') == 1)") == 0;
+    if (!right)
+        Log(lua_tostring(L, -1));
+    lua_close(L);
+    return right;
+}
+
 static bool CheckExtendedFont(Engine::UI::Manager& manager)
 {
     Database::Connection rules(":memory:", 0x8006);
@@ -105,6 +163,7 @@ int main(int argc, char** argv)
 {
     if (argc != 3 && argc != 4)
         return Fail("usage: window <game folder> <databases folder> [<folder for pictures of the screens>]");
+    std::vector<std::string> cursors;
     Engine::App app(g_gameCoreStart);
     int width = 1024, height = 768;
 #ifdef _WIN32
@@ -123,8 +182,28 @@ int main(int argc, char** argv)
     const auto send = [&](unsigned int message, int wide, int extra) { app.HandleMessage(message, wide, extra); };
 #endif
     Engine::GetScreenState().modes = {{1024, 768, 60, 0, 0, 0}, {1920, 1080, 60, 0, 0, 0}};
+    app.cursorHandler = [&](const std::string& file) {
+        cursors.push_back(file);
+#ifdef _WIN32
+        window.SetCursorFile(file);
+#endif
+    };
+    app.settings = std::string(argv[2]) + "/settings/";
+    if (!WriteSettings(app.settings))
+        return Fail("write the player's files");
     if (!app.Open(argv[1], argv[2], width, height, Log))
         return Fail("open the main menu");
+    if (cursors.size() < 2 || cursors[0] != "Assets/UI/Cursors/Waiting.ani" || cursors.back() != "Assets/UI/Cursors/Pointer.ani")
+        return Fail("change the mouse's picture");
+#ifdef _WIN32
+    if (!GetClassLongPtrW(window.GetHandle(), GCLP_HCURSOR) || (HCURSOR)GetClassLongPtrW(window.GetHandle(), GCLP_HCURSOR) == LoadCursorA(nullptr, (LPCSTR)IDC_ARROW))
+        return Fail("read the mouse's picture");
+#endif
+    {
+        Database::Connection rules((std::string(argv[2]) + "/Civ5DebugDatabase.db").c_str(), SQLITE_OPEN_READONLY);
+        if (!CheckSettings(rules))
+            return Fail("read the last game's settings");
+    }
     if (app.GetInterface()->extendedFont || !CheckExtendedFont(*app.GetInterface()))
         return Fail("read whether the language needs the larger font");
     if (!CheckFileLists(std::string(argv[2]) + "/user/"))

@@ -1,5 +1,5 @@
 // PreGame: the choices for the next game, for the interface's scripts. Read from the original (00775880).
-// Left out: saved games in the cloud, and the advanced settings that the original keeps in its cache (004b94f0).
+// Left out: saved games in the cloud.
 #include "CvGameCoreDLLPCH.h"
 #include "engine_ref.h"
 #include "engine_settings.h"
@@ -9,10 +9,12 @@
 #include "screen_libs.h"
 #include "save_header.h"
 #include "../include/Engine/Packages.h"
+#include <algorithm>
 
 bool ExtractGUID(const char* text, GUID& guid, UINT* start = nullptr);
 
 static UserConfig* s_config;
+static std::string s_history;
 static Ref<ICvPreGame1> PreGame() { return Own(DllGetGameContext()->GetPreGame()); }
 
 static std::string Text(lua_State* L, int index)
@@ -304,8 +306,83 @@ static int SetDLCAllowed(lua_State* L)
 static int ClearDLCAllowed(lua_State*) { PreGame()->clearDLCAllowed(); return 0; }
 GET(GameStarted, gameStarted)
 
-// 00496cc0: what was chosen for the last game
-static int LoadPreGameSettings(lua_State*)
+// f_004b94f0
+static void LoadAdvancedSettings(ICvPreGame1& pregame)
+{
+    if (s_history.empty() || GetFileAttributesW(WidePath(s_history).c_str()) == INVALID_FILE_ATTRIBUTES)
+        return;
+    Database::Connection history(s_history.c_str(), 1); // only to read
+    ICvGameContext1* const context = DllGetGameContext();
+    const auto find = [context](const char* type) { return context->GetInfoTypeForString(type, true); };
+    const auto isNull = [](Database::Results& row, int column) { return row.ColumnType(column) == Database::COLTYPE_NULL; };
+    {
+        Database::Results row(0);
+        if (history.Execute(row, "SELECT NumCityStates, MapType, MapSize, GameSpeed, StartEra, MaxTurns from AdvancedSettings LIMIT 1", -1)
+            && row.Step()) {
+            pregame.setRandomMapScript(isNull(row, 1));
+            if (!isNull(row, 1))
+                pregame.setMapScriptName(CvString(row.GetText(1)));
+            pregame.setRandomWorldSize(isNull(row, 2));
+            if (!isNull(row, 2))
+                pregame.setWorldSize(static_cast<WorldSizeTypes>(std::max(find(row.GetText(2)), 0)), true);
+            pregame.setGameSpeed(static_cast<GameSpeedTypes>(std::max(find(row.GetText(3)), 0)));
+            pregame.setEra(static_cast<EraTypes>(std::max(find(row.GetText(4)), 0)));
+            pregame.setNumMinorCivs(row.GetInt(0));
+            pregame.setMaxTurns(isNull(row, 5) ? 0 : row.GetInt(5));
+        }
+    }
+    {
+        Database::Results row(0);
+        if (history.Execute(row, "SELECT PlayerId, TeamId, CivilizationType, LeaderName, CivilizationDescription, CivilizationShortDescription, "
+                "CivilizationAdjective, Difficulty from AdvancedSettings_Civilizations", -1)) {
+            while (row.Step()) {
+                const PlayerTypes player = static_cast<PlayerTypes>(row.GetInt(0));
+                pregame.setTeamType(player, static_cast<TeamTypes>(row.GetInt(1)));
+                pregame.setCivilization(player, static_cast<CivilizationTypes>(isNull(row, 2) ? -1 : find(row.GetText(2))));
+                if (!isNull(row, 2)) {
+                    if (!isNull(row, 3))
+                        pregame.setLeaderName(player, CvString(row.GetText(3)));
+                    if (!isNull(row, 4))
+                        pregame.setCivilizationDescription(player, CvString(row.GetText(4)));
+                    if (!isNull(row, 5))
+                        pregame.setCivilizationShortDescription(player, CvString(row.GetText(5)));
+                    if (!isNull(row, 6))
+                        pregame.setCivilizationAdjective(player, CvString(row.GetText(6)));
+                }
+                pregame.setHandicap(player, static_cast<HandicapTypes>(find(row.GetText(7))));
+            }
+        }
+    }
+    pregame.ResetGameOptions();
+    {
+        Database::Results row(0);
+        if (history.Execute(row, "SELECT VictoryType FROM AdvancedSettings_DisabledVictoryTypes", -1)) {
+            std::vector<bool> victories(context->GetNumVictoryInfos(), true);
+            while (row.Step()) {
+                const int victory = find(row.GetText(0));
+                if (victory >= 0 && victory < static_cast<int>(victories.size())) // the original doesn't look
+                    victories[victory] = false;
+            }
+            pregame.setVictories(victories);
+        }
+    }
+    {
+        Database::Results row(0);
+        if (history.Execute(row, "SELECT Name, Value from AdvancedSettings_GameOptions;", -1)) {
+            while (row.Step())
+                pregame.SetGameOption(row.GetText(0), row.GetInt(1));
+        }
+    }
+    pregame.ResetMapOptions();
+    Database::Results row(0);
+    if (history.Execute(row, "SELECT Name, Value from AdvancedSettings_MapOptions;", -1)) {
+        while (row.Step())
+            pregame.SetMapOption(row.GetText(0), row.GetInt(1));
+    }
+}
+
+// f_00496cc0: what was chosen for the last game
+void RestoreGameSetup()
 {
     const char* const section = "UserSettings";
     const Ref<ICvPreGame1> pregame = PreGame();
@@ -337,10 +414,15 @@ static int LoadPreGameSettings(lua_State*)
     pregame->setRandomWorldSize(random);
     s_config->GetInt(section, "LastDifficulty", &value, "Last Game Difficulty Played", 1);
     pregame->setHandicap(static_cast<PlayerTypes>(0), static_cast<HandicapTypes>(value));
+    bool persist = false;
+    s_config->GetBool(section, "PersistAdvancedSettings", &persist, "Store advanced settings in Cache folder", true);
+    if (persist)
+        LoadAdvancedSettings(*pregame);
     pregame->setQuickCombat(GetGameCoreOwner().m_bQuickCombat);
     pregame->setQuickMovement(GetGameCoreOwner().m_bQuickMovement);
-    return 0;
+    pregame->setVersionString(GetVersionText());
 }
+static int LoadPreGameSettings(lua_State*) { RestoreGameSetup(); return 0; } // f_00771850
 
 #define FUNCTION(name) {#name, name}
 static const luaL_Reg s_functions[] = {
@@ -378,4 +460,8 @@ int OpenPreGame_00774d50(lua_State* L)
     return 1;
 }
 
-void SetPreGameConfig(UserConfig* config) { s_config = config; }
+void SetPreGameConfig(UserConfig* config, const std::string& history)
+{
+    s_config = config;
+    s_history = history;
+}

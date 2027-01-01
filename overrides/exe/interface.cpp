@@ -6,6 +6,7 @@
 #include "Engine/Packages.h"
 #include "interface_text.h"
 #include <cstring>
+#include <windows.h>
 
 namespace Engine {
 namespace UI {
@@ -405,11 +406,31 @@ void Context::AddChild(Control* child)
 }
 
 // 006799f0
+static unsigned long long GetWriteTime(const std::wstring& path)
+{
+    WIN32_FILE_ATTRIBUTE_DATA data;
+    if (path.empty() || !GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data))
+        return 0;
+    return (unsigned long long)data.ftLastWriteTime.dwHighDateTime << 32 | data.ftLastWriteTime.dwLowDateTime;
+}
+void FileWatch::Start(const std::wstring& path)
+{
+    m_path = path;
+    Reset();
+}
+bool FileWatch::IsChanged() const { return GetWriteTime(m_path) > m_time; }
+void FileWatch::Reset() { m_time = GetWriteTime(m_path); }
+
 bool Context::LoadFile()
 {
     std::string path = file + ".xml";
     if (Manager::Get().smallInterface && GameFileExists((file + "_small.xml").c_str()))
         path = file + "_small.xml";
+    if (flags & CONTEXT_WATCHES_FILES) {
+        Archive* archive;
+        const FileEntry* const entry = FindFileEntry(path.c_str(), &archive);
+        m_fileWatch.Start(entry ? GetEntryPath(*entry) : Wide(path.c_str()));
+    }
     if (!m_document.Load(path.c_str()))
         return false;
     ReadDocument();

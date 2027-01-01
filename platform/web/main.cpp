@@ -3,6 +3,7 @@
 #include <cstdio>
 
 __attribute__((import_module("page"), import_name("captureMouse"))) void CaptureMouse(bool capture);
+__attribute__((import_module("page"), import_name("setCursor"))) void SetCursorFile(const char* file, int length);
 
 static Engine::App s_app(g_gameCoreStart);
 
@@ -21,6 +22,7 @@ __attribute__((export_name("openGame"))) bool OpenGame(int width, int height, in
     state.desktopWidth = screenWidth;
     state.desktopHeight = screenHeight;
     state.modes = {{screenWidth, screenHeight, 60, 0, 0, 0}}; // browsers tell no others, nor how often it is drawn
+    s_app.cursorHandler = [](const std::string& file) { SetCursorFile(file.data(), (int)file.size()); };
     if (!s_app.Open("C:/Civ5", "C:/databases", width, height, Print))
         return false;
     s_app.GetInterface()->captureHandler = CaptureMouse;

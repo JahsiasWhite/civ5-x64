@@ -3,6 +3,8 @@
 #include "Engine/LuaHost.h"
 #include <windows.h>
 #include <functional>
+#include <map>
+#include <string>
 #include <vector>
 
 namespace Engine { class App; }
@@ -20,6 +22,8 @@ public:
     // Keeps the mouse inside.
     void SetKeepsMouse(bool keeps);
     void CaptureMouse(bool capture);
+    // Shows the picture in the file, or none if it can't be read.
+    void SetCursorFile(const std::string& file);
     // Turns Sticky Keys and Mouse Keys off while the game is in front, from now until the window object goes away.
     void HoldKeySettings();
     // Runs the game until it is over, and draws after each step. Drawing that fails ends it.
@@ -44,6 +48,7 @@ private:
     int m_width = 0, m_height = 0;
     bool m_keepsMouse = false, m_closed = false;
     bool m_active = false, m_holdsKeySettings = false, m_keySettingsOff = false;
+    std::map<std::string, HCURSOR> m_cursors;
     MOUSEKEYS m_mouseKeys = {};   // the player's; no size if they can't be read
     STICKYKEYS m_stickyKeys = {};
 };

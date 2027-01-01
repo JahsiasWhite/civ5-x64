@@ -30,6 +30,9 @@ public:
     // Gets each texture that is read. Set it before Open.
     std::function<void(unsigned int record, const TextureFile& file)> textureHandler;
 
+    // Gets the file with the mouse's new picture, or nothing if there is none. Set it before Open.
+    std::function<void(const std::string& file)> cursorHandler;
+
     // The player's settings; they are for before Open.
     bool autoSmallInterface = true, smallInterface = false;
     std::string settings; // the folder of the player's settings files, with a slash at the end
@@ -51,6 +54,7 @@ private:
     std::unique_ptr<UI::Manager> m_interface;
     UI::Context* m_front = nullptr;
     std::string m_screen;
+    std::vector<std::string> m_cursors;
     UI::DrawQueue m_queue, m_worldQueue;
     UI::InterfaceFrame m_frame;
     unsigned int m_last = 0;

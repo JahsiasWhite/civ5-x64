@@ -10,6 +10,7 @@ Code only the browser build uses.
 | `main.cpp` | What the page calls in the game |
 | `game.html`, `game_worker.js` | The game's window, as large as the page, and the worker that runs the game. It builds the databases each time |
 | `messages.js` | Turns the browser's events into Windows' messages |
+| `cursor.js` | Shows the game's animated cursors (`*.ani`) |
 | `files.js` | The installed game's files, read from the local server |
 | `serve.mjs` | Local server for the page, the web build and the installed game; read-only, and only for this computer |
 

@@ -94,6 +94,69 @@ static const char* CheckScreens(Engine::LuaHost& host, Database::Connection& rul
     return nullptr;
 }
 
+// What scripts are told, the order of equal controls, and reading a screen again when its file changes
+static const char* CheckCallbacks(Engine::LuaHost& host, Database::Connection& rules, const std::string& folder)
+{
+    using namespace Engine::UI;
+    const std::string file = folder + "/callbacks", xml = file + ".xml";
+    const auto write = [&](const char* name) {
+        return Write(xml, (std::string("<Context Name=\"") + name + "\"><AlphaAnim ID=\"Fade\" Speed=\"1\" Cycle=\"Once\" Size=\"5,5\" />"
+            "<ScrollPanel ID=\"Panel\" Size=\"10,10\" Vertical=\"1\"><Box Size=\"10,40\" /></ScrollPanel><Stack ID=\"Stack\" />"
+            "<Instance Name=\"Entry\"><Box ID=\"Entry\" Size=\"1,1\" /></Instance></Context>").c_str());
+    };
+    if (!write("Callbacks") || !Write(file + ".lua", R"(
+        Controls.Fade:RegisterAnimCallback(function(control, progress) print("end", control:GetID(), progress) end)
+        Controls.Panel:RegisterUpEndCallback(function(control) print("up", control:GetID()) end)
+        Controls.Panel:RegisterDownEndCallback(function(control) print("down", control:GetID(), control:GetScrollValue()) end)
+        for _, value in ipairs{1, 1.5, 0, -1} do Controls.Panel:SetScrollValue(value) end
+        for i = 1, 100 do
+            local entry = {}
+            ContextPtr:BuildInstanceForControl("Entry", entry, Controls.Stack)
+            entry.Entry:SetOffsetX(i)
+        end
+        Controls.Stack:SortChildren(function(a, b) return a:GetOffsetX() % 7 < b:GetOffsetX() % 7 end)
+        print(Path.NormalizePath("a/b\\c"), select("#", Path.NormalizePath("")), Path.GetDirectorySeparatorChar(), Path.GetVolumeSeparatorChar())
+        )"))
+        return "write the screen";
+    Manager manager(1024, 768, &rules, Log);
+    manager.scripts = &host;
+    manager.watchesFiles = true;
+    Context* const screen = new Context;
+    manager.AddScreen(screen);
+    screen->SetFile(file.c_str());
+    if (g_log != std::vector<std::string>{"callbacks: down\tPanel\t1", "callbacks: up\tPanel", "callbacks: a\\b\\c\t0\t\\\t:"})
+        return "the ends of a scroll panel, or Path";
+    g_log.clear();
+    // As the original's code sorts them
+    unsigned int order = 0;
+    const Control* const stack = screen->LookUpControl("Stack");
+    for (const Control* child : stack->children)
+        order = order * 31 + (unsigned int)child->position.x;
+    if (stack->children.size() != 100 || order != 2154979194u)
+        return "the order of equal controls";
+    manager.Update(0.5f);
+    if (!g_log.empty())
+        return "an animation that runs";
+    manager.Update(0.6f);
+    if (g_log != std::vector<std::string>{"callbacks: end\tFade\t1"})
+        return "the end of an animation";
+    g_log.clear();
+    manager.Update(1.1f);
+    if (!g_log.empty() || manager.hotLoad)
+        return "a screen that didn't change";
+    for (int i = 0; i < 20 && !manager.hotLoad; ++i) { // the disk may count in whole seconds
+        usleep(100000);
+        if (!write("Changed"))
+            return "write the screen again";
+        manager.Update(1.1f);
+    }
+    if (!manager.hotLoad || g_log.size() != 4 || // the animation ends again
+        screen->children.size() != 3)
+        return "read a changed screen again";
+    g_log.clear();
+    return nullptr;
+}
+
 int main(int argc, char** argv)
 {
     if (argc != 3)
@@ -154,6 +217,8 @@ int main(int argc, char** argv)
     if (!host.RunFile(L, test.c_str()))
         return Fail("the first thread after the second is gone");
     g_log.clear();
+    if (const char* const wrong = CheckCallbacks(host, rules, databases))
+        return Fail(wrong);
     if (const char* const wrong = CheckScreens(host, rules, databases))
         return Fail(wrong);
     std::printf("Lua host test: passed\n");

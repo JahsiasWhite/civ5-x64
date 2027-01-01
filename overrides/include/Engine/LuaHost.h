@@ -58,6 +58,7 @@ struct ScreenState {
     int desktopWidth = 1024, desktopHeight = 768;
     std::vector<ScreenMode> modes; // what the screen can show
     std::string spokenLanguage = "en_US";
+    bool debugPanel = false; // screens are read again when their files change
 };
 ScreenState& GetScreenState();
 

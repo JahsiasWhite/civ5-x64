@@ -33,13 +33,30 @@ static int False(lua_State* L) { return PushBool(L, false); }
 static int True(lua_State* L) { return PushBool(L, true); }
 static int MinusOne(lua_State* L) { return PushInt(L, -1); }
 
-// f_00771830. Left out: NormalizePath and the separators, which the menus don't use.
+// f_007715d0
+static int NormalizePath(lua_State* L)
+{
+    size_t length = 0;
+    const char* const path = luaL_checklstring(L, 1, &length);
+    if (length == 0)
+        return 0;
+    std::string changed(path, length);
+    std::replace(changed.begin(), changed.end(), '/', '\\');
+    lua_pushlstring(L, changed.data(), length);
+    return 1;
+}
+template <char C> static int PushCharacter(lua_State* L) { lua_pushfstring(L, "%c", C); return 1; }
+
+// f_00771830
 static int OpenPath(lua_State* L)
 {
     static const luaL_Reg functions[] = {
         {"GetDirectoryName", l_GetDirectoryName_005141e0}, {"GetExtension", l_GetExtension_007713f0},
         {"GetFileName", l_GetFileName_00771440}, {"GetFileNameWithoutExtension", l_GetFileNameWithoutExtension_005f2080},
-        {"UsesExtension", l_HasExtension_00771660}, {nullptr, nullptr},
+        {"UsesExtension", l_HasExtension_00771660}, {"NormalizePath", NormalizePath},
+        {"GetAltDirectorySeparatorChar", PushCharacter<'/'>}, {"GetDirectorySeparatorChar", PushCharacter<'\\'>},
+        {"GetExtensionSeparatorChar", PushCharacter<'.'>}, {"GetPathSeparatorChar", PushCharacter<';'>},
+        {"GetVolumeSeparatorChar", PushCharacter<':'>}, {nullptr, nullptr},
     };
     return Open(L, functions);
 }

@@ -873,11 +873,16 @@ unsigned int Manager::CountNamedContexts(const char* name) const
     return count;
 }
 
-// f_00686250, without the pictures
+// f_00686250
 int Manager::SetCursor(int type)
 {
     const int old = m_cursor;
-    m_cursor = type;
+    type = (int)std::min((unsigned int)type, CURSORS - 1);
+    if (type != old) {
+        m_cursor = type;
+        if (cursorHandler)
+            cursorHandler(type);
+    }
     return old;
 }
 

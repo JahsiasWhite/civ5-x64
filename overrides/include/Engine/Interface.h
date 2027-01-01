@@ -71,7 +71,7 @@ enum ControlFlags : unsigned int {
     LABEL_LOADED = 0x2000000, LABEL_OWN_COLORS = 0x4000000, LABEL_REDUCE = 0x10000000, LABEL_NEVER_IME = 0x20000000,
     LABEL_ALWAYS_IME = 0x40000000, LABEL_OBSCURED = 0x80000000u,
     WORLD_ANCHOR_SCALES = 0x400000,
-    CONTEXT_UPDATES = 0x800000, CONTEXT_STARTS = 0x1000000, CONTEXT_ENDS = 0x2000000, CONTEXT_TAKES_INPUT = 0x4000000, CONTEXT_WATCHES_HIDING = 0x8000000,
+    CONTEXT_WATCHES_FILES = 0x400000, CONTEXT_UPDATES = 0x800000, CONTEXT_STARTS = 0x1000000, CONTEXT_ENDS = 0x2000000, CONTEXT_TAKES_INPUT = 0x4000000, CONTEXT_WATCHES_HIDING = 0x8000000,
     CONTEXT_DEFERRED = 0x10000000,
     FLAG_POPUP = 0x20000000, // in the queue of popups, for what is put there
 };
@@ -490,6 +490,7 @@ public:
     float scrollValue = 0, ratio = 1; // the ratio is how much of the inside shows
     float scrollStart = 0, scrollEnd = 0;
     float step = 0; // for one click or one turn of the wheel
+    ScriptFunction upEndScript, downEndScript; // for scrolling past an end
 };
 
 // A button that opens a list: a stack in a scroll panel in a grid.
@@ -572,6 +573,7 @@ public:
     void Restart() override;
     float progress = 0, speed = 1, pause = 0, endPause = 0, pauseLeft = 0, power = 2;
     int cycle = CYCLE_LOOP, curve = CURVE_LINEAR;
+    ScriptFunction endScript; // gets the control and its progress
 
 protected:
     void LoadAnimation(const Node& node, Context* context);
@@ -630,6 +632,17 @@ public:
     int lastFrame = 0, frame = 0, columns = 1;
 };
 
+// 00795120, f_00795080, 00795040. The original waits for Windows to tell of a change; this looks when it is asked.
+class FileWatch {
+public:
+    void Start(const std::wstring& path);
+    bool IsChanged() const;
+    void Reset();
+private:
+    std::wstring m_path;
+    unsigned long long m_time = 0;
+};
+
 // A screen or a part of one, with an XML file and a script of its own. Its file is read when it is laid out.
 class Context : public Control, public NameTable {
 public:
@@ -676,6 +689,7 @@ protected:
     std::map<std::string, ColorSet> m_colorSets;
     std::map<std::string, Control*> m_names;
     lua_State* m_thread = nullptr;
+    FileWatch m_fileWatch, m_scriptWatch;
 };
 
 // The screen with the tip that is beside the mouse. Its script calls RegisterBasicControls; until then there are no tips.
@@ -892,7 +906,10 @@ public:
     Control* LookUpControl(const char* path) const;
     Context* GetVisibleNamedContext(const char* name) const;
     unsigned int CountNamedContexts(const char* name) const;
+    static constexpr unsigned int CURSORS = 64;
     int SetCursor(int type); // gives the last one
+    std::function<void(int type)> cursorHandler;
+    bool watchesFiles = false; // reads screens again when their files change
     int GetCursor() const { return m_cursor; }
     bool hotLoad = false; // a screen was read again in this frame
     // Asks the window for a message with the mouse's place, as what is under it may have changed.

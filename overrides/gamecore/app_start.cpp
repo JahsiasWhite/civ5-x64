@@ -21,8 +21,8 @@ static void GiveLibraries(lua_State* L, lua_State* thread)
 static bool Start(const Engine::GameCoreParts& parts)
 {
     DllMain(nullptr, DLL_PROCESS_ATTACH, nullptr);
-    // config.ini has only defaults; UserSettings.ini and GraphicsSettingsDX11.ini are the player's, if they are there.
-    s_config.Open((Wide(parts.folder.c_str()) + L"config.ini").c_str());
+    // The player's, if they are there
+    s_config.Open((Wide(parts.settings.c_str()) + L"config.ini").c_str());
     s_user.Open((Wide(parts.settings.c_str()) + L"UserSettings.ini").c_str());
     s_graphics.Open((Wide(parts.settings.c_str()) + L"GraphicsSettingsDX11.ini").c_str());
     GameCoreOwner owner;
@@ -38,7 +38,11 @@ static bool Start(const Engine::GameCoreParts& parts)
     if (!StartGameCore(owner, s_config))
         return false;
     ReadOptions(s_user, s_graphics);
-    SetPreGameConfig(&s_user);
+    SetPreGameConfig(&s_config, parts.settings.empty() ? "" : parts.settings + "cache/Civ5UserHistoryDatabase.db");
+    RestoreGameSetup(); // the start of 004d3cc0
+    int panel = 0;
+    s_config.GetInt("User Settings", "DebugPanel", &panel, "Set to 1 to activate the debug panel", 0); // f_00496670
+    Engine::GetScreenState().debugPanel = panel != 0;
     parts.lua->SetScreenLibraries(GiveLibraries);
     return true;
 }

@@ -60,7 +60,8 @@
 | `lua_locale` | `Locale` (`f_00763ec0`, `f_007623d0`) |
 | `interface` | The interface's styles, colours and screens (`f_006282a0`, `f_00627550`, `f_00681aa0`, `f_006855a0`, `f_006799f0`, `f_00679100`, part of `f_0067a690`) and finding controls by their path (`f_00679750`, `f_0067e150`) |
 | `app` | Starts what the menus need, and runs them: the window's messages before the interface gets them, and a frame: `f_0049d0d0`, `f_0049c160`, the start of `f_00687920`, parts of `f_0049e690`, `f_00492b60` and `004d3cc0`. `0049f600` has no source and was read from the original. The window itself is in `platform/` |
-| `interface_scripts` | The interface's scripts: when they run, and what they do with their screen, `UIManager` and `TTManager` (`f_00675a80`, `f_00675d10`, `f_006773a0`, `f_006774f0`, `f_006786e0`, `f_00679870`, `f_00679e80`, `f_0067a690`, `f_0067cd80`, `f_0067d840`). Read from the original: `00677550`, `00679f30`, `00679ff0`, `0067ac70` |
+| `interface_scripts` | The interface's scripts: when they run, and what they do with their screen, `UIManager` and `TTManager` (`f_00675a80`, `f_00675d10`, `f_006773a0`, `f_006774f0`, `f_006786e0`, `f_00679870`, `f_00679e80`, `f_0067a690`, `f_00678680`, `f_0067cd80`, `f_0067d840`). Read from the original: `00677550`, `00679f30`, `00679ff0`, `0067ac70` |
+| `interface_sort.h` | VS2008's `std::sort` for `SortChildren` (`f_0069a7c0`), read from the original |
 | `interface_lua` | What scripts do with controls (`f_00674bf0`, `f_00674dc0`, `f_00692a70`, `f_0069ff40`, `f_006afd30`). Read from the original: `00674d00`, `00678f00` and the functions they register |
 | `interface_events` | `Events` (`f_006e07f0`, `f_006238a0`, `f_0049ca00`, `f_0049d900`, `f_0049c5c0`, `f_004958b0`, `f_006dcca0`). Read from the original: the functions of each event |
 | `interface_libs` | `Path`, `Network`, `Matchmaking`, `Steam`, `ContentManager`, the volumes and the interface's enums (`f_00771830`, `f_0076df00`, `f_007787f0`, `f_00779900`, `f_00779e00`, `f_00790db0`). Read from the original: the functions they register |
@@ -77,14 +78,15 @@ Known differences:
 - What scripts do with controls, screens, `UIManager`, tips, `Events`, `OptionsManager`, `PreGame` and the small libraries was compared with the original's code. Not compared:
   - Controls: text methods and `LocalizeAndSet…`, as text has no size yet.
   - Screens: `LoadNewContext`, `Reload` and `DoDeferredLoad`.
-  - `PreGame`: `SetLoadFileName`, `GetFileHeader`, `ReadActiveSlotCountFromSaveGame`, `LoadPreGameSettings`, `Reset`, `RandomizeMapSeed`, `SetDLCAllowed`.
+  - `PreGame`: `SetLoadFileName`, `GetFileHeader`, `ReadActiveSlotCountFromSaveGame`, `Reset`, `RandomizeMapSeed`, `SetDLCAllowed`.
   - `UI`: all but `CompareFileTime` and the functions that only give a setting.
   - `Network`, `Matchmaking`, `Steam` and `ContentManager`: what needs a network game, Steam or installed packages.
-- Scripts find nil for these methods: `RegisterAnimCallback`, `SetTextureHandle`, `RegisterUpEndCallback`, `RegisterDownEndCallback`, `SetFontByName`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`, those of meters and world anchors,
+- Scripts find nil for these methods: `SetTextureHandle`, `SetFontByName`, `SetForceIME`, `SetForceNonIME`, a grid button's `DoAutoSize`, those of meters and world anchors,
   `UIManager`'s for the strategic view's grid, fonts, printing and reloading, `OptionsManager.ResetTutorial`, and `PreGame`'s `SetLeaderPackageID`, `GetLeaderPackageTextKey` and `SetCivilizationPackageID`.
 - `Events`: the original holds back the gameplay events while a network game asks it to (`0049f600`). `FrontEndPopup` with 256 characters or more reads past its buffer there; the port cuts the text.
 - Scripts find nil for functions that aren't ported. Missing in the menus: the Hall of Fame's list (`UI.GetHallofFameData`), a replay's details, deleting saves and replays,
-  starting or loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, mod downloads, and the advanced settings that are kept between starts (`004b94f0`).
+  starting or loading a game, hosting, finding and joining multiplayer games, chat, Steam's overlay and cloud saves, and mod downloads.
+- The last game's settings are read from the player's `config.ini` and `cache/Civ5UserHistoryDatabase.db` (`f_00496cc0`, `f_004b94f0`), but not kept (`f_00494fd0`, `f_004b84f0`). An unknown victory type is skipped; the original writes outside its list. `LoadPreGameSettings` wasn't run against the original's code.
 - Steam, the network and sound are absent: their functions answer as the original does without them. `IsAALevelSupported` says no.
 - What the options and languages are set to lasts until the program ends; the player's files are only read.
 - Changing the language chooses whether the larger font is used (`f_0067cb50`), but nothing draws with it yet.
@@ -114,15 +116,14 @@ Known differences:
     telling the engine which key went up, and that an `Advisors` screen doesn't block the others while a setting is on that isn't identified.
   - Not compared: controls that leave the lists while they are told that the mouse enters or leaves.
   - Let-go mouse buttons are sent at the start of `Manager::Update`. The original sends them in `0049f600` just before it.
-- The window (`App`, `platform/`). Not ported: the whole screen and no frame (they need the graphics), Print Screen, the game's own mouse pointers (`f_00686250`), East Asian typing, looking for new graphics hardware (`CheckDevice`),
-  hiding the pointer while starting, and running only once (`f_004a1050`).
+- The window (`App`, `platform/`). Not ported: the whole screen and no frame (they need the graphics), Print Screen, East Asian typing and looking for new graphics hardware (`CheckDevice`).
+  Only one program runs at a time, and the original counts (`f_004a1050`). Steam's own restart is left out.
+  The mouse's pictures (`f_00686250`, `f_0067cca0`) are read when they are first shown; the original reads all at its start.
   Sticky Keys and Mouse Keys are off while the game is in front (`f_0046a480`). The original reads them again when they are already off, so they stay off after it ends; the port puts the player's back.
   The original also does this when the player logs off and on, but never asks Windows to tell it.
 - Edit boxes take typing, read from the original, but a click or key can't move the cursor to a place in the text, as that needs its size. Clicks make no sound.
 - A tip that is only text is too small, as text has no size yet.
-- Scripts aren't told of the end of an animation or of a scroll panel's end (`f_0068e860`).
-- Screens aren't read again when their files change (`f_00678680`).
-- `SortChildren` puts up to 32 controls in the original's order. With more, equal ones can end up in another order (`f_0069a7c0`).
+- With `DebugPanel = 1` in `config.ini`, screens are read again when their files change (`f_00678680`). The port looks at the files' times instead of asking Windows to tell it. The debug panel itself isn't ported.
 - A control that goes away is forgotten by the lists of what is under the mouse and of modals; in the original only buttons do that, and only for one list.
 - A pull-down, or an entry of one, without a button is logged; the original shows a message box, and crashes if the pull-down has none.
 - The interface follows a change of the window's size (`Manager::SetScreenSize`, the end of `00681580`). Only the browser's changes while the game runs.
@@ -166,7 +167,7 @@ Known difference: dates give nothing on the web, and are untested on x64.
 | `app_start` | Starts the gameplay DLL for a program with the interface (`App`) |
 | `lua_ui` | `UI`: what the menus' scripts ask the engine (`00760d50`) |
 | `lua_options` | `OptionsManager`: the player's options (`00771380`, `004b50d0`, `004b61a0`) |
-| `lua_pregame` | `PreGame`: the choices for the next game (`00775880`) |
+| `lua_pregame` | `PreGame`: the choices for the next game (`00775880`), and the last game's (`f_00496cc0`, `f_004b94f0`) |
 | `engine_utility` | What the DLL asks of the engine (`CvEngineUtilityImpl`) |
 | `engine_interface` | The interface's object for the DLL (`CvUserInterfaceImpl`): selected units and cities, counters, what needs redrawing, and which leader is talking |
 | `game_starter` | Starting a new single player game (`CvInitMgr`): random settings, players, civilizations and city states, then the DLL's own start |
@@ -182,7 +183,7 @@ Known difference: dates give nothing on the web, and are untested on x64.
 
 Known differences:
 - The game has no maps in versions 0 to 5 and 8, so loading those is untested.
-- Only logging, `LooseFilesOverridePAK`, `ValidateGameDatabase`, the two heap sizes, and what the start of the gameplay DLL reads are taken from `config.ini`. No program reads the player's file yet.
+- Only logging, `LooseFilesOverridePAK`, `ValidateGameDatabase`, the two heap sizes, and what the start of the gameplay DLL reads are taken from `config.ini`. Only the window's program reads the player's file.
 - The temporary heap always gets the largest size; the engine uses the smallest if leader textures are reduced (`LeaderTextureReduction`), which depends on the graphics card.
 - The gameplay DLL is built in, so nothing looks for its file, and it can't be swapped for a mod's.
 - `EnableGameCoreThreading` is read, but the DLL runs on the caller's thread.

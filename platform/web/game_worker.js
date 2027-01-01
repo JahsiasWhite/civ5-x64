@@ -1,4 +1,5 @@
 // Runs the game off the page's thread. Takes the window's messages and size from the page.
+import { readCursor } from './cursor.js';
 import { createFiles, GAME, hasGame } from './files.js';
 import { MOUSE_MOVE } from './messages.js';
 import { load, run } from './wasi.js';
@@ -30,8 +31,16 @@ async function start() {
   const lines = [];
   if (await run(await program('build_databases'), (line) => lines.push(line), { args: [GAME, 'C:/databases'], ...files })) throw new Error(lines.join('\n'));
   print('Reading the main menu...');
-  const page = { captureMouse: (capture) => postMessage({ capture: !!capture }) };
-  const { exports: game } = await load(await program('civ5'), print, { ...files, page });
+  let game;
+  const page = {
+    captureMouse: (capture) => postMessage({ capture: !!capture }),
+    setCursor: (file, length) => {
+      const name = new TextDecoder().decode(new Uint8Array(game.memory.buffer, file, length));
+      const bytes = name && files.readFile(`${GAME}/${name}`);
+      postMessage({ cursor: bytes ? readCursor(bytes) : [] });
+    },
+  };
+  ({ exports: game } = await load(await program('civ5'), print, { ...files, page }));
   game._initialize();
   resized = false;
   if (!game.openGame(...size, ...screenSize)) throw new Error("The main menu can't be read.");

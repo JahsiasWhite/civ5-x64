@@ -12,13 +12,16 @@
 <canvas id="window" tabindex="0"></canvas>
 <p id="line" role="status"></p>
 <script type="module">
+  import { createCursor } from './cursor.js';
   import { listen } from './messages.js';
 
   const canvas = document.getElementById('window');
   const worker = new Worker('game_worker.js', { type: 'module' });
   const capture = listen(canvas, (message) => worker.postMessage(message));
+  const setCursor = createCursor(canvas);
   worker.onmessage = ({ data }) => {
     if ('capture' in data) capture(data.capture);
+    else if ('cursor' in data) setCursor(data.cursor);
     else {
       document.getElementById('line').textContent = data.line;
       console.log(data.line);

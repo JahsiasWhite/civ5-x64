@@ -58,6 +58,7 @@ export async function load(bytes, print, { args = [], readFile = () => null, lis
     const data = cached.get(path);
     return data && {
       size: data.length,
+      modified: data.modified,
       read(bytes, offset) {
         const part = data.subarray(offset, offset + bytes.length);
         bytes.set(part);
@@ -250,7 +251,7 @@ export async function load(bytes, print, { args = [], readFile = () => null, lis
       files.delete(fd);
       file.source?.close?.();
       if (!file.path) return OK;
-      const data = new Uint8Array(file.parts.reduce((sum, part) => sum + part.length, 0));
+      const data = Object.assign(new Uint8Array(file.parts.reduce((sum, part) => sum + part.length, 0)), { modified: BigInt(Date.now()) * 1000000n });
       file.parts.reduce((at, part) => (data.set(part, at), at + part.length), 0);
       cached.set(file.path, data);
       writeFile(file.path, data);

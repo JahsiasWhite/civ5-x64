@@ -1,6 +1,7 @@
 // What scripts can do with the interface's controls, read from the original. Left out: what needs a part that isn't
 // ported, such as typing into an edit box, the replay's map, meters and textures of the 3D engine.
 #include "interface_lua.h"
+#include "interface_sort.h"
 #include "Localization/String.h"
 #include "Localization/StringDictionary.h"
 #include <algorithm>
@@ -379,13 +380,13 @@ static const char* GetToolTipString(Control& c) { return c.hasTipText ? c.tip.c_
 static void ChangeParent(Control& c, Control* parent) { c.SetParent(parent); }
 static void ReleaseChild(Control& c, Control* child) { c.RemoveChild(child); }
 static void DestroyAllChildren(Control& c) { c.RemoveChildren(); }
-// f_0069ff40. The same order as the original's up to 32 children; it sorts more in another way.
+// f_0069ff40
 static void SortChildren(Control& c, ScriptFunction compare)
 {
     if (!compare)
         return;
     std::vector<Control*> sorted = c.children;
-    std::stable_sort(sorted.begin(), sorted.end(), [&compare](Control* a, Control* b) {
+    SortLikeOriginal(sorted.data(), sorted.data() + sorted.size(), [&compare](Control* a, Control* b) {
         if (!CallScript(compare, 1, a, b))
             return false;
         const bool before = lua_toboolean(compare->thread, -1) != 0;
@@ -451,7 +452,8 @@ DECLARE_TYPE(Stack)
 DECLARE_TYPE(EditBox)
 DECLARE_TYPE(WorldAnchor)
 
-// AnimControl, without its callback
+// AnimControl
+static void RegisterAnimCallback(Animation& a, ScriptFunction function) { a.endScript = function; }
 static void IncrementPause(Animation& a, float seconds) { a.pause += seconds; a.pauseLeft = a.pause; }
 static void SetPauseTime(Animation& a, float seconds) { a.pause = a.pauseLeft = seconds; }
 static void Play(Animation& a) { a.flags &= ~ANIMATION_STOPPED; }
@@ -482,7 +484,7 @@ static void SetToEnd(Animation& a)
 static float GetProgress(Animation& a) { return a.progress; }
 static void SetProgress(Animation& a, float progress) { a.progress = progress; }
 static const Method s_animationMethods[] = {
-    {"AnimControl::IncrementPause", Bind<IncrementPause>}, {"AnimControl::SetPauseTime", Bind<SetPauseTime>}, {"AnimControl::Play", Bind<Play>},
+    {"AnimControl::RegisterAnimCallback", Bind<RegisterAnimCallback>}, {"AnimControl::IncrementPause", Bind<IncrementPause>}, {"AnimControl::SetPauseTime", Bind<SetPauseTime>}, {"AnimControl::Play", Bind<Play>},
     {"AnimControl::Stop", Bind<Stop>}, {"AnimControl::IsStopped", Bind<IsStopped>}, {"AnimControl::Reverse", Bind<Reverse>},
     {"AnimControl::IsReversing", Bind<IsReversing>}, {"AnimControl::SetToBeginning", Bind<SetToBeginning>}, {"AnimControl::SetToEnd", Bind<SetToEnd>},
     {"AnimControl::GetProgress", Bind<GetProgress>}, {"AnimControl::SetProgress", Bind<SetProgress>}, {nullptr, nullptr},
@@ -770,6 +772,8 @@ static const Method s_pullDownMethods[] = {
 DEFINE_TYPE(PullDown, s_pullDown, "PullDownControl", s_buttonBase)
 
 static void CalculateInternalSize(ScrollPanel& p) { p.CalculateInternalSize(); }
+static void RegisterUpEndCallback(ScrollPanel& p, ScriptFunction function) { p.upEndScript = function; }
+static void RegisterDownEndCallback(ScrollPanel& p, ScriptFunction function) { p.downEndScript = function; }
 static void HideScrollBar(ScrollPanel& p, bool hide) { SetFlag(p, PANEL_BAR_HIDDEN, hide); }
 static void SetScrollValue(ScrollPanel& p, float value) { p.SetScrollValue(value); }
 static float GetScrollValue(ScrollPanel& p) { return p.scrollValue; }
@@ -778,6 +782,8 @@ static Button* GetUpButton(ScrollPanel& p) { return p.upButton.get(); }
 static Button* GetDownButton(ScrollPanel& p) { return p.downButton.get(); }
 static float GetRatio(ScrollPanel& p) { return p.ratio; }
 static const Method s_scrollPanelMethods[] = {
+    {"ScrollPanelControl::RegisterUpEndCallback", Bind<RegisterUpEndCallback>},
+    {"ScrollPanelControl::RegisterDownEndCallback", Bind<RegisterDownEndCallback>},
     {"ScrollPanelControl::CalculateInternalSize", Bind<CalculateInternalSize>}, {"ScrollPanelControl::HideScrollBar", Bind<HideScrollBar>},
     {"ScrollPanelControl::SetScrollValue", Bind<SetScrollValue>}, {"ScrollPanelControl::GetScrollValue", Bind<GetScrollValue>},
     {"ScrollPanelControl::GetScrollBar", Bind<GetScrollBar>}, {"ScrollPanelControl::GetUpButton", Bind<GetUpButton>},

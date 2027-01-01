@@ -1,9 +1,10 @@
 // The game on Windows. It also prints which screen is open, as text isn't drawn yet.
-// usage: civ5 [<game folder> <databases folder>]
+// usage: civ5 [<game folder> <databases folder>] [-Nexus]
 #include "renderer.h"
 #include "window.h"
 #include "Engine/App.h"
 #include <cstdio>
+#include <cstring>
 #include <shlobj.h>
 
 static void Print(const char* text)
@@ -34,8 +35,19 @@ static int ReadSetting(const wchar_t* file, const wchar_t* section, const wchar_
 
 int main(int argc, char** argv)
 {
+    // f_004a1050: only one runs at a time, and the original counts.
+    if (std::strcmp(argv[argc - 1], "-Nexus") == 0) {
+        --argc;
+    } else {
+        CreateMutexA(nullptr, FALSE, "Local\\Civ5App");
+        if (GetLastError() == ERROR_ALREADY_EXISTS) {
+            Print("The game is already running.");
+            return 0;
+        }
+        ShowCursor(FALSE);
+    }
     if (argc != 1 && argc != 3)
-        return Fail("usage: civ5 [<game folder> <databases folder>]");
+        return Fail("usage: civ5 [<game folder> <databases folder>] [-Nexus]");
     const std::string game = argc == 3 ? argv[1] : CIV5_GAME, databases = argc == 3 ? argv[2] : CIV5_DATABASES;
     if (GetFileAttributesA((databases + "/Localization-Merged.db").c_str()) == INVALID_FILE_ATTRIBUTES)
         return Fail("The databases aren't there. Run build_databases or ctest first.");
@@ -68,8 +80,10 @@ int main(int argc, char** argv)
             ReadSetting(graphics, L"UserSettings", L"WaitForVSync", 0) != 0, original, Print))
         return Fail("FAILED: start DirectX 11");
     app.textureHandler = [&renderer](unsigned int record, const Engine::TextureFile& file) { renderer.AddTexture(record, file); };
+    app.cursorHandler = [&window](const std::string& file) { window.SetCursorFile(file); };
     if (!app.Open(game, databases, size.cx, size.cy, Print))
         return Fail("FAILED: open the main menu");
+    ShowCursor(TRUE); // 004d3cc0
     app.GetInterface()->captureHandler = [&window](bool capture) { window.CaptureMouse(capture); };
     window.SetKeepsMouse(ReadSetting(L"UserSettings.ini", L"GameSettings", L"BindMouse", 0) == 2);
     app.screenHandler = [](const std::string& name) { Print(("Screen: " + name).c_str()); };

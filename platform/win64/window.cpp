@@ -91,6 +91,18 @@ void Window::CaptureMouse(bool capture)
         ReleaseCapture();
 }
 
+// f_0067cca0, f_00686250. The original reads them all at its start.
+void Window::SetCursorFile(const std::string& file)
+{
+    const auto added = m_cursors.emplace(file, nullptr);
+    if (added.second && !file.empty())
+        added.first->second = LoadCursorFromFileA(file.c_str());
+    const HCURSOR cursor = added.first->second;
+    SetClassLongPtrW(m_window, GCLP_HCURSOR, (LONG_PTR)cursor);
+    DefWindowProcW(m_window, WM_SETCURSOR, (WPARAM)m_window, MAKELPARAM(WM_MOUSEMOVE, HTCLIENT));
+    SetCursor(cursor);
+}
+
 void Window::HoldKeySettings()
 {
     m_holdsKeySettings = true;

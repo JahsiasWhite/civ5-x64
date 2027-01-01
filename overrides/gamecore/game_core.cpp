@@ -24,7 +24,7 @@ std::string GuidText(const GUID& guid, bool punctuation)
 }
 
 // 00495850
-static std::string GetVersionText()
+std::string GetVersionText()
 {
     return (g_owner.m_sVersion.empty() ? "UNKNOWN_VERSION" : g_owner.m_sVersion) + " FINAL_RELEASE";
 }

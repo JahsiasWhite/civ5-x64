@@ -12,12 +12,14 @@ static std::string FileName(const std::string& path)
     return slash == std::string::npos ? path : path.substr(slash + 1);
 }
 
-// f_0067a690, without reading the screen again when its files change
+// f_0067a690
 void Context::Layout()
 {
     if (flags & CONTEXT_DEFERRED)
         return;
     Manager& manager = Manager::Get();
+    if (manager.watchesFiles)
+        flags |= CONTEXT_WATCHES_FILES;
     const int cursor = manager.SetCursor(1);
     size = Vec2((float)manager.GetWidth(), (float)manager.GetHeight());
     flags |= FLAG_FULL_WIDTH | FLAG_FULL_HEIGHT;
@@ -63,7 +65,13 @@ void Context::RunScript()
     lua_setglobal(L, "UIManager");
     PushObject(L, TypeOf<ToolTips>::Get(), Manager::Get().tips.get());
     lua_setglobal(L, "TTManager");
-    Manager::Get().scripts->RunFile(L, (file + ".lua").c_str());
+    const std::string path = file + ".lua";
+    if (flags & CONTEXT_WATCHES_FILES) {
+        Archive* archive;
+        const FileEntry* const entry = FindFileEntry(path.c_str(), &archive);
+        m_scriptWatch.Start(entry ? GetEntryPath(*entry) : L"");
+    }
+    Manager::Get().scripts->RunFile(L, path.c_str());
     lua_gc(L, LUA_GCSTEP, 500);
 }
 
@@ -139,6 +147,18 @@ bool Context::PassInput(unsigned int message, int wide, int extra, const Vec2& p
 // f_006786e0
 void Context::Update(float seconds)
 {
+    static float sinceCheck; // all screens share it
+    if (flags & CONTEXT_WATCHES_FILES && (sinceCheck += seconds) > 1) {
+        // f_00678680
+        const bool changed = m_fileWatch.IsChanged(), scriptChanged = m_scriptWatch.IsChanged();
+        if (changed)
+            m_fileWatch.Reset();
+        if (scriptChanged)
+            m_scriptWatch.Reset();
+        if (changed || scriptChanged)
+            Reload();
+        sinceCheck = 0;
+    }
     if (flags & CONTEXT_STARTS && startScript) {
         CallScript(startScript, 0);
         startScript.reset();
