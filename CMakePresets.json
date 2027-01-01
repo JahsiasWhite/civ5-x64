@@ -1,5 +1,8 @@
 {
   "version": 6,
+  "include": [
+    "platform/web/presets.json"
+  ],
   "configurePresets": [
     {
       "name": "win64",
@@ -9,38 +12,18 @@
         "CMAKE_BUILD_TYPE": "RelWithDebInfo"
       },
       "toolchainFile": "${sourceDir}/cmake/win64.cmake"
-    },
-    {
-      "name": "web",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/web",
-      "toolchainFile": "${sourceDir}/cmake/wasi.cmake",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
-      }
     }
   ],
   "buildPresets": [
     {
       "name": "win64",
       "configurePreset": "win64"
-    },
-    {
-      "name": "web",
-      "configurePreset": "web"
     }
   ],
   "testPresets": [
     {
       "name": "win64",
       "configurePreset": "win64",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "web",
-      "configurePreset": "web",
       "output": {
         "outputOnFailure": true
       }

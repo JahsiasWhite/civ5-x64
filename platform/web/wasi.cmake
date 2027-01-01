@@ -25,10 +25,11 @@ set(CMAKE_CXX_COMPILER_TARGET wasm32-wasip1)
 set(CMAKE_SYSROOT "${wasi_dir}/wasi-sysroot-34.0")
 set(CMAKE_CXX_FLAGS_INIT "-fno-exceptions")
 # Only when linking: this folder holds the WASM runtime but not clang's own headers.
-set(CMAKE_EXE_LINKER_FLAGS_INIT "-resource-dir \"${wasi_dir}/resource\"")
+# The stack is 1 MB, as the original's; running out of it stops the program.
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-resource-dir \"${wasi_dir}/resource\" -Wl,-z,stack-size=1048576,--stack-first")
 
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
-set(CMAKE_CROSSCOMPILING_EMULATOR node "${CMAKE_CURRENT_LIST_DIR}/../platform/web/run.mjs")
+set(CMAKE_CROSSCOMPILING_EMULATOR node "${CMAKE_CURRENT_LIST_DIR}/run.mjs")

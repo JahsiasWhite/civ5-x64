@@ -1,6 +1,6 @@
-// node tests/shaders.mjs <CivilizationV_DX11.exe> <interface_shaders.cpp>: the web build can translate every shader the interface uses.
+// node shaders_test.mjs <CivilizationV_DX11.exe> <interface_shaders.cpp>: the web build can translate every shader the interface uses.
 import { readFileSync } from 'node:fs';
-import { translateShader } from '../platform/web/shaders.js';
+import { translateShader } from './shaders.js';
 
 const program = readFileSync(process.argv[2]);
 const pairs = [...readFileSync(process.argv[3], 'utf8').matchAll(/\{\{(0x\w+), .*?\}, \{(0x\w+), .*?\}\}/g)];

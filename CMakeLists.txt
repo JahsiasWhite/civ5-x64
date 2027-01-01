@@ -1,25 +1,16 @@
 cmake_minimum_required(VERSION 3.25)
-project(civ5-port LANGUAGES C CXX)
+project(civ5-x64 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(cmake/DecompSources.cmake)
 enable_testing()
-if(WASI)
-  # 1 MB, as the original has; running out of it stops the program.
-  add_link_options("-Wl,-z,stack-size=1048576,--stack-first")
-endif()
 
 add_library(sqlite STATIC third_party/sqlite/sqlite3.c)
 target_include_directories(sqlite SYSTEM PUBLIC third_party/sqlite)
 # As in the original's compiler; it decides how reals are read and printed.
 target_compile_definitions(sqlite PRIVATE LONGDOUBLE_TYPE=double)
-if(WASI)
-  target_sources(sqlite PRIVATE platform/web/sqlite_vfs.cpp)
-  target_compile_definitions(sqlite PRIVATE
-    SQLITE_OS_OTHER=1 SQLITE_THREADSAFE=0 SQLITE_OMIT_LOAD_EXTENSION)
-endif()
 
 # zlib 1.2.3, the game's version. Its own code uses K&R functions.
 file(GLOB zlib_sources third_party/zlib/*.c)
@@ -31,19 +22,9 @@ target_compile_options(zlib PRIVATE -std=gnu89 -w)
 file(GLOB lua_sources third_party/lua/*.c)
 add_library(lua51 STATIC ${lua_sources})
 target_include_directories(lua51 PUBLIC third_party/lua)
-if(WASI)
-  # Lua raises errors with longjmp, which WASM does through its exception support.
-  target_compile_options(lua51 PRIVATE "SHELL:-mllvm -wasm-enable-sjlj")
-  target_sources(lua51 PRIVATE platform/web/libc.c)
-  target_compile_definitions(lua51 PRIVATE _WASI_EMULATED_PROCESS_CLOCKS)
-  target_link_libraries(lua51 PUBLIC setjmp wasi-emulated-process-clocks)
-endif()
 
 add_executable(lua_run tests/lua_run.cpp)
 target_link_libraries(lua_run PRIVATE lua51)
-if(WASI)
-  set_target_properties(lua_run PROPERTIES SUFFIX .wasm)
-endif()
 add_test(NAME lua_run COMMAND lua_run)
 
 # Database: the subset of CvGameDatabase that runs so far.
@@ -90,7 +71,6 @@ target_include_directories(civ5_db PUBLIC
   compat
   decomp/include
   decomp/modules/db/include
-  $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>
 )
 # Static library: nothing to export. Decomp files that redefine this only cause a warning.
 target_compile_definitions(civ5_db PUBLIC CVGAMEDATABASE_API=)
@@ -101,9 +81,6 @@ target_link_libraries(civ5_db PUBLIC sqlite lua51)
 foreach(program db_query xml_loader)
   add_executable(${program} tests/${program}.cpp)
   target_link_libraries(${program} PRIVATE civ5_db)
-  if(WASI)
-    set_target_properties(${program} PROPERTIES SUFFIX .wasm)
-  endif()
 endforeach()
 add_test(NAME db_query COMMAND db_query)
 
@@ -123,11 +100,9 @@ target_compile_definitions(icu_i18n PRIVATE U_I18N_IMPLEMENTATION)
 add_library(icu STATIC $<TARGET_OBJECTS:icu_common> $<TARGET_OBJECTS:icu_i18n>)
 foreach(library icu_common icu_i18n icu)
   target_include_directories(${library} SYSTEM PUBLIC
-    $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/platform/web/icu>
     third_party/icu/common third_party/icu/i18n)
   target_compile_definitions(${library}
-    PUBLIC U_STATIC_IMPLEMENTATION UCONFIG_NO_SERVICE=1 UCONFIG_NO_LEGACY_CONVERSION=1
-    PRIVATE $<$<BOOL:${WASI}>:_WASI_EMULATED_SIGNAL>)
+    PUBLIC U_STATIC_IMPLEMENTATION UCONFIG_NO_SERVICE=1 UCONFIG_NO_LEGACY_CONVERSION=1)
   set_target_properties(${library} PROPERTIES CXX_STANDARD 14)
   target_compile_options(${library} PRIVATE -O2 -w -fno-strict-aliasing)
 endforeach()
@@ -148,25 +123,18 @@ list(APPEND loc_sources decomp/modules/loc/src/localization/SharedString.cpp
 set_source_files_properties("${PROJECT_SOURCE_DIR}/decomp/modules/loc/src/auto/f_1000cb60.cpp" PROPERTIES COMPILE_OPTIONS -funsigned-char)
 add_library(civ5_loc STATIC ${loc_sources})
 target_include_directories(civ5_loc PUBLIC
-  overrides/include decomp/modules/loc/include
-  $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>)
+  overrides/include decomp/modules/loc/include)
 target_compile_definitions(civ5_loc PUBLIC CVLOCALIZATION_API= PRIVATE NOMINMAX _LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR)
 target_compile_options(civ5_loc PUBLIC
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include \"${PROJECT_SOURCE_DIR}/compat/tr1.h\">")
 target_link_libraries(civ5_loc PUBLIC civ5_db icu)
-if(WASI)
-  target_link_libraries(civ5_loc PUBLIC wasi-emulated-signal)
-endif()
 
 add_executable(localization tests/localization.cpp)
 target_link_libraries(localization PRIVATE civ5_loc)
-if(WASI)
-  set_target_properties(localization PROPERTIES SUFFIX .wasm)
-endif()
 
 # The engine's list of files and its archives
 add_library(civ5_files STATIC overrides/gamecore/engine_catalog.cpp)
-target_include_directories(civ5_files PUBLIC overrides/gamecore PRIVATE $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>)
+target_include_directories(civ5_files PUBLIC overrides/gamecore)
 
 # The installed game
 if(NOT CIV5_GAME_DIR)
@@ -222,7 +190,7 @@ file(GLOB engine_port CONFIGURE_DEPENDS overrides/exe/*.cpp)
 add_library(civ5_engine STATIC ${engine_sources} ${engine_port} "${package_key}"
   "${PROJECT_BINARY_DIR}/interface_enum_texts.cpp")
 target_link_libraries(civ5_engine PUBLIC civ5_loc civ5_files)
-if(NOT WASI)
+if(WIN32)
   target_link_libraries(civ5_engine PUBLIC shlwapi)
 endif()
 # The gameplay DLL has its own of these.
@@ -247,9 +215,6 @@ add_executable(picture_drawing tests/picture_drawing.cpp)
 target_link_libraries(picture_drawing PRIVATE civ5_engine)
 add_executable(control_drawing tests/control_drawing.cpp)
 target_link_libraries(control_drawing PRIVATE civ5_engine)
-if(WASI)
-  set_target_properties(build_databases rules_database lua_host packages mods mod_switching menu_layout fonts picture_drawing control_drawing PROPERTIES SUFFIX .wasm)
-endif()
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/packages_test")
 add_test(NAME packages COMMAND packages "${CIV5_GAME_DIR}" "${PROJECT_BINARY_DIR}/packages_test")
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/mods_test")
@@ -283,3 +248,6 @@ else()
 endif()
 
 include(cmake/GameCore.cmake)
+if(WASI) # the browser build
+  include(platform/web/web.cmake)
+endif()

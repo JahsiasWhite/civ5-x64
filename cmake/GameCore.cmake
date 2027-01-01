@@ -29,7 +29,6 @@ add_library(civ5_gamecore STATIC ${core_sources}
   overrides/gamecore/engine_logs.cpp overrides/gamecore/engine_config.cpp overrides/gamecore/engine_settings.cpp)
 target_include_directories(civ5_gamecore PUBLIC
   compat/gamecore
-  $<$<BOOL:${WASI}>:${PROJECT_SOURCE_DIR}/compat/win32>
   compat
   "${core}/CvGameCoreDLLUtil/include"
   "${core}/CvWorldBuilderMap/include"
@@ -45,7 +44,7 @@ target_compile_definitions(civ5_gamecore PUBLIC
 target_compile_features(civ5_gamecore PUBLIC cxx_std_14)
 set_target_properties(civ5_gamecore PROPERTIES CXX_STANDARD 14)
 target_compile_options(civ5_gamecore PUBLIC
-  # Old Visual C++ code, but with MinGW's and WASI's own headers.
+  # Old Visual C++ code, but with the target's own headers.
   -fms-extensions -fms-compatibility -fms-compatibility-version=19.00 -fgnuc-version=12.2.0
   -U_MSC_VER -U_MSC_FULL_VER -U_MSC_BUILD
   -fdelayed-template-parsing
@@ -67,9 +66,6 @@ target_link_libraries(gamecore_load PRIVATE civ5_gamecore)
 if(WIN32)
   target_link_libraries(gamecore_load PRIVATE winmm)
 endif()
-if(WASI)
-  set_target_properties(gamecore_load PROPERTIES SUFFIX .wasm)
-endif()
 add_test(NAME gamecore_load COMMAND gamecore_load)
 
 foreach(test map_files engine_files engine_config file_list)
@@ -78,9 +74,6 @@ foreach(test map_files engine_files engine_config file_list)
   target_link_libraries(${test} PRIVATE civ5_gamecore)
   if(WIN32)
     target_link_libraries(${test} PRIVATE winmm)
-  endif()
-  if(WASI)
-    set_target_properties(${test} PROPERTIES SUFFIX .wasm)
   endif()
 endforeach()
 add_test(NAME engine_files COMMAND engine_files "${PROJECT_BINARY_DIR}/files_test")
@@ -109,18 +102,12 @@ if(TARGET civ5_engine)
     if(WIN32)
       target_link_libraries(${test} PRIVATE winmm)
     endif()
-    if(WASI)
-      set_target_properties(${test} PROPERTIES SUFFIX .wasm)
-    endif()
   endforeach()
 
-  # The game's window: a program on x64, and what game.html runs in the browser
-  if(WASI)
-    add_executable(civ5 platform/web/main.cpp platform/web/renderer.cpp)
-    set_target_properties(civ5 PROPERTIES SUFFIX .wasm)
-    target_link_options(civ5 PRIVATE -mexec-model=reactor)
-  else()
-    add_executable(civ5 platform/win64/main.cpp platform/win64/window.cpp platform/win64/renderer.cpp)
+  # The game's window
+  add_executable(civ5)
+  if(WIN32)
+    target_sources(civ5 PRIVATE platform/win64/main.cpp platform/win64/window.cpp platform/win64/renderer.cpp)
     target_link_libraries(civ5 PRIVATE d3d11 dxgi winmm)
     target_compile_definitions(civ5 PRIVATE
       "CIV5_GAME=\"${CIV5_GAME_DIR}\"" "CIV5_DATABASES=\"${PROJECT_BINARY_DIR}/databases\"")
@@ -128,9 +115,7 @@ if(TARGET civ5_engine)
   target_link_libraries(civ5 PRIVATE $<LINK_ONLY:civ5_game> civ5_engine)
   add_executable(window tests/window.cpp)
   target_link_libraries(window PRIVATE $<LINK_ONLY:civ5_game> civ5_engine)
-  if(WASI)
-    set_target_properties(window PROPERTIES SUFFIX .wasm)
-  else()
+  if(WIN32)
     target_sources(window PRIVATE platform/win64/window.cpp platform/win64/renderer.cpp)
     target_link_libraries(window PRIVATE d3d11 dxgi winmm)
   endif()
@@ -154,10 +139,6 @@ if(EXISTS "${CIV5_GAME_DIR}/Assets/Maps")
   add_test(NAME window COMMAND window "${CIV5_GAME_DIR}" "${window_databases}")
   set_tests_properties(window PROPERTIES FIXTURES_REQUIRED window_databases)
   add_test(NAME fonts COMMAND fonts "${CIV5_GAME_DIR}")
-  if(WASI)
-    add_test(NAME shaders COMMAND node "${PROJECT_SOURCE_DIR}/tests/shaders.mjs" "${CIV5_GAME_DIR}/CivilizationV_DX11.exe"
-      "${PROJECT_SOURCE_DIR}/overrides/exe/interface_shaders.cpp")
-  endif()
   add_test(NAME map_files COMMAND map_files "${PROJECT_BINARY_DIR}/saved.Civ5Map"
     "${CIV5_GAME_DIR}/Assets" "${CIV5_GAME_DIR}/Tutorials")
   # The expected output is the original DLL's.

@@ -101,7 +101,7 @@ Known differences:
 - The engine opens every installed package, mod packs too. The database tool and most tests only open the game's own; `build_databases … all` opens every one.
 - Which packages are on is up to the program: in the game it depends on what the player owns, which Steam tells it.
 - Package names are always the English ones.
-- `Manager::Draw` goes through everything that is shown, with the same results as the original's code, and both builds draw it. Eight screens of the menus gave the same pixels on the web as on x64.
+- `Manager::Draw` goes through everything that is shown, with the same results as the original's code, and the port draws it.
   It leaves out the mouse's 3D picture (`f_00682ba0`), a screen that only a running game has, the icons for yields, and the exception for an `Advisors` screen. What points to the right and up can differ in the last bits, as Microsoft's library rounds differently.
 - Text (`006bf2a0`) isn't drawn, only what is in it: this has no source.
 - Nothing sets the cameras for what is drawn in the world yet.
@@ -139,7 +139,6 @@ Known differences:
 - The action `ExecuteScript` is only logged. Packed mods (`.civ5mod`) are noticed but not unpacked.
 - `Modding` has no functions for Steam's downloads, deleting mods, saves, replays, loading a game or `ActivateAllowedDLC`.
 - Opening a mod's saved values for the first time from Lua crashes the original if the mod has `OnCreateModUserData` actions. Here they aren't run.
-- On the web, names of files with saved values depend on small and capital letters.
 - Scripts don't get `ArtInfo`, `FLua`, the memory functions, or some of the `Locale` functions. The interface's stricter set of globals isn't there either.
 
 `overrides/loc/` and `include/Localization/` replace what doesn't work outside 32-bit Visual C++.
@@ -152,7 +151,7 @@ Known differences:
 | `loc/f_10001fc0`, `loc/f_10002060`, `loc/f_1000b060`, `loc/f_1000e840`, `loc/f_1000ead0` | 32-bit layouts, stand-in classes or Windows calls | No |
 | `loc/language`, `loc/set_plurality`, `loc/globals` | Small getters and the library's variables | No |
 
-Known difference: dates give nothing on the web, and are untested on x64.
+Known difference: dates are untested.
 
 `overrides/gamecore/` holds what the gameplay DLL gets from Firaxis's libraries, read from the original.
 
@@ -215,8 +214,6 @@ Known differences:
 - Nothing is shown or logged when a file can't be opened.
 - An archive that is cut off is refused whole; the engine keeps what it read.
 - Nothing reads the graphics setting for low leader textures yet; the program gives it.
-- On the web, names with letters outside ASCII get another checksum, so they have another place in the list.
 - Text is formatted by the compiler's own library, which can round a decimal number differently.
-- On the web, files can't be opened to edit, and have no times. There is no player's folder, so `config.ini` is looked for in the current one.
 
 Not ported: big-endian files (big-endian archives are), reading ahead, and `FPK7` archives, which the game has none of.
