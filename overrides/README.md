@@ -116,7 +116,7 @@ Known differences:
 - Labels have no size yet, as `006bdb20` (builds text) has no source, so a stack that holds labels is too small,
   and a button that is only text can't be clicked.
 - Fonts are read but not used yet. Their pictures are split into an index and its tiles; only the size of the tiles' picture is read.
-- `ReplayMap` is left out and counted. A `Meter` keeps its value, but its ring isn't drawn.
+- `ReplayMap` is left out and counted. A `Meter` keeps its value, texture and colours, but its ring isn't drawn.
 - `UIManager.GetNumPointers` is always 0: touch isn't ported.
 - In a running game, the scripts that need the map's drawing stop (see `GAPS.md`), there are no unit flags or city banners, and which tutorial messages were seen or reset is forgotten when the program ends.
 - World anchors follow `Manager::SetWorldCamera`, but nothing calls it yet, and they can't be put on a hex (`f_006c5c90`). An anchor exactly between two pixels can be one pixel off, as Microsoft's library rounds differently.

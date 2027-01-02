@@ -15,6 +15,7 @@ extern "C" {
 #include "lualib.h"
 }
 enum PlayerTypes : int; // the DLL's, for game_core.h
+#include "../overrides/exe/art_xml.h"
 #include "../overrides/gamecore/game_core.h"
 #ifdef _WIN32
 #include "../platform/win64/renderer.h"
@@ -258,6 +259,19 @@ static bool CheckGridButton()
     return button.size.x == 56 && button.size.y == 38 && button.grid.size.x == 56 && button.grid.size.y == 38;
 }
 
+static bool CheckMeter()
+{
+    using namespace Engine::UI;
+    static const char xml[] = "<Meter Size=\"10,10\" HasShadow=\"True\" Color=\"255,0,0,255\" ShadowAlpha=\"0.25\" />";
+    XmlDocument_004fed30 document;
+    XmlNode_004a5200 node;
+    Meter meter;
+    if (meter.shadowAlpha != 0.5f || !document.Parse(xml) || !document.FindRoot(&node))
+        return false;
+    meter.Load(node, nullptr);
+    return meter.flags & METER_HAS_SHADOW && meter.shadowAlpha == 0.25f && meter.color.g == 0;
+}
+
 static bool CheckExtendedFont(Engine::UI::Manager& manager)
 {
     Database::Connection rules(":memory:", 0x8006);
@@ -344,6 +358,13 @@ static const char* const s_player = R"(
         same("the new type in the list", known, true)
 
         same("the debug library", type(debug), "table")
+        same("the busy rules with an argument", select("#", IsGameCoreBusy(1)), 0)
+        local length = getEndTurnTimerLength()
+        setEndTurnTimerLength(12.5)
+        same("the turn timer", getEndTurnTimerLength(), 12.5)
+        setEndTurnTimerLength()
+        same("the turn timer without an argument", getEndTurnTimerLength(), 12.5)
+        setEndTurnTimerLength(length)
         UI.BindMouse(true)
         UI.PostKeyMessage(8)
         OptionsManager.SetBindMouseMode_Cached(2)
@@ -559,6 +580,8 @@ int main(int argc, char** argv)
         return Fail("show the mouse's picture on a 3D screen");
     if (app.GetInterface()->extendedFont || !CheckExtendedFont(*app.GetInterface()))
         return Fail("read whether the language needs the larger font");
+    if (!CheckMeter())
+        return Fail("read a meter's settings");
     if (!CheckGridButton())
         return Fail("fit a grid button to what is on it");
     if (!CheckFileLists(std::string(argv[2]) + "/user/"))
@@ -823,6 +846,10 @@ int main(int argc, char** argv)
         static const char* const needMap[] = {"/MiniMapPanel.lua:6:", "/TerrainPanel.lua:24:", "/PlotHelpManager.lua:349:", "/DebugMode.lua:197:",
             "/DebugMenu.lua:254:"};
         if (std::any_of(std::begin(needMap), std::end(needMap), [&](const char* script) { return line.find(script) != std::string::npos; }))
+            continue;
+        // StartUICheck asks for these.
+        if (line.find("IsGameCoreBusy could not be called: takes no arguments but received 1.") != std::string::npos
+            || line.find("setEndTurnTimerLength could not be called: requires 1 argument but received 0.") != std::string::npos)
             continue;
         if (line.find("Runtime Error") != std::string::npos || line.find("could not be called") != std::string::npos)
             return Fail("run the scripts without errors");

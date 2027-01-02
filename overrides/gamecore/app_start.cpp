@@ -13,13 +13,43 @@
 #include "../include/Engine/LuaHost.h"
 
 BOOL APIENTRY DllMain(HANDLE, DWORD, LPVOID);
+void LogError(const char* format, ...);
 void RegisterLuaLib_0077cb70(lua_State* L, lua_State* thread, const char* name, lua_CFunction open);
 
 static UserConfig s_config, s_user, s_graphics;
 
-// 00758450, 00758600
-static int IsGameCoreBusy(lua_State* L) { lua_pushboolean(L, GetEngineUtility()->IsGameCoreExecuting()); return 1; }
-static int GetEndTurnTimerLength(lua_State* L) { lua_pushnumber(L, GetEngineUtility()->endTurnTimerLength()); return 1; }
+static bool HasArguments(lua_State* L, const char* name)
+{
+    if (lua_gettop(L) == 0)
+        return false;
+    LogError("%s could not be called: takes no arguments but received %i.", name, lua_gettop(L));
+    return true;
+}
+// f_00758450
+static int IsGameCoreBusy(lua_State* L)
+{
+    if (HasArguments(L, "IsGameCoreBusy"))
+        return 0;
+    lua_pushboolean(L, GetEngineUtility()->IsGameCoreExecuting());
+    return 1;
+}
+// f_00758520
+static int SetEndTurnTimerLength(lua_State* L)
+{
+    if (lua_gettop(L) == 1)
+        GetEngineUtility()->endTurnTimerLength(static_cast<float>(lua_tonumber(L, 1)));
+    else
+        LogError("%s could not be called: requires 1 argument but received %i.", "setEndTurnTimerLength", lua_gettop(L));
+    return 0;
+}
+// 00758600 in f_00758520
+static int GetEndTurnTimerLength(lua_State* L)
+{
+    if (HasArguments(L, "getEndTurnTimerLength"))
+        return 0;
+    lua_pushnumber(L, GetEngineUtility()->endTurnTimerLength());
+    return 1;
+}
 
 static void GiveLibraries(lua_State* L, lua_State* thread)
 {
@@ -33,6 +63,7 @@ static void GiveLibraries(lua_State* L, lua_State* thread)
         AddSavesModding(thread);
     lua_pop(thread, 1);
     lua_register(thread, "IsGameCoreBusy", IsGameCoreBusy);
+    lua_register(thread, "setEndTurnTimerLength", SetEndTurnTimerLength);
     lua_register(thread, "getEndTurnTimerLength", GetEndTurnTimerLength);
 }
 

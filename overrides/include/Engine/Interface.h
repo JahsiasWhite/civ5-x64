@@ -58,7 +58,7 @@ enum ControlFlags : unsigned int {
     BUTTON_LET_GO = 0x4000000, SLIDER_LET_GO = 0x8000000, // no longer waits for the mouse, as of the next update
     BUTTON_NO_SOUND = 0x2000000, BUTTON_HAS_TEXT = 0x8000000, BUTTON_NO_TEXTURE = 0x10000000, BUTTON_OWN_STEP = 0x20000000,
     BUTTON_TEXT_ANCHOR = 0x40000000, BUTTON_ONE_STATE = 0x80000000u,
-    BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000,
+    BAR_HAS_BACKGROUND = 0x400000, TEXTURE_BAR_HAS_SHADOW = 0x400000, METER_HAS_SHADOW = 0x400000,
     CHECK_BOX_CHECKED = 0x8000000,
     SLIDER_VERTICAL = 0x10000000,
     PANEL_VERTICAL = 0x400000, PANEL_DISABLES_BAR = 0x800000, PANEL_BAR_HIDDEN = 0x1000000, PANEL_HAS_FIXED = 0x2000000,
@@ -385,7 +385,9 @@ public:
     void Load(const Node& node, Context* context) override;
     void SetPercent(float part); // from 0 to 1
     void SetShadowPercent(float part);
-    Color color{1, 1, 1, 1}, shadowColor{1, 1, 1, 0.5f};
+    const Texture* texture = nullptr; // of the ring and its shadow
+    Color color{1, 1, 1, 1}, shadowColor{1, 1, 1, 1};
+    float shadowAlpha = 0.5f;
     float percent = 0, shadowPercent = 0;
 };
 

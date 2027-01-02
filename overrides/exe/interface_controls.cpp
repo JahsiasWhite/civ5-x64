@@ -1308,11 +1308,16 @@ void Bar::Layout()
     Control::Layout();
 }
 
-// 006ac690, without the texture
+// 006ac690 in f_0068cb20
 void Meter::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
+    if (!ReadTexture(node, "Texture", &texture))
+        texture = Manager::Get().LoadTexture("Assets/UI/Art/Controls/MeterTest.dds");
+    if (IsTrue(node, "HasShadow"))
+        flags |= METER_HAS_SHADOW;
     ReadColor(node, "Color", &color);
+    ReadNumber(node, "ShadowAlpha", &shadowAlpha);
     Control::Load(node, context);
 }
 // 006ac800, 006ac830

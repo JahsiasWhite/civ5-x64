@@ -87,17 +87,16 @@ Nothing.
 
 ## 6. Ported from the machine code, no source to check against
 
-Not guesses either, but only the original's code can confirm them. Sizes in bytes; those without one aren't in the decomp's list of functions, so they have to be added there first.
+Not guesses either, but only the original's code can confirm them. Source can also sit in another function's file, so check with the matcher: `python tools/c5d.py match --addr 0x<address>` in civ5-decomp. Sizes in bytes; those without one aren't in the decomp's list of functions, so they have to be added there first.
 
 | File | Functions |
 |---|---|
 | `Interface.h` | `006bcc60` (336). A draft does the same, but isn't an exact match, so it isn't in civ5-decomp |
 | `app.cpp` | `0049f600` |
-| `app_start.cpp` | `00758600` (125) |
-| `engine_catalog.cpp` | `00462e20` (231), `00462f10` (171), `00464400` (194), `004644d0` (80), `0046e1b0` (194), `0046e490` (420), `0046ec90` (700), `0046f100` (266), `0046f3c0` (422), `0047fbb0` (105), `0047fc20` (861), `0047ff80` (496), `00480170` (428), `00480680` (173), `00480730` (177), `004807f0` (176), `00480940` (112), `004828d0` (198), `004829a0` (832), `00482e30` (218), `00491a20` (127), `00491aa0` (92) |
+| `engine_catalog.cpp` | `00462e20` (231), `00462f10` (171), `00464400` (194), `004644d0` (80), `0046e1b0` (194), `0046e490` (420), `0046ec90` (700), `0046f100` (266), `0046f3c0` (422), `0047fbb0` (105), `0047fc20` (861), `0047ff80` (496), `00480170` (428), `00480680` (173), `00480730` (177), `004807f0` (176), `00480940` (112), `004828d0` (198), `004829a0` (832), `00491a20` (127), `00491aa0` (92) |
 | `engine_config.cpp` | `0046c060` (236), `0046c150` (716), `00483fc0` (340), `00484120` (360) |
 | `engine_files.cpp` | `0045a220` (100), `00461f80` (292), `0046c8b0` (110), `0046c950` (107), `0046c9c0` (40), `0046cf80` (613), `0046d990` (385), `0046db20` (213), `00486a00` (112), `00486a90` (344), `00486bf0` (344), `00490630` (62), `00486920` |
-| `engine_interface.cpp` | `00664ef0`, `00665d00`, `006664c0`, `00666620`, `00666680`, `0066b060`, `0066b640`, `0066b7b0`, `0066b810`, `00671400`, `00671550`, `00672180`, `00672560`, `006725f0`, `00672600`, `00672ae0`, `0066ce00` (407), `006703c0`, `006726a0` (418), `00672850` (463), `00674210` (1,305) |
+| `engine_interface.cpp` | `00672600`, `00672ae0`, `0066ce00` (407), `006703c0`, `006726a0` (418), `00672850` (463), `00674210` (1,305) |
 | `engine_logs.cpp` | `00468500` (437), `004686c0` (411), `00484670` (114), `00468310`, `00468340` |
 | `engine_settings.cpp` | `00466480` (279), `004776e0` (125) |
 | `fireworks.cpp` | `0045f8e0` (952) |
@@ -107,19 +106,16 @@ Not guesses either, but only the original's code can confirm them. Sizes in byte
 | `game_view.h` | `004d2a60` (96) |
 | `interface.cpp` | `00681580` (1,247) |
 | `interface_control_drawing.cpp` | `006b2d40` (894), `006b30c0` (894), `006a8190` |
-| `interface_controls.cpp` | `00674f90` (85), `0068c2b0` (97), `0069f5a0` (250), `006a8f90` (476), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `006a92f0`, `006ac690` |
+| `interface_controls.cpp` | `00674f90` (85), `0068c2b0` (97), `0069f5a0` (250), `006a8f90` (476), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `006a92f0` |
 | `interface_drawing.cpp` | `00689010` (586) |
-| `interface_events.cpp` | `0042f810`, `006de670` (347), `006deac0` (472), `006dee60` (394), `006df150` (359), `006e0760` (78), `006ff340` (97), `00731590` (64), `00732f50` (128) |
+| `interface_events.cpp` | `0042f810` |
 | `interface_input.cpp` | `0067f980` (481), `00683860` (454), `00683bc0` (329), `00686ab0` (1,747), `00695240` (1,001), `006b6270` (495) |
-| `interface_sort.h` | `0069a840` (96), `0069d4e0` (280), `0069d600` (188), `0069d6c0` (140), `0069e550` (521), `0069e760` (90), `0069e7c0` (115), `0069f350`, `0069f480`, `0069f6a0`, `0069f860`. Run next to the original's code: 20,003 lists, no difference |
 | `interface_state.h` | `00672a20` |
 | `interface_tips.cpp` | `0067c630` (113) |
-| `lua_host.cpp` (partly; map scripts' threads don't get it in a game) | `007781b0` (1,596) |
-| `lua_host.cpp` | `006c7940` (311), `00778000` (429) |
-| `lua_locale.cpp` | `00763580` (120), `00763600` (120), `00763680` (120), `00763700` (120) |
+| `lua_host.cpp` | `006c7940` (311) |
 | `lua_options.cpp` | `004b50d0` (4,269) |
-| `lua_map.cpp` | `00675d90`, `00675f40`, `00678d30` (25), `00678d50` (25), `00678d70` (25) |
-| `lua_ui_game.cpp` | `0075e680`, `0075e880`, `0075f910` |
+| `lua_map.cpp` | `00675f40` |
+| `lua_ui_game.cpp` | `0075e680`, `0075e880` |
 | `mod_actions.cpp` | `00408d50` (401) |
 | `mod_queries.cpp` | `0040abc0` (1,510), `0040b1b0` (1,971), `0040b9e0` (1,175), `0040be80` (1,618) |
 | `packages.cpp` | `006211d0` (84) |
@@ -131,7 +127,7 @@ Not guesses either, but only the original's code can confirm them. Sizes in byte
 | `db/f_10003470.cpp` | `10003470` |
 | `loc/f_100012c0.cpp` | `100012c0` |
 
-`0040b1b0` and `004829a0` have a file in `decomp/`, but it is unfinished.
+`0040b1b0` and `004829a0` have a file in `decomp/`, but it is unfinished. `0046d990` has source in `f_0046ccc0.cpp` that isn't an exact match.
 
 Another 161 engine functions have no file of their own, but seem to have a body inside another function's file (found by name, not checked one by one).
 

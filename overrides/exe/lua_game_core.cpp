@@ -16,10 +16,11 @@ static int RegisterGameData(lua_State* L)
     return g_registerGameData(L);
 }
 
-// f_007586d0. There the thread also gets what the interface's scripts do (007781b0), which isn't ported.
+// f_007586d0
 int Lua_Open_007587a0(lua_State* L)
 {
     lua_State* thread = NewLuaThread(L);
+    CallProtected_0086ac00(L, OpenInterfaceThread_007781b0, thread);
     FindThreadKey_0077c9d0(L, thread);
     const int globals = lua_gettop(L);
     lua_newtable(L);

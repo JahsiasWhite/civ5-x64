@@ -583,7 +583,7 @@ static const Method s_textureBarMethods[] = {
 };
 DEFINE_TYPE(TextureBar, s_textureBar, "TextureBarControl", s_base)
 
-static void SetMeterShadow(Meter& m, Color color) { m.shadowColor = color; }
+static void SetMeterShadow(Meter& m, Color color) { m.color = m.shadowColor = color; } // f_006abe20
 static void SetMeterPercent(Meter& m, float part) { m.SetPercent(part); }
 static void SetMeterShadowPercent(Meter& m, float part) { m.SetShadowPercent(part); }
 static void SetMeterPercents(Meter& m, float part, float shadow) { m.SetPercent(part); m.SetShadowPercent(shadow); }
