@@ -71,8 +71,8 @@ so these functions of section 6 can now be decompiled there.
 | `UI`'s `DeleteSavedGame`, `DeleteReplayFile` | The save, load and replay menus | Leave to remove the player's files |
 | `UI`'s leaderboards, and saves in Steam's cloud | The Hall of Fame, the save and load menus | Steam |
 | `UI`'s `HighlightCanPlacePlots`, `CenterCamera`, `AddPopupText` | The map | The map |
-| Sound: about 600 functions from `0086c700` to `00880a00` and `00783000` to `00793000`, such as `f_00877160`, `f_00878510`, `f_00872f10`. `UI`'s `PauseSounds` and `IsSoundPaused` go with it | Music, speech and effects | Nothing to start: reading the XML and choosing sounds. Playing them needs a replacement for `mss32.dll`, which is 32-bit. 18 of them have no source, such as `00792e90` (1,405), `00873820` (1,037) and `00871780` (967) |
-| The strategic view, from `f_005d5d30` to `f_005de610` | The flat map, and `MiniMapPanel.lua` | Its drawing: 14 functions there have no source, the largest `005de610` (2,398), `005d9870` (1,738), `005dd000` (1,641) and `005d88c0` (1,636) |
+| Sound: about 600 functions from `0086c700` to `00880a00` and `00783000` to `00793000`, such as `f_00877160`, `f_00878510`, `f_00872f10`. `UI`'s `PauseSounds` and `IsSoundPaused` go with it | Music, speech and effects | Nothing to start: reading the XML and choosing sounds. Playing them needs a replacement for `mss32.dll`, which is 32-bit. 14 of them have no source, such as `00792e90` (1,405), `00871780` (967) and `0087ad80` (765) |
+| The strategic view, from `f_005d5d30` to `f_005de610` | The flat map, and `MiniMapPanel.lua` | Its drawing: 13 functions there have no source, the largest `005de610` (2,398), `005d9870` (1,738), `005dd000` (1,641) and `005d88c0` (1,636) |
 | `UI`'s `UnlockAchievement` | Achievements | Steam |
 | `UI`'s `DebugKeyHandler` | The debug panel's keys | The debug panel |
 | `UI`'s `SetNextGameState` (`f_00667150`) | No script of the game uses it | The meaning of some of its calls |
@@ -93,20 +93,21 @@ Not guesses either, but only the original's code can confirm them. Source can al
 |---|---|
 | `Interface.h` | `006bcc60` (336). A draft does the same, but isn't an exact match, so it isn't in civ5-decomp |
 | `app.cpp` | `0049f600` |
-| `engine_catalog.cpp` | `00462e20` (231), `00462f10` (171), `00464400` (194), `004644d0` (80), `0046e1b0` (194), `0046e490` (420), `0046ec90` (700), `0046f100` (266), `0046f3c0` (422), `0047fbb0` (105), `0047fc20` (861), `0047ff80` (496), `00480170` (428), `00480680` (173), `00480730` (177), `004807f0` (176), `00480940` (112), `004828d0` (198), `004829a0` (832), `00491a20` (127), `00491aa0` (92) |
-| `engine_config.cpp` | `0046c060` (236), `0046c150` (716), `00483fc0` (340), `00484120` (360) |
-| `engine_files.cpp` | `0045a220` (100), `00461f80` (292), `0046c8b0` (110), `0046c950` (107), `0046c9c0` (40), `0046cf80` (613), `0046d990` (385), `0046db20` (213), `00486a00` (112), `00486a90` (344), `00486bf0` (344), `00490630` (62), `00486920` |
+| `engine_catalog.cpp` | `00462e20` (231), `00462f10` (171), `00464400` (194), `004644d0` (80), `0046e1b0` (194), `0046e490` (420), `0046ec90` (700), `0046f100` (266), `0046f3c0` (422), `0047fbb0` (105), `0047fc20` (861), `0047ff80` (496), `00480170` (428), `00480680` (173), `00480730` (177), `004807f0` (176), `00480940` (112), `004828d0` (198), `004829a0` (832), `00491a20` (127), `00491aa0` (92), `00461a30` (114), `00480320` (390) |
+| `engine_config.cpp` | `0046c060` (236), `0046c150` (716), `00483fc0` (340), `00484120` (360), `00483960` (205) |
+| `engine_files.cpp` | `0045a220` (100), `00461f80` (292), `0046c8b0` (110), `0046c950` (107), `0046c9c0` (40), `0046cf80` (613), `0046d990` (385), `0046db20` (213), `00486a00` (112), `00486a90` (344), `00486bf0` (344), `00490630` (62), `00486920`, `00461c10` (433), `00461dd0` (430), `00462190` (205) |
 | `engine_interface.cpp` | `00672600`, `00672ae0`, `0066ce00` (407), `006703c0`, `006726a0` (418), `00672850` (463), `00674210` (1,305) |
 | `engine_logs.cpp` | `00468500` (437), `004686c0` (411), `00484670` (114), `00468310`, `00468340` |
+| `engine_script_system.cpp` | `006c76a0` |
 | `engine_settings.cpp` | `00466480` (279), `004776e0` (125) |
 | `fireworks.cpp` | `0045f8e0` (952) |
 | `game_saver.cpp` | `004626c0` (602), `00799e60` (632) |
 | `game_starter.cpp` | `004adde0` (2,007) |
 | `game_view.cpp` | `004d2f80` (1,718) |
-| `game_view.h` | `004d2a60` (96) |
+| `game_view.h` | `004d2a60` (96), `004d2100` (859, partly) |
 | `interface.cpp` | `00681580` (1,247) |
 | `interface_control_drawing.cpp` | `006b2d40` (894), `006b30c0` (894), `006a8190` |
-| `interface_controls.cpp` | `00674f90` (85), `0068c2b0` (97), `0069f5a0` (250), `006a8f90` (476), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `006a92f0` |
+| `interface_controls.cpp` | `00674f90` (85), `0068c2b0` (97), `0069f5a0` (250), `006a8f90` (476), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `006a92f0`, `0069a930` (246), `0069b350` (444) |
 | `interface_drawing.cpp` | `00689010` (586) |
 | `interface_events.cpp` | `0042f810` |
 | `interface_input.cpp` | `0067f980` (481), `00683860` (454), `00683bc0` (329), `00686ab0` (1,747), `00695240` (1,001), `006b6270` (495) |
@@ -118,7 +119,8 @@ Not guesses either, but only the original's code can confirm them. Source can al
 | `lua_ui_game.cpp` | `0075e680`, `0075e880` |
 | `mod_actions.cpp` | `00408d50` (401) |
 | `mod_queries.cpp` | `0040abc0` (1,510), `0040b1b0` (1,971), `0040b9e0` (1,175), `0040be80` (1,618) |
-| `packages.cpp` | `006211d0` (84) |
+| `mods.cpp` | `0040f110` (169), `004105e0` (5,482) |
+| `packages.cpp` | `006211d0` (84), `006216e0` (357) |
 | `renderer.cpp` | `0082e330` (1,046) |
 | `rules_database.cpp` | `00625240` (115) |
 | `save_header.cpp` | `007965e0` (2,350) |
@@ -129,7 +131,7 @@ Not guesses either, but only the original's code can confirm them. Source can al
 
 `0040b1b0` and `004829a0` have a file in `decomp/`, but it is unfinished. `0046d990` has source in `f_0046ccc0.cpp` that isn't an exact match.
 
-Another 161 engine functions have no file of their own, but seem to have a body inside another function's file (found by name, not checked one by one).
+Another 203 engine functions have no file of their own, but an exact match inside another function's file (checked with the matcher on 2027-01-01, at `5935bdb5`). 47 of them are compared with the port; for the other 156 that isn't recorded.
 
 The gameplay DLL's libraries (`fireworks`, `flua`, `util`, `world_builder_map`) come from the original DLL and the SDK's libraries. civ5-decomp doesn't cover them.
 

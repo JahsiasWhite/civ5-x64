@@ -117,7 +117,7 @@ private:
         m_pFile = nullptr;
     }
 
-    // 00467e50. Its other output, to a console, does nothing in the game.
+    // f_00467e40. Its other output, to a console, does nothing in the game.
     void Write(const char* kind, const char* format, va_list arguments)
     {
         if (!s_bEnabled)

@@ -98,7 +98,7 @@ static int FindMember(lua_State* L)
     }
 }
 
-// The type's metatable, made when it is first needed (00678f00)
+// The type's metatable, made when it is first needed (f_00677760, f_0068ddd0)
 static void PushType(lua_State* L, const ScriptType& type)
 {
     lua_checkstack(L, 8);
