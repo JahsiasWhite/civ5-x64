@@ -62,7 +62,7 @@ public:
 
     void SetFlags(uint flags) override { m_uiFlags = flags; }
     uint GetFlags() const override { return m_uiFlags; }
-    // 00468310: only makes room for longer lines
+    // f_00468310: only makes room for longer lines
     void SetBufSize(int) override {}
     LPCWSTR GetFileName() const override { return m_sName.c_str(); }
 

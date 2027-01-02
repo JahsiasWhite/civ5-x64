@@ -196,7 +196,7 @@ unsigned int Grid::MakeRecord(DrawQueue& queue) const
     return number;
 }
 
-// 006a8190, 006a8230, 006a82b0, 006a8330, 006a8390, 006a8440
+// f_006a8190, 006a8230, 006a82b0, 006a8330, 006a8390, 006a8440
 void Grid::Draw(const DrawPass& pass, const Vec2& point, float alpha) const
 {
     const unsigned char mode = pass.world ? 2 : pass.clip ? 1 : 0;

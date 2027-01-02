@@ -1,7 +1,7 @@
 # Gaps
 
 Made on 2027-01-01 from the addresses and comments in `overrides/` and `platform/`. Code that cites no address could be missing here.
-`decomp/` is at `993e0802`, the newest then. Update this file with every change that fills or finds a gap.
+`decomp/` is at `10d4cbd6`, the newest on 2027-01-02. Update this file with every change that fills or finds a gap.
 A function's source can be in another function's file: look in `decomp/modules/exe/symbols/` too, not just for `f_<address>.cpp`. A few are in `src/core/`, `src/fsba/` and `src/job/`; their comments give 2014 addresses.
 
 ## 1. Stand-ins and things whose meaning isn't known
@@ -55,8 +55,7 @@ Not known yet: the screen that `f_00682d80` draws first while a game runs (`+0x9
 
 ## 3. Waiting for an update of `decomp/`
 
-No source. `925acf35` adds animation curves for 3D models, which nothing here uses yet. It also lists `00468310`, `0049f600`, `00672a20`, `00672ae0`, `006a8190` and `006a92f0`,
-so these functions of section 6 can now be decompiled there.
+Nothing.
 
 ## 4. Already in `decomp/`, not ported
 
@@ -97,7 +96,7 @@ Not guesses either, but only the original's code can confirm them. Source can al
 | `engine_config.cpp` | `0046c060` (236), `0046c150` (716), `00483fc0` (340), `00484120` (360), `00483960` (205) |
 | `engine_files.cpp` | `0045a220` (100), `00461f80` (292), `0046c8b0` (110), `0046c950` (107), `0046c9c0` (40), `0046cf80` (613), `0046d990` (385), `0046db20` (213), `00486a00` (112), `00486a90` (344), `00486bf0` (344), `00490630` (62), `00486920`, `00461c10` (433), `00461dd0` (430), `00462190` (205) |
 | `engine_interface.cpp` | `00672600`, `00672ae0`, `0066ce00` (407), `006703c0`, `006726a0` (418), `00672850` (463), `00674210` (1,305) |
-| `engine_logs.cpp` | `00468500` (437), `004686c0` (411), `00484670` (114), `00468310`, `00468340` |
+| `engine_logs.cpp` | `00468500` (437), `004686c0` (411), `00484670` (114), `00468340` |
 | `engine_script_system.cpp` | `006c76a0` |
 | `engine_settings.cpp` | `00466480` (279), `004776e0` (125) |
 | `fireworks.cpp` | `0045f8e0` (952) |
@@ -106,12 +105,11 @@ Not guesses either, but only the original's code can confirm them. Source can al
 | `game_view.cpp` | `004d2f80` (1,718) |
 | `game_view.h` | `004d2a60` (96), `004d2100` (859, partly) |
 | `interface.cpp` | `00681580` (1,247) |
-| `interface_control_drawing.cpp` | `006b2d40` (894), `006b30c0` (894), `006a8190` |
-| `interface_controls.cpp` | `00674f90` (85), `0068c2b0` (97), `0069f5a0` (250), `006a8f90` (476), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `006a92f0`, `0069a930` (246), `0069b350` (444) |
+| `interface_control_drawing.cpp` | `006b2d40` (894), `006b30c0` (894) |
+| `interface_controls.cpp` | `00674f90` (85), `0069f5a0` (250), `006aaf10` (916), `006b4380` (944), `006b6fd0` (990), `006b75c0` (619), `006c5730` (1,250), `0069a930` (246), `0069b350` (444) |
 | `interface_drawing.cpp` | `00689010` (586) |
 | `interface_events.cpp` | `0042f810` |
 | `interface_input.cpp` | `0067f980` (481), `00683860` (454), `00683bc0` (329), `00686ab0` (1,747), `00695240` (1,001), `006b6270` (495) |
-| `interface_state.h` | `00672a20` |
 | `interface_tips.cpp` | `0067c630` (113) |
 | `lua_host.cpp` | `006c7940` (311) |
 | `lua_options.cpp` | `004b50d0` (4,269) |

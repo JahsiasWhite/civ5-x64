@@ -602,7 +602,7 @@ void Line::UpdateCorners()
     set(corners[3], start, acrossX - alongX, acrossY - alongY, 0, 0);
 }
 
-// 006a92f0
+// f_006a92f0
 void Image::Load(const Node& node, Context* context)
 {
     LoadStyle(node, context);
@@ -665,7 +665,7 @@ bool Image::SetTextureAndResize(const char* file)
     return true;
 }
 
-// 006a8f90
+// f_006a8f90
 void Image::Resize(Vec2 value)
 {
     SetSize(value);
@@ -685,9 +685,9 @@ void Image::Resize(Vec2 value)
         picture.textureSize = textureSize;
         break;
     case STRETCH_UNIFORM_TO_FILL: {
-        const float height = size.x / textureSize.x * textureSize.y;
+        const float height = size.x * textureSize.y / textureSize.x;
         picture.textureSize = height >= size.y ? Vec2(textureSize.x, size.y / height * textureSize.y)
-                                               : Vec2(size.x / (size.y / textureSize.y * textureSize.x) * textureSize.x, textureSize.y);
+                                               : Vec2(size.x / (size.y * textureSize.x / textureSize.y) * textureSize.x, textureSize.y);
         picture.size = size;
         break;
     }
@@ -2165,7 +2165,7 @@ void SlideAnimation::Layout()
     LayoutAnimation();
 }
 
-// 0068c2b0
+// f_0068c2b0
 void SlideAnimation::SetProgress(float value)
 {
     SetOffset(slideStart * (1 - value) + slideEnd * value);
